@@ -148,7 +148,7 @@ main.u-main{flex:1 0 auto;width:100%;max-width:1100px;margin:0 auto;padding:22px
 .means svg{width:100%;height:auto;display:block}
 .means b{display:block;font-size:1.25rem;margin-top:6px;color:var(--u-main-d)}
 </style></head><body>
-<header class="u-top"><span class="em" data-art="emblem"></span><div><b>وَسائِلُ المُحافَظَةِ عَلى البيئَةِ</b><small>الوحدة ١٥: التَّلَوُّث · الدرس ١٩٢ · القراءة (٢)</small></div><div class="u-dots" id="dots"></div><span class="u-score" id="score">🌱 ٠</span></header>
+<header class="u-top"><span class="em" data-art="emblem"></span><div><b>وَسائِلُ المُحافَظَةِ عَلى البيئَةِ</b><small>الوحدة ١٥: التَّلَوُّث · الدرس ١٩٢ · القراءة (٢)</small></div><div class="u-dots" id="dots"></div><span class="u-score" id="score" data-i="🌱">🌱 ٠</span></header>
 <main class="u-main">
 <section class="slide" data-t="البداية">
  <div class="u-cover"><div>
@@ -181,7 +181,7 @@ main.u-main{flex:1 0 auto;width:100%;max-width:1100px;margin:0 auto;padding:22px
   <div class="pp"><span class="n">٢</span>
    <span class="u-line" data-s="56.2" data-e="65.1">مِنْ وَسائِلِ المُحافَظَةِ عَلى البيئَةِ، الَّتي يَدْعو إلَيْها الإسْلامُ، غَرْسُ الأشْجارِ.</span>
    <span class="u-line" data-s="65.1" data-e="72.2">وَمِنَ الخَطَأِ، إحْراقُ الغاباتِ، كَما يَحْدُثُ في بَعْضِ البِلادِ الآنَ.</span>
-   <span class="u-line hadith" data-s="72.2" data-e="91.2">قالَ الرَّسولُ ﷺ: (إنْ قامَتِ القِيامَةُ، وَفي يَدِ أحَدِكُمْ <button type="button" class="gl" data-g="2">فَسيلَةٌ</button> (نَخْلَةٌ صَغيرَةٌ) فَإنِ اسْتَطاعَ ألّا تَقومَ حَتّى يَغْرِسَها، فَلْيَغْرِسْها).</span>
+   <span class="u-line hadith" data-s="72.2" data-e="91.2">قالَ الرَّسولُ ﷺ: (إنْ قامَتِ القِيامَةُ، وَفي يَدِ أحَدِكُمْ <button type="button" class="gl" data-g="2">فَسيلَةٌ</button> (أيْ: نَخْلَةٌ صَغيرَةٌ) فَإنِ اسْتَطاعَ ألّا تَقومَ حَتّى يَغْرِسَها، فَلْيَغْرِسْها).</span>
    <span class="u-line" data-s="91.2" data-e="99.2">وَيَطْلُبُ هَذا الحَديثُ مِنَ الإنْسانِ، أنْ يَزْرَعَ الأرْضَ، وَيَجْعَلَها خَضْراءَ.</span>
    <span class="u-line" data-s="99.2" data-e="107.4">وَهَذِهِ مِنْ أفْضَلِ الطُّرُقِ لِلْمُحافَظَةِ عَلى البيئَةِ، وَحِمايَتِها مِنَ التَّلَوُّثِ.</span></div>
   <div class="pp"><span class="n">٣</span>
@@ -329,7 +329,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const AR=n=>Number(n).toLocaleString('ar-EG');
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let score=0;const done=new Set();
-function addScore(d){score+=d;const el=$('#score');if(el)el.textContent='🌱 '+AR(score)}
+function addScore(d){score+=d;const el=$('#score');if(el)el.textContent=(el.dataset.i||'🌱')+' '+AR(score)}
 /* ---------- الشرائح ---------- */
 let S=[],cur=0,onGo=[];
 function dots(){const d=$('#dots');if(!d)return;d.innerHTML=S.map((s,i)=>`<button type="button" class="${i===cur?'on':''} ${done.has(i)?'done':''}" data-i="${i}" title="${s.dataset.t}" aria-label="${s.dataset.t}">${AR(i+1)}</button>`).join('');
