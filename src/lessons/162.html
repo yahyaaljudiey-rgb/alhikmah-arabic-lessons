@@ -1,0 +1,255 @@
+<!--META {"unit":13,"num":"١٦٢","title":"الفِعْلُ الصَّحيحُ وَالفِعْلُ المُعْتَلُّ","title_plain":"الفعل الصحيح والفعل المعتل","kind":"ملاحظة نحوية","desc":"درس قواعد تفاعلي: الفعل الصحيح والفعل المعتل (المثال والأجوف والناقص واللفيف) مع بوّابة الحروف وشجرة عائلة المعتل وتدريبات الكتاب الخمسة — العربية بين يديك ٢، الدرس ١٦٢"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «بَوّابَةُ الحُروف» — كل فعل يعبر بوّابة مقوّسة فتفتّش حروفه الثلاثة (ف ع ل)؛ حرف العلة يضيء أحمر، ثم يسقط الفعل في غصنه من «شجرة عائلة المعتل» التي تمتلئ طوال الدرس. */
+.wk{color:#b8452f}
+.k-s{--c:#1f6b3a;--s:#e2f1e6}.k-m{--c:#2f7d8c;--s:#e0f1f4}.k-a{--c:#9a6a12;--s:#f8edd6}.k-n{--c:#8a3f6e;--s:#f5e4ee}.k-l{--c:#b8452f;--s:#fbe6e0}.k-f{--c:#144d29;--s:#fff}.k-e{--c:#56604f;--s:#efe9dd}
+/* القاعدة */
+.rule{background:#fff;border:3px solid var(--u-main);border-radius:var(--leaf);padding:18px 20px;font-family:var(--u-r);font-size:clamp(1.35rem,2.9vw,1.85rem);line-height:2}
+.rule b{color:var(--u-main-d)}
+.rule .t{display:inline-block;border-radius:10px;padding:0 8px;background:var(--s);color:var(--c);font-weight:700}
+.ilal{display:flex;gap:14px;justify-content:center;margin:16px 0 6px;flex-wrap:wrap}
+.ilal span{width:84px;height:96px;border-radius:42px 42px 10px 10px;background:#fbe6e0;border:3px solid #b8452f;display:grid;place-items:center;font-family:var(--u-r);font-weight:700;font-size:2.8rem;color:#b8452f}
+.note{background:var(--u-alt-s);border-radius:var(--leaf-s);padding:8px 14px;font-weight:700;color:var(--u-alt);margin-top:10px;font-size:1.08rem}
+/* الشجرة */
+.tree{position:relative;max-width:900px;margin:0 auto}
+.tr-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.tr-row.r1{grid-template-columns:1fr}
+.lnk{display:block;width:100%;height:34px}
+.lnk path{stroke:var(--u-sandD,#bdae8c);stroke-width:3;fill:none;vector-effect:non-scaling-stroke}
+.nd{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf-s);padding:6px 4px;text-align:center;font-family:var(--u-h);cursor:pointer;color:var(--u-ink);width:100%}
+.nd .nm{display:block;font-weight:700;font-size:clamp(1rem,2.2vw,1.3rem);color:var(--c);line-height:1.4}
+.nd .ex{display:block;font-family:var(--u-r);font-weight:700;font-size:clamp(1.3rem,3.2vw,2rem);line-height:1.5}
+.nd[aria-pressed="true"]{box-shadow:0 0 0 4px var(--u-gold)}
+.nd.root{max-width:240px;margin:0 auto}
+.nd.ml{grid-column:2/6;max-width:300px;justify-self:center}
+.bask{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:6px;min-height:30px}
+.bask i{font-style:normal;font-family:var(--u-r);font-weight:700;font-size:1.05rem;background:#fff;border:2px solid var(--c);color:var(--u-ink);border-radius:10px;padding:0 6px;line-height:1.9;animation:pop .45s}
+@keyframes pop{from{transform:translateY(-26px) scale(.6);opacity:0}}
+.mini .nd{cursor:default;padding:4px 2px}.mini .nd .ex{display:none}.mini .nd .nm{font-size:.95rem}.mini .lnk{height:22px}.mini .nd.root{max-width:120px}
+/* لوحة العرض */
+.panel{margin-top:14px;border:3px solid var(--c,var(--u-line));background:#fff;border-radius:var(--leaf);padding:14px;min-height:150px;text-align:center}
+.panel .big{font-family:var(--u-r);font-weight:700;font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.5}
+.panel .why{font-weight:700;color:var(--c);font-size:1.15rem;margin-top:6px}
+/* حروف الجذر ف ع ل */
+.slots{display:flex;gap:10px;justify-content:center;margin:8px 0}
+.slot{width:74px;text-align:center}
+.slot b{display:grid;place-items:center;height:70px;border:3px solid var(--u-line);border-radius:14px;background:#fff;font-family:var(--u-r);font-size:2.3rem;font-weight:700}
+.slot small{display:block;font-weight:700;color:var(--u-mute);font-size:.95rem}
+.slot.w b{border-color:#b8452f;background:#fbe6e0;color:#b8452f;box-shadow:0 0 14px #b8452f66}
+.slot.q b{color:#c8bfae}
+/* البوابة */
+.gatewrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.gatewrap{grid-template-columns:1fr}}
+.gate{position:relative;margin:4px auto 6px;max-width:360px;border-radius:180px 180px 14px 14px;background:linear-gradient(#fff,#f4ecdc);border:6px solid var(--u-main);padding:30px 12px 8px;text-align:center}
+.gate::before{content:"";position:absolute;inset:8px;border-radius:170px 170px 8px 8px;border:2px dashed #d4a53188;pointer-events:none}
+.gate .vb{font-family:var(--u-r);font-weight:700;font-size:clamp(2.6rem,7vw,3.6rem);line-height:1.4}
+.gate.scan .slots .slot b{animation:scan .6s}
+@keyframes scan{50%{transform:scale(1.12)}}
+.u-q .gate{font-size:1rem}
+.tag{display:inline-block;margin-top:6px;border-radius:var(--leaf-s);padding:2px 14px;font-weight:700;background:var(--s);color:var(--c);border:2px solid var(--c)}
+.side h3{text-align:center;color:var(--u-main-d);font-size:1.15rem;margin-bottom:4px}
+.sen u{text-decoration:none;border-bottom:4px solid var(--u-ink);padding:0 3px}
+.aya{font-family:var(--u-r);font-size:clamp(1.6rem,3.8vw,2.4rem)}
+.aya .ref{font-family:var(--u-h);font-size:1rem;color:var(--u-mute)}
+.u-opt.r .wk{color:inherit}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة الثالثة عشرة · العالَمُ الإسْلامِيّ</div>
+  <h1>الفِعْلُ الصَّحيحُ وَالفِعْلُ المُعْتَلُّ</h1>
+  <p class="sub">ملاحظة نحوية · الدرس ١٦٢ · بَوّابَةُ الحُروفِ وَشَجَرَةُ عائِلَةِ المُعْتَلّ</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c162"></div></div>
+</section>
+
+<section class="slide" data-t="القاعدة">
+ <h2 class="u-h2">مُلاحَظَةٌ نَحْوِيَّة</h2>
+ <div class="rule">
+  <p><b>الفِعْلُ قِسْمانِ :</b></p>
+  <p><span class="t k-s">صَحيحٌ</span>: وَهُوَ الّذي حُروفُهُ كُلُّها صَحيحَةٌ.</p>
+  <p><span class="t k-l">مُعْتَلٌّ</span>: وَهُوَ الّذي بَعْضُ حُروفِه عِلَّةٌ، وَهُوَ أقْسامٌ: <span class="t k-m">مِثالٌ</span>: أَوَّلُهُ حَرْفُ عِلَّةٍ، وَ<span class="t k-a">أَجْوَفُ</span>: وَسَطُهُ حَرْفُ عِلَّةٍ، و<span class="t k-n">ناقِصٌ</span>: آخِرُهُ حَرْفُ عِلَّةٍ، وَ<span class="t k-l">لَفيفٌ</span>: فيهِ حَرْفا عِلَّةٍ.</p>
+ </div>
+ <p class="u-lead" style="text-align:center;margin:12px 0 0">حُروفُ العِلَّةِ ثَلاثَة:</p>
+ <div class="ilal"><span>ا</span><span>و</span><span>ي</span></div>
+ <p class="note">💡 انْظُرْ إلى حُروفِ الفِعْلِ الأصْلِيَّةِ (ف ع ل): الألِفُ في «قالَ» أصْلُها واو (يَقولُ)، وفي «قَضى» أصْلُها ياء (يَقْضي). والهَمْزَةُ (أ) لَيْسَتْ حَرْفَ عِلَّة: «قَرَأَ، أكَلَ» صَحيحان.</p>
+</section>
+
+<section class="slide" data-t="ادرس ولاحظ">
+ <h2 class="u-h2">اُدْرُسْ ولاحِظْ: شَجَرَةُ عائِلَةِ الفِعْل</h2>
+ <p class="u-lead">اضْغَطْ كُلَّ غُصْنٍ لِتَرى حُروفَ فِعْلِهِ في مَواضِعِها (ف ع ل). حَرْفُ العِلَّةِ <b class="wk">أحْمَر</b>.</p>
+ <div id="tree1"></div>
+ <div class="panel" id="panel"><p class="u-lead" style="margin:40px 0">اخْتَرْ غُصْنًا 🌳</p></div>
+</section>
+
+<section class="slide" data-t="البوابة" data-ex>
+ <h2 class="u-h2">بَوّابَةُ الحُروف: صَحيحٌ أمْ مُعْتَلّ؟</h2>
+ <p class="u-lead">يَعْبُرُ الفِعْلُ البَوّابَةَ: احْكُمْ عَلَيْهِ، فَتُفَتِّشُ البَوّابَةُ حُروفَه، وَيَسْقُطُ في غُصْنِهِ مِنَ الشَّجَرَة.</p>
+ <div class="gatewrap"><div><div class="u-prog"><i id="p0"></i></div><div id="e0"></div></div>
+  <div class="side"><h3>🌳 شَجَرَةُ العائِلَةِ تَمْتَلِئ</h3><div id="tree2" class="mini"></div></div></div>
+</section>
+
+<section class="slide" data-t="التدريب ١" data-ex>
+ <h2 class="u-h2">التَّدْريب (١) ضَعْ خَطًّا تَحْتَ الفِعْلِ المُعْتَلِّ، وَبَيِّنْ نَوْعَه</h2>
+ <p class="u-lead">المِثال: ﴿لَقَدْ <u style="text-decoration:none;border-bottom:3px solid">تَّابَ</u> اللَّهُ عَلَى النَّبِيِّ﴾ [التوبة: ١١٧] ← <b class="k-a" style="color:var(--c)">أجْوَفُ</b>. وَبَعْضُ الجُمَلِ لَيْسَ فيها فِعْلٌ مُعْتَلّ!</p>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢) عَيِّنْ نَوْعَ الفِعْلِ المُعْتَلِّ الّذي تَحْتَهُ خَطٌّ</h2>
+ <p class="u-lead">المِثال: <u style="text-decoration:none;border-bottom:3px solid">طافَ</u> الحاجُّ حَوْلَ الكَعْبَةِ. ← <b class="k-a" style="color:var(--c)">أَجْوَف</b></p>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٣" data-ex>
+ <h2 class="u-h2">التَّدْريب (٣) أَكْمِلِ الجُمَلَ بِوَضْعِ الأَفْعالِ التّالِيَةِ في الفَراغِ</h2>
+ <p class="u-lead" style="text-align:center;font-family:var(--u-r);font-size:1.6rem">( صَلّى - باعَ - دعا - وَقَفَ - نالَ - طارَ )</p>
+ <div class="u-prog"><i id="p3"></i></div><div id="e3"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٤" data-ex>
+ <h2 class="u-h2">التَّدْريب (٤) اسْتَبْدِلْ بِالْفِعْلِ الصَّحيحِ الّذي تَحْتَهُ خَطٌّ فِعْلاً مُعْتَلاً</h2>
+ <p class="u-lead">اخْتَرْ فِعْلًا <b>مُعْتَلًّا</b> يُناسِبُ المَعْنى، وَغَيِّرْ ما يَلْزَمُ. قَدْ يَصِحُّ أكْثَرُ مِنْ فِعْل.</p>
+ <div class="u-prog"><i id="p4"></i></div><div id="e4"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٥" data-ex>
+ <h2 class="u-h2">التَّدْريب (٥) اقْرَأِ الآياتِ وَبَيِّنِ الفِعْلَ المُعْتَلَّ في كُلٍّ مِنْها ونَوْعَهُ</h2>
+ <div class="u-prog"><i id="p5"></i></div><div id="e5"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">شَجَرَتُكَ اكْتَمَلَتْ 🌳</h2>
+ <p class="u-lead">هَذِهِ الأفْعالُ الَّتي صَنَّفْتَها في الدَّرْس، كُلٌّ في غُصْنِه.</p>
+ <div id="tree3"></div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* ---------- بيانات الأفعال: الجذر والنوع ---------- */
+const TY={s:'صَحيح',m:'مِثال',a:'أَجْوَف',n:'ناقِص',l:'لَفيف'};
+const DEF={s:'حُروفُهُ كُلُّها صَحيحَة',m:'أوَّلُهُ حَرْفُ عِلَّة',a:'وَسَطُهُ حَرْفُ عِلَّة',n:'آخِرُهُ حَرْفُ عِلَّة',l:'فيهِ حَرْفا عِلَّة'};
+const V={'جَلَسَ':'ج ل س','وَجَدَ':'و ج د','قالَ':'ق و ل','قَضى':'ق ض ي','وَقى':'و ق ي','نَوَى':'ن و ي','تابَ':'ت و ب','وَقَفَ':'و ق ف','قَرَأَ':'ق ر أ','أَكَلَ':'أ ك ل',
+ 'نالَ':'ن ي ل','كَتَبَ':'ك ت ب','عَوَى':'ع و ي','سالَ':'س ي ل','يَبِسَ':'ي ب س','سِيقَ':'س و ق','نَهَى':'ن ه ي','طافَ':'ط و ف','حاوَرَ':'ح و ر','وَلّى':'و ل ي',
+ 'أَتى':'أ ت ي','وَجَدْتُ':'و ج د','رَبّى':'ر ب و','وَفَّقَ':'و ف ق','صَلّى':'ص ل و','باعَ':'ب ي ع','دَعا':'د ع و','طارَ':'ط ي ر','وَفَّى':'و ف ي','وَصَّى':'و ص ي',
+ 'مَاتَ':'م و ت','وَعَدَ':'و ع د','قَالَ':'ق و ل','قَضَى':'ق ض ي','جاءَ':'ج ي أ','وَصَلَ':'و ص ل','عادَ':'ع و د','بَقِيَ':'ب ق ي','رَجا':'ر ج و','دَخَلَ':'د خ ل','خَرَجَ':'خ ر ج','ذَهَبَ':'ذ ه ب','كَسَبَ':'ك س ب','شَكَرَ':'ش ك ر','قَعَدَ':'ق ع د','نامَ':'ن و م'};
+const root=v=>(V[v]||V[v.trim()]).split(' ');
+const weak=c=>c==='و'||c==='ي';
+function kind(v){const r=root(v),w=r.map(weak);const n=w.filter(Boolean).length;if(!n)return 's';if(n>1)return 'l';return w[0]?'m':w[1]?'a':'n'}
+const sub=v=>{const r=root(v);if(kind(v)!=='l')return '';return weak(r[0])&&weak(r[2])?' (مَفْروق)':' (مَقْرون)'};
+function slots(v,hide){const r=root(v);return `<div class="slots">${['ف','ع','ل'].map((l,i)=>`<div class="slot ${hide?'q':weak(r[i])?'w':''}"><b>${hide?'؟':r[i]}</b><small>${l}</small></div>`).join('')}</div>`}
+function why(v){const k=kind(v),r=root(v);let s=`${v.trim()}: جَذْرُهُ (${r.join(' ')}) — `;
+ if(k==='s'){s+='حُروفُهُ كُلُّها صَحيحَة'+(r.includes('أ')?'، والهَمْزَةُ لَيْسَتْ حَرْفَ عِلَّة':'');return s+' ← صَحيح'}
+ return s+`${DEF[k]} ← ${TY[k]}${sub(v)}`}
+/* ---------- الشجرة (تُرسم ثلاث مرّات وتمتلئ معًا) ---------- */
+const COL={s:0,m:1,a:2,n:3,l:4};const W=s=>s.replace(/\[(.)\]/g,'<span class="wk">$1</span>');
+const EXV={s:'جَلَسَ',m:W('[و]َجَدَ'),a:W('ق[ا]لَ'),n:W('قَض[ى]'),l:W('[و]َق[ى] / نَ[و]َ[ى]')};
+function treeHTML(id){const nd=(k,cls='')=>`<button type="button" class="nd k-${k} ${cls}" data-k="${k}"><span class="nm">${TY[k]}</span><span class="ex">${EXV[k]}</span></button>`;
+ return `<div class="tree"><div class="tr-row r1"><button type="button" class="nd k-f root" data-k="f"><span class="nm">الفِعْلُ</span></button></div>
+ <svg class="lnk" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0 V5 M90 5 H40 M90 5 V10 M40 5 V10"/></svg>
+ <div class="tr-row"><div>${nd('s')}</div><button type="button" class="nd k-e ml" data-k="e"><span class="nm">مُعْتَلٌّ</span></button></div>
+ <svg class="lnk" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M90 0 V10 M40 0 V5 M70 5 H10 M70 5 V10 M50 5 V10 M30 5 V10 M10 5 V10"/></svg>
+ <div class="tr-row">${['s','m','a','n','l'].map(k=>`<div>${k==='s'?'':nd(k)}<div class="bask k-${k}" data-b="${k}"></div></div>`).join('')}</div></div>`}
+$('#tree1').innerHTML=treeHTML();$('#tree2').innerHTML=treeHTML();$('#tree3').innerHTML=treeHTML();
+/* الغصن «صَحيح» في الصف الثاني يكفي؛ نُخفي تكرار المثال في الصف الثالث للشجرة الأولى */
+const got=new Set();
+function collect(v){v=v.trim();const key=v.replace(/[\u064B-\u0652]/g,'').replace(/ى/g,'ي');if(got.has(key))return;got.add(key);const k=kind(v);$$(`.bask[data-b="${k}"]`).forEach(b=>b.insertAdjacentHTML('beforeend',`<i>${v}</i>`))}
+/* شريحة «ادرس ولاحظ» */
+const SH={f:['الفِعْلُ قِسْمان','صَحيحٌ وَمُعْتَلٌّ: انْظُرْ إلى حُروفِهِ الأصْلِيَّة.'],e:['مُعْتَلٌّ','بَعْضُ حُروفِهِ عِلَّة؛ وَهُوَ أرْبَعَةُ أقْسامٍ بِحَسَبِ مَكانِ حَرْفِ العِلَّة.']};
+function showNode(k){const p=$('#panel');$$('#tree1 .nd').forEach(n=>n.setAttribute('aria-pressed',String(n.dataset.k===k)));
+ if(SH[k]){p.className='panel k-'+k;p.innerHTML=`<div class="big" style="color:var(--c)">${SH[k][0]}</div><div class="why">${SH[k][1]}</div>`;return}
+ const vs=k==='l'?['وَقى','نَوَى']:[{s:'جَلَسَ',m:'وَجَدَ',a:'قالَ',n:'قَضى'}[k]];p.className='panel k-'+k;
+ p.innerHTML=`<div style="display:flex;gap:26px;justify-content:center;flex-wrap:wrap">${vs.map(v=>`<div><div class="big">${v}</div>${slots(v)}<div class="why">${why(v)}</div></div>`).join('')}</div>`}
+$$('#tree1 .nd[data-k]').forEach(n=>n.onclick=()=>showNode(n.dataset.k));
+$$('#tree2 .nd,#tree3 .nd').forEach(n=>{n.disabled=true;n.style.cursor='default'});
+
+/* ---------- محرّك تدريب يقبل أكثر من إجابة صحيحة وتلميحًا لكل اختيار ---------- */
+function X(box,items,opt={}){let i=0;const sl=box.closest('.slide');const prog=opt.prog?$(opt.prog):null;const list=opt.shuffle?U.shuffle(items):items;
+ function draw(){if(i>=list.length){if(prog)prog.style.width='100%';
+   box.innerHTML=`<div class="u-card u-done"><div class="big">${opt.end||'🌳 أحْسَنْت! أتْمَمْتَ التَّدْريب.'}</div><button type="button" class="u-btn ghost" data-r>أعِدِ التَّدْريب</button></div>`;
+   $('[data-r]',box).onclick=()=>{i=0;draw()};U.markDone(sl);return}
+  const it=list[i];if(prog)prog.style.width=(i/list.length*100)+'%';const picks=[];
+  box.innerHTML=`<div class="u-card"><div class="u-num">${AR(i+1)} / ${AR(list.length)}</div><div class="u-q">${it.q}</div><div data-st></div><div class="u-fb" role="status" aria-live="polite"></div></div>`;
+  let s=0,miss=0;const st=$('[data-st]',box),fb=$('.u-fb',box);
+  const steps=typeof it.steps==='function'?null:it.steps;
+  function step(){const S=steps||it.steps(picks);
+   if(s>=S.length){fb.className='u-fb ok';fb.innerHTML=typeof it.ok==='function'?it.ok(picks):(it.ok||'✔ صَحيح');U.addScore(miss?1:2);it.after&&it.after(box,picks);
+    const n=document.createElement('button');n.type='button';n.className='u-btn u-next';n.textContent='التّالي';n.onclick=()=>{i++;draw()};$('.u-card',box).appendChild(n);n.focus();return}
+   const p=S[s];const acc=[].concat(p.a);const ord=p.keep?p.choices.map((c,k)=>k):U.shuffle(p.choices.map((c,k)=>k));
+   const w=document.createElement('div');w.innerHTML=`${p.ask?`<div class="u-step">${p.ask}</div>`:''}<div class="u-opts">${ord.map(k=>`<button type="button" class="u-opt${p.r?' r':''}" data-k="${k}">${p.choices[k]}</button>`).join('')}</div>`;st.appendChild(w);
+   $$('.u-opt',w).forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
+    if(!acc.includes(k)){b.classList.add('no');b.disabled=true;miss++;fb.className='u-fb bad';fb.innerHTML=(p.hints&&p.hints[k])||p.hint||'حاوِلْ مَرَّةً أُخْرى ⭐';return}
+    b.classList.add('yes');$$('.u-opt',w).forEach(o=>o.disabled=true);fb.textContent='';picks.push(k);p.then&&p.then(box,k);s++;step()})}
+  step()}
+ draw()}
+const TYC=['مِثال','أَجْوَف','ناقِص','لَفيف'],TYK=['m','a','n','l'];
+const typeStep=(v,ask='ما نَوْعُه؟')=>({ask,choices:TYC,a:TYK.indexOf(kind(v)),keep:true,hint:`انْظُرْ: أيْنَ حَرْفُ العِلَّةِ في (${root(v).join(' ')})؟`});
+const okV=v=>`<span class="k-${kind(v)}" style="color:var(--c)">✔ ${why(v)}</span>`;
+
+/* ---------- البوابة ---------- */
+const GV=['جَلَسَ','وَجَدَ','قالَ','قَرَأَ','قَضى','وَقى','كَتَبَ','طارَ','دَعا','نَوَى','أَكَلَ','وَعَدَ'];
+const gateItem=v=>({q:`<div class="gate" data-gate><div class="vb">${v}</div>${slots(v,true)}<div data-tag></div></div>`,
+ steps:kind(v)==='s'?[{ask:'١) صَحيحٌ أمْ مُعْتَلّ؟',choices:['صَحيح','مُعْتَلّ'],a:0,keep:true,hint:v.includes('أ')?'الهَمْزَةُ لَيْسَتْ حَرْفَ عِلَّة! حُروفُ العِلَّة: ا و ي':'لا تَجِدُ فيهِ ا وَلا و وَلا ي'}]
+  :[{ask:'١) صَحيحٌ أمْ مُعْتَلّ؟',choices:['صَحيح','مُعْتَلّ'],a:1,keep:true,hint:'فَتِّشْ: في جَذْرِهِ حَرْفُ عِلَّة (و أوْ ي)'},typeStep(v,'٢) أيُّ غُصْنٍ مِنَ المُعْتَلّ؟')],
+ ok:okV(v),after:box=>{const g=$('[data-gate]',box);g.querySelector('.slots').outerHTML=slots(v);g.classList.add('scan');
+  $('[data-tag]',box).innerHTML=`<span class="tag k-${kind(v)}">${TY[kind(v)]}${sub(v)}</span>`;collect(v)}});
+X($('#e0'),GV.map(gateItem),{prog:'#p0',shuffle:true,end:'🚪 عَبَرَتِ الأفْعالُ كُلُّها البَوّابَة!'});
+
+/* ---------- التدريب ١ ---------- */
+const NONE='لا فِعْلَ مُعْتَلّ';
+const tok=s=>s.replace(/[.،]/g,'').trim().split(/\s+/);
+function t1(s,v){const ws=tok(s),ch=[...ws,NONE];const vi=v?ws.indexOf(v):ch.length-1;const hints={};
+ ws.forEach((w,k)=>{if(k!==vi)hints[k]=k===0&&!v?`«${w}» فِعْلٌ صَحيح: ${why(w)}`:k===0?'':`«${w}» لَيْسَتْ فِعْلًا.`});
+ if(v)hints[ch.length-1]=`في الجُمْلَةِ فِعْلٌ مُعْتَلّ؛ فَتِّشْ عَنْ ا أوْ و أوْ ي في الفِعْل.`;
+ const steps=[{ask:'ضَعْ خَطًّا تَحْتَ الفِعْلِ المُعْتَلّ:',choices:ch,a:vi,keep:true,r:true,hints,then:box=>{if(v){const q=$('.u-q',box);q.innerHTML=q.innerHTML.replace(v,`<u>${v}</u>`)}}}];
+ if(v)steps.push(typeStep(v));
+ return {q:s,steps,ok:v?okV(v):`✔ لا فِعْلَ مُعْتَلّ: ${why(ws[0])}`,after:()=>v?collect(v):collect(ws[0])}}
+X($('#e1'),[t1('وَقَفَ المُسْلِمونَ في عَرَفَةَ.','وَقَفَ'),t1('قَضى مُحَمَّدٌ العُطْلَةَ هُناكَ.','قَضى'),t1('قَرَأَ الإمامُ الخُطْبَةَ.'),t1('أَكَلَ الطِّفْلُ تُفّاحَةً.'),
+ t1('نالَ المُجِدُّ جائِزَةً.','نالَ'),t1('كَتَبَ المُوَظّفُ خِطاباً.'),t1('عَوَى الذِّئْبُ في الغابَةِ.','عَوَى'),t1('سالَ الماءُ في الوادي.','سالَ'),
+ t1('يَبِسَ الخُبْزُ.','يَبِسَ'),t1('سِيقَ الكافِرونَ إلى النّارِ.','سِيقَ'),t1('نَهَى عَلِيٌّ ابنَهُ عَنِ السَّهَرِ.','نَهَى')],{prog:'#p1',end:'✏️ أحْسَنْت! وَجَدْتَ كُلَّ فِعْلٍ مُعْتَلٍّ وَنَوْعَه.'});
+/* الفعل «سِيقَ» مبني للمجهول: الياء فيه منقلبة عن واو (ساقَ يَسوقُ)، فنضيف تنبيهًا */
+/* ---------- التدريب ٢ ---------- */
+const t2=(s,v,extra='')=>({q:s.replace(v,`<u>${v}</u>`),steps:[typeStep(v)],ok:okV(v)+(extra?`<br><small style="color:var(--u-mute)">${extra}</small>`:''),after:()=>collect(v)});
+X($('#e2'),[t2('حاوَرَ الأَبُ ابْنَهُ.','حاوَرَ','الألِفُ بَعْدَ الحاءِ زائِدَة؛ وَالواوُ هِيَ عَيْنُ الفِعْلِ (حَوِرَ ← المُحاوَرَة).'),
+ t2('وَلّى الرَّسولُ ﷺ أُسامَةَ قِيادَةَ الجَيْشِ.','وَلّى','أوَّلُهُ واو وَآخِرُهُ ياء، فَهُوَ لَفيف؛ وَلَيْسَ ناقِصًا فَقَطْ.'),
+ t2('أَتى بَعْضُ الطُّلابِ مُتَأَخِّرينَ.','أَتى','الهَمْزَةُ في أوَّلِهِ لَيْسَتْ حَرْفَ عِلَّة؛ فَهُوَ ناقِصٌ لا لَفيف.'),
+ t2('وَجَدْتُ المُسابَقَةَ سَهْلَةً.','وَجَدْتُ'),t2('رَبّى الرَّسولُ ﷺ عَليًّا في بَيْتِه.','رَبّى','الشَّدَّةُ عَلى الباءِ لا تُغَيِّرُ الجَذْر: (ر ب و).'),t2('وَفَّقَ اللهُ الجَميعَ.','وَفَّقَ')],{prog:'#p2'});
+/* ---------- التدريب ٣ ---------- */
+const BOX=['صَلّى','باعَ','دَعا','وَقَفَ','نالَ','طارَ'];
+function t3(s,v,alt,altMsg){const a=[BOX.indexOf(v)];const hints={};if(alt){a.push(BOX.indexOf(alt))}
+ return {q:s.replace('{}','<span data-blank style="border-bottom:3px dashed var(--u-ink);padding:0 30px">&nbsp;</span>'),
+  steps:pk=>[{ask:'اخْتَرِ الفِعْلَ المُناسِب:',choices:BOX,a,r:true,keep:true,then:(box,k)=>{$('[data-blank]',box).outerHTML=`<u>${BOX[k]}</u>`}},typeStep(BOX[pk[0]===undefined?a[0]:pk[0]],'ما نَوْعُ هَذا الفِعْلِ المُعْتَلّ؟')],
+  ok:pk=>{const w=BOX[pk[0]];return okV(w)+(w!==v?`<br><small style="color:var(--u-mute)">${altMsg}</small>`:'')},after:(b,pk)=>collect(BOX[pk[0]])}}
+X($('#e3'),[t3('{} مُحَمَّدٌ رَبَّهُ.','دَعا'),t3('{} العالِمُ جائِزَةً كُبْرى.','نالَ'),t3('{} الطّائِرُ بِسُرْعَةٍ.','طارَ'),
+ t3('{} ابْني في هَذا المَسْجِدِ.','صَلّى','وَقَفَ','«وَقَفَ» صَحيحَةُ المَعْنى أيْضًا، وَ«صَلّى» أنْسَبُ في المَسْجِد.'),t3('{} المُديرُ سَيّارَتَهُ الجَديدَةَ.','باعَ'),
+ t3('{} الطّالِبُ أَمامَ زُمَلائِهِ.','وَقَفَ','صَلّى','«صَلّى» صَحيحَةٌ إنْ كانَ إمامًا لَهُمْ، وَ«وَقَفَ» هِيَ جَوابُ الكِتاب.')],{prog:'#p3'});
+/* ---------- التدريب ٤ ---------- */
+function t4(s,u,ch,ok,msg){const hints={};ch.forEach((w,k)=>{if(!ok.includes(k))hints[k]=kind(w)==='s'?`«${w}» فِعْلٌ صَحيح؛ نُريدُ فِعْلًا مُعْتَلًّا.`:`«${w}» مُعْتَلّ، لَكِنَّ المَعْنى لا يُناسِبُ الجُمْلَة.`});
+ return {q:s.replace(u,`<u>${u}</u>`),steps:[{ask:'اخْتَرْ فِعْلًا مُعْتَلًّا بِمَعْناه:',choices:ch,a:ok,r:true,hints,then:(box,k)=>{const q=$('.u-q',box);q.innerHTML=q.innerHTML.replace(`<u>${u}</u>`,`<u class="wk">${ch[k]}</u>`)}}],
+  ok:pk=>okV(ch[pk[0]])+(msg?`<br><small style="color:var(--u-mute)">${msg}</small>`:''),after:(b,pk)=>collect(ch[pk[0]])}}
+X($('#e4'),[t4('حَضَرَ المُديرُ إلى المَكْتَبِ','حَضَرَ',['جاءَ','وَصَلَ','دَخَلَ','نامَ'],[0,1],'وَيَصِحُّ: أتى المُديرُ إلى المَكْتَبِ.'),
+ t4('رَجَعَ الطُّلابُ في وَقْتٍ مُتَأَخِّرٍ','رَجَعَ',['عادَ','خَرَجَ','طارَ','باعَ'],[0]),
+ t4('أَخَذَ عَبْدُ اللهِ جائِزَةً','أَخَذَ',['نالَ','كَسَبَ','قالَ','دَعا'],[0]),
+ t4('جَلَسَ الجَميعُ في المَسْجِدِ','جَلَسَ',['بَقِيَ','صَلّى','قَعَدَ','باعَ'],[0,1],'سُؤالٌ مَفْتوح: يَصِحُّ كُلُّ فِعْلٍ مُعْتَلٍّ يُناسِبُ المَعْنى.'),
+ t4('سَأَلَ المُؤْمِنُ رَبَّهُ','سَأَلَ',['دَعا','رَجا','شَكَرَ','طارَ'],[0,1],'«دَعا» أقْرَبُ إلى «سَأَلَ»، وَ«رَجا» صَحيحَةٌ أيْضًا.')],{prog:'#p4'});
+/* ---------- التدريب ٥ ---------- */
+function t5(aya,ref,tk,v,extraOk=[],hints={}){const ws=aya.split(' ');const a=[ws.indexOf(tk),...extraOk];const hs={};
+ ws.forEach((w,k)=>{if(!a.includes(k))hs[k]=hints[w]||`«${w}» لَيْسَتْ فِعْلًا مُعْتَلًّا.`});
+ return {q:`<span class="aya">﴿${aya}﴾ <span class="ref">[${ref}]</span></span>`,steps:[{ask:'١) ما الفِعْلُ المُعْتَلّ؟',choices:ws,a,keep:true,r:true,hints:hs},typeStep(v,'٢) ما نَوْعُه؟')],ok:okV(v),after:()=>collect(v)}}
+const HAMZ='الهَمْزَةُ لَيْسَتْ حَرْفَ عِلَّة؛ فَهَذا فِعْلٌ صَحيح.';
+X($('#e5'),[t5('وَقَضَى رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ','الإسراء: ٢٣','وَقَضَى','قَضَى',[],{'تَعْبُدُوا':'«تَعْبُدُوا» مِنْ (ع ب د): فِعْلٌ صَحيح.'}),
+ t5('وَإِبْرَاهِيمَ الَّذِي وَفَّى','النجم: ٣٧','وَفَّى','وَفَّى',[],{'وَإِبْرَاهِيمَ':'«إِبْرَاهِيمَ» اسْمٌ لا فِعْل.'}),
+ t5('وَوَصَّى بِهَا إِبْرَاهِيمُ بَنِيهِ وَيَعْقُوبُ','البقرة: ١٣٢','وَوَصَّى','وَصَّى',[],{'إِبْرَاهِيمُ':'«إِبْرَاهِيمُ» اسْمٌ لا فِعْل.','وَيَعْقُوبُ':'«يَعْقُوبُ» اسْمُ نَبِيٍّ، لا فِعْل.'}),
+ t5('أَفَإِيْن مَاتَ أَوْ قُتِلَ انْقَلَبْتُمْ عَلَى أَعْقَابِكُم','آل عمران: ١٤٤','مَاتَ','مَاتَ',[],{'قُتِلَ':'«قُتِلَ» مِنْ (ق ت ل): فِعْلٌ صَحيح.','انْقَلَبْتُمْ':'«انْقَلَبْتُمْ» مِنْ (ق ل ب): فِعْلٌ صَحيح.'}),
+ t5('وَكُلًّا وَعَدَ اللَّهُ الْحُسْنَى','النساء: ٩٥','وَعَدَ','وَعَدَ',[],{'الْحُسْنَى':'«الحُسْنى» اسْمٌ لا فِعْل.'}),
+ t5('قَالَ أَوَلَمْ تُؤْمِنْ قَالَ بَلَى','البقرة: ٢٦٠','قَالَ','قَالَ',[4],{'تُؤْمِنْ':'«تُؤْمِنْ» مِنْ (أ م ن): '+HAMZ,'بَلَى':'«بَلى» حَرْفُ جَوابٍ لا فِعْل.'})],{prog:'#p5',end:'📖 أحْسَنْت! عَرَفْتَ الأفْعالَ المُعْتَلَّةَ في الآيات.'});
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`⭐ نِقاطُكَ: ${AR(U.score())} — في شَجَرَتِكَ ${AR(got.size)} فِعْلًا.`});
+U.init();
+}
+</script></body></html>

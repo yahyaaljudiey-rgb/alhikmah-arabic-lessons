@@ -1,0 +1,220 @@
+<!--META {"unit":13,"num":"١٦٣","title":"أَسْبابُ ضَعْفِ المُسْلِمينَ","title_plain":"أسباب ضعف المسلمين","kind":"حوار","desc":"درس حوار تفاعلي: أسباب ضعف المسلمين بين عبد السلام وعبد الله بصوت الكتاب، مع حزمة العيدان التي تتفرّق وتجتمع مع الحوار، وتدريبات الاستيعاب والمفردات — العربية بين يديك ٢، الدرس ١٦٣"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «حُزْمَةُ العيدان» — سبعة عيدان على المسرح تتبع الحوار: حزمة واحدة ← تتفرّق دولًا ← تتشقّق بالأسباب الداخلية ← تضربها الرياح الخارجية ← تجتمع بحبل الله فلا تنكسر. */
+.dlg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.dlg{grid-template-columns:1fr}.stagebox{position:static!important;order:-1}}
+.lines{display:flex;flex-direction:column;gap:4px}
+.ln{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:baseline}
+.ln .who{font-weight:700;font-size:1rem;text-align:center;border-radius:var(--leaf-s);padding:2px 4px;color:#fff;background:var(--c)}
+.ln .say{font-family:var(--u-r);font-size:clamp(1.35rem,2.7vw,1.8rem);line-height:1.95}
+.w-s{--c:#1f6b3a}.w-a{--c:#9a6a12}
+.stagebox{position:sticky;top:84px}
+.stage{border-radius:var(--leaf);overflow:hidden;border:3px solid var(--u-line);background:#f4ecdc}
+.stage svg{display:block;width:100%;height:auto}
+.stage text{font-family:"NaskhL",serif;font-weight:700}
+.stk{transition:transform 1s cubic-bezier(.5,.1,.3,1.2),opacity .6s}
+.lb,.rope,.wind,.crack,.sun,.aya2,.lb2{transition:opacity .7s}
+.cap{text-align:center;font-weight:700;color:var(--u-main-d);min-height:1.7em;margin-top:6px;font-size:1.1rem}
+.gl{color:var(--u-main-d);border-bottom:2px dotted var(--u-main);cursor:pointer;background:none;border-top:0;border-inline:0;font:inherit;padding:0}
+.gloss{margin-top:8px;min-height:2.6em;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:6px 10px;font-size:1.02rem}
+.wind{animation:blow 1.6s ease-in-out infinite}
+@keyframes blow{50%{transform:translateX(8px)}}
+.shake{animation:shk .5s}
+@keyframes shk{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(prefers-reduced-motion:reduce){.wind,.shake{animation:none}.stk{transition:none}}
+/* جرّب بنفسك */
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:760px){.try{grid-template-columns:1fr}}
+.try .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.big-aya{font-family:var(--u-r);font-size:clamp(1.7rem,4vw,2.5rem);text-align:center;color:var(--u-main-d);line-height:1.9}
+.big-aya small{font-family:var(--u-h);font-size:1rem;color:var(--u-mute)}
+.boxw{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px}
+.boxw span{font-family:var(--u-r);font-size:1.4rem;border:2px dashed var(--u-alt);border-radius:12px;padding:0 12px;background:var(--u-alt-s)}
+.sumf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.sumf{grid-template-columns:1fr}}
+.sumf>div{background:#fff;border:2px solid var(--u-line);border-top:6px solid var(--c);border-radius:var(--leaf);padding:12px 14px}
+.sumf h3{color:var(--c);font-size:1.25rem;margin-bottom:4px}
+.sumf p{font-family:var(--u-r);font-size:1.35rem;line-height:1.8}
+.k-in{--c:#b8452f}.k-out{--c:#7a6f5d}.k-cure{--c:#1f6b3a}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة الثالثة عشرة · العالَمُ الإسْلامِيّ</div>
+  <h1>أَسْبابُ ضَعْفِ المُسْلِمينَ</h1>
+  <p class="sub">حوار · الدرس ١٦٣ · حُزْمَةُ العيدانِ: تَتَفَرَّقُ وَتَجْتَمِع</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c163"></div></div>
+</section>
+
+<section class="slide" data-t="الحوار">
+ <h2 class="u-h2">الحِوار: اسْمَعْ واقْرَأْ، وَانْظُرْ إلى العيدان</h2>
+ <div class="u-audio"><span class="lbl">🔊 صَوْتُ الكِتاب</span><audio id="aud" controls preload="auto" src="{{AUDIO:163}}"></audio><button type="button" class="u-btn" id="playAll">▶ الحِوارُ كامِلًا</button></div>
+ <p class="u-lead" style="margin-bottom:8px">اضْغَطْ أيَّ سَطْرٍ لِتَسْمَعَهُ وَحْدَه، والكَلِمَةَ المُنَقَّطَةَ لِتَعْرِفَ مَعْناها.</p>
+ <div class="dlg">
+  <div class="lines" id="lines">
+   <div class="ln w-s u-line" data-s="15.0" data-e="19.4" data-v="think"><span class="who">عَبْدُ السَّلام</span><span class="say">أَراكَ <button type="button" class="gl" data-g="0">مَهْموماً</button>. فِيمَ تُفَكِّرُ؟</span></div>
+   <div class="ln w-a u-line" data-s="19.4" data-e="22.5" data-v="think"><span class="who">عَبْدُ اللهِ</span><span class="say">أُفَكِّرُ في حالِ المُسْلِمينَ هَذِهِ الأيّامَ.</span></div>
+   <div class="ln w-s u-line" data-s="22.5" data-e="25.3" data-v="weak"><span class="who">عَبْدُ السَّلام</span><span class="say">لَقَدْ أَصابَهُمْ ضَعْفٌ شَديدٌ.</span></div>
+   <div class="ln w-a u-line" data-s="25.3" data-e="32.0" data-v="split"><span class="who">عَبْدُ اللهِ</span><span class="say">فِعْلاً، فَقَدْ كانوا أُمَّةً واحِدَةً، فأَصْبَحوا دُوَلاً عَديدَةً.</span></div>
+   <div class="ln w-s u-line" data-s="32.0" data-e="35.5" data-v="scatter"><span class="who">عَبْدُ السَّلام</span><span class="say">ما أَسْبابُ هَذا الضَعْفِ في رَأْيِكَ؟</span></div>
+   <div class="ln w-a u-line" data-s="35.5" data-e="39.5" data-v="both"><span class="who">عَبْدُ اللهِ</span><span class="say">هُناكَ أَسْبابٌ داخِلِيَّةٌ، وَأُخْرَى خارِجِيَّةٌ.</span></div>
+   <div class="ln w-s u-line" data-s="39.5" data-e="42.4" data-v="inner0"><span class="who">عَبْدُ السَّلام</span><span class="say">لِنَبْدَأْ أَوَّلاً بِالأَسْبابِ الدّاخِلِيَّةِ.</span></div>
+   <div class="ln w-a u-line" data-s="42.4" data-e="53.9" data-v="inner"><span class="who">عَبْدُ اللهِ</span><span class="say">أَهَمُّها ابْتِعادُ المُسْلِمينَ عَنِ الإسْلامِ، وَكَثْرَةُ الخِلافاتِ وَ<button type="button" class="gl" data-g="1">المنازَعاتِ</button> بَيْنَهُم، وَاشْتِغالُهُم بِما لا يُفيدُ مِنَ العِلْمِ.</span></div>
+   <div class="ln w-s u-line" data-s="53.9" data-e="55.9" data-v="outer0"><span class="who">عَبْدُ السَّلام</span><span class="say">وَما الأَسْبابُ الخارِجِيَّةُ؟</span></div>
+   <div class="ln w-a u-line" data-s="55.9" data-e="64.2" data-v="outer"><span class="who">عَبْدُ اللهِ</span><span class="say">أَسْبابٌ كَثيرَةٌ عَلى رَأْسِها : <button type="button" class="gl" data-g="2">الاسْتِعْمارُ</button>، وَ<button type="button" class="gl" data-g="3">الاسْتِشْراقُ</button>، وَ<button type="button" class="gl" data-g="4">الغَزْوُ الثَّقافِيُّ</button>.</span></div>
+   <div class="ln w-s u-line" data-s="64.2" data-e="69.2" data-v="ask"><span class="who">عَبْدُ السَّلام</span><span class="say">وَما العَمَلُ؟ كَيْفَ يَرْجِعُ المُسْلِمونَ إلى عَهْدِ القُوَّةِ؟!</span></div>
+   <div class="ln w-a u-line" data-s="69.2" data-e="74.0" data-v="unite"><span class="who">عَبْدُ اللهِ</span><span class="say">إذا رَجَعوا إلى دينِهِمْ، وَاتَّحَدوا، وَ<button type="button" class="gl" data-g="5">اسْتَعانوا</button> بِالعِلْمِ.</span></div>
+   <div class="ln w-s u-line" data-s="74.0" data-e="81.1" data-v="unite"><span class="who">عَبْدُ السَّلام</span><span class="say">إذا رَجَعوا إلى دينِهم، وَاتَّحَدوا، واسْتَعانوا بالعِلْمِ. هَلْ هَذا مُمْكِنٌ؟</span></div>
+   <div class="ln w-a u-line" data-s="81.1" data-e="87.5" data-v="dawn"><span class="who">عَبْدُ اللهِ</span><span class="say">نَعَمْ، مُمْكِنٌ، بِإذْنِ اللهِ؛ فَقَدْ بَدَأَتْ عَلاماتُ ذلِكَ.</span></div>
+  </div>
+  <div class="stagebox"><div class="stage" id="stage"></div><div class="cap" id="cap" aria-live="polite">حُزْمَةٌ واحِدَة</div>
+   <div class="gloss" id="gloss">💡 اضْغَطْ كَلِمَةً مُنَقَّطَةً لِتَعْرِفَ مَعْناها.</div></div>
+ </div>
+</section>
+
+<section class="slide" data-t="جرّب الحزمة">
+ <h2 class="u-h2">جَرِّبْ بِنَفْسِك: عودٌ واحِدٌ أمْ حُزْمَة؟</h2>
+ <div class="try"><div><div class="stage" id="tryst"></div>
+   <div class="btns"><button type="button" class="u-btn alt" id="b1">اكْسِرْ عودًا واحِدًا</button><button type="button" class="u-btn" id="b2">اكْسِرِ الحُزْمَة</button><button type="button" class="u-btn ghost" id="b3">↺ مِنْ جَديد</button></div>
+   <div class="u-fb" id="tryfb" role="status" aria-live="polite"></div></div>
+  <div><div class="u-card" style="padding:0;overflow:hidden;max-width:320px;margin:0 auto 10px" data-art="sticks"></div>
+   <p class="big-aya">﴿وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا﴾<br><small>[آل عمران: ١٠٣]</small></p></div></div>
+</section>
+
+<section class="slide" data-t="استيعاب ١" data-ex>
+ <h2 class="u-h2">اسْتيعاب: التَّدْريب (١) ضَعْ ( ✓ ) أَوْ ( ✗ ) ثُمَّ صَحِّحِ الخَطَأَ</h2>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="استيعاب ٢" data-ex>
+ <h2 class="u-h2">اسْتيعاب: التَّدْريب (٢) أَجِبْ باخْتِصارٍ عَمّا يَلي</h2>
+ <p class="u-lead">اخْتَرِ الإجابَةَ مِنَ الحِوار، ثُمَّ قُلْها بِصَوْتِك.</p>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="ابنِ الحزمة" data-ex>
+ <h2 class="u-h2">ابْنِ جَوابَ عَبْدِ اللهِ: كَيْفَ يَرْجِعُ المُسْلِمونَ إلى عَهْدِ القُوَّة؟</h2>
+ <p class="u-lead">رَتِّبِ الكَلِماتِ كَما في الحِوار، ثُمَّ قُلْها بِصَوْتِك.</p>
+ <div id="e5"></div>
+</section>
+
+<section class="slide" data-t="مفردات ١" data-ex>
+ <h2 class="u-h2">مُفْرَدات: التَّدْريب (١) ضَعِ الكَلِماتِ المُشْتَقَّةَ مِنْ مادَّةِ ( س، ل، م ) في الأماكِنِ المُناسِبَةِ</h2>
+ <div class="boxw"><span>الإسْلام</span><span>مُسْلماً</span><span>أسْلَمَ</span><span>المُسْلِماتُ</span><span>المُسْلِمونَ</span><span>الإسْلاميّ</span></div>
+ <div class="u-prog"><i id="p3"></i></div><div id="e3"></div>
+</section>
+
+<section class="slide" data-t="مفردات ٢" data-ex>
+ <h2 class="u-h2">مُفْرَدات: التَّدْريب (٢) اِمْلأِ الفَراغَ بالكَلِمَةِ المُناسِبَةِ مِنَ الصُّنْدوق</h2>
+ <div class="boxw"><span>عَديدَة</span><span>واحِدَةٌ</span><span>عَظيمٌ</span><span>سَهْلَةٌ</span><span>واسِعَةٌ</span><span>خارِجِيَّةٌ</span></div>
+ <div class="u-prog"><i id="p4"></i></div><div id="e4"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الدّاءُ وَالدَّواء</h2>
+ <div class="sumf">
+  <div class="k-in"><h3>أسْبابٌ داخِلِيَّة</h3><p>ابْتِعادُ المُسْلِمينَ عَنِ الإسْلامِ، وَكَثْرَةُ الخِلافاتِ وَالمُنازَعاتِ، وَالاشْتِغالُ بِما لا يُفيد.</p></div>
+  <div class="k-out"><h3>أسْبابٌ خارِجِيَّة</h3><p>الاسْتِعْمارُ، وَالاسْتِشْراقُ، وَالغَزْوُ الثَّقافِيّ.</p></div>
+  <div class="k-cure"><h3>العَمَل</h3><p>الرُّجوعُ إلى الدّينِ، وَالاتِّحادُ، وَالاسْتِعانَةُ بِالعِلْم.</p></div>
+ </div>
+ <div class="stage" id="sumst" style="max-width:460px;margin:14px auto 0"></div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* ---------- مسرح العيدان ---------- */
+const N=7,K={g:'#1f6b3a',gold:'#9a6a12',red:'#b8452f',ink:'#1b2219',stick:'#a0703c',stickD:'#7a5028'};
+const BUNDLE=[...Array(N)].map((_,i)=>({x:200+(i-3)*11,y:150,r:(i-3)*2.2}));
+const SCAT=[[38,168,-22],[92,182,14],[146,160,-12],[200,186,24],[254,164,-18],[308,180,10],[362,166,-26]].map(([x,y,r])=>({x,y,r}));
+const lbl=(x,y,s,col,cls,extra='')=>`<g class="${cls}" style="opacity:0" ${extra}><rect x="${x-66}" y="${y-17}" width="132" height="30" rx="10" fill="#fff" stroke="${col}" stroke-width="2"/><text x="${x}" y="${y+5}" font-size="14.5" fill="${col}" text-anchor="middle">${s}</text></g>`;
+function stageSVG(id){
+ return ART.svg('0 0 400 300',`<rect width="400" height="300" fill="#f4ecdc"/>
+ <g class="sun" style="opacity:0"><circle cx="200" cy="150" r="120" fill="#f8e3a8"/><circle cx="200" cy="150" r="80" fill="#f3d27a"/></g>
+ <path d="M0 250 Q200 236 400 250 V300 H0Z" fill="#dcc79c"/>
+ ${[...Array(N)].map((_,i)=>`<g class="stk" data-i="${i}" style="transform:translate(${BUNDLE[i].x}px,${BUNDLE[i].y}px) rotate(${BUNDLE[i].r}deg)"><rect x="-5" y="-82" width="10" height="164" rx="5" fill="${i%2?K.stick:K.stickD}"/><path d="M-5 -40 h10 M-5 30 h10" stroke="#5a3a1c" stroke-width="1.5" opacity=".5"/>
+   <path class="crack" style="opacity:0" d="M-6 ${-10+i*4} l6 6 l-4 5 l7 6" stroke="${K.red}" stroke-width="3" fill="none"/></g>`).join('')}
+ <g class="rope" style="opacity:0"><rect x="152" y="140" width="96" height="14" rx="7" fill="${K.g}"/><rect x="152" y="176" width="96" height="10" rx="5" fill="${K.g}" opacity=".8"/></g>
+ <g class="wind" style="opacity:0">${[60,110,160].map((y,i)=>`<path d="M${i%2?380:20} ${y} q${i%2?-30:30} -14 ${i%2?-60:60} 0 t${i%2?-60:60} 0" stroke="${K.ink}" stroke-width="3" fill="none" opacity=".55" marker-end="url(#wa${id})"/>`).join('')}</g>
+ <defs><marker id="wa${id}" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10Z" fill="${K.ink}"/></marker></defs>
+ ${lbl(200,28,'داخِلِيَّة 🏠 | خارِجِيَّة 🌬️','#56604f','lb2')}
+ ${lbl(80,40,'ابْتِعادٌ عَنِ الإسْلام',K.red,'lb in')}${lbl(200,72,'الخِلافاتُ وَالمُنازَعات',K.red,'lb in')}${lbl(320,40,'ما لا يُفيدُ مِنَ العِلْم',K.red,'lb in')}
+ ${lbl(80,40,'الاسْتِعْمار','#56604f','lb out')}${lbl(200,72,'الاسْتِشْراق','#56604f','lb out')}${lbl(320,40,'الغَزْوُ الثَّقافِيّ','#56604f','lb out')}
+ ${lbl(80,40,'الدّين',K.g,'lb cure')}${lbl(200,40,'الاتِّحاد',K.g,'lb cure')}${lbl(320,40,'العِلْم',K.g,'lb cure')}
+ ${lbl(200,276,'أُمَّةٌ واحِدَة',K.g,'lb one')}${lbl(200,276,'دُوَلٌ عَديدَة',K.gold,'lb many')}
+ <g class="aya2" style="opacity:0"><text x="200" y="285" font-size="15" fill="${K.g}" text-anchor="middle" font-family="AmiriL,serif">﴿وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا﴾</text></g>`,'حزمة عيدان تتفرق وتجتمع مع الحوار')}
+function put(st,pos,{dim=1}={}){$$('.stk',st).forEach((g,i)=>{const p=pos[i];g.style.transform=`translate(${p.x}px,${p.y}px) rotate(${p.r}deg)`;g.style.opacity=dim})}
+const show=(st,sel,on)=>$$(sel,st).forEach(e=>e.style.opacity=on?1:0);
+const CAP={think:'حُزْمَةٌ واحِدَة… وَعَبْدُ اللهِ مَهْموم',weak:'أصابَها ضَعْفٌ شَديد',split:'كانوا أُمَّةً واحِدَةً ← فَأصْبَحوا دُوَلًا عَديدَة',scatter:'لِماذا تَفَرَّقَتِ العيدان؟',both:'أسْبابٌ داخِلِيَّةٌ وَأُخْرى خارِجِيَّة',
+ inner0:'نَبْدَأُ بِالأسْبابِ الدّاخِلِيَّة',inner:'شُقوقٌ مِنَ الدّاخِل',outer0:'وَالأسْبابُ الخارِجِيَّة؟',outer:'رِياحٌ مِنَ الخارِج',ask:'كَيْفَ تَعودُ الحُزْمَةُ قَوِيَّة؟',unite:'تَجْتَمِعُ العيدانُ وَيَرْبِطُها الحَبْل',dawn:'بَدَأَتْ عَلاماتُ ذَلِك ☀️'};
+let splitT;
+function view(st,v){clearTimeout(splitT);show(st,'.lb,.lb2,.rope,.wind,.crack,.sun,.aya2',0);
+ if(v==='think'){put(st,BUNDLE);show(st,'.rope',1);show(st,'.one',1)}
+ else if(v==='weak'){put(st,BUNDLE,{dim:.55})}
+ else if(v==='split'){put(st,BUNDLE);show(st,'.rope',1);show(st,'.one',1);splitT=setTimeout(()=>{show(st,'.rope,.one',0);put(st,SCAT);show(st,'.many',1)},1400)}
+ else if(v==='scatter'){put(st,SCAT);show(st,'.many',1)}
+ else if(v==='both'){put(st,SCAT);show(st,'.lb2',1)}
+ else if(v==='inner0'||v==='inner'){put(st,SCAT);show(st,'.crack',1);if(v==='inner')show(st,'.in',1)}
+ else if(v==='outer0'||v==='outer'){put(st,SCAT,{dim:.7});show(st,'.wind',1);if(v==='outer')show(st,'.out',1)}
+ else if(v==='ask'){put(st,SCAT)}
+ else if(v==='unite'){put(st,BUNDLE);show(st,'.rope,.cure',1)}
+ else if(v==='dawn'){put(st,BUNDLE);show(st,'.rope,.sun,.aya2',1)}
+ if(st.id==='stage')$('#cap').textContent=CAP[v]||''}
+$('#stage').innerHTML=stageSVG('a');$('#tryst').innerHTML=stageSVG('b');$('#sumst').innerHTML=stageSVG('c');
+view($('#stage'),'think');view($('#sumst'),'dawn');
+const lines=$$('#lines .u-line');const au=$('#aud');const sync=U.syncAudio(au,lines);$('#playAll').onclick=()=>sync.playAll();
+au.addEventListener('timeupdate',()=>{const l=lines.find(x=>x.classList.contains('now'));if(l&&l!==au._l){au._l=l;if(!au.paused&&innerWidth>860)l.scrollIntoView({block:'nearest',behavior:'smooth'});if(l.dataset.v!==au._v){au._v=l.dataset.v;view($('#stage'),l.dataset.v)}}});
+lines.forEach(l=>l.addEventListener('click',()=>{au._v=l.dataset.v;view($('#stage'),l.dataset.v)}));
+const G=[['مَهْموم','حَزينٌ، يُفَكِّرُ في أمْرٍ صَعْب.'],['المُنازَعات','الخِصامُ وَالخِلافُ الشَّديد.'],['الاسْتِعْمار','أنْ تَحْتَلَّ دَوْلَةٌ قَوِيَّةٌ بِلادَ غَيْرِها وَتَأْخُذَ خَيْراتِها.'],['الاسْتِشْراق','دِراسَةُ غَيْرِ المُسْلِمينَ مِنَ الغَرْبِ لِلشَّرْقِ وَالإسْلام، وَكَثيرٌ مِنْها يُشَوِّهُ صورَتَه.'],['الغَزْوُ الثَّقافِيّ','نَشْرُ أفْكارٍ وَعاداتٍ غَريبَةٍ لِتُغَيِّرَ دينَ الأُمَّةِ وَثَقافَتَها.'],['اسْتَعانوا','طَلَبوا العَوْنَ (المُساعَدَة).']];
+$$('.gl').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const g=G[+b.dataset.g];$('#gloss').innerHTML=`<b style="color:var(--u-main-d)">${g[0]}</b>: ${g[1]}`}));
+/* ---------- جرّب: عود واحد ينكسر، والحزمة لا تنكسر ---------- */
+const ts=$('#tryst');const ONE=BUNDLE.map((p,i)=>i===3?{x:200,y:150,r:0}:{x:p.x+(i<3?-130:130),y:200,r:(i<3?-1:1)*80});
+function tryReset(){view(ts,'think');$('#tryfb').textContent=''}
+tryReset();
+$('#b1').onclick=()=>{show(ts,'.rope,.one',0);put(ts,ONE);setTimeout(()=>{const g=$$('.stk',ts)[3];g.style.transform='translate(200px,190px) rotate(60deg)';$('.crack',g).style.opacity=1;
+ $('#tryfb').className='u-fb bad';$('#tryfb').textContent='💥 انْكَسَرَ العودُ وَحْدَه بِسُهولَة!'},700)};
+$('#b2').onclick=()=>{view(ts,'think');const s=$('svg',ts);s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake');
+ $('#tryfb').className='u-fb ok';$('#tryfb').textContent='💪 لَمْ تَنْكَسِرِ الحُزْمَة: الاتِّحادُ قُوَّة.'};
+$('#b3').onclick=tryReset;
+/* ---------- استيعاب ١ ---------- */
+const TF=(q,ok,fix,wrong,note='')=>{const steps=[{ask:'صَوابٌ أمْ خَطَأ؟',choices:['✓','✗'],a:ok?0:1,keep:true}];if(!ok)steps.push({ask:'الصَّواب:',choices:[fix,...wrong],a:0,r:true});
+ return {q,steps,ok:(ok?'✔ صَواب، كَما في الحِوار.':`✔ الصَّواب: <span class="u-hl">${fix}</span>`)+(note?`<br><small style="color:var(--u-mute)">${note}</small>`:'')}};
+U.drill($('#e1'),[TF('أَصابَ المُسْلِمينَ ضَعْفٌ كَبيرٌ.',true,'','',''),
+ TF('كانَ المُسْلِمونَ دَوْلَةً واحِدَةً في الماضي.',false,'كانَ المُسْلِمونَ أُمَّةً واحِدَةً في الماضي.',['كانَ المُسْلِمونَ دُوَلًا عَديدَةً في الماضي.','كانَ المُسْلِمونَ ضُعَفاءَ في الماضي.'],'قالَ عَبْدُ اللهِ: «كانوا أُمَّةً واحِدَةً»؛ وَالأُمَّةُ أوْسَعُ مِنَ الدَّوْلَة.'),
+ TF('هناكَ أَسْبابٌ لِضَعْفِ المُسْلِمينَ الآنَ.',true),
+ TF('الخِلافاتُ بَيْنَ المُسْلِمينَ قَليلَةٌ.',false,'الخِلافاتُ بَيْنَ المُسْلِمينَ كَثيرَةٌ.',['الخِلافاتُ بَيْنَ المُسْلِمينَ قَديمَةٌ فَقَطْ.','لا خِلافاتَ بَيْنَ المُسْلِمينَ.']),
+ TF('لا يُمْكِنُ أَنْ يَرْجِعَ المُسْلِمونَ إلى عَهْدِ القُوَّةِ.',false,'يُمْكِنُ أَنْ يَرْجِعَ المُسْلِمونَ إلى عَهْدِ القُوَّةِ بِإذْنِ اللهِ.',['يَرْجِعُ المُسْلِمونَ إلى عَهْدِ القُوَّةِ بِالاسْتِعْمارِ.','لا يَرْجِعُ المُسْلِمونَ إلّا بَعْدَ قَرْنٍ.'])],{prog:'#p1'});
+/* ---------- استيعاب ٢ ---------- */
+const Q=(q,a,w)=>({q,steps:[{choices:[a,...w],a:0,r:true}],ok:'✔ أحْسَنْت — قُلِ الإجابَةَ بِصَوْتِك.'});
+U.drill($('#e2'),[Q('فيمَ يُفَكِّرُ عَبْدُ اللهِ؟','في حالِ المُسْلِمينَ هَذِهِ الأيّامَ.',['في الامْتِحانِ غَدًا.','في السَّفَرِ إلى بَلَدٍ بَعيدٍ.']),
+ Q('ما الأَسْبابُ الدّاخِلِيةُ لِضَعْفِ المُسْلِمينَ؟','ابْتِعادُ المُسْلِمينَ عَنِ الإسْلامِ، وَكَثْرَةُ الخِلافاتِ وَالمنازَعاتِ بَيْنَهُم، وَاشْتِغالُهُم بِما لا يُفيدُ مِنَ العِلْمِ.',['الاسْتِعْمارُ، وَالاسْتِشْراقُ، وَالغَزْوُ الثَّقافِيُّ.','الرُّجوعُ إلى الدّينِ، وَالاتِّحادُ، وَالعِلْمُ.']),
+ Q('ما الأَسْبابُ الخارِجِيَّةُ لِضَعْفِ المُسْلِمينَ؟','الاسْتِعْمارُ، وَالاسْتِشْراقُ، وَالغَزْوُ الثَّقافِيُّ.',['كَثْرَةُ الخِلافاتِ وَالمُنازَعاتِ.','ابْتِعادُ المُسْلِمينَ عَنِ الإسْلامِ.']),
+ Q('هَلْ يُمْكِنُ أَنْ يَرْجِعَ المُسْلِمونَ إلى عَهْدِ القُوَّةِ؟','نَعَمْ، مُمْكِنٌ بِإذْنِ اللهِ.',['لا، لا يُمْكِنُ.','لا نَعْرِف.']),
+ Q('كَيْفَ يَحْدُثُ ذَلِكَ؟','إذا رَجَعوا إلى دينِهِمْ، وَاتَّحَدوا، وَاسْتَعانوا بِالعِلْمِ.',['إذا أصْبَحوا دُوَلًا عَديدَةً.','إذا اشْتَغَلوا بِما لا يُفيدُ.'])],{prog:'#p2'});
+/* ---------- ابن الجواب ---------- */
+U.order($('#e5'),[{tiles:['إذا','رَجَعوا','إلى','دينِهِمْ،','وَاتَّحَدوا،','وَاسْتَعانوا','بِالعِلْمِ.'],okMsg:'✔ هَذا هُوَ العِلاجُ: الدّينُ، وَالاتِّحادُ، وَالعِلْم 🤝'}],{end:'🤝 اجْتَمَعَتِ الحُزْمَة!'});
+/* ---------- مفردات ١ ---------- */
+const BOX=['الإسْلام','مُسْلماً','أسْلَمَ','المُسْلِماتُ','المُسْلِمونَ','الإسْلاميّ'];
+const B=(n)=>'<span style="display:inline-block;min-width:110px;border-bottom:3px dashed var(--u-ink)">&nbsp;</span>';
+const F=(q,ans,ok)=>({q,steps:ans.map((a,k)=>({ask:ans.length>1?`الفَراغُ ${AR(k+1)}:`:'',choices:BOX,a:BOX.indexOf(a),r:true})),ok:`✔ ${ok}`});
+U.drill($('#e3'),[F(`${B()} أكْثَرُ مِنْ مِلْيارٍ في العالَمِ.`,['المُسْلِمونَ'],'المُسْلِمونَ أكْثَرُ مِنْ مِلْيارٍ في العالَمِ.'),
+ F(`هَلْ تَعيشُ في العالَمِ ${B()}؟`,['الإسْلاميّ'],'هَلْ تَعيشُ في العالَمِ الإسْلاميِّ؟'),
+ F(`${B()} كارلوسُ بَعْدَ دِراسَةِ ${B()}`,['أسْلَمَ','الإسْلام'],'أسْلَمَ كارلوسُ بَعْدَ دِراسَةِ الإسْلامِ.'),
+ F(`كَمْ ${B()} في بَلَدِكَ؟`,['مُسْلماً'],'كَمْ مُسْلِماً في بَلَدِكَ؟'),
+ F(`${B()} يَذْهَبْنَ إلى بَيتِ الله.`,['المُسْلِماتُ'],'المُسْلِماتُ يَذْهَبْنَ إلى بَيْتِ الله. (نونُ النِّسْوَة ← جَمْعُ المُؤَنَّث)')],{prog:'#p3'});
+/* ---------- مفردات ٢ ---------- */
+const BX=['عَديدَة','واحِدَةٌ','عَظيمٌ','سَهْلَةٌ','واسِعَةٌ','خارِجِيَّةٌ'];
+const F2=(q,a,ok)=>({q:q.replace('{}',B()),steps:[{choices:BX,a:BX.indexOf(a),r:true}],ok:`✔ ${ok}`});
+U.drill($('#e4'),[F2('هَذِهِ مِساحَةٌ {} مِنَ الأرْضِ.','واسِعَةٌ','هَذِهِ مِساحَةٌ واسِعَةٌ مِنَ الأرْضِ.'),F2('هُناكَ أَسْبابٌ {}','خارِجِيَّةٌ','هُناكَ أَسْبابٌ خارِجِيَّةٌ.'),
+ F2('أُفَكِّرُ في أُمورٍ {}','عَديدَة','أُفَكِّرُ في أُمورٍ عَديدَةٍ. (مَجْرورَة: صِفَةٌ لِـ«أُمورٍ»)'),F2('هَذِهِ مُسابَقَةٌ {}','سَهْلَةٌ','هَذِهِ مُسابَقَةٌ سَهْلَةٌ.'),
+ F2('أُمَّتُنا أُمَّةٌ {}','واحِدَةٌ','أُمَّتُنا أُمَّةٌ واحِدَةٌ.'),F2('أَصابَهُ ضَعْفٌ {}','عَظيمٌ','أَصابَهُ ضَعْفٌ عَظيمٌ.')],{prog:'#p4'});
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`⭐ نِقاطُكَ: ${AR(U.score())} — ﴿وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا﴾`;if(s.querySelector('#tryst'))tryReset()});
+U.init();
+}
+</script></body></html>

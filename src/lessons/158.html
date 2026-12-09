@@ -1,0 +1,155 @@
+<!--META {"unit":13,"num":"١٥٨","title":"الْتِقاءُ الصَّوْتَيْنِ الجِنْسَيْنِ","title_plain":"التقاء الصوتين الجنسين","kind":"أصوات","desc":"درس أصوات تفاعلي: التقاء الصوتين الجنسين وإدغام الأول في الثاني، مع آيات الكتاب وتدريبيه بوضع «المعلّم يقرأ» — العربية بين يديك ٢، الدرس ١٥٨"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «حَرْفانِ في حَرْف» — الساكن يذوب في جاره فيولد حرف مشدّد؛ كل التقاء يُلوَّن بالأحمر كما في الكتاب بعد أن يكتشفه الطالب. */
+.rule{background:#fff;border:3px solid var(--u-main);border-radius:var(--leaf);padding:14px 18px;font-family:var(--u-r);font-size:clamp(1.45rem,3vw,1.95rem);line-height:2;color:#9b2f1d;text-align:center}
+.rule b{color:var(--u-main-d)}
+.mach{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;margin-top:16px}
+@media(max-width:760px){.mach{grid-template-columns:1fr}}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+@media(max-width:760px){.pairs{grid-template-columns:repeat(4,1fr)}}
+.pairs button{font:700 1.35rem var(--u-r);border:2px solid var(--u-line);background:#fff;border-radius:var(--leaf-s);padding:6px;cursor:pointer;min-height:48px}
+.pairs button[aria-pressed="true"]{background:var(--u-main);border-color:var(--u-main);color:#fff}
+.stage{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:14px;text-align:center;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.lets{display:flex;direction:rtl;align-items:center;justify-content:center;gap:28px;font-family:var(--u-r);font-weight:700;font-size:clamp(4rem,11vw,7rem);line-height:1.7;min-height:1.7em}
+.lets .gone{display:none}
+.lets .a{color:#b8452f;transition:transform .7s cubic-bezier(.6,0,.4,1),opacity .7s}
+.lets .b{color:var(--u-main-d);transition:transform .4s}
+.lets .plus{font-size:.5em;color:var(--u-mute);transition:opacity .3s}
+.lets.merged .a{transform:translateX(-90%) scale(.5);opacity:0}
+.lets.merged .plus{opacity:0}
+.lets.merged .b{transform:scale(1.18);color:#b8452f}
+.stage .ex{font-family:var(--u-r);font-size:clamp(1.6rem,3.6vw,2.3rem);line-height:1.9}
+.stage .note{font-weight:700;color:var(--u-mute);min-height:1.6em}
+/* الآيات */
+.ay{font-family:var(--u-r);font-size:clamp(1.7rem,4vw,2.5rem);line-height:2.1}
+.ay i{font-style:normal;transition:color .4s}
+.lit i,.ay.lit i{color:#c0321f}
+.ref{font-family:var(--u-h);font-size:1rem;color:var(--u-mute);font-weight:700}
+.mrg{display:inline-block;font:700 1.2rem var(--u-r);background:#fbe9e5;color:#9b2f1d;border-radius:var(--leaf-s);padding:0 12px;margin-top:4px}
+.teacher{display:flex;align-items:center;gap:10px;justify-content:center;font-weight:700;color:var(--u-alt);font-size:1.15rem}
+.teacher svg{width:54px;height:54px}
+.veil{position:relative;border:2px dashed var(--u-line);border-radius:var(--leaf-s);padding:8px;margin-top:6px;min-height:3.4em}
+.veil .ay{filter:blur(9px);user-select:none;transition:filter .5s}
+.veil.open .ay{filter:none;user-select:auto}
+.veil .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 1.05rem var(--u-h);color:var(--u-mute)}
+.veil.open .hint{display:none}
+.peek{font:700 .95rem var(--u-h);border:2px solid var(--u-line);color:var(--u-mute);background:#fff;border-radius:var(--leaf-s);padding:3px 12px;cursor:pointer;margin-top:6px}
+.box{display:inline-block;width:1.1em;height:1.1em;border:3px solid var(--u-ink);border-radius:6px;vertical-align:middle;margin-inline-end:10px;position:relative;top:-4px;text-align:center;line-height:.9em;font-family:var(--u-h);font-size:.8em}
+.yes .box{border-color:var(--u-leaf);color:var(--u-leaf)}
+.tw{font-weight:700;font-size:.95rem;color:var(--u-alt);background:var(--u-alt-s);border-radius:99px;padding:1px 10px}
+.sumpairs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.sumpairs span{font:700 1.4rem var(--u-r);background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:2px 14px}
+.sumpairs b{color:#b8452f}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة الثالثة عشرة · العالَمُ الإسْلامِيّ</div>
+  <h1>الْتِقاءُ الصَّوْتَيْنِ الجِنْسَيْنِ</h1>
+  <p class="sub">أصوات · الدرس ١٥٨ · حَرْفانِ في حَرْف: السّاكِنُ يَذوبُ في جارِه</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c158"></div></div>
+</section>
+
+<section class="slide" data-t="القاعدة">
+ <h2 class="u-h2">أصْوات: الجِنْسان</h2>
+ <div class="rule">الجِنْسانِ: كُلُّ صَوْتَينِ جِنْسَينِ التَقَيا وَأَوَّلُهُما <b>ساكِنٌ</b>، وَجَبَ <b>إدْغامُ</b> الأَوَّلِ في الثّاني، ونُطْقُهُ كَالصَّوْتِ الثّاني <b>مُشَدَّداً</b>.</div>
+ <div class="mach">
+  <div class="pairs" id="pairs" aria-label="الأزواج"></div>
+  <div class="stage"><div class="lets" id="lets" aria-live="polite"></div><button type="button" class="u-btn alt" id="merge">⇠ ادْمِجِ الصَّوْتَيْن</button><div class="ex" id="pex"></div><div class="note" id="pnote"></div></div>
+ </div>
+</section>
+
+<section class="slide" data-t="استمع ولاحظ" data-ex>
+ <h2 class="u-h2">اِسْتَمِعْ وَلاحِظْ</h2>
+ <p class="u-lead">🧑‍🏫 <b>المُعَلِّمُ يَقْرَأُ</b> الآيَةَ، وأنْتَ تَسْتَمِعُ وتَنْظُرُ: أيُّ صَوْتَيْنِ الْتَقَيا فَصارا صَوْتًا واحِدًا مُشَدَّدًا؟</p>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="التدريب ١" data-ex>
+ <h2 class="u-h2">التَّدْريب (١) ضَعْ عَلامَةَ ( ✓ ) أَمامَ العِبارَةِ التي يُنطَقُ فيها الجِنْسانِ صَوْتاً واحِداً مُشَدَّداً</h2>
+ <p class="u-lead">اقْرَأِ العِبارَةَ بِصَوْتٍ مَسْموع، ثُمَّ اخْتَرْ.</p>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢) اسْتَمِعْ وَأَعِدْ</h2>
+ <p class="u-lead">🧑‍🏫 الآيَةُ مَخْفِيَّة: <b>المُعَلِّمُ يَقْرَأُها</b>، وأنْتَ تَسْتَمِع. اخْتَرِ الصَّوْتَيْنِ اللَّذَيْنِ سَمِعْتَهُما صَوْتًا واحِدًا، فَتَظْهَرُ الآيَة، ثُمَّ أعِدْ قِراءَتَها.</p>
+ <div class="u-prog"><i id="p3"></i></div><div id="e3"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة: حَرْفانِ في حَرْف</h2>
+ <div class="u-sum">
+  <div><b>مَتى؟</b><p class="u-text">صَوْتانِ جِنْسانِ، وَالأوَّلُ ساكِن.</p></div>
+  <div><b>ماذا نَفْعَل؟</b><p class="u-text">نُدْغِمُ الأوَّلَ في الثّاني.</p></div>
+  <div><b>كَيْفَ نَنْطِق؟</b><p class="u-text">كَالصَّوْتِ الثّاني مُشَدَّدًا.</p></div>
+ </div>
+ <div class="sumpairs" id="sp"></div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* الأزواج: [الأول الساكن، الثاني، الثاني مشدّدًا، مثال من الكتاب بـ<i>] */
+const P=[['تْ','ط','طّ','قالَ<i>تْ</i> <i>طَّ</i>ائِفَةٌ'],['تْ','د','دّ','أَثْقَلَ<i>تْ</i> <i>دَّ</i>عَوَا'],['دْ','ت','تّ','وَقَ<i>دْ</i> <i>تَّ</i>بَيَّنَ'],['طْ','ت','تّ','أَحَ<i>طْ</i><i>تُّ</i>'],
+ ['لْ','ر','رّ','وَقُ<i>لْ</i> <i>رَّ</i>بِّي'],['نْ','ر','رّ','مِ<i>نْ</i> <i>رَّ</i>بِّهِمْ'],['ذْ','ظ','ظّ','إِ<i>ذْ</i> <i>ظَّ</i>لَمْتُمْ'],['قْ','ك','كّ','نَخْلُ<i>قْ</i><i>كُّ</i>م']];
+let cp=0,mg=false;
+function drawP(){$('#pairs').innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cp}">${p[0]} + ${p[1]}</button>`).join('');
+ $$('#pairs button').forEach(b=>b.onclick=()=>{cp=+b.dataset.i;mg=false;drawP()});
+ const p=P[cp];$('#lets').className='lets';$('#lets').innerHTML=`<span class="a">${p[0]}</span><span class="plus">+</span><span class="b">${p[1]}</span>`;
+ $('#pex').innerHTML=`<span class="ay">${p[3]}</span>`;$('#pnote').textContent='الأوَّلُ ساكِن… اضْغَطْ «ادْمِجْ»';$('#merge').textContent='⇠ ادْمِجِ الصَّوْتَيْن'}
+$('#merge').onclick=()=>{const L=$('#lets'),p=P[cp];mg=!mg;
+ if(mg){L.classList.add('merged');setTimeout(()=>{$('.b',L).textContent=p[2]},380);setTimeout(()=>{if(mg){$('.a',L).classList.add('gone');$('.plus',L).classList.add('gone')}},720);$('#pex .ay').classList.add('lit');$('#pnote').textContent=`صارا صَوْتًا واحِدًا: ${p[2]} مُشَدَّدَة`;$('#merge').textContent='↺ أعِد';U.markDone(L.closest('.slide'))}
+ else drawP()};
+drawP();
+/* استمع ولاحظ — آيات الكتاب الثماني */
+const PL=P.map(p=>`${p[0]} + ${p[1]}`);
+const L1=[['﴿قالَ<i>تْ</i> <i>طَّ</i>ائِفَةٌ﴾',0,''],['﴿فَلَمَّا أَثْقَلَ<i>تْ</i> <i>دَّ</i>عَوَا اللهَ رَبَّهُمَا﴾',1,'الأعراف: ١٨٩'],['﴿وَقَ<i>دْ</i> <i>تَّ</i>بَيَّنَ لَكُمْ مِّنْ مَّسَاكِنِهِمْ﴾',2,'العنكبوت: ٣٨'],
+ ['﴿فَقَالَ أَحَ<i>طْ</i><i>تُّ</i> بِمَا لَمْ تُحِطْ بِهِ﴾',3,'النمل: ٢٢'],['﴿وَقُ<i>لْ</i> <i>رَّ</i>بِّي زِدْنِي عِلْماً﴾',4,'طه: ١١٤'],['﴿أُوْلَئِكَ عَلَى هُدًى مِ<i>نْ</i> <i>رَّ</i>بِّهِمْ﴾',5,''],
+ ['﴿وَلَنْ يَّنْفَعَكُمُ الْيَوْمَ إِ<i>ذْ</i> <i>ظَّ</i>لَمْتُمْ﴾',6,'الزخرف: ٣٩'],['﴿أَلَمْ نَخْلُ<i>قْ</i><i>كُّ</i>م مِّنْ مَّاءٍ مَّهِينٍ﴾',7,'المرسلات: ٢٠']];
+const pick=(k,n=3)=>{const o=U.shuffle(P.map((_,i)=>i).filter(i=>i!==k&&PL[i]!==PL[k])).slice(0,n-1);return [PL[k],...o.map(i=>PL[i])]};
+U.drill($('#e1'),L1.map(([t,k,r],n)=>({q:`<span class="ay">${t}</span>${r?` <span class="ref">[${r}]</span>`:''}`,
+ steps:[{ask:'أيُّ صَوْتَيْنِ الْتَقَيا وَالأوَّلُ ساكِن؟',choices:pick(k),a:0,r:true,then:b=>$('.u-q .ay',b).classList.add('lit')}],
+ ok:`✔ <span class="mrg">${P[k][0]} + ${P[k][1]} ← ${P[k][2]}</span> &nbsp;أُدْغِمَ الأوَّلُ في الثّاني.`})),{prog:'#p1',end:'🌟 لاحَظْتَ الالْتِقاءاتِ الثَّمانِيَةَ كُلَّها!'});
+/* التدريب (١) — عبارات الكتاب الاثنتا عشرة */
+const Y='( ✓ ) يُنْطَقانِ صَوْتًا واحِدًا مُشَدَّدًا',N='( ✗ ) لا إدْغام';
+const T1=[['﴿فَقُ<i>ل</i> <i>رَّ</i>بُّكُمْ ذُوْ رَحْمَةٍ وَّاسِعَةٍ﴾','الأنعام: ١٤٧',1,'لْ + ر ← رّ'],
+ ['﴿وَاللهُ خَلَقَكُمْ وَمَا تَعْمَلُوْنَ﴾','الصافات: ٩٦',0,'القافُ في «خَلَقَكُمْ» مُتَحَرِّكَة، فَلا إدْغام. قارِنْها بِـ«نَخْلُقْكُّمْ».'],
+ ['﴿لَقَ<i>دْ</i> <i>تَّ</i>ابَ اللهُ عَلَى النَّبِيِّ﴾','التوبة: ١١٧',1,'دْ + ت ← تّ'],
+ ['﴿وَوَعَ<i>دْ</i><i>تُّ</i>كُم فَأَخْلَفْتُكُمْ﴾','إبراهيم: ٢٢',1,'دْ + ت ← تّ'],
+ ['﴿قَالَ بَ<i>لْ</i> <i>رَّ</i>بُّكُمْ﴾','الأنبياء: ٥٦',1,'لْ + ر ← رّ'],
+ ['﴿وَمَهَّ<i>د</i><i>تُّ</i> لَهُ تَمْهِيْداً﴾','المدثر: ١٤',1,'دْ + ت ← تّ'],
+ ['مَ<i>نْ</i> <i>رَ</i>أيتَ؟','',1,'نْ + ر ← رّ: «مَرَّأَيْتَ»'],
+ ['يكونُ لَكَ جائِزَةٌ.','',0,'النّونُ في «يَكونُ» مُتَحَرِّكَة، فَلا إدْغام.'],
+ ['منْ يَعْمَلُ هُنا؟.','',0,'النّونُ وَالياءُ لَيْسا جِنْسَيْن؛ إدْغامُهُما بِغُنَّةٍ حُكْمٌ آخَرُ مِنْ أحْكامِ النّونِ السّاكِنَة، لا مِنْ بابِ الجِنْسَيْن.'],
+ ['مَ<i>نْ</i> <i>لا</i>قيتَ الْيومَ.','',1,'نْ + ل ← لّ: «مَلّاقَيْتَ»'],
+ ['خَرَجَ<i>تْ</i> <i>دَ</i>عْدٌ.','',1,'تْ + د ← دّ']];
+const items=T1.map(([t,r,a,why])=>({q:`<span class="ay">${t}</span>${r?` <span class="ref">[${r}]</span>`:''}`,steps:[{choices:[Y,N],a:a?0:1,keep:true,then:b=>{if(a)$('.u-q .ay',b).classList.add('lit')}}],ok:a?`✔ <span class="mrg">${why}</span>`:`✔ ${why}`}));
+/* العبارة ١٠ في الكتاب «قلت» بلا شكل: نعرض الوجهين بدل جواب واحد غير مؤكَّد */
+items.splice(9,0,{q:`<span class="ay">قلت <i>طَ</i>رَقْتُ البابَ.</span> <span class="tw">«قلت» بِلا شَكْلٍ في الكِتاب</span>`,
+ steps:[{ask:'إذا قَرَأْناها «قُلْتُ» — التّاءُ مُتَحَرِّكَة:',choices:[Y,N],a:1,keep:true},{ask:'وإذا سَكَّنّا التّاءَ «قُلْتْ طَرَقْتُ»:',choices:[Y,N],a:0,keep:true,then:b=>$('.u-q .ay',b).classList.add('lit')}],
+ ok:'✔ التّاءُ المُتَحَرِّكَةُ لا تُدْغَم. أمّا التّاءُ السّاكِنَةُ قَبْلَ الطّاءِ فَتُدْغَمُ فيها كَما في ﴿قالَتْ طَّائِفَةٌ﴾. اسْألْ مُعَلِّمَكَ: كَيْفَ نَقْرَؤُها هُنا؟'});
+U.drill($('#e2'),items,{prog:'#p2',end:'🌟 أحْسَنْت! أتْمَمْتَ التَّدْريبَ الأوَّل.'});
+/* التدريب (٢) — المعلّم يقرأ والآية مخفية */
+const TEACH=ART.svg('0 0 60 60',`<circle cx="30" cy="30" r="29" fill="#f8edd6"/>${ART.person(30,58,'#1f6b3a',{cap:'#fff',s:.62,arm:'up'})}`,'المعلّم');
+const T2=[['تْ + طَ','﴿إِذْ هَمَّ<i>تْ</i> <i>طَّ</i>ائِفَتَانِ مِنْكُمْ أَنْ تَفْشَلا وَاللَّهُ وَلِيُّهُمَا﴾','آل عمران: ١٢٢',['دْ + تَ','لْ + رَ']],
+ ['تْ + دَ','﴿قَالَ قَدْ أُجِيبَ<i>تْ</i> <i>دَّ</i>عْوَتُكُمَا فَاسْتَقِيمَا﴾','يونس: ٨٩',['نْ + رَ','ذْ + ظَ']],
+ ['دْ + تَ','﴿لا إِكْرَاهَ فِي الدِّينِ قَ<i>دْ</i> <i>تَّ</i>بَيَّنَ الرُّشْدُ مِنَ الغَيِّ﴾','البقرة: ٢٥٦',['تْ + طَ','لْ + رَ']],
+ ['لْ + رَ','﴿فَإِنْ كَذَّبُوكَ فَقُ<i>لْ</i> <i>رَّ</i>بُّكُمْ ذُو رَحْمَةٍ وَاسِعَةٍ﴾','الأنعام: ١٤٧',['تْ + دَ','ذْ + ظَ']],
+ ['نْ + رَ','﴿هَذَا بَصَائِرُ مِ<i>نْ</i> <i>رَّ</i>بِّكُمْ وَهُدًى وَرَحْمَةٌ﴾','الأعراف: ٢٠٣',['تْ + طَ','دْ + تَ']],
+ ['ذْ + ظَ','﴿وَلَوْ أَنَّهُمْ إِ<i>ذْ</i> <i>ظَّ</i>لَمُوا أَنفُسَهُمْ جَاءُوكَ فَاسْتَغْفَرُوا اللَّهَ﴾','النساء: ٦٤',['تْ + دَ','نْ + رَ']]];
+U.drill($('#e3'),T2.map(([pr,t,r,w])=>({q:`<div class="teacher">${TEACH}<span>المُعَلِّمُ يَقْرَأُ الآيَةَ… اسْتَمِعْ جَيِّدًا</span></div><div class="veil"><div class="ay">${t} <span class="ref">[${r}]</span></div><div class="hint">🔒 الآيَةُ مَخْفِيَّة</div></div><button type="button" class="peek">👁 أظْهِرِ الآيَة (لِلْمُعَلِّم)</button>`,
+ steps:[{ask:'أيُّ صَوْتَيْنِ سَمِعْتَهُما صَوْتًا واحِدًا مُشَدَّدًا؟',choices:[pr,...w],a:0,r:true,then:b=>{$('.veil',b).classList.add('open');$('.veil .ay',b).classList.add('lit');const k=$('.peek',b);if(k)k.remove()}}],
+ ok:'✔ الآنَ 🔁 أعِدْ قِراءَةَ الآيَةِ مَعَ المُعَلِّم، وأدْغِمِ الصَّوْتَيْن.'})),{prog:'#p3',end:'🌟 اسْتَمَعْتَ وأعَدْتَ الآياتِ السِّتّ!'});
+document.addEventListener('click',e=>{const k=e.target.closest('.peek');if(k){const v=k.previousElementSibling;v.classList.toggle('open');k.textContent=v.classList.contains('open')?'🙈 أخْفِ الآيَة':'👁 أظْهِرِ الآيَة (لِلْمُعَلِّم)'}});
+$('#sp').innerHTML=P.map(p=>`<span><b>${p[0]}</b> + ${p[1]} ← <b>${p[2]}</b></span>`).join('');
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`⭐ نِقاطُكَ: ${AR(U.score())} — صارَ الصَّوْتانِ صَوْتًا واحِدًا!`});
+U.init();
+}
+</script></body></html>

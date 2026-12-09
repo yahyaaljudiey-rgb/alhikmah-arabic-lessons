@@ -1,0 +1,190 @@
+<!--META {"unit":13,"num":"١٦٨","title":"تَعْبيرٌ مُوَجَّهٌ","title_plain":"تعبير موجه","kind":"تعبير موجّه","desc":"درس تعبير تفاعلي: أربعة موضوعات الكتاب (العالم الإسلامي، تلخيص النص الأخير، ضعف المسلمين، بلدي) في مخطوطة تُذهَّب وردتها بتلة بتلة كلما اكتمل جزء من الموضوع — العربية بين يديك ٢، الدرس ١٦٨"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «المَخْطوطَةُ المُذَهَّبَة» — كل موضوع صفحة مخطوطة في رأسها وردة زخرفية؛ كل بتلة فكرةٌ من أفكار الموضوع، تتذهّب حين يكتبها الطالب بكلماته (أو حين يختار الخلاصة الصحيحة في التلخيص). إذا تذهّبت الوردة كلها وبلغ الموضوع حدّه أحاطت الصفحةَ إطارةٌ مذهّبة. */
+.ws{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:start}
+@media(max-width:860px){.ws{grid-template-columns:1fr}}
+.side{display:flex;flex-direction:column;gap:10px}
+.keys{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:10px 12px}
+.keys h4{color:var(--u-main-d);font-size:1.08rem;margin-bottom:6px}
+.keys ol{list-style:none;display:flex;flex-direction:column;gap:4px}
+.keys li{font-family:var(--u-r);font-size:clamp(1.12rem,2.2vw,1.3rem);line-height:1.6;padding:2px 8px;border-radius:10px;display:flex;gap:8px;align-items:baseline}
+.keys li i{font-style:normal;font-family:var(--u-h);font-weight:700;color:var(--u-smog);min-width:1.4em}
+.keys li.ok{background:#fbf1d6}.keys li.ok i{color:var(--u-alt)}
+.keys li.ok i::after{content:" ✔"}
+.starts{display:flex;flex-wrap:wrap;gap:6px}
+.starts button{font:1.05rem var(--u-r);border:2px solid var(--u-line);background:#fff;border-radius:12px;padding:3px 10px;cursor:pointer;min-height:40px}
+.starts button:hover{border-color:var(--u-main)}
+/* المخطوطة */
+.ms{position:relative;background:#fffdf6;border:2px solid #e7dcc0;border-radius:var(--leaf);padding:14px 18px 16px;transition:box-shadow .6s,border-color .6s}
+.ms.gilt{border-color:#d4a531;box-shadow:0 0 0 5px #fff,0 0 0 8px #d4a531,0 6px 24px #d4a53155}
+.ms .hd{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.ms .ros{width:82px;height:82px;flex:none}
+.ms .ros .p{fill:#fff;stroke:#d8cba6;stroke-width:2;transition:fill .5s}
+.ms .ros .p.on{fill:#e0b341;stroke:#9a6a12}
+.ms .ros .c{fill:#1f6b3a}
+.ms h3{font-family:var(--u-r);font-size:clamp(1.35rem,2.8vw,1.75rem);color:var(--u-main-d);line-height:1.4}
+.ms .st{font-weight:700;color:var(--u-mute);font-size:.98rem}
+.ms .gl{display:none;font-weight:700;color:var(--u-alt);text-align:center;margin-top:6px}
+.ms.gilt .gl{display:block}
+textarea.draft{width:100%;min-height:13em;font-family:var(--u-r);font-size:1.35rem;line-height:2.1;border:2px solid #efe6cf;border-radius:var(--leaf-s);padding:8px 12px;resize:vertical;
+ background:repeating-linear-gradient(transparent 0 calc(2.1em - 1px),#efe6cf calc(2.1em - 1px) 2.1em);background-attachment:local}
+.meter{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-weight:700;color:var(--u-mute);flex-wrap:wrap}
+.book{background:var(--u-alt-s);border-radius:var(--leaf-s);padding:8px 12px;font-weight:700;line-height:1.8;margin-bottom:8px}
+/* التلخيص */
+.para{font-family:var(--u-r);font-size:clamp(1.2rem,2.4vw,1.45rem);line-height:1.9;text-align:start;background:#fffdf6;border-inline-start:5px solid var(--u-alt);border-radius:10px;padding:6px 12px}
+.sumtx{font-family:var(--u-r);font-size:clamp(1.2rem,2.4vw,1.45rem);line-height:2;min-height:6em}
+.sumtx span{animation:u-in .5s}
+.scale{margin-top:8px;font-weight:700;color:var(--u-mute);font-size:.98rem}
+.bar{height:14px;background:#efe6cf;border-radius:99px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:var(--u-alt);transition:width .6s}
+/* بطاقة بلدي */
+.card{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:10px 12px;display:grid;grid-template-columns:1fr;gap:6px}
+.card label{display:grid;grid-template-columns:8.5em 1fr;align-items:center;gap:8px;font-weight:700;color:var(--u-main-d)}
+@media(max-width:480px){.card label{grid-template-columns:1fr;gap:2px}}
+.card input{font:1.15rem var(--u-r);border:2px solid var(--u-line);border-radius:10px;padding:4px 10px;min-height:42px;width:100%}
+.card input:focus{border-color:var(--u-main);outline:none}
+.card label.ok{color:var(--u-alt)}.card label.ok input{border-color:#e0b341;background:#fffaf0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة الثالثة عشرة · العالَمُ الإسْلامِيّ</div>
+  <h1>تَعْبيرٌ مُوَجَّهٌ</h1>
+  <p class="sub">تعبير موجّه · الدرس ١٦٨ · المَخْطوطَةُ المُذَهَّبَة: كُلُّ فِكْرَةٍ تَكْتُبُها تُذَهِّبُ بَتَلَةً مِنْ وَرْدَتِها</p>
+  <button type="button" class="u-btn go" data-go="1">افْتَحِ المَخْطوطَة</button></div>
+  <div class="art" data-art="c168"></div></div>
+</section>
+
+<section class="slide" data-t="التدريب ١">
+ <h2 class="u-h2">التَّدْريب (١) اُكْتُبْ مَوْضوعاً بِعُنْوانِ: (العالَمُ الإسْلامِيُّ)</h2>
+ <p class="u-lead">مُسْتَعينًا بِالنَّصِّ الثّاني الوارِدِ في هَذِهِ الوَحْدَة: «مِيزاتُ العالَمِ الإسْلامِيِّ» (الدَّرْس ١٦١). اكْتُبْ بِكَلِماتِك؛ كُلُّ فِكْرَةٍ تَكْتُبُها تُذَهِّبُ بَتَلَة.</p>
+ <div class="ws"><div class="side"><div class="keys"><h4>🔑 أفْكارُ النَّصّ (اكْتُبْ كُلَّ فِكْرَةٍ في جُمْلَة)</h4><ol id="k1"></ol></div>
+   <div class="keys"><h4>✒️ بِداياتٌ تُساعِدُك (اضْغَطْ لِتُضيفَها)</h4><div class="starts" id="s1"></div></div></div>
+  <div class="ms" id="ms1"><div class="hd"><svg class="ros" id="r1" viewBox="-50 -50 100 100" aria-hidden="true"></svg><div><h3>العالَمُ الإسْلامِيُّ</h3><div class="st" id="t1"></div></div></div>
+   <textarea class="draft" id="d1" aria-label="مسودة موضوع العالم الإسلامي" placeholder="اكْتُبْ هُنا…"></textarea>
+   <div class="meter"><span id="w1"></span><button type="button" class="u-btn ghost" id="x1">امْسَحْ</button></div>
+   <p class="gl">✨ ذُهِّبَتْ مَخْطوطَتُك! انْقُلْها إلى دَفْتَرِكَ بِخَطٍّ جَميل.</p><div id="m1" style="margin-top:8px"></div></div></div>
+</section>
+
+<section class="slide" data-t="التدريب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢) لَخِّصِ النَّصَّ الأخيرَ الوارِدَ في هَذِهِ الوَحْدَة</h2>
+ <p class="u-lead">النَّصُّ الأخير: «مِنَ الدُّوَلِ الإسْلامِيَّةِ» (الدَّرْس ١٦٦). المُلَخِّصُ الماهِرُ يَأْخُذُ <b>الفِكْرَةَ الرَّئيسَة</b> مِنْ كُلِّ فِقْرَة، وَيَتْرُكُ التَّفاصيل.</p>
+ <div class="ws"><div><div class="u-prog"><i id="p2"></i></div><div id="e2"></div></div>
+  <div class="ms" id="ms2"><div class="hd"><svg class="ros" id="r2" viewBox="-50 -50 100 100" aria-hidden="true"></svg><div><h3>مُلَخَّصُ: مِنَ الدُّوَلِ الإسْلامِيَّة</h3><div class="st" id="t2"></div></div></div>
+   <div class="sumtx" id="sum"></div>
+   <div class="scale"><span id="sc"></span><div class="bar"><i id="bar"></i></div></div>
+   <p class="gl">✨ ذُهِّبَتْ مَخْطوطَتُك! اكْتُبِ المُلَخَّصَ في دَفْتَرِكَ بِأُسْلوبِك.</p></div></div>
+</section>
+
+<section class="slide" data-t="التدريب ٣">
+ <h2 class="u-h2">التَّدْريب (٣) اُكْتُبْ مَوْضوعاً بِعُنْوانِ: (ضَعْفُ المُسْلِمينَ في العَصْرِ الحَديثِ)</h2>
+ <p class="u-lead">مُسْتَعينًا بِالحِوارِ الثّاني الوارِدِ في هَذِهِ الوَحْدَة: «أَسْبابُ ضَعْفِ المُسْلِمينَ» (الدَّرْس ١٦٣). حَوِّلْ كَلامَ عَبْدِ اللهِ إلى مَوْضوعٍ بِكَلِماتِك.</p>
+ <div class="ws"><div class="side"><div class="keys"><h4>🔑 أفْكارُ الحِوار</h4><ol id="k3"></ol></div>
+   <div class="keys"><h4>✒️ بِداياتٌ تُساعِدُك</h4><div class="starts" id="s3"></div></div></div>
+  <div class="ms" id="ms3"><div class="hd"><svg class="ros" id="r3" viewBox="-50 -50 100 100" aria-hidden="true"></svg><div><h3>ضَعْفُ المُسْلِمينَ في العَصْرِ الحَديثِ</h3><div class="st" id="t3"></div></div></div>
+   <textarea class="draft" id="d3" aria-label="مسودة موضوع ضعف المسلمين في العصر الحديث" placeholder="اكْتُبْ هُنا…"></textarea>
+   <div class="meter"><span id="w3"></span><button type="button" class="u-btn ghost" id="x3">امْسَحْ</button></div>
+   <p class="gl">✨ ذُهِّبَتْ مَخْطوطَتُك! انْقُلْها إلى دَفْتَرِك.</p><div id="m3" style="margin-top:8px"></div></div></div>
+</section>
+
+<section class="slide" data-t="التدريب ٤">
+ <h2 class="u-h2">التَّدْريب (٤) اُكْتُبْ مَوْضوعاً عَنْ بَلَدِكَ مُوَضِّحاً فيهِ ما يَلي:</h2>
+ <p class="book">أَيْنَ يَقَعُ – المِساحَةَ – عَدَدَ السُّكّانِ – عَدَدَ المُسْلِمينَ – العاصِمَةَ – اللُّغَةَ / اللُّغاتِ – العُمْلَةَ – الاقْتِصادَ – التَّعْليمَ.</p>
+ <div class="ws"><div><div class="card" id="card"></div>
+   <div class="row"><button type="button" class="u-btn" id="mk">✒️ حَوِّلِ البِطاقَةَ إلى مَوْضوع</button></div></div>
+  <div class="ms" id="ms4"><div class="hd"><svg class="ros" id="r4" viewBox="-50 -50 100 100" aria-hidden="true"></svg><div><h3 id="h4">بَلَدي</h3><div class="st" id="t4"></div></div></div>
+   <textarea class="draft" id="d4" aria-label="مسودة موضوع بلدي" placeholder="امْلَأِ البِطاقَة، ثُمَّ اضْغَطْ «حَوِّلِ البِطاقَةَ إلى مَوْضوع»، ثُمَّ حَسِّنْهُ بِأُسْلوبِك: أضِفْ مُقَدِّمَةً وَخاتِمَة."></textarea>
+   <div class="meter"><span id="w4"></span><button type="button" class="u-btn ghost" id="x4">امْسَحْ</button></div>
+   <p class="gl">✨ ذُهِّبَتْ مَخْطوطَتُك! انْقُلْها إلى دَفْتَرِك.</p><div id="m4" style="margin-top:8px"></div></div></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">أسْرارُ المَخْطوطَةِ المُذَهَّبَة</h2>
+ <div class="u-sum">
+  <div><b>اسْتَعِنْ بِالنَّصّ</b><p class="u-text">خُذِ الأفْكارَ مِنَ النَّصّ، وَاكْتُبْها بِكَلِماتِك.</p></div>
+  <div><b>التَّلْخيص</b><p class="u-text">الفِكْرَةُ الرَّئيسَةُ مِنْ كُلِّ فِقْرَة، بِلا تَفاصيل: نَحْوُ ثُلُثِ النَّصِّ أوْ أقَلّ.</p></div>
+  <div><b>المَوْضوع</b><p class="u-text">مُقَدِّمَة ← أفْكارٌ مُرَتَّبَة ← خاتِمَة. وَالرَّوابِط: أوَّلًا، ثُمَّ، كَما، وَأخيرًا.</p></div>
+ </div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* تطبيع النص العربي للمطابقة: بلا تشكيل، والهمزات ألف، والتاء المربوطة هاء */
+const norm=s=>s.replace(/[ً-ْٰـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+const words=v=>v.trim()?v.trim().split(/\s+/).length:0;
+function rosette(svg,n){const pet=[...Array(n)].map((_,i)=>`<ellipse class="p" cx="0" cy="-30" rx="${Math.min(13,70/n)}" ry="17" transform="rotate(${i*360/n})"/>`).join('');
+ svg.innerHTML=pet+`<g class="c"><rect x="-13" y="-13" width="26" height="26"/><rect x="-13" y="-13" width="26" height="26" transform="rotate(45)"/></g><circle r="6" fill="#e0b341"/>`;return $$('.p',svg)}
+/* محرّر المخطوطة: keys=[[النص المعروض، أنماط مطبّعة]] */
+function writer(n,keys,starts,minW,model){const d=$('#d'+n),ms=$('#ms'+n),pets=rosette($('#r'+n),keys.length),K='hk168-d'+n;
+ $('#k'+n).innerHTML=keys.map((k,i)=>`<li><i>${AR(i+1)}</i><span>${k[0]}</span></li>`).join('');
+ $('#s'+n).innerHTML=starts.map(s=>`<button type="button">${s}</button>`).join('');
+ try{d.value=localStorage.getItem(K)||''}catch(e){}
+ const upd=()=>{const v=norm(d.value);let c=0;keys.forEach((k,i)=>{const ok=k[1].some(p=>v.includes(p));pets[i].classList.toggle('on',ok);$$('#k'+n+' li')[i].classList.toggle('ok',ok);if(ok)c++});
+  const w=words(d.value);$('#w'+n).textContent=`${AR(w)} كَلِمَة (الحَدُّ: ${AR(minW)})`;$('#t'+n).textContent=`ذُهِّبَتْ ${AR(c)} مِنْ ${AR(keys.length)} بَتَلات`;
+  const g=c===keys.length&&w>=minW;if(g&&!ms.classList.contains('gilt'))U.addScore(5);ms.classList.toggle('gilt',g);try{localStorage.setItem(K,d.value)}catch(e){}};
+ d.addEventListener('input',upd);
+ $$('#s'+n+' button').forEach(b=>b.onclick=()=>{const t=b.textContent;const s=d.selectionStart??d.value.length;const pre=d.value.slice(0,s),post=d.value.slice(s);
+  const sep=pre&&!/\s$/.test(pre)?' ':'';d.value=pre+sep+t+' '+post;d.focus();const p=(pre+sep+t+' ').length;d.setSelectionRange(p,p);upd()});
+ $('#x'+n).onclick=()=>{d.value='';upd()};
+ U.reveal($('#m'+n),[{q:'نَموذَجٌ لِلْمُقارَنَة',a:model}],{btn:'أظْهِرْ نَموذَجًا (بَعْدَ أنْ تَكْتُب)'});upd()}
+/* التدريب ١ — من نص «ميزات العالم الإسلامي» */
+writer(1,[['بَدَأَتِ الدَّعْوَةُ في الجَزيرَةِ العَرَبِيَّة',['الجزيره العربيه']],['في القَرْنِ السّابِعِ الميلادِيّ',['السابع']],['انْتَشَرَ الإسْلامُ سَريعًا',['انتشر','انتشار']],
+ ['أزالَ الظُّلْمَ، وَحَقَّقَ العَدْلَ',['الظلم','العدل']],['المُسْلِمونَ أُمَّةٌ واحِدَة',['امه واحده']],['كالقَلْبِ لِآسيا وَإفْريقيا وَأورُوبّا',['القلب']],
+ ['يُشْرِفُ عَلى المَمَرّاتِ المائِيَّة',['ممرات','الممرات']],['ثَرَواتٌ زِراعِيَّةٌ وَمَعْدِنِيَّةٌ وَحَيَوانِيَّة',['ثروات','ثروه']]],
+ ['بَدَأَتِ الدَّعْوَةُ الإسْلامِيَّةُ','ثُمَّ','وَقَدْ جَعَلَ الإسْلامُ','وَلِلْعالَمِ الإسْلامِيِّ مَزايا، مِنْها:','كَما','وَأخيرًا،'],60,
+ 'بَدَأَتِ الدَّعْوَةُ الإسْلامِيَّةُ في الجَزيرَةِ العَرَبِيَّةِ في القَرْنِ السّابِعِ الميلادِيِّ، ثُمَّ انْتَشَرَ الإسْلامُ سَريعًا حَتّى وَصَلَ إلى الصّينِ شَرْقًا وَالمُحيطِ الأطْلَسِيِّ غَرْبًا. وَقَدْ دَخَلَتْ فيهِ شُعوبٌ كَثيرَةٌ طائِعَةً؛ لِأنَّهُ أزالَ الظُّلْمَ عَنْها، وَحَقَّقَ لَها العَدْلَ، فَصارَ المُسْلِمونَ أُمَّةً واحِدَةً: رَبُّهُمْ واحِدٌ، وَكِتابُهُمْ واحِدٌ، وَقِبْلَتُهُمْ واحِدَةٌ. وَلِلْعالَمِ الإسْلامِيِّ مَزايا كَثيرَةٌ؛ فَهُوَ كالقَلْبِ لِآسيا وَإفْريقيا وَأورُوبّا، وَيُشْرِفُ عَلى كَثيرٍ مِنَ المَمَرّاتِ المائِيَّةِ، كالبَحْرِ الأحْمَرِ وَالخَليجِ العَرَبِيِّ. وَفيهِ ثَرَواتٌ زِراعِيَّةٌ وَمَعْدِنِيَّةٌ وَحَيَوانِيَّةٌ عَديدَةٌ. وَأخيرًا، يَجِبُ عَلَيْنا أنْ نَعْرِفَ قيمَةَ عالَمِنا الإسْلامِيِّ وَنُحافِظَ عَلَيْهِ.');
+/* التدريب ٣ — من حوار «أسباب ضعف المسلمين» */
+writer(3,[['أصابَ المُسْلِمينَ ضَعْفٌ شَديد',['ضعف']],['كانوا أُمَّةً واحِدَةً فَأصْبَحوا دُوَلًا',['دول','امه واحده']],['ابْتِعادُ المُسْلِمينَ عَنِ الإسْلام',['ابتعاد','ابتعد','بعدوا','بعدهم عن']],
+ ['كَثْرَةُ الخِلافاتِ وَالمُنازَعات',['خلاف','نزاع','منازع']],['الاشْتِغالُ بِما لا يُفيدُ مِنَ العِلْم',['لا يفيد']],['الاسْتِعْمار',['استعمار']],['الاسْتِشْراق',['استشراق']],
+ ['الغَزْوُ الثَّقافِيّ',['غزو']],['العِلاج: الرُّجوعُ إلى الدّين، وَالاتِّحاد، وَالعِلْم',['اتحد','اتحاد','يتحد']]],
+ ['أصابَ المُسْلِمينَ في عَصْرِنا','وَلِهَذا الضَّعْفِ أسْبابٌ داخِلِيَّةٌ، أهَمُّها:','أمّا الأسْبابُ الخارِجِيَّةُ فَ','وَيَرْجِعُ المُسْلِمونَ إلى عَهْدِ القُوَّةِ إذا','وَأخيرًا،'],60,
+ 'أصابَ المُسْلِمينَ في العَصْرِ الحَديثِ ضَعْفٌ شَديدٌ؛ فَقَدْ كانوا أُمَّةً واحِدَةً، فَأصْبَحوا دُوَلًا عَديدَةً. وَلِهَذا الضَّعْفِ أسْبابٌ داخِلِيَّةٌ وَأُخْرى خارِجِيَّةٌ. أمّا الأسْبابُ الدّاخِلِيَّةُ فَأهَمُّها: ابْتِعادُ المُسْلِمينَ عَنِ الإسْلامِ، وَكَثْرَةُ الخِلافاتِ وَالمُنازَعاتِ بَيْنَهُمْ، وَاشْتِغالُهُمْ بِما لا يُفيدُ مِنَ العِلْمِ. وَأمّا الأسْبابُ الخارِجِيَّةُ فَعَلى رَأْسِها: الاسْتِعْمارُ، وَالاسْتِشْراقُ، وَالغَزْوُ الثَّقافِيُّ. وَيَرْجِعُ المُسْلِمونَ إلى عَهْدِ القُوَّةِ إذا رَجَعوا إلى دينِهِمْ، وَاتَّحَدوا، وَاسْتَعانوا بِالعِلْمِ. وَهَذا مُمْكِنٌ بِإذْنِ اللهِ؛ فَقَدْ بَدَأَتْ عَلاماتُ ذَلِكَ.');
+/* التدريب ٢ — التلخيص */
+const PARA=[['يَبْلُغُ عَدَدُ الدُّوَلِ الإسْلامِيّةِ في العالَمِ أَرْبَعاً وَخَمْسينَ دَوْلَةً، وَسَنُحَدِّثُكَ هُنا باخْتِصارٍ عَنْ دَوْلَتَيْنِ مِنْ تِلْكَ الدُّوَلِ، إحْداهُما في قارَّةِ آسَيا، وَالثّانِيَةُ في قارَّةِ إفْريقيا.',
+  'في العالَمِ أرْبَعٌ وَخَمْسونَ دَوْلَةً إسْلامِيَّةً، مِنْها السُّعودِيَّةُ في آسيا، وَنَيْجيريا في إفْريقيا.',['في قارَّةِ إفْريقيا أرْبَعٌ وَخَمْسونَ دَوْلَةً إسْلامِيَّةً.','سَنُحَدِّثُكَ عَنْ كُلِّ الدُّوَلِ الإسْلامِيَّةِ في العالَمِ.']],
+ ['المَمْلَكَةُ العَرَبِيَّةُ السُّعودِيَّةُ تَقَعُ في غَرْبِ آسيا، وَفيها بَيْتُ اللهِ الحَرامُ في مَكَّةَ المُكَرَّمَةِ، وَالمَسْجِدُ النَّبَوِيُّ في المَدينَةِ المُنَوَّرَةِ، وَهُما مَكانانِ مُقَدَّسانِ يَأْتي إلَيْهِما المُسْلِمونَ مِنْ كُلِّ بِلادِ العالَمِ؛ لأَداءِ الحَجِّ وَالعُمْرَةِ، وَالزِّيارَةِ وَالصَّلاةِ. كَما يَأْتي كَثيرٌ مِنْ أَبْناءِ المُسْلِمينَ إلى السُّعودِيَّةِ لِدِراسَةِ اللُّغَةِ العَرَبِيَّةِ وَالدّينِ الإسْلاميِّ في مَعاهِدِها وَجامِعاتِها.',
+  'تَقَعُ السُّعودِيَّةُ في غَرْبِ آسيا، وَفيها المَسْجِدُ الحَرامُ وَالمَسْجِدُ النَّبَوِيُّ، يَأْتيها المُسْلِمونَ لِلْحَجِّ وَالعُمْرَةِ وَالدِّراسَةِ.',['المَسْجِدُ النَّبَوِيُّ في مَكَّةَ المُكَرَّمَةِ.','يَأْتي كَثيرٌ مِنْ أبْناءِ المُسْلِمينَ إلى السُّعودِيَّةِ لِدِراسَةِ اللُّغَةِ العَرَبِيَّةِ في مَعاهِدِها وَجامِعاتِها.']],
+ ['عاصِمَةُ البِلادِ الرِّياضُ، وَهِيَ مَدينَةٌ حَديثَةٌ، تَضُمُّ أَجْمَلَ المَباني. تَبْلُغُ مِساحَةُ المَمْلَكَةِ العَرَبِيَّةِ السُّعودِيَّةِ ٢٢٥٠٠٠٠ كم٢. وَعَدَدُ سُكّانِها نَحْوُ سَبْعَةَ عَشَرَ مِليونَ شَخْصٍ، وَلُغَتُها العَرَبِيَّةُ، وَجَميعُ أَهْلِ البِلادِ مُسْلمونَ. وَعُمْلَتُها الرِّيالُ السُّعوديُّ. وَهِيَ غَنِيَّةٌ بالنِّفْطِ.',
+  'عاصِمَتُها الرِّياضُ، وَأهْلُها جَميعًا مُسْلِمونَ لُغَتُهُمُ العَرَبِيَّةُ، وَهِيَ غَنِيَّةٌ بِالنِّفْطِ.',['الرِّياضُ مَدينَةٌ حَديثَةٌ تَضُمُّ أجْمَلَ المَباني.','عَدَدُ سُكّانِ السُّعودِيَّةِ نَحْوُ ١١٧ مِليونَ شَخْصٍ.']],
+ ['نَيْجيريا تَقَعُ في غَرْبِ إفْريقيا، وَعاصِمَتُها أبوجا في الوَسَطِ، وَتَبْلُغُ مِساحَتُها ٩٢٣٧٦٨ كم٢. وَعَدَدُ سُكّانِها نَحْوُ ١١٧ مليونَ شَخْصٍ، تَصِلُ نِسْبَةُ المُسْلِمينَ بَيْنَهُم إلى نَحْوِ ٧٦٪، وَعَدَدُ النَّصارى نَحْوُ ٢٠٪. وَيَعْمَلُ مُعْظَمُ أَهْلِ البِلادِ بالزِّراعَةِ، وَالرَّعْيِ، وَصَيْدِ الأَسْماكِ. تُنْتِجُ نَيْجيريا الكاكاوَ وَالفولَ السّودانِيَّ، وَالمَطّاطَ وَالنِّفْطَ، وَغَيْرَ ذَلِكَ.',
+  'نَيْجيريا في غَرْبِ إفْريقيا، عاصِمَتُها أبوجا، وَأكْثَرُ سُكّانِها مُسْلِمونَ، يَعْمَلُ مُعْظَمُهُمْ بِالزِّراعَةِ وَالرَّعْيِ وَالصَّيْدِ.',['تُنْتِجُ نَيْجيريا الكاكاوَ وَالفولَ السّودانِيَّ وَالمَطّاطَ.','أكْثَرُ سُكّانِ نَيْجيريا نَصارى.']],
+ ['وَعُمْلَةُ البِلادِ النايرا، وَاللُّغَةُ الرَّسْمِيَّةُ لِنَيْجيريا الإنْجليزِيَّةُ، وَيَتَحَدَّثُ أَهْلُ البِلادِ لُغاتٍ كَثيرَةً، كَالهوسا، وَاليوروبا، وَالإيبو، وَيَهْتَمُّ أَهْلُها باللُّغَةِ العَرَبِيَّةِ وَتَعَلُّمِها.',
+  'عُمْلَتُها النايرا، وَلُغَتُها الرَّسْمِيَّةُ الإنْجليزِيَّةُ، وَيَهْتَمُّ أهْلُها بِالعَرَبِيَّة.',['اللُّغَةُ الرَّسْمِيَّةُ لِنَيْجيريا الهوسا.','يَتَحَدَّثُ أهْلُ البِلادِ لُغاتٍ كَثيرَةً، كالهوسا وَاليوروبا وَالإيبو.']]];
+const WHY=['هَذا تَفْصيلٌ واحِدٌ، لا الفِكْرَةُ الرَّئيسَة 🔍','ارْجِعْ إلى الفِقْرَة: هَلْ هَذا صَحيحٌ؟ 🔍'];
+const orig=PARA.reduce((a,p)=>a+words(p[0]),0),pets2=rosette($('#r2'),PARA.length);let sw=0,np=0;
+const scale=()=>{$('#sc').textContent=`النَّصُّ: ${AR(orig)} كَلِمَة ← مُلَخَّصُك: ${AR(sw)} كَلِمَة (${AR(Math.round(sw/orig*100))}٪)`;$('#bar').style.width=(sw/orig*100)+'%';$('#t2').textContent=`ذُهِّبَتْ ${AR(np)} مِنْ ${AR(PARA.length)} بَتَلات`};scale();
+U.drill($('#e2'),PARA.map((p,i)=>({q:`<div class="u-num" style="text-align:start">الفِقْرَةُ ${['الأولى','الثّانِيَة','الثّالِثَة','الرّابِعَة','الخامِسَة'][i]}</div><div class="para">${p[0]}</div>`,
+ steps:[{ask:'أيُّ جُمْلَةٍ تُلَخِّصُ هَذِهِ الفِقْرَة؟',choices:[p[1],...p[2]],a:0,r:true,hint:'لَيْسَتْ هَذِه: المُلَخَّصُ يَجْمَعُ الفِكْرَةَ الرَّئيسَةَ صَحيحَةً، لا تَفْصيلًا واحِدًا 🔍'}],ok:'✔ أُضيفَتْ إلى المُلَخَّص، وَتَذَهَّبَتْ بَتَلَة',
+ after:()=>{$('#sum').insertAdjacentHTML('beforeend',`<span>${p[1]}</span> `);sw+=words(p[1]);pets2[np].classList.add('on');np++;scale();if(np===PARA.length)$('#ms2').classList.add('gilt')}})),
+ {prog:'#p2',end:'📜 اكْتَمَلَ المُلَخَّص!',onEnd:()=>{}});
+/* التدريب ٤ — بطاقة بلدي */
+const F=[['اسْمُ بَلَدي','مِثْل: نَيْجيريا',null],['أَيْنَ يَقَعُ','في غَرْبِ إفْريقيا','يَقَعُ بَلَدي {n} {v}.'],['المِساحَة','٩٢٣٧٦٨ كم٢','وَتَبْلُغُ مِساحَتُهُ {v}.'],
+ ['عَدَدُ السُّكّان','نَحْوُ ١١٧ مِليونَ شَخْصٍ','وَعَدَدُ سُكّانِهِ {v}.'],['عَدَدُ المُسْلِمين','نَحْوُ ٧٦٪ مِنَ السُّكّان','وَيَبْلُغُ عَدَدُ المُسْلِمينَ فيهِ {v}.'],['العاصِمَة','أبوجا','وَعاصِمَتُهُ {v}.'],
+ ['اللُّغَة / اللُّغات','الإنْجليزِيَّةُ، وَالهوسا…','وَلُغَتُهُ {v}.'],['العُمْلَة','النايرا','وَعُمْلَتُهُ {v}.'],['الاقْتِصاد','الزِّراعَةُ وَالنِّفْطُ','وَيَقومُ اقْتِصادُهُ عَلى {v}.'],
+ ['التَّعْليم','مَدارِسُ وَجامِعاتٌ كَثيرَة','وَالتَّعْليمُ فيهِ: {v}.']];
+$('#card').innerHTML=F.map((f,i)=>`<label data-i="${i}"><span>${f[0]}</span><input type="text" id="f${i}" placeholder="${f[1]}" autocomplete="off"></label>`).join('');
+const d4=$('#d4'),ms4=$('#ms4'),pets4=rosette($('#r4'),9);
+try{const s=JSON.parse(localStorage.getItem('hk168-card')||'[]');s.forEach((v,i)=>{if($('#f'+i))$('#f'+i).value=v});d4.value=localStorage.getItem('hk168-d4')||''}catch(e){}
+function upd4(){let c=0;F.forEach((f,i)=>{const ok=!!$('#f'+i).value.trim();$(`#card label[data-i="${i}"]`).classList.toggle('ok',ok);if(i&&ok){pets4[i-1].classList.add('on');c++}else if(i)pets4[i-1].classList.remove('on')});
+ const nm=$('#f0').value.trim();$('#h4').textContent=nm?'بَلَدي: '+nm:'بَلَدي';const w=words(d4.value);
+ $('#w4').textContent=`${AR(w)} كَلِمَة (الحَدُّ: ${AR(60)})`;$('#t4').textContent=`ذُهِّبَتْ ${AR(c)} مِنْ ${AR(9)} بَتَلات`;
+ const g=c===9&&w>=60;if(g&&!ms4.classList.contains('gilt'))U.addScore(5);ms4.classList.toggle('gilt',g);
+ try{localStorage.setItem('hk168-card',JSON.stringify(F.map((_,i)=>$('#f'+i).value)));localStorage.setItem('hk168-d4',d4.value)}catch(e){}}
+$$('#card input').forEach(x=>x.addEventListener('input',upd4));d4.addEventListener('input',upd4);
+$('#mk').onclick=()=>{const nm=$('#f0').value.trim();const body=F.slice(1).map((f,i)=>{const v=$('#f'+(i+1)).value.trim();return v?f[2].replace('{n}',nm?nm+'،':'').replace('{v}',v).replace(/\s+/g,' '):''}).filter(Boolean).join(' ');
+ if(!body){d4.value='';d4.placeholder='امْلَأْ خانَةً واحِدَةً عَلى الأقَلّ 🙂';upd4();return}
+ d4.value=(nm?`بَلَدي ${nm} بَلَدٌ جَميلٌ أُحِبُّهُ كَثيرًا. `:'')+body+' وَأخيرًا، أسْألُ اللهَ أنْ يَحْفَظَ بَلَدي.';upd4();d4.focus()};
+$('#x4').onclick=()=>{d4.value='';upd4()};
+U.reveal($('#m4'),[{q:'نَموذَج: لَوْ كانَ بَلَدُكَ نَيْجيريا (مِنْ نَصِّ الدَّرْس ١٦٦)',a:'نَيْجيريا بَلَدٌ إسْلامِيٌّ كَبيرٌ، يَقَعُ في غَرْبِ إفْريقيا، وَتَبْلُغُ مِساحَتُهُ ٩٢٣٧٦٨ كم٢. وَعَدَدُ سُكّانِهِ نَحْوُ ١١٧ مِليونَ شَخْصٍ، تَصِلُ نِسْبَةُ المُسْلِمينَ بَيْنَهُمْ إلى نَحْوِ ٧٦٪. وَعاصِمَتُهُ أبوجا في الوَسَطِ. وَلُغَتُهُ الرَّسْمِيَّةُ الإنْجليزِيَّةُ، وَيَتَحَدَّثُ أهْلُهُ لُغاتٍ كَثيرَةً كالهوسا وَاليوروبا وَالإيبو، وَيَهْتَمّونَ بِتَعَلُّمِ اللُّغَةِ العَرَبِيَّةِ. وَعُمْلَتُهُ النايرا. وَيَقومُ اقْتِصادُهُ عَلى الزِّراعَةِ وَالرَّعْيِ وَصَيْدِ الأسْماكِ، وَيُنْتِجُ الكاكاوَ وَالمَطّاطَ وَالنِّفْطَ.'}],{btn:'أظْهِرْ نَموذَجًا'});
+upd4();
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`⭐ نِقاطُكَ: ${AR(U.score())} — مَخْطوطاتُكَ مُذَهَّبَة ✒️`});
+U.init();
+}
+</script></body></html>

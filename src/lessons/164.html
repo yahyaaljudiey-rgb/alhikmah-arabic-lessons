@@ -1,0 +1,178 @@
+<!--META {"unit":13,"num":"١٦٤","title":"ظَرْفُ الزَّمانِ","title_plain":"ظرف الزمان","kind":"ملاحظة نحوية","desc":"درس قواعد تفاعلي: ظرف الزمان (صباحًا، مساءً، ظهرًا، ليلًا، نهارًا، حين، قبل، بعد، ساعةً، يومًا) على ساعة اليوم ومواقيت الصلاة، مع تدريبي الكتاب وآياته — العربية بين يديك ٢، الدرس ١٦٤"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «ساعَةُ اليَوْم» — دائرة اليوم كله (٢٤ ساعة) بمواقيت الصلاة؛ كل ظرف زمان يحرّك الشمس/القمر إلى وقته، وظرفا المدة (ساعةً، يومًا) يرسمان قوسًا على الساعة. */
+.zr{color:#b8452f;font-weight:700}
+.dial{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:10px;text-align:center}
+.dial svg{width:100%;max-width:420px;height:auto;display:block;margin:auto}
+.dial .cap{font-family:var(--u-r);font-size:clamp(1.4rem,3vw,1.9rem);font-weight:700;color:var(--u-main-d);min-height:1.8em;line-height:1.6}
+.dial .cap small{display:block;font-family:var(--u-h);font-size:1rem;color:var(--u-mute);font-weight:700}
+#hand{transform-origin:200px 200px;transition:transform .9s cubic-bezier(.4,1.4,.5,1)}
+#sweep{transition:opacity .4s}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,400px);gap:18px;align-items:start}
+@media(max-width:820px){.wrap{grid-template-columns:1fr}.wrap .dial{order:-1;max-width:250px;margin:auto;width:100%;position:sticky;top:64px;z-index:2;padding:4px}.dial .cap{font-size:1.3rem;min-height:1.4em}}
+.rule{background:var(--u-alt-s);border:3px solid var(--u-alt);border-radius:var(--leaf);padding:14px 16px;font-family:var(--u-r);font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.9}
+.rule b{color:var(--u-alt)}
+.words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.words button{font:700 1.45rem var(--u-r);border:2.5px solid var(--u-line);background:#fff;border-radius:var(--leaf-s);padding:4px 16px;cursor:pointer;min-height:48px}
+.words button[aria-pressed="true"]{border-color:#b8452f;background:#fbe9e4;color:#b8452f}
+.note{margin-top:10px;font-size:1.05rem;color:var(--u-mute);font-weight:700;text-align:center}
+.exl{list-style:none;display:flex;flex-direction:column;gap:7px;counter-reset:n}
+.exl button{width:100%;text-align:start;font:400 clamp(1.35rem,2.7vw,1.75rem)/1.7 var(--u-r);background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:4px 14px;cursor:pointer;color:var(--u-ink)}
+.exl button[aria-pressed="true"]{border-color:var(--u-main);background:var(--u-main-s)}
+.exl .n{display:inline-block;min-width:1.6em;color:var(--u-mute);font-family:var(--u-h);font-size:1rem;font-weight:700}
+.kind{display:inline-block;font:700 .85rem var(--u-h);border-radius:99px;padding:0 8px;margin-inline-start:6px;vertical-align:middle}
+.k-pt{background:var(--u-main-s);color:var(--u-main-d)}.k-du{background:var(--u-alt-s);color:var(--u-alt)}
+/* الآيات: اضغط الظرف */
+.ayah{font-family:var(--u-r);font-size:clamp(1.6rem,3.6vw,2.3rem);line-height:2.2;text-align:center}
+.ayah .u-opt.w{font:inherit;min-width:0;min-height:0;padding:0 6px;margin:2px;border-width:2px;line-height:1.6;background:#fff}
+.ayah .u-opt.w.yes{color:#b8452f;border-color:#b8452f;background:#fbe9e4;opacity:1}
+.ayah .u-opt.w.info{color:var(--u-mute);border-style:dashed;opacity:1}
+.ayah .br{color:var(--u-main)}
+.ref{font-size:1rem;color:var(--u-mute);font-weight:700}
+.found{font-weight:700;font-size:1.2rem;text-align:center;margin-top:6px}
+.ex1{background:var(--u-main-s);border-radius:var(--leaf-s);padding:8px 14px;font-family:var(--u-r);font-size:clamp(1.25rem,2.6vw,1.6rem);line-height:1.8;margin-bottom:12px}
+.sumg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.sumg{grid-template-columns:1fr}}
+.sumg>div{background:#fff;border:2px solid var(--u-line);border-inline-start:6px solid var(--c);border-radius:var(--leaf);padding:12px 16px}
+.sumg h3{color:var(--c)}.sumg p{font-family:var(--u-r);font-size:1.55rem;line-height:1.9}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة الثالثة عشرة · العالَمُ الإسْلامِيّ</div>
+  <h1>ظَرْفُ الزَّمانِ</h1>
+  <p class="sub">ملاحظة نحوية · الدرس ١٦٤ · ساعَةُ اليَوْم: مَتى؟ وَكَمْ؟</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c164"></div></div>
+</section>
+
+<section class="slide" data-t="القاعدة">
+ <h2 class="u-h2">ما ظَرْفُ الزَّمان؟</h2>
+ <div class="wrap"><div>
+  <div class="rule"><b>ظَرْفُ الزَّمانِ:</b> اِسْمٌ <b>مَنْصوبٌ</b> يَدُلُّ عَلى زَمانِ وُقوعِ الفِعْلِ، وَمِنْهُ:</div>
+  <div class="words" id="words"></div>
+  <p class="note">اضْغَطْ كُلَّ كَلِمَةٍ، وانْظُرْ أيْنَ تَقِفُ عَلى ساعَةِ اليَوْم ☀️🌙</p>
+ </div>
+ <div class="dial" id="dialA"></div></div>
+</section>
+
+<section class="slide" data-t="ادرس ولاحظ">
+ <h2 class="u-h2">أُدْرُسْ ولاحِظْ</h2>
+ <p class="u-lead">اضْغَطْ كُلَّ جُمْلَة: الظَّرْفُ <span class="zr">أحْمَر</span>، وَالسّاعَةُ تُريكَ وَقْتَه. <span class="kind k-pt">مَتى؟</span> وَقْت، <span class="kind k-du">كَمْ؟</span> مُدَّة.</p>
+ <div class="wrap"><ol class="exl" id="exl"></ol><div class="dial" id="dialB"></div></div>
+</section>
+
+<section class="slide" data-t="التدريب ١" data-ex>
+ <h2 class="u-h2">التَّدْريب (١) أَجِبْ عَنْ كُلِّ سُؤالٍ بِجُمْلَةٍ تَشْتَمِلُ عَلى ظَرْفِ زَمانٍ مُناسِب</h2>
+ <div class="ex1">المِثال: مَتى تَذْهَبُ إلى الجامِعَةِ؟ ← أَذْهَبُ إلى الجامِعَةِ <span class="zr">صَباحًا</span>.</div>
+ <div class="wrap"><div><div class="u-prog"><i id="p1"></i></div><div id="e1"></div></div><div class="dial" id="dialC"></div></div>
+</section>
+
+<section class="slide" data-t="التدريب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢) عَيِّنْ ظَرْفَ الزَّمانِ في كُلِّ آيَة</h2>
+ <p class="u-lead">اضْغَطْ كَلِمَةَ الظَّرْفِ في الآيَة. المِثال: ﴿أَنَا آتِيكَ بِهِ <span class="zr">قَبْلَ</span> أَنْ يَرْتَدَّ إِلَيْكَ طَرْفُكَ﴾ ← <span class="zr">قَبْلَ</span></p>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="ظرف أم لا؟" data-ex>
+ <h2 class="u-h2">تَدْريبٌ إضافِيّ: ظَرْفُ زَمانٍ أمْ لا؟</h2>
+ <p class="u-lead">الكَلِمَةُ نَفْسُها قَدْ تَكونُ ظَرْفًا وَقَدْ لا تَكون: الظَّرْفُ <b>مَنْصوبٌ</b> وَيُخْبِرُنا <b>مَتى</b> وَقَعَ الفِعْلُ أوْ <b>كَمْ</b> اسْتَغْرَق.</p>
+ <div class="u-prog"><i id="p3"></i></div><div id="e3"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة</h2>
+ <div class="sumg">
+  <div style="--c:var(--u-main)"><h3>ظَرْفٌ يُجيبُ: مَتى؟</h3><p>صَباحًا · مَساءً · ظُهْرًا · لَيْلًا · نَهارًا · حينَ الغُروبِ · قَبْلَ العِشاءِ · بَعْدَ الغُروبِ</p></div>
+  <div style="--c:var(--u-alt)"><h3>ظَرْفٌ يُجيبُ: كَمْ؟</h3><p>بَقيتُ هُناكَ يَوْمًا · تَسْتَغْرِقُ الرِّحْلَةُ ساعَةً</p></div>
+ </div>
+ <div class="u-card" style="margin-top:12px;text-align:center"><p class="u-q" style="margin:0">ظَرْفُ الزَّمانِ اسْمٌ <span class="zr">مَنْصوبٌ</span> يَدُلُّ عَلى زَمانِ وُقوعِ الفِعْل.</p></div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* ---------- ساعة اليوم (٢٤ ساعة): الظهر أعلى، منتصف الليل أسفل ---------- */
+const CX=200,CY=200;
+const pt=(h,r)=>{const a=(h-12)*15*Math.PI/180;return [CX+r*Math.sin(a),CY-r*Math.cos(a)]};
+const arc=(h1,h2,r1,r2)=>{let d=((h2-h1)%24+24)%24||24;const big=d>12?1:0;const [a,b]=pt(h1,r2),[c,e]=pt(h1+d,r2),[f,g]=pt(h1+d,r1),[k,l]=pt(h1,r1);
+ return `M${a} ${b} A${r2} ${r2} 0 ${big} 1 ${c} ${e} L${f} ${g} A${r1} ${r1} 0 ${big} 0 ${k} ${l}Z`};
+const SECT=[['فَجْر',4.5,6,'#8f84c2','#fff',5.25],['صَباح',6,12,'#f6d77a','#5a4310',9],['ظُهْر',12,15,'#f0b43a','#5a3d06',13.5],['مَساء',15,19.5,'#e2874a','#fff',16],['لَيْل',19.5,4.5,'#2c3e66','#fff',0]];
+const PR=[['الفَجْر',4.75],['الشُّروق',6],['الظُّهْر',12.25],['العَصْر',15.5],['المَغْرِب',18],['العِشاء',19.5]];
+function dialSVG(id){
+ const ring=SECT.map(([t,a,b,c,tc,m])=>{const [x,y]=pt(m,170);
+  return `<path d="${arc(a,b,152,190)}" fill="${c}"/><text x="${x}" y="${y+7}" font-family="NaskhL,serif" font-weight="700" font-size="19" fill="${tc}" text-anchor="middle">${t}</text>`}).join('');
+ const ticks=[...Array(24)].map((_,h)=>{const [x1,y1]=pt(h,146),[x2,y2]=pt(h,h%6?139:130);return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#9aa39a" stroke-width="${h%6?2:4}"/>`}).join('');
+ const nums=[[12,'١٢'],[18,'٦'],[0,'١٢'],[6,'٦']].map(([h,t])=>{const [x,y]=pt(h,116);return `<text x="${x}" y="${y+6}" font-family="NaskhL,serif" font-weight="700" font-size="16" fill="#8a9288" text-anchor="middle">${t}</text>`}).join('');
+ const prs=PR.map(([t,h])=>{const [x,y]=pt(h,146),[tx,ty]=pt(h,94);return `<circle cx="${x}" cy="${y}" r="6" fill="#1f6b3a" stroke="#fff" stroke-width="2"/><text x="${tx}" y="${ty+5}" font-family="NaskhL,serif" font-weight="700" font-size="14" fill="#144d29" text-anchor="middle">${t}</text>`}).join('');
+ return ART.svg('0 0 400 400',`<circle cx="200" cy="200" r="196" fill="#f3f1e8"/>${ring}<circle cx="200" cy="200" r="150" fill="#fff"/>
+  <path id="${id}-sw" d="" fill="#b8452f" opacity="0"/>${ticks}${prs}
+  <g id="${id}-h" style="transform-origin:200px 200px;transition:transform .9s cubic-bezier(.4,1.3,.5,1)"><line x1="200" y1="200" x2="200" y2="78" stroke="#1b2219" stroke-width="6" stroke-linecap="round"/><g id="${id}-ic"></g></g>
+  <circle cx="200" cy="200" r="9" fill="#1b2219"/>`,'ساعة اليوم بمواقيت الصلاة')}
+const SUN=`<circle cx="200" cy="66" r="17" fill="#f2b632" stroke="#fff" stroke-width="3"/>`,MOON=`<circle cx="200" cy="66" r="16" fill="#e9eefc" stroke="#2c3e66" stroke-width="3"/><circle cx="207" cy="60" r="13" fill="#2c3e66"/>`;
+function makeDial(box){const id='d'+Math.random().toString(36).slice(2,7);box.innerHTML=dialSVG(id)+`<div class="cap"></div>`;let deg=0,have=false;
+ const h=box.querySelector(`#${id}-h`),ic=box.querySelector(`#${id}-ic`),sw=box.querySelector(`#${id}-sw`),cap=box.querySelector('.cap');
+ return {set(o){/* o={h, cap, sub, dur:[h1,h2]} */
+   if(o.h!=null){let t=(o.h-12)*15;if(have){let d=((t-deg)%360+540)%360-180;deg+=d}else{deg=t;have=true}h.style.transform=`rotate(${deg}deg)`;
+    const day=o.h>=6&&o.h<18.5;ic.innerHTML=day?SUN:MOON}
+   if(o.dur){const full=o.dur[0]===o.dur[1];sw.setAttribute('d',full?arc(0,12,0,150)+arc(12,24,0,150):arc(o.dur[0],o.dur[1],0,150));sw.setAttribute('opacity','.28')}else sw.setAttribute('opacity','0');
+   cap.innerHTML=`${o.cap||''}${o.sub?`<small>${o.sub}</small>`:''}`}}}
+const Z=t=>`<span class="zr">${t}</span>`;
+/* ---------- القاعدة: الكلمات العشر ---------- */
+const WD=[['صَباح',{h:8,cap:'صَباحًا',sub:'مِنْ طُلوعِ الشَّمْسِ إلى الظُّهْر'}],['مَساء',{h:17.5,cap:'مَساءً',sub:'آخِرُ النَّهارِ وَأوَّلُ اللَّيْل'}],['ظُهْر',{h:12.5,cap:'ظُهْرًا',sub:'وَسَطُ النَّهار'}],['لَيل',{h:23,cap:'لَيْلًا',sub:'مِنَ الغُروبِ إلى الفَجْر',dur:[18,4.75]}],['نَهار',{h:10,cap:'نَهارًا',sub:'مِنَ الفَجْرِ إلى الغُروب',dur:[4.75,18]}],
+ ['حِينَ',{h:18,cap:'حينَ الغُروبِ',sub:'في وَقْتِه'}],['قَبْلَ',{h:17.3,cap:'قَبْلَ الغُروبِ',sub:'الوَقْتُ الَّذي يَسْبِقُه'}],['بَعْدَ',{h:18.7,cap:'بَعْدَ الغُروبِ',sub:'الوَقْتُ الَّذي يَأْتي بَعْدَه'}],['ساعَةً',{h:10,cap:'ساعَةً',sub:'مُدَّةُ سِتّينَ دَقيقَة',dur:[9,10]}],['يَوْم',{h:12,cap:'يَوْمًا',sub:'مُدَّةُ أرْبَعٍ وَعِشْرينَ ساعَة',dur:[12,12]}]];
+const dA=makeDial($('#dialA'));dA.set({h:8,cap:'اضْغَطْ كَلِمَة'});
+$('#words').innerHTML=WD.map(([w],i)=>`<button type="button" data-i="${i}" aria-pressed="false">${w}</button>`).join('');
+$$('#words button').forEach(b=>b.onclick=()=>{$$('#words button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));dA.set(WD[+b.dataset.i][1])});
+/* ---------- ادرس ولاحظ ---------- */
+const EX=[['ذَهَبْتُ إلى الجامِعَةِ ','صَباحًا','.',{h:8},'pt'],['وَعُدْتُ مِنْها ','مَساءً','.',{h:17.5},'pt'],['تَناوَلْتُ الغَداءَ ','ظُهْرًا','.',{h:12.75},'pt'],['سافَرْتُ إلى مَكَّةَ ','لَيْلًا','.',{h:23},'pt'],['وَرَجَعْتُ مِنْها ','نَهارًا','.',{h:10,dur:[4.75,18]},'pt'],
+ ['سَأحْضُرُ ','حينَ',' الغُروبِ.',{h:18},'pt'],['وَسَأذْهَبُ ','بَعْدَ',' الغُروبِ.',{h:18.7},'pt'],['وَأرْجِعُ ','قَبْلَ',' العِشاءِ.',{h:19.2},'pt'],['بَقيتُ هُناكَ ','يَوْمًا','.',{h:12,dur:[12,12]},'du'],['تَسْتَغْرِقُ الرِّحْلَةُ ','ساعَةً','.',{h:10,dur:[9,10]},'du']];
+const dB=makeDial($('#dialB'));dB.set({h:8,cap:'اضْغَطْ جُمْلَة'});
+$('#exl').innerHTML=EX.map(([a,z,b,o,k],i)=>`<li><button type="button" data-i="${i}" aria-pressed="false"><span class="n">${AR(i+1)}-</span>${a}${Z(z)}${b}<span class="kind k-${k}">${k==='pt'?'مَتى؟':'كَمْ؟'}</span></button></li>`).join('');
+$$('#exl button').forEach(b=>b.onclick=()=>{$$('#exl button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const e=EX[+b.dataset.i];dB.set({...e[3],cap:Z(e[1]),sub:e[4]==='pt'?'ظَرْفٌ يُجيبُ: مَتى؟':'ظَرْفٌ يُجيبُ: كَمْ؟ (مُدَّة)'})});
+/* ---------- التدريب ١ ---------- */
+const dC=makeDial($('#dialC'));dC.set({h:8,cap:Z('صَباحًا'),sub:'المِثال'});
+const HINT='اخْتَرِ الجُمْلَةَ الَّتي فيها ظَرْفٌ <b>مَنْصوبٌ</b> يُجيبُ عَنِ السُّؤال: <b>مَتى؟</b> وَقْت، <b>كَمْ؟</b> مُدَّة 🕰️';
+const Q=(q,ok,z,wr,o)=>({q:`${q}`,steps:[{choices:[ok.replace('#',Z(z)),...wr],a:0,r:true,hint:HINT}],ok:`✔ ${ok.replace('#',Z(z))}<br><small style="color:var(--u-mute)">وَأنْتَ؟ أجِبْ زَميلَكَ بِظَرْفٍ آخَرَ مُناسِب.</small>`,after:()=>dC.set({...o,cap:Z(z)})});
+const T1=[Q('وَمَتى تَعودُ مِنْها؟','أَعودُ مِنْها #.','مَساءً',['أَعودُ مِنْها مَساءٌ.','أَعودُ مِنْها ساعَةً.'],{h:17.5}),
+ Q('مَتى تُسافِرُ إلى بَلَدِكَ؟','أُسافِرُ إلى بَلَدي #.','لَيْلًا',['أُسافِرُ إلى بَلَدي لَيْلٌ.','أُسافِرُ إلى بَلَدِ اللَّيْلِ.'],{h:23}),
+ Q('مَتى تَسْتَيْقِظُ؟','أَسْتَيْقِظُ # الفَجْرِ.','قَبْلَ',['أَسْتَيْقِظُ الفَجْرُ.','أَسْتَيْقِظُ ساعَةٌ.'],{h:4.4}),
+ Q('مَتى تُصَلّي المَغْرِبَ؟','أُصَلّي المَغْرِبَ # الغُروبِ.','بَعْدَ',['أُصَلّي المَغْرِبَ صَباحًا.','أُصَلّي المَغْرِبَ ظُهْرًا.'],{h:18.3}),
+ Q('كَمْ تَسْتَغْرِقُ الرِّحْلَةُ؟','تَسْتَغْرِقُ الرِّحْلَةُ #.','ساعَةً',['تَسْتَغْرِقُ الرِّحْلَةُ صَباحًا.','تَسْتَغْرِقُ الرِّحْلَةُ ساعَةٌ.'],{h:10,dur:[9,10]}),
+ Q('كَمْ يَوْمًا سَتُقيمُ هُناكَ؟','سَأُقيمُ هُناكَ #.','يَوْمًا',['سَأُقيمُ هُناكَ يَوْمٌ.','سَأُقيمُ هُناكَ مَساءً.'],{h:12,dur:[12,12]})];
+U.drill($('#e1'),T1,{prog:'#p1',end:'🕰️ أحْسَنْت! أجَبْتَ عَنْ «مَتى؟» وَ«كَمْ؟» بِظُروفِ الزَّمان.'});
+/* ---------- التدريب ٢: الآيات — اضغط الظرف ---------- */
+const AY=[{w:'لَبِثْنَا يَوْمًا أَوْ بَعْضَ يَوْمٍ',k:[1],info:{2:'«أَوْ» حَرْفُ عَطْف',3:'«بَعْضَ» مَعْطوفَةٌ عَلى الظَّرْفِ «يَوْمًا»'},ref:'[الكهف: ١٩]'},
+ {w:'سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا',k:[4],ref:'[الإسراء: ١]'},
+ {w:'قَالَ رَبِّ إِنِّي دَعَوْتُ قَوْمِي لَيْلًا وَنَهَارًا',k:[5,6],ref:'[نوح: ٥]'},
+ {w:'وَسَبِّحْ بِحَمْدِ رَبِّكَ قَبْلَ طُلُوعِ الشَّمْسِ وَقَبْلَ الْغُرُوبِ',k:[3,6],ref:'[ق: ٣٩]'},
+ {w:'وَجَاءُوا أَبَاهُمْ عِشَاءً يَبْكُونَ',k:[2],ref:'[يوسف: ١٦]'}];
+(function(){let i=0;const box=$('#e2'),sl=box.closest('.slide'),pr=$('#p2');
+ function draw(){if(i>=AY.length){pr.style.width='100%';box.innerHTML=`<div class="u-card u-done"><div class="big">📖 أحْسَنْت! عَيَّنْتَ ظُروفَ الزَّمانِ في الآيات.</div><button type="button" class="u-btn ghost" data-r>أعِدِ التَّدْريب</button></div>`;$('[data-r]',box).onclick=()=>{i=0;draw()};U.markDone(sl);return}
+  pr.style.width=(i/AY.length*100)+'%';const a=AY[i],ws=a.w.split(' ');let left=a.k.length,miss=0;
+  box.innerHTML=`<div class="u-card"><div class="u-num">${AR(i+1)} / ${AR(AY.length)} · قالَ تَعالى:</div><div class="ayah"><span class="br">﴿</span>${ws.map((w,k)=>`<button type="button" class="u-opt w" data-k="${k}">${w}</button>`).join(' ')}<span class="br">﴾</span> <span class="ref">${a.ref}</span></div>
+   <div class="found">${a.k.length>1?`في هَذِهِ الآيَةِ ${AR(a.k.length)} ظَرْفان`:'في هَذِهِ الآيَةِ ظَرْفٌ واحِد'}</div><div class="u-fb" role="status" aria-live="polite"></div></div>`;
+  const fb=$('.u-fb',box);
+  $$('.u-opt.w',box).forEach(b=>b.onclick=()=>{const k=+b.dataset.k;
+   if(a.k.includes(k)){b.classList.add('yes');b.disabled=true;left--;
+    if(left===0){fb.className='u-fb ok';fb.innerHTML=`✔ ظَرْفُ الزَّمان: ${a.k.map(x=>Z(ws[x])).join(' ، ')}`;U.addScore(miss?1:2);$$('.u-opt.w:not(.yes)',box).forEach(o=>o.disabled=true);
+     const n=document.createElement('button');n.type='button';n.className='u-btn u-next';n.textContent='التّالي';n.onclick=()=>{i++;draw()};$('.u-card',box).appendChild(n);n.focus()}
+    else{fb.className='u-fb ok';fb.textContent='✔ وَبَقِيَ ظَرْفٌ آخَر'}return}
+   if(a.info&&a.info[k]){b.classList.add('info');b.disabled=true;fb.className='u-fb';fb.textContent=a.info[k];return}
+   b.classList.add('no');b.disabled=true;miss++;fb.className='u-fb bad';fb.textContent='لَيْسَتْ ظَرْفًا؛ ابْحَثْ عَنْ كَلِمَةٍ تُخْبِرُ: مَتى؟ أوْ كَمْ؟'})}
+ draw()})();
+/* ---------- ظرف أم لا؟ ---------- */
+const Y=(s,ok,why)=>({q:s,steps:[{choices:['🕰️ ظَرْفُ زَمان','✖ لَيْسَ ظَرْفًا'],a:ok?0:1,keep:true,hint:'انْظُرْ: هَلِ الكَلِمَةُ مَنْصوبَةٌ وَتُخْبِرُ مَتى وَقَعَ الفِعْلُ أوْ كَمِ اسْتَغْرَق؟'}],ok:`✔ ${why}`});
+U.drill($('#e3'),[Y(`أَزورُ جَدّي <u>مَساءً</u>.`,1,'«مَساءً» مَنْصوبٌ وَيُخْبِرُ: مَتى أزور؟'),Y(`<u>المَساءُ</u> في مَكَّةَ جَميلٌ.`,0,'«المَساءُ» هُنا مُبْتَدَأٌ مَرْفوع، لا ظَرْف.'),
+ Y(`صُمْتُ <u>يَوْمًا</u> في الأُسْبوعِ.`,1,'«يَوْمًا» مَنْصوبٌ وَيُخْبِرُ: كَمْ صُمْت؟'),Y(`<u>يَوْمُ</u> الجُمُعَةِ عيدُ المُسْلِمينَ.`,0,'«يَوْمُ» هُنا مُبْتَدَأٌ مَرْفوع، لا ظَرْف.'),
+ Y(`يَقْرَأُ أخي القُرْآنَ <u>قَبْلَ</u> الفَجْرِ.`,1,'«قَبْلَ» مَنْصوبٌ وَيُخْبِرُ: مَتى يَقْرَأ؟'),Y(`أُحِبُّ <u>اللَّيْلَ</u> الهادِئَ.`,0,'«اللَّيْلَ» هُنا مَفْعولٌ بِهِ: هُوَ الشَّيْءُ الَّذي أُحِبُّه، لا وَقْتُ الحُبّ.'),
+ Y(`دَرَسْنا العَرَبِيَّةَ <u>ساعَةً</u>.`,1,'«ساعَةً» مَنْصوبٌ وَيُخْبِرُ: كَمْ دَرَسْنا؟'),Y(`جِئْتُ <u>في</u> الصَّباحِ.`,0,'«الصَّباحِ» هُنا مَجْرورٌ بِـ«في»؛ لَوْ قُلْنا «جِئْتُ صَباحًا» لَكانَ ظَرْفًا.')],{prog:'#p3',shuffle:true,end:'🕰️ أحْسَنْت! عَرَفْتَ الظَّرْفَ مِنْ نَصْبِهِ وَمَعْناه.'});
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`⭐ نِقاطُكَ: ${AR(U.score())} — صَباحًا وَمَساءً، اذْكُرِ اللهَ في كُلِّ وَقْت.`});
+U.init();
+}
+</script></body></html>

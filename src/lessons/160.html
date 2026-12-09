@@ -1,0 +1,183 @@
+<!--META {"unit":13,"num":"١٦٠","title":"فَهْمُ المَسْموعِ · تَكَلَّمْ","title_plain":"فهم المسموع وتكلم","kind":"فهم المسموع والتكلّم","desc":"درس فهم المسموع التفاعلي: خبر مجلة «المسلمون يساعدون» بصوت كتاب المعلم، يُسمع أولًا بلا نص ثم بنص متزامن، ونشاطا التكلّم: بطاقة بلدي ومسابقة العالم — العربية بين يديك ٢، الدرس ١٦٠"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «غِلافُ العَدَدِ الأوَّل» — الخبر يُسمع بلا نص، وكل إجابة صحيحة تطبع جزءًا من غلاف المجلة، ثم يُكشف النص متزامنًا مع الصوت. */
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.key{background:#fff;border:2px solid var(--u-line);border-inline-start:6px solid var(--u-alt);border-radius:var(--leaf);padding:12px 14px}
+.key b{font-family:var(--u-r);font-size:1.7rem;display:block;line-height:1.6}
+.key span{color:var(--u-mute);font-size:1.05rem}
+.news{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+@media(max-width:820px){.news{grid-template-columns:1fr}.mag{position:static!important}}
+.rep{font:700 .95rem var(--u-h);border:2px solid var(--u-main);color:var(--u-main-d);background:var(--u-main-s);border-radius:var(--leaf-s);padding:4px 12px;cursor:pointer;margin:6px 4px 0}
+.rep.q{border-color:var(--u-alt);color:var(--u-alt);background:var(--u-alt-s)}
+/* غلاف المجلة */
+.mag{position:sticky;top:86px;background:#fffdf7;border:3px solid var(--u-main-d);border-radius:12px 12px 4px 4px;box-shadow:8px 8px 0 var(--u-sand,#efe3c8);padding:12px;text-align:center;font-family:var(--u-h)}
+.mag .issue{display:flex;justify-content:space-between;font-weight:700;font-size:.85rem;color:var(--u-mute);border-bottom:2px solid var(--u-line);padding-bottom:4px}
+.mag .slot{border:2px dashed var(--u-line);border-radius:10px;margin-top:8px;padding:6px;min-height:44px;color:#b9b2a0;font-weight:700;transition:background .4s}
+.mag .slot.on{border:0;background:var(--u-main-s);color:var(--u-ink);animation:u-in .5s}
+.mag .ttl.on{background:var(--u-main);color:#fff;font-family:var(--u-r);font-size:1.6rem;line-height:1.5}
+.mag .lng.on{background:var(--u-alt-s);color:var(--u-alt)}
+.mag .chipz{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.mag .chipz i{font-style:normal;background:#fff;border:2px solid var(--u-main);color:var(--u-main-d);border-radius:99px;padding:0 8px;font-size:.95rem;animation:u-in .4s}
+.mag .slot small{display:block;font-size:.8rem;color:var(--u-mute)}
+.para{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:16px 18px}
+.para .u-line{display:inline;font-family:var(--u-r);font-size:clamp(1.45rem,3vw,1.95rem);line-height:2.1}
+.qs{margin-top:12px;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:12px 18px}
+.qs .u-line{font-family:var(--u-r);font-size:clamp(1.3rem,2.7vw,1.7rem);line-height:1.9}
+.locked{text-align:center;padding:40px 10px;color:var(--u-mute);font-weight:700;font-size:1.2rem}
+/* بطاقة بلدي */
+.pass{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:760px){.pass{grid-template-columns:1fr}}
+.qa{display:flex;flex-direction:column;gap:8px}
+.qa label{display:block;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:6px 12px}
+.qa label span{display:block;font-family:var(--u-r);font-size:1.45rem;line-height:1.7}
+.qa input{width:100%;font:700 1.15rem var(--u-h);border:2px solid var(--u-line);border-radius:10px;padding:6px 10px;background:var(--u-paper)}
+.card{background:linear-gradient(160deg,#fff,var(--u-main-s));border:3px solid var(--u-main);border-radius:var(--leaf);padding:16px 18px;position:sticky;top:86px}
+.card h3{text-align:center;color:var(--u-main-d);margin-bottom:6px}
+.card p{font-family:var(--u-r);font-size:clamp(1.35rem,2.8vw,1.7rem);line-height:1.9}
+.card p b{color:var(--u-alt)}
+/* مسابقة العالم */
+.teams{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.tm{font:700 1.15rem var(--u-h);border:3px solid var(--c);color:var(--c);background:#fff;border-radius:var(--leaf-s);padding:6px 16px;cursor:pointer;min-height:48px}
+.tm[aria-pressed="true"]{background:var(--c);color:#fff}
+.tm b{font-size:1.4rem;margin-inline-start:6px}
+.ta{--c:#1f6b3a}.tb{--c:#9a6a12}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(max-width:760px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{font:700 1.15rem var(--u-r);line-height:1.6;border:2px solid var(--u-line);background:#fff;border-radius:var(--leaf-s);padding:8px 6px;cursor:pointer;min-height:76px;position:relative}
+.tile small{position:absolute;top:2px;inset-inline-start:8px;font:700 .8rem var(--u-h);color:var(--u-mute)}
+.tile.wa{background:#1f6b3a;color:#fff;border-color:#1f6b3a}.tile.wb{background:#9a6a12;color:#fff;border-color:#9a6a12}
+.tile.wa small,.tile.wb small{color:#fff}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة الثالثة عشرة · العالَمُ الإسْلامِيّ</div>
+  <h1>فَهْمُ المَسْموعِ · تَكَلَّمْ</h1>
+  <p class="sub">فهم المسموع والتكلّم · الدرس ١٦٠ · غِلافُ العَدَدِ الأوَّل: مَجَلَّةٌ تُطْبَعُ بِإجاباتِك</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c160"></div></div>
+</section>
+
+<section class="slide" data-t="قبل الاستماع">
+ <h2 class="u-h2">قَبْلَ الاسْتِماع: كَلِماتٌ في الخَبَر</h2>
+ <p class="u-lead">اقْرَأْ هَذِهِ الكَلِماتِ وَمَعانِيَها؛ سَتَسْمَعُها في الخَبَر.</p>
+ <div class="keys">
+  <div class="key"><b>مَجَلَّة</b><span>صُحُفٌ مُصَوَّرَةٌ تَصْدُرُ كُلَّ أُسْبوعٍ أوْ كُلَّ شَهْر.</span></div>
+  <div class="key"><b>هَيْئَة</b><span>جَماعَةٌ تَعْمَلُ مَعًا لِهَدَفٍ واحِد.</span></div>
+  <div class="key"><b>أُسِّسَتْ</b><span>بُدِئَ عَمَلُها لِأوَّلِ مَرَّة.</span></div>
+  <div class="key"><b>المَجاعات</b><span>أنْ لا يَجِدَ النّاسُ ما يَأْكُلون.</span></div>
+  <div class="key"><b>حَفْرُ الآبار</b><span>البِئْرُ: حُفْرَةٌ عَميقَةٌ في الأرْضِ فيها ماء.</span></div>
+  <div class="key"><b>الرِّعايَةُ الصِّحِّيَّة</b><span>العِنايَةُ بِصِحَّةِ النّاسِ وَعِلاجِهِم.</span></div>
+ </div>
+</section>
+
+<section class="slide" data-t="استمع" data-ex>
+ <h2 class="u-h2">اِسْتَمِعْ إلى الخَبَرِ، ثُمَّ أَجِبْ عَنِ الأسْئِلَةِ التّالِيَةِ باخْتِصارٍ</h2>
+ <div class="u-audio"><span class="lbl">📻 الخَبَر</span><audio id="aud" controls preload="auto" src="{{AUDIO:160}}"></audio><button type="button" class="u-btn" id="playNews">▶ اسْمَعِ الخَبَر</button></div>
+ <div class="news"><div><div class="u-prog"><i id="p1"></i></div><div id="e1"></div></div>
+  <div class="mag" aria-label="غلاف المجلة">
+   <div class="issue"><span>العَدَدُ الأوَّل</span><span>٣٦ صَفْحَة</span></div>
+   <div class="slot ttl" id="m1">اسْمُ المَجَلَّة؟</div>
+   <div class="slot lng" id="m2">اللُّغَة؟</div>
+   <div class="slot" id="m3">الهَدَف؟</div>
+   <div class="slot" id="m4"><small>دُوَلٌ ساعَدَتْها الهَيْئَة</small><div class="chipz"></div></div>
+   <div class="slot" id="m5"><small>أنْواعُ المُساعَدات</small><div class="chipz"></div></div>
+   <div class="slot" id="m6">القارّات؟</div>
+  </div></div>
+</section>
+
+<section class="slide" data-t="النص">
+ <h2 class="u-h2">نَصُّ الخَبَر</h2>
+ <p class="u-lead">اسْمَعْ واقْرَأْ مَعًا. اضْغَطْ أيَّ جُمْلَةٍ لِتَسْمَعَها.</p>
+ <div id="textBox"><div class="para locked">🔒 أجِبْ عَنِ الأسْئِلَةِ أوَّلًا، ثُمَّ يَظْهَرُ النَّصّ.<br><button type="button" class="u-btn ghost" id="unlock" style="margin-top:12px">أظْهِرِ النَّصَّ الآن (لِلْمُعَلِّم)</button></div></div>
+</section>
+
+<section class="slide" data-t="تكلّم ١">
+ <h2 class="u-h2">تَكَلَّمْ: التَّدْريب (١) تَبادَلِ الأسْئِلَةَ والأجْوِبَةَ مَعَ زَميلِكَ <span class="u-tag">نَشاطٌ ثُنائيّ</span></h2>
+ <p class="u-lead">اكْتُبْ أجْوِبَتَكَ عَنْ بَلَدِك؛ فَتَظْهَرُ بِطاقَتُك. ثُمَّ اسْألْ زَميلَكَ الأسْئِلَةَ نَفْسَها، وأجِبْ عَنْ أسْئِلَتِهِ بِجُمَلٍ كامِلَة.</p>
+ <div class="pass"><div class="qa" id="qa"></div><div class="card"><h3>🪪 بِطاقَةُ بَلَدي</h3><div id="card"></div></div></div>
+</section>
+
+<section class="slide" data-t="تكلّم ٢">
+ <h2 class="u-h2">التَّدْريب (٢) قُمْ مَعَ فَريقٍ مِنْ زُمَلائِكَ بإعْدادِ مُسابَقَةٍ عَنِ العالَمِ <span class="u-tag">نَشاطُ الفَريقِ</span></h2>
+ <p class="u-lead">تَشْمَلُ المُسابَقَةُ ما يَلي. يَبْحَثُ كُلُّ فَريقٍ عَنِ الأجْوِبَة، ثُمَّ يَسْألُ الفَريقَ الآخَر. اخْتَرِ الفَريقَ، ثُمَّ اضْغَطِ البِطاقَةَ الَّتي أجابَ عَنْها إجابَةً صَحيحَة.</p>
+ <div class="teams"><button type="button" class="tm ta" data-t="a" aria-pressed="true">الفَريقُ الأوَّل <b id="sa">٠</b></button><button type="button" class="tm tb" data-t="b" aria-pressed="false">الفَريقُ الثّاني <b id="sb">٠</b></button></div>
+ <div class="board" id="board"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">ماذا عَرَفْنا مِنَ الخَبَر؟</h2>
+ <div class="u-sum">
+  <div><b>المَجَلَّة</b><p class="u-text">(المُسْلِمونَ يُساعِدونَ) بِالألْمانِيَّةِ والتُّرْكِيَّة.</p></div>
+  <div><b>الهَدَف</b><p class="u-text">مُساعَدَةُ المُسْلِمينَ في مَناطِقِ الحُروبِ والمَجاعات.</p></div>
+  <div><b>المُساعَدات</b><p class="u-text">الكُتُب، والأدْوِيَة، وحَفْرُ الآبار، والمَشاريعُ الزِّراعِيَّة.</p></div>
+ </div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+const au=$('#aud');const S=U.syncAudio(au,[]);
+$('#playNews').onclick=()=>S.seg(8.1,82.9);
+/* مقاطع الصوت: الخبر لكل سؤال، ثم السؤال نفسه */
+const SEG=[[14.1,24.0],[24.0,28.4],[40.2,48.5],[48.5,64.1],[64.1,82.9],[73.0,82.9]];
+const QS=[[82.9,87.9],[88.7,92.9],[94.2,98.9],[100.8,106.2],[106.2,112.7],[112.7,118.7]];
+const R=i=>`<br><button type="button" class="rep q" data-q="${i}">🔊 اسْمَعِ السُّؤال</button><button type="button" class="rep" data-seg="${i}">🔁 أعِدِ المَقْطَع</button>`;
+const on=(id,html)=>{const s=$(id);s.classList.add('on');if(html!==undefined)s.innerHTML=html};
+const chip=(id,t)=>{const s=$(id);s.classList.add('on');$('.chipz',s).insertAdjacentHTML('beforeend',`<i>${t}</i>`)};
+const one=(q,a,w,fill)=>({q,steps:[{choices:[a,...w],a:0,r:true}],ok:`✔ ${a}`,after:fill});
+const T=[
+ one(`ما اسْمُ المَجَلَّةِ الجَديدَةِ؟${R(0)}`,'(المُسْلِمونَ يُساعِدونَ)',['(المُسْلِمونَ في ألْمانيا)','(العالَمُ الإسْلامِيُّ)'],()=>on('#m1','المُسْلِمونَ يُساعِدونَ')),
+ one(`ما لُغَةُ المَجَلَّةِ الجَديدَةِ؟${R(1)}`,'تُطْبَعُ بِاللُّغَتَيْنِ: الألْمانِيَّةِ وَالتُّرْكِيَّةِ.',['تُطْبَعُ بِالعَرَبِيَّةِ وَالألْمانِيَّةِ.','تُطْبَعُ بِالتُّرْكِيَّةِ وَحْدَها.'],()=>on('#m2','الألْمانِيَّة · التُّرْكِيَّة')),
+ one(`ما الهَدَفُ مِنْ إنْشاءِ هَيْئَةِ المَجَلَّةِ؟${R(2)}`,'مُساعَدَةُ المُسْلِمينَ في مَناطِقِ الحُروبِ وَالمَجاعاتِ.',['تَعْليمُ اللُّغَةِ الألْمانِيَّةِ لِلْمُسْلِمينَ.','بَيْعُ الكُتُبِ وَالمَجَلّاتِ في ألْمانيا.'],()=>on('#m3','🤝 مُساعَدَةُ المُسْلِمينَ في مَناطِقِ الحُروبِ والمَجاعات')),
+ {q:`اُذْكُرْ أسْماءَ ثَلاثِ دُوَلٍ ساعَدَتْها الهَيْئَةُ.${R(3)}`,steps:[
+   {ask:'الدَّوْلَةُ الأولى:',choices:['أفْغانِسْتان','مِصْر','إنْدونيسْيا'],a:0,r:true,then:()=>chip('#m4','أفْغانِسْتان')},
+   {ask:'الدَّوْلَةُ الثّانِيَة:',choices:['السّودان','اليَمَن','ماليزْيا'],a:0,r:true,then:()=>chip('#m4','السّودان')},
+   {ask:'الدَّوْلَةُ الثّالِثَة:',choices:['فِلَسْطين','الهِنْد','المَغْرِب'],a:0,r:true,then:()=>chip('#m4','فِلَسْطين')}],
+  ok:'✔ ومِنْها أيْضًا: بَنْغَلادِش، والبوسْنَة والهِرْسِك، وألْبانْيا، وتُرْكِيا، ولُبْنان.'},
+ {q:`اُذْكُرْ ثَلاثَةَ أنْواعٍ مِنَ المُساعَداتِ.${R(4)}`,steps:[
+   {ask:'النَّوْعُ الأوَّل:',choices:['تَقْديمُ الأدْوِيَةِ','بِناءُ المَطاراتِ','صِناعَةُ السَّيّاراتِ'],a:0,r:true,then:()=>chip('#m5','💊 الأدْوِيَة')},
+   {ask:'النَّوْعُ الثّاني:',choices:['حَفْرُ الآبارِ','بِناءُ المَلاعِبِ','بَيْعُ المَلابِسِ'],a:0,r:true,then:()=>chip('#m5','💧 حَفْرُ الآبار')},
+   {ask:'النَّوْعُ الثّالِث:',choices:['إصْدارُ الكُتُبِ وَالمَطْبوعاتِ','بِناءُ الجامِعاتِ','تَعْليمُ قِيادَةِ السَّيّاراتِ'],a:0,r:true,then:()=>chip('#m5','📚 الكُتُب')}],
+  ok:'✔ ومِنْها أيْضًا: الرِّعايَةُ الصِّحِّيَّةُ والغِذائِيَّة، وإنْشاءُ المَشاريعِ الزِّراعِيَّة.'},
+ one(`ما القارّاتُ التي تُقَدِّمُ لَها الهَيْئَةُ المُساعَداتِ؟${R(5)}`,'القارَّتانِ: الآسْيَوِيَّةُ وَالإفْريقِيَّةُ.',['القارَّتانِ: الأوروبِّيَّةُ وَالآسْيَوِيَّةُ.','القارَّتانِ: الأمْريكِيَّةُ وَالإفْريقِيَّةُ.'],()=>on('#m6','🌍 آسْيا · إفْريقْيا'))];
+T[5].ok='✔ القارَّتانِ: الآسْيَوِيَّةُ وَالإفْريقِيَّةُ. <br><span style="color:var(--u-mute)">👀 فَكِّرْ: البوسْنَةُ وألْبانْيا في أيِّ قارَّة؟</span>';
+U.drill($('#e1'),T,{prog:'#p1',end:'📰 طُبِعَ الغِلاف! فَهِمْتَ الخَبَرَ كُلَّه. انْتَقِلْ إلى النَّصّ.',onEnd:showText});
+document.addEventListener('click',e=>{const b=e.target.closest('.rep');if(!b)return;const [s,t]=b.dataset.q!==undefined?QS[+b.dataset.q]:SEG[+b.dataset.seg];S.seg(s,t)});
+/* النص المتزامن — يطابق ما يُقرأ في التسجيل */
+const TX=[[8.1,14.1,'اِسْتَمِعْ إلى الخبرِ، ثمّ أجِبْ عن الأسئلة التّالِيَةِ باختصار.'],
+ [14.1,24.0,'صدرَ في ألمانيا العَدَدُ الأوّلُ من مَجَلّةٍ إسلامِيّةٍ جَديدَة اسمُها (المسلمونَ يُساعِدونَ)'],[24.0,28.4,'تُطبَعُ باللّغَتينِ: الألمانيّةِ والتّركيّةِ،'],[28.4,32.0,'وتَقَعُ في ٣٦ صَفحَة.'],
+ [32.0,40.2,'وقد أُسّسَتْ هيئَةُ المَجَلة في ألمانيا سنةَ ١٩٨٥ لِلْميلادِ.'],[40.2,48.5,'وهي تَهْدُفُ إلى مُساعدةِ المسلمينَ في مَناطِقِ الحروبِ والمجاعاتِ في أنحاءِ العالمِ الإسلاميّ.'],
+ [48.5,64.1,'وقامَتِ الهيئَةُ بتقديمِ المساعَداتِ في كُلِّ من أفغانستانَ وبنغَلاديشَ والبوسْنَةِ والهرسِكِ وألبانيا وتُركيّا والسّودانِ ولبنانَ وفِلَسطينَ.'],
+ [64.1,73.0,'وأصدَرَتِ الهيئَةُ بعضَ الكُتُبِ والمَطبوعاتِ، إلى جانِبِ تقديمِ الأدْوِيَةِ، والرِّعايَةِ الصحّيَةِ والغِذائيّةِ،'],
+ [73.0,82.9,'كَما قامَتْ بِحَفْرِ الآبارِ، وإنشاءِ عَدَدٍ من المشاريعِ الزّراعِيّةِ في القارّتَينِ: الآسيَوّيةِ والافْريقيّة.']];
+const QT=[[82.9,87.9,'أوَّلًا: ما اسْمُ المَجَلَّةِ الجَديدَةِ؟'],[88.7,92.9,'ثانِيًا: ما لُغَةُ المَجَلَّةِ الجَديدَةِ؟'],[94.2,98.9,'ثالِثًا: ما الهَدَفُ مِنْ إنْشاءِ هَيْئَةِ المَجَلَّةِ؟'],
+ [100.8,106.2,'رابِعًا: اُذْكُرْ أسْماءَ ثَلاثِ دُوَلٍ ساعَدَتْها الهَيْئَةُ.'],[106.2,112.7,'خامِسًا: اُذْكُرْ ثَلاثَةَ أنْواعٍ مِنَ المُساعَداتِ.'],[112.7,118.7,'سادِسًا: ما القارّاتُ التي تُقَدِّمُ لَها الهَيْئَةُ المُساعَداتِ؟']];
+function showText(){const tb=$('#textBox');if(tb.dataset.on)return;tb.dataset.on=1;
+ tb.innerHTML=`<div class="u-audio"><span class="lbl">🔊</span><audio id="aud2" controls preload="auto" src="${au.src}"></audio><button type="button" class="u-btn" id="pAll2">▶ النَّصُّ كامِلًا</button></div><div class="para">${TX.map(([s,e,t])=>`<span class="u-line" data-s="${s}" data-e="${e}">${t}</span> `).join('')}</div>
+ <div class="qs"><b>الأسْئِلَة:</b>${QT.map(([s,e,t])=>`<span class="u-line" data-s="${s}" data-e="${e}">${t}</span>`).join('')}</div>`;
+ const s2=U.syncAudio($('#aud2'),$$('.u-line',tb));$('#pAll2').onclick=()=>s2.seg(8.1,119.5)}
+$('#unlock').onclick=showText;
+/* تكلّم ١: بطاقة بلدي */
+const QA=[['ما اسْمُ بَلَدِك؟','اسْمُ بَلَدي','مِثْلُ: اليَمَن'],['في أَيِّ قارَّةٍ بَلَدُكَ؟','بَلَدي في قارَّةِ','مِثْلُ: آسْيا'],['ما عاصِمَتُهُ؟','عاصِمَتُهُ',''],
+ ['ما عَدَدُ سُكّانِهِ؟','عَدَدُ سُكّانِهِ','مِثْلُ: ٣٠ مِلْيونَ نَسَمَة'],['ما مِساحَتُهُ؟','مِساحَتُهُ','مِثْلُ: … كيلومِتْرٍ مُرَبَّع'],['ما عَدَدُ المُسْلِمينَ فيهِ؟','عَدَدُ المُسْلِمينَ فيهِ','']];
+$('#qa').innerHTML=QA.map(([q,,ph],i)=>`<label><span>${AR(i+1)}- ${q}</span><input type="text" data-i="${i}" placeholder="${ph}" autocomplete="off"></label>`).join('');
+const drawCard=()=>{$('#card').innerHTML=QA.map(([,st],i)=>{const v=$(`#qa input[data-i="${i}"]`).value.trim();return `<p>${st} <b>${v?v.replace(/[<>&]/g,''):'……'}</b>.</p>`}).join('')};
+$$('#qa input').forEach(x=>x.oninput=drawCard);drawCard();
+/* تكلّم ٢: مسابقة العالم */
+const QZ=['عَدَدَ السُّكّانِ في العالَمِ.','عَدَدَ الدُّوَلِ في العالَمِ.','أَغْنى الدُّوَلِ في العالَمِ.','أفْقَرَ الدُّوَلِ في العالَمِ.','أقْوَى الدُّوَلِ في العالَمِ.','أضْعَفَ الدُّوَلِ في العالَمِ.','أكْثَرَ القارّاتِ دُوَلاً.','أَقَلَّ القارّاتِ دُوَلاً.',
+ 'أكْثَرَ الدُّوَلِ سُكّاناً.','أَقَلَّ الدُّوَلِ سُكّاناً.','أكْبَرَ الدُّوَلِ مِساحَةً.','أصْغَرَ الدُّوَلِ مِساحَةً.','أكْثَرَ القارّاتِ سُكّاناً.','أَقَلَّ القارّاتِ سُكّاناً.','أكْبَرَ القارّاتِ مِساحَةً.','أصْغَرَ القارّاتِ مِساحَةً.'];
+let team='a';
+$('#board').innerHTML=QZ.map((q,i)=>`<button type="button" class="tile" data-i="${i}"><small>${AR(i+1)}</small>${q}</button>`).join('');
+const tally=()=>{$('#sa').textContent=AR($$('.tile.wa').length);$('#sb').textContent=AR($$('.tile.wb').length)};
+$$('.tm').forEach(b=>b.onclick=()=>{team=b.dataset.t;$$('.tm').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))});
+$$('.tile').forEach(b=>b.onclick=()=>{const c='w'+team;if(b.classList.contains(c))b.classList.remove(c);else{b.classList.remove('wa','wb');b.classList.add(c)}tally()});
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`⭐ نِقاطُكَ: ${AR(U.score())} — أنْتَ الآنَ مُراسِلُ المَجَلَّة!`});
+U.init();
+}
+</script></body></html>

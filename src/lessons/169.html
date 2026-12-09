@@ -1,0 +1,172 @@
+<!--META {"unit":13,"num":"١٦٩","title":"الخَطُّ / الإمْلاء: زِيادَةُ الألِفِ","title_plain":"الخط والإملاء: زيادة الألف","kind":"الخطّ والإملاء","ruqaa":true,"desc":"درس الخط والإملاء التفاعلي: لوح لتتبّع خط الرقعة، وزيادة الألف كتابةً لا نطقًا (بعد واو الجماعة، وفي الاسم المنوّن المنصوب، وفي الشعر) بمفتاح النطق والكتابة وتدريب وإملاء — العربية بين يديك ٢، الدرس ١٦٩"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «الألِفُ الصّامِتَة» — مفتاح بين «نَنْطِقُ» و«نَكْتُبُ»: في النطق تختفي الألف الزائدة وتبقى مكانها فارغًا، وفي الكتابة تعود ذهبية. ومعها كلمات لا تُزاد فيها الألف (يختلفون، مدرسةً، ماءً…) فلا يظهر فيها شيء. والخط: لوح نتتبّع عليه الرقعة. */
+.rq{font-family:"ArefRuqaa",var(--u-r)}
+.letters{font-size:clamp(2.8rem,8vw,5rem);text-align:center;line-height:1.5;color:var(--u-ink);background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:6px 12px;word-spacing:.35em}
+.verse{text-align:center;font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.8;margin:8px 0}
+.verse small{font-family:var(--u-h);font-size:.4em;color:var(--u-mute)}
+.verse .al{color:var(--u-alt)}
+.note{background:#fff;border:2px dashed var(--u-line);border-radius:var(--leaf-s);padding:10px 14px;font-weight:700;color:var(--u-mute);line-height:1.8;text-align:center}
+.note b{color:var(--u-alt)}
+.boardwrap{position:relative;background:#fffdf7;border:2px solid #e0d8c4;border-radius:var(--leaf);overflow:hidden;touch-action:none}
+.boardwrap .guide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 16px;font-size:clamp(2rem,4.8vw,3.6rem);color:#15212b;opacity:.17;pointer-events:none;text-align:center;line-height:1.4;user-select:none}
+.boardwrap canvas{display:block;width:100%;height:clamp(200px,34vh,300px);cursor:crosshair}
+.boardwrap .base{position:absolute;inset-inline:16px;bottom:34%;border-bottom:2px dashed #e0d8c4;pointer-events:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.tools button[aria-pressed="true"]{background:var(--u-main);color:#fff;border-color:var(--u-main)}
+.rule{background:#fff;border:3px solid var(--u-alt);border-radius:var(--leaf-s);padding:10px 14px;font-weight:700;font-size:clamp(1.08rem,2.2vw,1.3rem);line-height:1.9;color:#8a2f1f;margin-bottom:12px}
+.rule h3{text-align:center;color:var(--u-alt);font-size:1.25rem}
+/* المفتاح */
+.sw{display:flex;justify-content:center;gap:0;margin:4px auto 12px;border:3px solid var(--u-main);border-radius:99px;width:max-content;overflow:hidden}
+.sw button{font:700 clamp(1.05rem,2.3vw,1.25rem) var(--u-h);border:0;background:#fff;color:var(--u-main);padding:8px 20px;cursor:pointer;min-height:48px}
+.sw button[aria-pressed="true"]{background:var(--u-main);color:#fff}
+.pos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:820px){.pos{grid-template-columns:1fr}}
+.pos>div{background:#fff;border:2px solid var(--u-line);border-top:6px solid var(--u-alt);border-radius:var(--leaf);padding:10px 12px}
+.pos h3{font-size:1.1rem;color:var(--u-main-d);text-align:center;margin-bottom:4px}
+.ex{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px dashed var(--u-line);padding:2px 4px}
+.ex .w{font-family:var(--u-r);font-weight:700;font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.6;white-space:nowrap}
+.ex .t{font-size:.9rem;font-weight:700;color:var(--u-mute);text-align:end}
+.ex.not .t{color:#b8452f}
+.al{color:var(--u-alt);transition:color .5s,text-shadow .5s;text-shadow:0 0 10px #f3d27a}
+.say .al{color:transparent;text-shadow:none}
+.write .al{animation:glow 1.2s}
+@keyframes glow{0%{color:transparent}50%{color:#e0b341;text-shadow:0 0 18px #e0b341}100%{color:var(--u-alt)}}
+@media(prefers-reduced-motion:reduce){.write .al{animation:none}}
+.cap{text-align:center;font-weight:700;color:var(--u-alt);min-height:1.8em;margin-top:8px}
+/* جدول الكتاب */
+.tb{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.tb{grid-template-columns:1fr}}
+.tb>div{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:10px 14px}
+.tb h3{text-align:center;color:var(--u-main-d)}
+.tb p{font-family:var(--u-r);font-size:clamp(1.4rem,2.8vw,1.8rem);line-height:2}
+.tb u{text-decoration-color:var(--u-main);text-decoration-thickness:2px;text-underline-offset:8px}
+.poem{display:grid;grid-template-columns:1fr 1fr;gap:4px 30px;font-family:var(--u-r);font-size:clamp(1.35rem,2.8vw,1.8rem);line-height:2;text-align:center}
+@media(max-width:600px){.poem{grid-template-columns:1fr;gap:0}}
+.dict{text-align:center}
+.dict .big{font-family:var(--u-r);font-size:clamp(1.9rem,4.8vw,3.1rem);min-height:1.7em;line-height:1.7}
+.dict .hide{filter:blur(14px);user-select:none}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة الثالثة عشرة · العالَمُ الإسْلامِيّ</div>
+  <h1>الخَطُّ / الإمْلاء: زِيادَةُ الألِفِ</h1>
+  <p class="sub">الخطّ والإملاء · الدرس ١٦٩ · خَطُّ الرُّقْعَة · الألِفُ الصّامِتَة: تُكْتَبُ وَلا تُنْطَق</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c169"></div></div>
+</section>
+
+<section class="slide" data-t="الخطّ: لاحظ">
+ <h2 class="u-h2">الخَطّ: لاحِظْ</h2>
+ <p class="u-lead">هَذِهِ حُروفٌ بِخَطِّ الرُّقْعَة. لاحِظِ الألِفَ بَعْدَ الظّاءِ وَالتّاء، وَالياءَ قَبْلَ التّاءِ المَرْبوطَة، وَالضّادَ وَالعَيْنَ.</p>
+ <div class="letters rq">ا ظا تا ية ضعت</div>
+ <p class="u-lead" style="margin-top:14px">✻ اُكْتُبْ بِخَطِّ الرُّقْعَة:</p>
+ <div class="verse rq">وَسِعْتُ كِتابَ اللهِ لَفْظًا وَغايَةً ... وَما ضِقْتُ عَنْ آيٍ بِهِ وَعِظاتِ <small>«بَيْتُ شِعْر»</small></div>
+ <p class="note">💡 تَتَكَلَّمُ اللُّغَةُ العَرَبِيَّةُ في هَذا البَيْت: حَمَلْتُ القُرْآنَ الكَريمَ كُلَّهُ — أَلْفاظَهُ وَمَعانِيَهُ — وَلَمْ أَضِقْ بِآياتِهِ وَمَواعِظِه.<br>وَانْظُرْ: <b>لَفْظًا</b> فيها أَلِفٌ لا نَنْطِقُها، وَ<b>غايَةً</b> بِلا أَلِف! لِماذا؟ هَذا دَرْسُ الإمْلاءِ اليَوْم.</p>
+</section>
+
+<section class="slide" data-t="الخطّ: اكتب">
+ <h2 class="u-h2">اكْتُبْ بِخَطِّ الرُّقْعَة</h2>
+ <p class="u-lead">تَتَبَّعِ الحُروفَ بِإصْبَعِكَ أوْ بِالفَأْرَة، ثُمَّ اكْتُبْها في دَفْتَرِكَ ثَلاثَ مَرّات.</p>
+ <div class="boardwrap"><div class="guide rq" id="guide">ا ظا تا ية ضعت</div><div class="base"></div><canvas id="cv" aria-label="لوح الكتابة"></canvas></div>
+ <div class="tools" id="gl"><button type="button" class="u-btn ghost" data-line="0" aria-pressed="true">الحُروف</button><button type="button" class="u-btn ghost" data-line="1" aria-pressed="false">الشَّطْرُ الأوَّل</button><button type="button" class="u-btn ghost" data-line="2" aria-pressed="false">الشَّطْرُ الثّاني</button></div>
+ <div class="tools"><button type="button" class="u-btn ghost" id="tg">أخْفِ الدَّليل</button><button type="button" class="u-btn alt" id="clr">امْسَحِ اللَّوْح</button></div>
+</section>
+
+<section class="slide" data-t="القاعدة">
+ <h2 class="u-h2">الإمْلاء: زِيادَةُ الألِفِ</h2>
+ <div class="rule"><h3>تُزادُ الألِفُ كِتابَةً لا نُطْقاً في ثَلاثَةِ مَواضِعَ:</h3>
+  ١- بَعْدَ واوِ الجَماعَةِ المُتَّصِلَةِ بِفِعْلِ الأمْرِ والفِعْلِ الماضي والفِعْلِ المُضارِعِ المَنْصوبِ والمَجْزومِ.<br>
+  ٢- في آخِرِ الاسْمِ المُنَوَّنِ المَنْصوبِ، غَيْرِ المَخْتومِ بِألِفٍ أَوْ هَمْزَةٍ عَلى أَلِفٍ أَوْ هَمْزَةٍ بَعْدَ أَلِفٍ أَوْ تاءٍ مَرْبوطَةٍ.<br>
+  ٣- في أَبْياتِ الشِّعْرِ لِلْوَزْنِ.</div>
+ <div class="sw" id="sw"><button type="button" data-m="say" aria-pressed="true">🔊 نَنْطِقُ</button><button type="button" data-m="write" aria-pressed="false">✍️ نَكْتُبُ</button></div>
+ <div class="pos say" id="aw"></div>
+ <div class="cap" id="cap">اضْغَطْ «نَكْتُبُ» لِتَظْهَرَ الألِفُ الصّامِتَة.</div>
+</section>
+
+<section class="slide" data-t="ادرس ولاحظ">
+ <h2 class="u-h2">أُدْرُسْ وَلاحِظْ</h2>
+ <div class="tb">
+  <div><h3>( أ )</h3><p>✻ العُلَماءُ <u>اتَّفَقو<span class="al">ا</span></u> وَلَمْ <u>يَخْتَلِفو<span class="al">ا</span></u> وَلَنْ <u>يَخْتَلِفو<span class="al">ا</span></u> فِي هَذِهِ المَسْأَلَةِ؛ <u>فَاعْرِفو<span class="al">ا</span></u> لَهُمْ حَقَّهُمْ.</p></div>
+  <div><h3>( ب )</h3><p>✻ أَشْهَدُ أَنَّ <u>مُحَمَّدً<span class="al">ا</span></u> رَسولُ اللهِ.</p><p>✻ رَأَيْتُ فِي الحَديقَةِ <u>جَمَلً<span class="al">ا</span></u> <u>ضَخْمً<span class="al">ا</span></u>.</p></div>
+ </div>
+ <div class="tb" style="grid-template-columns:1fr;margin-top:12px"><div><h3>( ج )</h3>
+  <div class="poem"><span>وَلا خَيْرَ فِي حِلْمٍ إذا لَمْ يَكُنْ لَهُ</span><span>بَوادِرُ تَحْمي صَفْوَهُ أَنْ يُكَدَّر<span class="al">ا</span></span>
+   <span>وَلا خَيْرَ فِي جَهْلٍ إذا لَمْ يَكُنْ لَهُ</span><span>حَليمٌ إذا ما أَوْرَدَ الأمْرَ أَصْدَر<span class="al">ا</span></span></div></div></div>
+ <p class="note" style="margin-top:12px">(أ) بَعْدَ واوِ الجَماعَة · (ب) الاسْمُ المُنَوَّنُ المَنْصوب · (ج) في الشِّعْرِ لِلْوَزْن</p>
+</section>
+
+<section class="slide" data-t="تدريب: تُزاد أم لا؟" data-ex>
+ <h2 class="u-h2">أيُّهُما الكِتابَةُ الصَّحيحَة؟</h2>
+ <p class="u-lead">انْتَبِهْ: بَعْضُ الكَلِماتِ لا تُزادُ فيها الألِف!</p>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="تدريب: الإملاء">
+ <h2 class="u-h2">تَدْريب: اُكْتُبْ ما يُمْلى عَلَيْك</h2>
+ <p class="u-lead">المُعَلِّمُ يَقْرَأُ الجُمْلَة، وَأنْتَ تَكْتُبُها في دَفْتَرِك، ثُمَّ نَكْشِفُها لِتُصَحِّحَ بِنَفْسِك: هَلْ كَتَبْتَ الألِفَ الصّامِتَة؟</p>
+ <div class="u-card dict"><div class="u-num" id="dn"></div><div class="big hide" id="dw"></div>
+  <div class="tools"><button type="button" class="u-btn" id="show">👁️ اكْشِفِ الجُمْلَة</button><button type="button" class="u-btn ghost" id="dnext">الجُمْلَةُ التّالِيَة</button></div></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة: الألِفُ الصّامِتَة</h2>
+ <div class="u-sum">
+  <div><b>١) بَعْدَ واوِ الجَماعَة</b><p class="u-text">اتَّفَقو<span class="al">ا</span> · اعْرِفو<span class="al">ا</span> · لَنْ يَخْتَلِفو<span class="al">ا</span> · لَمْ يَخْتَلِفو<span class="al">ا</span><br><small>لكِنْ: يَخْتَلِفونَ · يَدْعو</small></p></div>
+  <div><b>٢) الاسْمُ المُنَوَّنُ المَنْصوب</b><p class="u-text">مُحَمَّدً<span class="al">ا</span> · كِتابً<span class="al">ا</span><br><small>لكِنْ: مَدْرَسَةً · ماءً · مُبْتَدَأً · عَصًا</small></p></div>
+  <div><b>٣) في الشِّعْرِ لِلْوَزْن</b><p class="u-text">أَنْ يُكَدَّر<span class="al">ا</span> · أَصْدَر<span class="al">ا</span></p></div>
+ </div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* ---------- لوح الكتابة ---------- */
+const cv=$('#cv'),ctx=cv.getContext('2d');let drawing=false,last=null;
+function fit(){const r=cv.getBoundingClientRect();if(!r.width)return;const d=window.devicePixelRatio||1;
+ cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#1f6b3a';ctx.lineWidth=5}
+const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.beginPath();ctx.moveTo(...last);ctx.lineTo(...p);ctx.stroke();last=p});
+['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,()=>{drawing=false}));
+$('#clr').onclick=()=>{ctx.clearRect(0,0,cv.width,cv.height)};
+const GL=['ا ظا تا ية ضعت','وَسِعْتُ كِتابَ اللهِ لَفْظًا وَغايَةً','وَما ضِقْتُ عَنْ آيٍ بِهِ وَعِظاتِ'];
+$$('#gl [data-line]').forEach(b=>b.onclick=()=>{$('#guide').textContent=GL[+b.dataset.line];$$('#gl button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#clr').click()});
+$('#tg').onclick=()=>{const g=$('#guide');const h=g.style.visibility==='hidden';g.style.visibility=h?'visible':'hidden';$('#tg').textContent=h?'أخْفِ الدَّليل':'أظْهِرِ الدَّليل'};
+U.onGo((i,s)=>{if(s.contains(cv))requestAnimationFrame(fit)});window.addEventListener('resize',fit);
+/* ---------- مفتاح النطق والكتابة ---------- */
+/* [الكلمة و«|» قبل الألف الزائدة، التعليل، لا ألف؟] */
+const POS=[['١) بَعْدَ واوِ الجَماعَة',[['اتَّفَقو|','فِعْلٌ ماضٍ'],['فَاعْرِفو|','فِعْلُ أمْر'],['لَنْ يَخْتَلِفو|','مُضارِعٌ مَنْصوب'],['لَمْ يَخْتَلِفو|','مُضارِعٌ مَجْزوم'],['يَخْتَلِفونَ','مُضارِعٌ مَرْفوعٌ: لا أَلِف',1],['يَدْعو','الواوُ أَصْلِيَّةٌ، لَيْسَتْ واوَ جَماعَة: لا أَلِف',1]]],
+ ['٢) الاسْمُ المُنَوَّنُ المَنْصوب',[['مُحَمَّدً|','مُنَوَّنٌ مَنْصوب'],['ضَخْمً|','مُنَوَّنٌ مَنْصوب'],['مَدْرَسَةً','تاءٌ مَرْبوطَة: لا أَلِف',1],['ماءً','هَمْزَةٌ بَعْدَ أَلِف: لا أَلِف',1],['مُبْتَدَأً','هَمْزَةٌ عَلى أَلِف: لا أَلِف',1],['عَصًا','مَخْتومٌ بِأَلِفٍ أَصْلًا',1]]],
+ ['٣) في الشِّعْرِ لِلْوَزْن',[['يُكَدَّر|','آخِرُ البَيْتِ الأوَّل'],['أَصْدَر|','آخِرُ البَيْتِ الثّاني']]]];
+$("#aw").innerHTML=POS.map(([h,xs])=>`<div><h3>${h}</h3>${xs.map(([w,t,no])=>`<div class="ex${no?' not':''}"><span class="w">${w.replace('|','<span class="al">ا</span>')}</span><span class="t">${t}</span></div>`).join('')}</div>`).join('');
+const seenM=new Set(['say']);
+$$('#sw button').forEach(b=>b.onclick=()=>{const m=b.dataset.m;seenM.add(m);$$('#sw button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ $("#aw").className="pos "+m;$('#cap').textContent=m==='say'?'نَنْطِقُ: لا نَسْمَعُ الألِفَ الزّائِدَة… مَكانُها فارِغ.':'نَكْتُبُ: ظَهَرَتِ الألِفُ الصّامِتَة! وَالكَلِماتُ الحَمْراءُ لا تُزادُ فيها أَلِف.';
+ if(seenM.size===2)U.markDone(b.closest('.slide'))});
+/* ---------- التدريب ---------- */
+const C=(s,ok,bad,why)=>({q:s.replace('…','<u>……</u>'),steps:[{choices:[ok,bad],a:0,r:true,then:box=>{$('u',box).textContent=ok}}],ok:'✔ '+why});
+U.drill($('#e1'),[C('الطُّلّابُ … الدَّرْسَ.','كَتَبوا','كَتَبو','واوُ الجَماعَةِ مَعَ الماضي: تُزادُ الألِف'),
+ C('المُسْلِمونَ لَنْ … .','يَخْتَلِفوا','يَخْتَلِفو','مُضارِعٌ مَنْصوبٌ بَعْدَ «لَنْ»: تُزادُ الألِف'),
+ C('يا إخْوَتي، … اللهَ كَثيرًا.','اذْكُروا','اذْكُرو','فِعْلُ أمْرٍ مَعَ واوِ الجَماعَة: تُزادُ الألِف'),
+ C('المُؤْمِنُ … رَبَّهُ.','يَدْعو','يَدْعوا','الواوُ هُنا مِنْ أصْلِ الفِعْل، لَيْسَتْ واوَ جَماعَة: لا تُزادُ الألِف'),
+ C('هُمْ … السَّفَرَ.','يُحِبّونَ','يُحِبّوا','مُضارِعٌ مَرْفوعٌ (لا ناصِبَ وَلا جازِم): تَثْبُتُ النّونُ وَلا أَلِف'),
+ C('قَرَأْتُ … مُفيدًا.','كِتابًا','كِتابً','اسْمٌ مُنَوَّنٌ مَنْصوب: تُزادُ الألِف'),
+ C('زُرْتُ … كَبيرَةً.','مَدينَةً','مَدينَةًا','التّاءُ المَرْبوطَةُ لا تُزادُ بَعْدَها أَلِف'),
+ C('شَرِبْتُ … بارِدًا.','ماءً','ماءًا','هَمْزَةٌ بَعْدَ أَلِف: لا تُزادُ الألِف'),
+ C('أَشْهَدُ أَنَّ … رَسولُ اللهِ.','مُحَمَّدًا','مُحَمَّدً','اسْمٌ مُنَوَّنٌ مَنْصوب: تُزادُ الألِف'),
+ C('بَوادِرُ تَحْمي صَفْوَهُ أَنْ … ','يُكَدَّرا','يُكَدَّرَ','في الشِّعْرِ تُزادُ الألِفُ لِلْوَزْن')],{prog:'#p1',shuffle:true});
+/* ---------- الإملاء ---------- */
+const DT=['العُلَماءُ اتَّفَقوا؛ فَاعْرِفوا لَهُمْ حَقَّهُمْ.','المُسْلِمونَ اتَّحَدوا، وَلَمْ يَخْتَلِفوا.','رَأَيْتُ في المَسْجِدِ طالِبًا مُجْتَهِدًا.','يا طُلّابُ، اكْتُبوا الدَّرْسَ، وَلا تَتَأَخَّروا.','شَرِبْتُ ماءً بارِدًا.','زُرْتُ مَدينَةً إسْلامِيَّةً جَميلَةً.'];
+let di=0;const dshow=()=>{$('#dn').textContent=`${AR(di+1)} / ${AR(DT.length)}`;$('#dw').textContent=DT[di];$('#dw').classList.add('hide')};
+$('#show').onclick=()=>{$('#dw').classList.remove('hide')};$('#dnext').onclick=()=>{di=(di+1)%DT.length;dshow()};dshow();
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`⭐ نِقاطُكَ: ${AR(U.score())} — أتْمَمْتَ الوَحْدَةَ الثّالِثَةَ عَشْرَة 🌙`});
+U.init();
+}
+</script></body></html>

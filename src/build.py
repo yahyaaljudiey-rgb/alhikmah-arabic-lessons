@@ -7,8 +7,8 @@ SRC = R / 'src'
 sys.path.insert(0, str(SRC / 'tools'))
 import rights  # noqa: E402
 
-UNITS = {15: 'الوحدة ١٥: التَّلَوُّث', 16: 'الوحدة ١٦: الطّاقَة'}
-ICON = {15: '🌱', 16: '⚡'}
+UNITS = {13: 'الوحدة ١٣: العالَمُ الإسْلامِيّ', 15: 'الوحدة ١٥: التَّلَوُّث', 16: 'الوحدة ١٦: الطّاقَة'}
+ICON = {13: '⭐', 15: '🌱', 16: '⚡'}
 
 def b64(p): return base64.b64encode(pathlib.Path(p).read_bytes()).decode()
 

@@ -1,0 +1,28 @@
+/* =====================================================================
+   هوية الوحدة ١٣ «العالَمُ الإسْلامِيّ» — «نَجْمَةٌ وَقَوْس»
+   فكرة الهوية: نقش النجمة الثمانية وأقواس العمارة الإسلامية؛ أخضر عميق وذهب ورمل.
+   الشكل: أعلى البطاقة والزر مقوّس كالمحراب، ونقش نجوم ثمانية تحت الشريط العلوي.
+   © 2026 الأستاذ يحيى الجديعي — أكاديمية الحكمة
+   ===================================================================== */
+:root{
+  --u-main:#1f6b3a;      /* أخضر عميق — الرئيسي */
+  --u-main-d:#144d29;
+  --u-main-s:#e2f1e6;
+  --u-alt:#9a6a12;       /* ذهب — الثانوي */
+  --u-alt-s:#f8edd6;
+  --u-leaf:#2f7d8c;      /* الصواب: فيروزي */
+  --u-leaf-s:#e0f1f4;
+  --u-smog:#7a6f5d;      /* رمل داكن */
+  --u-smog-s:#efe9dd;
+  --u-sky:#eef4ee;
+  --u-ink:#1b2219;
+  --u-mute:#56604f;
+  --u-paper:#f8f7f2;
+  --u-line:#e2ded0;
+  --u-gold:#e0b341;
+  --u-r:"AmiriL","Amiri",serif;
+  --u-h:"NaskhL","Noto Naskh Arabic",serif;
+  --leaf:30px 30px 8px 8px;               /* قوس المحراب */
+  --leaf-s:18px 18px 6px 6px;
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24' viewBox='0 0 48 24'%3E%3Cg fill='none' stroke='%231f6b3a' stroke-opacity='.28' stroke-width='1.6'%3E%3Crect x='17' y='5' width='14' height='14'/%3E%3Crect x='17' y='5' width='14' height='14' transform='rotate(45 24 12)'/%3E%3C/g%3E%3C/svg%3E");
+}
