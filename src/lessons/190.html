@@ -1,0 +1,138 @@
+<!--META {"num":"١٩٠","title":"عَلاماتُ النَّصْبِ في الأسْماءِ وَالأفْعالِ","title_plain":"علامات النصب في الأسماء والأفعال","kind":"ملاحظة نحوية","desc":"درس قواعد تفاعلي: علامات النصب الخمس (الفتحة، الكسرة، الياء، الألف، حذف النون) مع تدريب الكتاب — العربية بين يديك ٢، الدرس ١٩٠"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: خمس ورقات = خمس علامات للنصب. كل علامة لون ثابت في الدرس كله. */
+.k-f{--c:#0d7a6f;--s:#dff2ee}.k-k{--c:#c95a0c;--s:#fcebdc}.k-y{--c:#3f8f34;--s:#e6f3df}.k-a{--c:#6a4fb3;--s:#ece6f8}.k-n{--c:#b33a5a;--s:#f8e3ea}
+.mk{color:var(--c)}
+.leaves{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:6px}
+@media(max-width:760px){.leaves{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lf{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:12px 8px;text-align:center;cursor:pointer;font-family:var(--u-h);min-height:118px}
+.lf[aria-pressed="true"]{background:var(--c);color:#fff}
+.lf[aria-pressed="true"] .nm,.lf[aria-pressed="true"] .ct{color:#fff}
+.lf .sym{font-family:var(--u-r);font-size:2.3rem;font-weight:700;line-height:1.2;color:var(--c)}
+.lf[aria-pressed="true"] .sym{color:#fff}
+.lf .nm{font-weight:700;font-size:1.2rem;color:var(--c)}
+.lf .ct{font-size:.9rem;color:var(--u-mute)}
+.show{margin-top:14px;border:3px solid var(--c,var(--u-line));border-radius:var(--leaf);background:#fff;padding:16px;min-height:170px}
+.show .rule{font-weight:700;font-size:clamp(1.15rem,2.4vw,1.45rem);color:var(--c);margin-bottom:10px}
+.exs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.ex{border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:6px 18px;text-align:center}
+.ex .w{font-family:var(--u-r);font-weight:700;font-size:clamp(2rem,5vw,3.1rem);line-height:1.6}
+.ex .t{font-size:.95rem;color:var(--u-mute);font-weight:700}
+.ghost{color:var(--c);opacity:.55;text-decoration:line-through;text-decoration-thickness:3px;font-size:.7em}
+/* آلة الرفع والنصب */
+.mach{display:grid;grid-template-columns:240px 1fr;gap:16px}
+@media(max-width:760px){.mach{grid-template-columns:1fr}}
+.words{display:flex;flex-direction:column;gap:8px}
+.words button{font:700 1.1rem var(--u-h);border:2px solid var(--u-line);background:#fff;border-radius:var(--leaf-s);padding:9px;cursor:pointer;min-height:46px}
+.words button[aria-pressed="true"]{background:var(--u-main);border-color:var(--u-main);color:#fff}
+.stage{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:16px;text-align:center}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.pair .box{border-radius:var(--leaf-s);padding:8px}
+.pair .lbl{font-weight:700;color:var(--u-mute)}
+.pair .sen{font-family:var(--u-r);font-size:clamp(1.5rem,3.6vw,2.4rem);line-height:1.8}
+.pair .arrow{font-size:2rem;color:var(--u-main)}
+.stage .why{margin-top:10px;font-weight:700;font-size:1.15rem;color:var(--c)}
+.sumf{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.sumf>div{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:12px}
+.sumf h3{color:var(--c);font-size:1.3rem}.sumf p{font-family:var(--u-r);font-size:1.6rem;line-height:1.8}.sumf small{color:var(--u-mute);font-weight:700}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة الخامسة عشرة · التَّلَوُّث</div>
+  <h1>عَلاماتُ النَّصْبِ في الأسْماءِ وَالأفْعالِ</h1>
+  <p class="sub">ملاحظة نحوية · الدرس ١٩٠ · خَمْسُ وَرَقاتٍ عَلى غُصْنٍ واحِد</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c190"></div></div>
+</section>
+
+<section class="slide" data-t="الفكرة">
+ <h2 class="u-h2">لِلنَّصْبِ خَمْسُ عَلامات</h2>
+ <p class="u-lead">في الدَّرْسِ ١٨٨ عَرَفْنا عَلاماتِ <b>الرَّفْع</b>. واليَوْمَ: عَلاماتُ <b>النَّصْب</b>. اضْغَطْ كُلَّ وَرَقَةٍ لِتَرى أمْثِلَةَ الكِتاب.</p>
+ <div class="leaves" id="leaves"></div>
+ <div class="show" id="show"><p class="u-lead" style="text-align:center;margin:44px 0">اخْتَرْ وَرَقَةً لِتَرى أمْثِلَتَها 🍃</p></div>
+</section>
+
+<section class="slide" data-t="من الرفع إلى النصب">
+ <h2 class="u-h2">مِنَ الرَّفْعِ إلى النَّصْب</h2>
+ <p class="u-lead">اخْتَرْ كَلِمَةً، وانْظُرْ كَيْفَ يَتَغَيَّرُ آخِرُها حينَ تَصيرُ <b>مَنْصوبَة</b>.</p>
+ <div class="mach"><div class="words" id="words"></div>
+  <div class="stage" id="stage"><div class="pair"><div class="box"><div class="lbl">مَرْفوع</div><div class="sen" id="rf"></div></div><div class="arrow" aria-hidden="true">←</div><div class="box"><div class="lbl">مَنْصوب</div><div class="sen" id="ns"></div></div></div><div class="why" id="why"></div></div></div>
+</section>
+
+<section class="slide" data-t="التدريب" data-ex>
+ <h2 class="u-h2">التَّدْريب: بَيِّنْ عَلامَةَ نَصْبِ ما تَحْتَهُ خَطٌّ، مَعَ ذِكْرِ السَّبَب</h2>
+ <p class="u-lead">المِثال: إنَّ <u>التُّفّاحَةَ</u> حَمْراءُ ← العَلامَة: <b class="k-f mk">الفَتْحَة</b>، والسَّبَب: <b>مُفْرَد</b>.</p>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="تدريب إضافي" data-ex>
+ <h2 class="u-h2">تَدْريبٌ إضافِيٌّ مِنْ جُمَلِ الوَحْدَة</h2>
+ <p class="u-lead">جُمَلٌ عَنِ البيئَة، فيها العَلامَتانِ اللَّتانِ لَمْ تَأْتِيا في تَدْريبِ الكِتاب.</p>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة</h2>
+ <div class="sumf" id="sum"></div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+const K={f:{nm:'الفَتْحَة',sym:'◌َ',ct:['المُفْرَد','جَمْعُ التَّكْسير','الفِعْلُ المُضارِع']},k:{nm:'الكَسْرَة',sym:'◌ِ',ct:['جَمْعُ المُؤَنَّثِ السّالِم']},
+ y:{nm:'الياء',sym:'ي',ct:['المُثَنّى','جَمْعُ المُذَكَّرِ السّالِم']},a:{nm:'الألِف',sym:'ا',ct:['الأسْماءُ الخَمْسَة']},n:{nm:'حَذْفُ النّون',sym:'ن̶',ct:['الأفْعالُ الخَمْسَة']}};
+const ORDER=['f','k','y','a','n'];
+const RULE={f:'الأصْلُ في النَّصْبِ الفَتْحَة: في المُفْرَد، وجَمْعِ التَّكْسير، والفِعْلِ المُضارِع.',k:'جَمْعُ المُؤَنَّثِ السّالِمِ يُنْصَبُ بِالكَسْرَةِ لا بِالفَتْحَة.',
+ y:'المُثَنّى وجَمْعُ المُذَكَّرِ السّالِمِ يُنْصَبانِ بِالياء.',a:'الأسْماءُ الخَمْسَةُ تُنْصَبُ بِالألِف.',n:'الأفْعالُ الخَمْسَةُ تُنْصَبُ بِحَذْفِ النّون.'};
+/* [قبل، العلامة، بعد، النوع] — أمثلة الكتاب */
+const W=(w,k)=>`${w[0]}<span class="k-${k} mk">${w[1]}</span>${w[2]}${k==='n'?` <span class="k-n ghost">${w[3]||'نَ'}</span>`:''}`;
+const EX={f:[[['سَعيدً','ا',''],'المُفْرَد'],[['طُلّابً','ا',''],'جَمْعُ التَّكْسير'],[['لَنْ يَذْهَ','بَ',''],'الفِعْلُ المُضارِع']],k:[[['طالِبا','تٍ',''],'جَمْعُ المُؤَنَّثِ السّالِم']],
+ y:[[['خَيْمَتَ','يْ','نِ'],'المُثَنّى'],[['مُصَلّ','ي','نَ'],'جَمْعُ المُذَكَّرِ السّالِم']],a:[[['أب','ا','كَ'],'الأسْماءُ الخَمْسَة']],n:[[['يَجْلِسوا','',''],'الأفْعالُ الخَمْسَة']]};
+$('#leaves').innerHTML=ORDER.map(k=>`<button type="button" class="lf k-${k}" data-k="${k}" aria-pressed="false"><div class="sym">${K[k].sym}</div><div class="nm">${K[k].nm}</div><div class="ct">${K[k].ct.join(' · ')}</div></button>`).join('');
+$$('.lf').forEach(b=>b.onclick=()=>{const k=b.dataset.k;$$('.lf').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ const s=$('#show');s.className='show k-'+k;s.innerHTML=`<div class="rule">${RULE[k]}</div><div class="exs">${EX[k].map(([w,t])=>`<div class="ex"><div class="w">${W(w,k)}</div><div class="t">${t}</div></div>`).join('')}</div>`;U.markDone(b.closest('.slide'))});
+/* آلة الرفع → النصب */
+const M=[{w:'سَعيد',r:['جاءَ ','سَعيدٌ','',''],n:['رَأيْتُ ','سَعيدً','ا',''],k:'f',why:'مُفْرَد: الضَّمَّةُ صارَتْ فَتْحَة'},
+ {w:'طُلّاب',r:['جاءَ ','الطُّلّا','بُ',''],n:['رَأيْتُ ','الطُّلّا','بَ',''],k:'f',why:'جَمْعُ تَكْسير: الضَّمَّةُ صارَتْ فَتْحَة'},
+ {w:'يَذْهَبُ',r:['هُوَ ','يَذْهَ','بُ',''],n:['هُوَ لَنْ ','يَذْهَ','بَ',''],k:'f',why:'فِعْلٌ مُضارِع: بَعْدَ «لَنْ» صارَتِ الضَّمَّةُ فَتْحَة'},
+ {w:'طالِبات',r:['جاءَتِ ','الطّالِبا','تُ',''],n:['رَأيْتُ ','الطّالِبا','تِ',''],k:'k',why:'جَمْعُ مُؤَنَّثٍ سالِم: الضَّمَّةُ صارَتْ كَسْرَة'},
+ {w:'خَيْمَتان',r:['هَذِهِ ','خَيْمَت','ا','نِ'],n:['رَأيْتُ ','خَيْمَتَ','يْ','نِ'],k:'y',why:'مُثَنّى: الألِفُ صارَتْ ياءً'},
+ {w:'مُصَلّون',r:['جاءَ ','المُصَلّ','و','نَ'],n:['رَأيْتُ ','المُصَلّ','ي','نَ'],k:'y',why:'جَمْعُ مُذَكَّرٍ سالِم: الواوُ صارَتْ ياءً'},
+ {w:'أبوك',r:['جاءَ ','أب','و','كَ'],n:['رَأيْتُ ','أب','ا','كَ'],k:'a',why:'مِنَ الأسْماءِ الخَمْسَة: الواوُ صارَتْ ألِفًا'},
+ {w:'يَجْلِسون',r:['هُمْ ','يَجْلِسو','نَ',''],n:['هُمْ لَنْ ','يَجْلِسوا','',''],k:'n',why:'مِنَ الأفْعالِ الخَمْسَة: حُذِفَتِ النّون'}];
+let cm=0;
+function drawM(){$('#words').innerHTML=M.map((m,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cm}">${m.w}</button>`).join('');
+ $$('#words button').forEach(b=>b.onclick=()=>{cm=+b.dataset.i;drawM();U.markDone(b.closest('.slide'))});
+ const m=M[cm],st=$('#stage');st.className='stage k-'+m.k;
+ $('#rf').innerHTML=`${m.r[0]}${m.r[1]}<span style="color:var(--u-mute)">${m.r[2]}</span>${m.r[3]}`;
+ $('#ns').innerHTML=`${m.n[0]}${m.n[1]}<span class="mk">${m.n[2]}</span>${m.n[3]}${m.k==='n'?` <span class="ghost">نَ</span>`:''}`;
+ $('#why').textContent=m.why}
+drawM();
+/* التدريب: خطوتان — العلامة ثم السبب */
+const TY=['المُفْرَد','جَمْعُ التَّكْسير','الفِعْلُ المُضارِع','جَمْعُ المُؤَنَّثِ السّالِم','المُثَنّى','جَمْعُ المُذَكَّرِ السّالِم','الأسْماءُ الخَمْسَة','الأفْعالُ الخَمْسَة'];
+function item(s,w,k,t){const marks=ORDER.map(x=>K[x].nm),opts=K[k].ct;
+ const steps=[{ask:'١) ما عَلامَةُ النَّصْب؟',choices:marks,a:ORDER.indexOf(k),keep:true,hint:'انْظُرْ إلى آخِرِ الكَلِمَةِ المَخْطوطِ تَحْتَها 👀',
+  then:box=>{const u=$('u',box);u.innerHTML=W(w,k)}}];
+ if(opts.length>1)steps.push({ask:'٢) ما السَّبَب؟',choices:opts,a:opts.indexOf(t),keep:true});
+ return {q:s.replace('{}',`<u>${w.join('')}</u>`),steps,ok:`<span class="k-${k}" style="color:var(--c)">✔ ${K[k].nm} — لِأنَّها ${t}</span>`}}
+const T1=[item('الأطْفالُ يُحِبّونَ {}.',['الحَليـ','بَ',''],'f','المُفْرَد'),item('فَحَصَ الطَّبيبُ {}.',['أخ','ا','كَ'],'a','الأسْماءُ الخَمْسَة'),
+ item('غَسَلْتُ {}.',['الأطْبا','قَ',''],'f','جَمْعُ التَّكْسير'),item('أخَذْنا {}.',['فِراشَ','يْ','نِ'],'y','المُثَنّى'),
+ item('اشْتَرى مُحَمَّدٌ {}.',['سَيّارَتَ','يْ','نِ'],'y','المُثَنّى'),item('كانَ المُسافِرونَ {}.',['حاضِر','ي','نَ'],'y','جَمْعُ المُذَكَّرِ السّالِم'),
+ item('الطّالِبانِ لَنْ {} غَدًا.',['يُسافِرا','','','نِ'],'n','الأفْعالُ الخَمْسَة'),item('يُحِبُّ المُسْلِمونَ {} بْنَ عَفّانَ.',['عُثْما','نَ',''],'f','المُفْرَد'),
+ item('إنَّ {} نَظيفٌ يا عَدْنانُ.',['ف','ا','كَ'],'a','الأسْماءُ الخَمْسَة')];
+U.drill($('#e1'),T1,{prog:'#p1',end:'🍃 أحْسَنْت! بَيَّنْتَ عَلاماتِ النَّصْبِ في جُمَلِ الكِتاب.'});
+const T2=[item('إنَّ {} تُحافِظُ عَلى البيئَةِ.',['المُنَظَّما','تِ',''],'k','جَمْعُ المُؤَنَّثِ السّالِم'),item('يَجِبُ ألّا {} النُّفاياتِ في البَحْرِ.',['نُلْقِ','يَ',''],'f','الفِعْلُ المُضارِع'),
+ item('شاهَدْنا {} يَزْرَعونَ الأرْضَ.',['مُتَطَوِّع','ي','نَ'],'y','جَمْعُ المُذَكَّرِ السّالِم'),item('زَرَعَ الشَّبابُ {} كَثيرَةً.',['أشْجارً','ا',''],'f','جَمْعُ التَّكْسير'),
+ item('أيُّها الطُّلّابُ، لَنْ {} البيئَةَ.',['تُفْسِدوا','',''],'n','الأفْعالُ الخَمْسَة'),item('رَأيْتُ {} في البَرِّ.',['الحَيَوانا','تِ',''],'k','جَمْعُ المُؤَنَّثِ السّالِم')];
+U.drill($('#e2'),T2,{prog:'#p2',shuffle:true});
+$('#sum').innerHTML=ORDER.map(k=>`<div class="k-${k}"><h3>${K[k].nm}</h3><p>${EX[k].map(([w])=>W(w,k)).join('، ')}</p><small>${K[k].ct.join(' · ')}</small></div>`).join('');
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🌱 نِقاطُكَ: ${AR(U.score())} — أنْتَ الآنَ تَعْرِفُ عَلاماتِ النَّصْبِ الخَمْس.`});
+U.init();
+}
+</script></body></html>

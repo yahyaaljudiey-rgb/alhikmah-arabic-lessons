@@ -1,0 +1,4 @@
+src/audio/
+src/notes/
+__pycache__/
+*.pyc

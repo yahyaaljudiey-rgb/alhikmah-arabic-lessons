@@ -1,67 +1,114 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مكتبة الدروس التفاعلية — العربية بين يديك ٢/٢ · Sec. Arabic Advanced-B</title>
+<meta name="author" content="يحيى الجديعي — Al-Hikmah Kids Academy">
+<meta name="copyright" content="المحتوى مأخوذ من كتاب «العربية بين يديك» — المستوى الثاني، الجزء الثاني، كتاب الطالب. جميع حقوق الكتاب ونصوصه وتسجيلاته محفوظة لناشره (العربية للجميع). التصميم التفاعلي والرسوم: الأستاذ يحيى الجديعي — أكاديمية الحكمة © 2026، للاستعمال التعليمي غير التجاري.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbfaf6;--ink:#141a26;--mute:#5a6273;--line:#e6e2d6;--u12:#1d63d8;--u13:#1f8a3c;--u15:#e2600b}
+:root{--bg:#fbfaf6;--ink:#141a26;--mute:#5a6273;--line:#e6e2d6;--u12:#1d63d8;--u13:#1f8a3c;--u15:#0d7a6f;--u16:#7a3fd6;--soon:#9aa1ad}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic",serif;line-height:1.7}
 header{background:linear-gradient(135deg,#123a6b,#1d63d8);color:#fff;padding:34px 20px 28px;text-align:center}
 header h1{font-family:Amiri,serif;font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.3}
 header p{opacity:.92;font-size:1.05rem}
-main{max-width:1000px;margin:0 auto;padding:22px 16px 60px}
-.search{width:100%;font:1.1rem "Noto Naskh Arabic";padding:12px 16px;border:2px solid var(--line);border-radius:14px;margin-bottom:18px;background:#fff}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 30px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.search{flex:1 1 280px;font:1.1rem "Noto Naskh Arabic";padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:#fff}
+.all{font:700 1rem "Noto Naskh Arabic";border:2px solid #123a6b;color:#123a6b;background:#fff;border-radius:14px;padding:10px 16px;cursor:pointer;min-height:48px}
+.all[aria-pressed="true"]{background:#123a6b;color:#fff}
+:focus-visible{outline:3px solid #f4c430;outline-offset:2px}
+.hint{color:var(--mute);font-size:.95rem;margin:-8px 0 16px}
 section{margin-bottom:26px}
 h2{font-family:Amiri,serif;font-size:1.7rem;color:var(--c);border-bottom:3px solid var(--c);display:inline-block;margin-bottom:12px}
+h2 a{font:600 .9rem "Noto Naskh Arabic";color:var(--c);margin-inline-start:10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-a.card{display:block;text-decoration:none;color:inherit;background:#fff;border:2px solid var(--line);border-inline-start:6px solid var(--c);border-radius:16px;padding:14px 16px;transition:.15s}
-a.card:hover,a.card:focus{transform:translateY(-3px);box-shadow:0 8px 20px #0001;border-color:var(--c)}
+.card{display:block;text-decoration:none;color:inherit;background:#fff;border:2px solid var(--line);border-inline-start:6px solid var(--c);border-radius:16px;padding:14px 16px}
+a.card:hover,a.card:focus-visible{border-color:var(--c);box-shadow:0 6px 16px #0001}
+.card.soon{border-style:dashed;border-inline-start-style:solid;border-inline-start-color:var(--soon);background:#f4f4f2;color:var(--mute)}
+.card.soon .t{color:var(--mute)}
+.card.extra{background:#fbfbfa;opacity:.92;border-inline-start-color:color-mix(in srgb,var(--c) 45%,#fff)}
 .num{font-weight:700;color:var(--c);font-size:.95rem}
+.soon .num{color:var(--soon)}
 .t{font-family:Amiri,serif;font-weight:700;font-size:1.4rem;line-height:1.5}
 .k{color:var(--mute);font-size:.92rem}
-.new{background:#fff3c4;color:#7a5500;font-size:.75rem;font-weight:700;border-radius:99px;padding:1px 10px;margin-inline-start:6px}
-footer{text-align:center;color:var(--mute);font-size:.9rem;padding:20px}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;border-radius:99px;padding:1px 10px;margin-inline-start:6px;vertical-align:middle}
+.tag.new{background:#fff3c4;color:#7a5500}
+.tag.soon{background:#e4e5e8;color:#555c66}
+.tag.extra{background:#eef0f4;color:#4b5563}
+.mile{display:flex;align-items:center;gap:10px;color:var(--mute);font-weight:700;margin:-6px 0 22px}
+.mile::before,.mile::after{content:"";flex:1;border-top:2px dotted var(--line)}
+.empty{color:var(--mute);text-align:center;padding:20px}
+footer.rights{max-width:1000px;margin:0 auto;text-align:center;color:var(--mute);font-size:.9rem;padding:16px 16px 34px;border-top:1px solid var(--line);line-height:1.9}
+footer.rights a{color:var(--mute)}
 </style></head><body>
 <header><h1>مكتبة الدروس التفاعلية</h1><p>العربية بين يديك · المستوى الثاني، الجزء الثاني · Sec. Arabic Advanced-B · Al-Hikmah Kids Academy</p></header>
 <main>
-<input class="search" id="q" type="search" placeholder="🔎 ابحث برقم الدرس أو عنوانه…" aria-label="بحث">
+<div class="bar"><input class="search" id="q" type="search" placeholder="🔎 ابحث برقم الدرس أو عنوانه…" aria-label="بحث"><button type="button" class="all" id="all" aria-pressed="false">📚 عرض كل دروس الكتاب</button></div>
+<p class="hint" id="hint">تظهر هنا دروس خطة هذا العام بترتيبها. الدروس الرمادية: قريبًا.</p>
 <div id="list"></div>
 </main>
-<footer>اضغط الدرس ليفتح مباشرة في المتصفح · تُضاف الدروس الجديدة هنا يومًا بيوم</footer>
+<footer class="rights" role="contentinfo">
+اضغط الدرس ليفتح مباشرة في المتصفح · تُضاف الدروس الجديدة هنا يومًا بيوم · <a href="units.html">هوية الوحدات</a><br>
+المحتوى مأخوذ من كتاب «العربية بين يديك» — المستوى الثاني، الجزء الثاني، كتاب الطالب. جميع حقوق الكتاب ونصوصه وتسجيلاته محفوظة لناشره (العربية للجميع). التصميم التفاعلي والرسوم: الأستاذ يحيى الجديعي — أكاديمية الحكمة © 2026، للاستعمال التعليمي غير التجاري. <a href="LICENSE.md">الترخيص</a>
+</footer>
 <script>
+/* كل درس: [المفتاح، الرقم، العنوان (عنوان الكتاب)، النوع، plan، ready]
+   plan: في خطة هذا العام؟  ready: الملف منشور؟  الترتيب داخل الخطة = ترتيب الأسابيع.
+   مفتاح فارغ '' = بطاقة «قريبًا» بلا رابط. */
 const U=[
- {u:'الوحدة ١٢: الشباب',c:'var(--u12)',L:[
-  ['147','الدرس ١٤٧','بين جيلين','فهم المسموع والتكلّم'],
-  ['148','الدرس ١٤٨','مرحلة الشباب','القراءة'],
-  ['148-tadribat','الدرس ١٤٨','تدريبات مرحلة الشباب','تدريبات'],
-  ['149','الدرس ١٤٩','النكرة والمعرفة','ملاحظة نحوية'],
-  ['150','الدرس ١٥٠','العلاقة بين الآباء والأبناء','حوار'],
-  ['151','الدرس ١٥١','إنَّ وأنَّ','ملاحظة نحوية'],
-  ['152','الدرس ١٥٢','الشباب بين التعليم والزواج','فهم المسموع والتكلّم'],
-  ['153','الدرس ١٥٣','من مشكلات الشباب','القراءة'],
-  ['154','الدرس ١٥٤','ضمائر الجرّ المتّصلة','ملاحظة نحوية'],
-  ['155','الدرس ١٥٥','تعبير موجّه — الشباب','الكتابة'],
-  ['156','الدرس ١٥٦','ألف واو الجماعة','الإملاء والخطّ']]},
+ {u:'الوحدة ١٢: الشباب',c:'var(--u12)',w:'الأسابيع ٧–١١',L:[
+  ['147','الدرس ١٤٧','بين جيلين','فهم المسموع والتكلّم',1,1],
+  ['148','الدرس ١٤٨','مرحلة الشباب','القراءة',1,1],
+  ['148-tadribat','الدرس ١٤٨','تدريبات مرحلة الشباب','تدريبات',1,1],
+  ['149','الدرس ١٤٩','النكرة والمعرفة','ملاحظة نحوية',1,1],
+  ['150','الدرس ١٥٠','العلاقة بين الآباء والأبناء','حوار',1,1],
+  ['151','الدرس ١٥١','إنَّ وأنَّ','ملاحظة نحوية',1,1],
+  ['152','الدرس ١٥٢','الشباب بين التعليم والزواج','فهم المسموع والتكلّم',1,1],
+  ['153','الدرس ١٥٣','من مشكلات الشباب','القراءة',1,1],
+  ['154','الدرس ١٥٤','ضمائر الجرّ المتّصلة','ملاحظة نحوية',1,1],
+  ['155','الدرس ١٥٥','تعبير موجّه — الشباب','الكتابة',1,1],
+  ['156','الدرس ١٥٦','ألف واو الجماعة','الإملاء والخطّ',1,1]]},
  {u:'الوحدة ١٣: العالم الإسلامي',c:'var(--u13)',L:[
-  ['157','الدرس ١٥٧','مسابقة إسلامية','حوار']]},
- {u:'الوحدة ١٥: التلوّث',c:'var(--u15)',L:[
-  ['183','الدرس ١٨٣','دفن النفايات','حوار'],
-  ['184-185','الدرسان ١٨٤–١٨٥','أصوات وقواعد','الأصوات · القواعد'],
-  ['186','الدرس ١٨٦','فهم المسموع والتكلّم','فهم المسموع'],
-  ['187','الدرس ١٨٧','أنواع تلوّث البيئة','القراءة (١)'],
-  ['188','الدرس ١٨٨','علامات الرفع في الأسماء والأفعال','ملاحظة نحوية']]}];
+  ['157','الدرس ١٥٧','مسابقة إسلامية','حوار',1,1]]},
+ {u:'الوحدة ١٦: الطاقة — مراجعة قواعد',c:'var(--u16)',w:'الأسبوع ١٢',L:[
+  ['','مراجعة','قواعد من الوحدة ١٦','ملاحظات نحوية',1,0]]},
+ {u:'الوحدة ١٥: التلوّث',c:'var(--u15)',w:'الأسابيع ١٣–١٧',id:'units.html',L:[
+  ['183','الدرس ١٨٣','دفن النفايات','حوار',1,1],
+  ['184-185','الدرسان ١٨٤–١٨٥','الأصوات · فعل الأمر المعتلّ','الأصوات · ملاحظة نحوية',1,1],
+  ['186','الدرس ١٨٦','فهم المسموع','فهم المسموع والتكلّم',1,1],
+  ['187','الدرس ١٨٧','أنواع تلوّث البيئة','القراءة (١)',1,1],
+  ['188','الدرس ١٨٨','علامات الرفع في الأسماء والأفعال','ملاحظة نحوية',1,1],
+  ['189','الدرس ١٨٩','مَن يحمي البيئة؟ ومَن يُفسدها؟','حوار',1,1],
+  ['190','الدرس ١٩٠','علامات النصب في الأسماء والأفعال','ملاحظة نحوية',1,1],
+  ['191','الدرس ١٩١','فهم المسموع','فهم المسموع والتكلّم',1,1],
+  ['192','الدرس ١٩٢','وسائل المحافظة على البيئة','القراءة (٢)',1,1],
+  ['193','الدرس ١٩٣','علامات جزم الفعل المضارع','ملاحظة نحوية',1,1],
+  ['194','الدرس ١٩٤','تعبير موجّه','تعبير موجّه',1,1],
+  ['195','الدرس ١٩٥','الخطّ والإملاء: الألف الملفوظة غير المكتوبة','الخطّ والإملاء',1,1]],after:'الأسبوع ١٨: اختبارات منتصف العام'}];
 const latest='188';
-function draw(q){q=(q||'').trim();const toW=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
- const box=document.getElementById('list');box.textContent='';
- U.forEach(g=>{const L=g.L.filter(l=>!q||toW(l.join(' ')).includes(toW(q)));if(!L.length)return;
+let showAll=false;try{showAll=localStorage.getItem('hk-all')==='1'}catch(e){}
+const toW=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[ً-ْ]/g,'');
+function draw(){const q=toW(document.getElementById('q').value.trim());const box=document.getElementById('list');box.textContent='';
+ const btn=document.getElementById('all');btn.setAttribute('aria-pressed',String(showAll));btn.textContent=showAll?'🎯 دروس الخطة فقط':'📚 عرض كل دروس الكتاب';
+ document.getElementById('hint').textContent=showAll?'تظهر دروس الخطة، ومعها دروس الإثراء (خارج خطة هذا العام) بلون أهدأ.':'تظهر هنا دروس خطة هذا العام بترتيبها. الدروس الرمادية: قريبًا.';
+ let n=0;
+ U.forEach(g=>{const L=g.L.filter(l=>(l[4]||(showAll&&l[5]))&&(!q||toW(l.slice(0,4).join(' ')).includes(q)));if(!L.length)return;
   const s=document.createElement('section');s.style.setProperty('--c',g.c);
-  const h=document.createElement('h2');h.textContent=g.u;s.appendChild(h);
+  const h=document.createElement('h2');h.textContent=g.u+(g.w?` · ${g.w}`:'');if(g.id){const a=document.createElement('a');a.href=g.id;a.textContent='هوية الوحدة';h.appendChild(a)}s.appendChild(h);
   const gr=document.createElement('div');gr.className='grid';
-  L.forEach(([f,n,t,k])=>{const a=document.createElement('a');a.className='card';a.href='lessons/'+f+'.html';
-   a.innerHTML=`<div class="num"></div><div class="t"></div><div class="k"></div>`;
-   a.children[0].textContent=n;if(f===latest){const b=document.createElement('span');b.className='new';b.textContent='جديد';a.children[0].appendChild(b)}
-   a.children[1].textContent=t;a.children[2].textContent=k;gr.appendChild(a)});
-  s.appendChild(gr);box.appendChild(s)})}
-document.getElementById('q').oninput=e=>draw(e.target.value);draw();
+  L.forEach(([f,num,t,k,plan,ready])=>{n++;const live=f&&ready;const el=document.createElement(live?'a':'div');
+   el.className='card'+(live?'':' soon')+(!plan?' extra':'');if(live)el.href='lessons/'+f+'.html';else el.setAttribute('aria-disabled','true');
+   const nm=document.createElement('div');nm.className='num';nm.textContent=num;
+   const tag=(cls,txt)=>{const b=document.createElement('span');b.className='tag '+cls;b.textContent=txt;nm.appendChild(b)};
+   if(f===latest)tag('new','جديد');if(!live)tag('soon','قريبًا');if(!plan)tag('extra','إثراء — خارج خطة هذا العام');
+   const tt=document.createElement('div');tt.className='t';tt.textContent=t;const kk=document.createElement('div');kk.className='k';kk.textContent=k;
+   el.append(nm,tt,kk);gr.appendChild(el)});
+  s.appendChild(gr);box.appendChild(s);
+  if(g.after&&!q){const m=document.createElement('div');m.className='mile';m.textContent=g.after;box.appendChild(m)}});
+ if(showAll&&!U.some(g=>g.L.some(l=>!l[4]&&l[5]))){const e=document.createElement('p');e.className='empty';e.textContent='📚 لا دروسَ إثراءٍ منشورةٌ بعد خارج خطة هذا العام؛ تُضاف هنا تباعًا.';box.appendChild(e)}
+ if(!n){const e=document.createElement('p');e.className='empty';e.textContent='لا درسَ بهذا الاسم أو الرقم. جرّب كلمة أخرى.';box.appendChild(e)}}
+document.getElementById('q').oninput=draw;
+document.getElementById('all').onclick=()=>{showAll=!showAll;try{localStorage.setItem('hk-all',showAll?'1':'0')}catch(e){}draw()};
+draw();
 </script></body></html>

@@ -1,0 +1,121 @@
+<!--META {"num":"١٩٥","title":"الخَطُّ وَالإمْلاءُ: الألِفُ المَلْفوظَةُ غَيْرُ المَكْتوبَةِ","title_plain":"الخط والإملاء: الألف الملفوظة غير المكتوبة","kind":"الخطّ والإملاء","ruqaa":true,"desc":"درس الخط والإملاء التفاعلي: تتبّع خط الرقعة، والألف الملفوظة غير المكتوبة (هذا، ذلك، لكن، الرحمن…) بلعبة وإملاء — العربية بين يديك ٢، الدرس ١٩٥"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «الألِفُ الخَفِيَّة» — نسمعها ولا نراها؛ نضغط الكلمة فتظهر الألف الخفية بلونها. والخط: لوحٌ نتتبّع عليه الرقعة. */
+.rq{font-family:"ArefRuqaa",var(--u-r)}
+.letters{font-size:clamp(2.6rem,7vw,4.6rem);text-align:center;line-height:1.6;color:var(--u-ink);background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:6px 12px;letter-spacing:.06em}
+.boardwrap{position:relative;background:#fffdf7;border:2px solid #e0d8c4;border-radius:var(--leaf);overflow:hidden;touch-action:none}
+.boardwrap .guide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 16px;font-size:clamp(2rem,4.6vw,3.4rem);color:#15212b;opacity:.16;pointer-events:none;text-align:center;line-height:1.4;user-select:none}
+.boardwrap canvas{display:block;width:100%;height:clamp(200px,34vh,300px);cursor:crosshair}
+.boardwrap .base{position:absolute;inset-inline:16px;bottom:34%;border-bottom:2px dashed #e0d8c4;pointer-events:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.verse{text-align:center;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.7;margin:8px 0}
+.verse small{font-family:var(--u-h);font-size:.4em;color:var(--u-mute)}
+.rule{background:#fff;border:3px solid var(--u-alt);border-radius:var(--leaf-s);padding:10px 14px;text-align:center;font-weight:700;font-size:clamp(1.15rem,2.4vw,1.4rem);color:var(--u-alt);margin-bottom:14px}
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.lists>div{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:10px}
+.lists h3{text-align:center;color:var(--u-main-d);font-size:1.15rem}
+.wd{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;font:inherit;background:none;border:0;border-bottom:1px dashed var(--u-line);padding:6px 8px;cursor:pointer;text-align:start}
+.wd .w{font-family:var(--u-r);font-weight:700;font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.5}
+.wd .say{font-family:var(--u-r);font-size:clamp(1.3rem,2.8vw,1.7rem);color:var(--u-mute);visibility:hidden}
+.wd[aria-pressed="true"] .say{visibility:visible}
+.wd .say i{font-style:normal;color:var(--u-alt);font-weight:700}
+.dag{color:var(--u-alt)}
+.dict{text-align:center}
+.dict .big{font-family:var(--u-r);font-size:clamp(2rem,5vw,3.3rem);min-height:1.7em;line-height:1.7}
+.dict .hide{filter:blur(14px);user-select:none}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة الخامسة عشرة · التَّلَوُّث</div>
+  <h1>الخَطُّ وَالإمْلاءُ</h1>
+  <p class="sub">الدرس ١٩٥ · خَطُّ الرُّقْعَة · الألِفُ المَلْفوظَةُ غَيْرُ المَكْتوبَة</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c195"></div></div>
+</section>
+
+<section class="slide" data-t="الخطّ: لاحظ">
+ <h2 class="u-h2">الخَطّ: لاحِظْ</h2>
+ <p class="u-lead">هَذِهِ حُروفٌ بِخَطِّ الرُّقْعَة. لاحِظْ شَكْلَ السّينِ بِلا أسْنانٍ، وَالحاءِ وَالجيمِ.</p>
+ <div class="letters rq">سـ مسالـ تجرس حوحا بجا</div>
+ <p class="u-lead" style="margin-top:14px">والآنَ اقْرَأِ البَيْتَ:</p>
+ <div class="verse rq">تَرْجو النَّجاةَ وَلَمْ تَسْلُكْ مَسالِكَها ... إنَّ السَّفينَةَ لا تَجْري عَلى اليَبَسِ <small>(بَيْتُ شِعْر)</small></div>
+ <p class="u-lead" style="text-align:center">💡 مَعْناه: تُريدُ النَّجاحَ وَلا تَعْمَلُ لَه؟! السَّفينَةُ تَحْتاجُ إلى ماءٍ لِتَجْرِيَ، وَالنَّجاحُ يَحْتاجُ إلى عَمَل.</p>
+</section>
+
+<section class="slide" data-t="الخطّ: اكتب">
+ <h2 class="u-h2">اكْتُبْ بِخَطِّ الرُّقْعَة</h2>
+ <p class="u-lead">تَتَبَّعِ الحُروفَ بِإصْبَعِكَ أوْ بِالفَأْرَة، ثُمَّ اكْتُبْها في دَفْتَرِك.</p>
+ <div class="boardwrap"><div class="guide rq" id="guide">تَرْجو النَّجاةَ وَلَمْ تَسْلُكْ مَسالِكَها</div><div class="base"></div><canvas id="cv" aria-label="لوح الكتابة"></canvas></div>
+ <div class="tools"><button type="button" class="u-btn ghost" data-line="0">الشَّطْرُ الأوَّل</button><button type="button" class="u-btn ghost" data-line="1">الشَّطْرُ الثّاني</button><button type="button" class="u-btn ghost" data-line="2">حُروفٌ لِلتَّدْريب</button><button type="button" class="u-btn ghost" id="tg">أخْفِ الدَّليل</button><button type="button" class="u-btn alt" id="clr">امْسَحِ اللَّوْح</button></div>
+</section>
+
+<section class="slide" data-t="الإملاء">
+ <h2 class="u-h2">الإمْلاء: الألِفُ المَلْفوظَةُ غَيْرُ المَكْتوبَة</h2>
+ <div class="rule">تُنْطَقُ الألِفُ وَلا تُكْتَبُ في بَعْضِ كَلِماتِ اللُّغَةِ العَرَبِيَّة.</div>
+ <p class="u-lead">ادْرُسْ وَلاحِظْ: اضْغَطْ كُلَّ كَلِمَةٍ لِتَرى كَيْفَ <b>نَنْطِقُها</b>.</p>
+ <div class="lists"><div><h3>أسْماءُ الإشارَة</h3><div id="l1"></div></div><div><h3>كَلِماتٌ أُخْرى</h3><div id="l2"></div></div></div>
+</section>
+
+<section class="slide" data-t="الكتابة الصحيحة" data-ex>
+ <h2 class="u-h2">أيُّهُما الكِتابَةُ الصَّحيحَة؟</h2>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="تدريب: الإملاء">
+ <h2 class="u-h2">تَدْريب: اكْتُبْ ما يُمْلى عَلَيْك</h2>
+ <p class="u-lead">المُعَلِّمُ يَقْرَأُ الجُمْلَة، وَأنْتَ تَكْتُبُها في دَفْتَرِك، ثُمَّ نَكْشِفُها لِتُصَحِّحَ بِنَفْسِك.</p>
+ <div class="u-card dict"><div class="u-num" id="dn"></div><div class="big hide" id="dw"></div>
+  <div class="tools"><button type="button" class="u-btn" id="show">👁️ اكْشِفِ الجُمْلَة</button><button type="button" class="u-btn ghost" id="dnext">الجُمْلَةُ التّالِيَة</button></div></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة</h2>
+ <div class="u-sum">
+  <div><b>نَقولُ ⟵ نَكْتُب</b><p class="u-text">هاذا ⟵ هَذا · هاذِهِ ⟵ هَذِهِ · ذالِكَ ⟵ ذَلِكَ · هاكَذا ⟵ هَكَذا</p></div>
+  <div><b>وَأيْضًا</b><p class="u-text">لاكِنْ ⟵ لَكِنْ · الرَّحْمان ⟵ الرَّحْمَن · الإلاه ⟵ الإلَه · اللاه ⟵ الله</p></div>
+  <div><b>بَيْتُ الشِّعْر</b><p class="u-text rq">إنَّ السَّفينَةَ لا تَجْري عَلى اليَبَسِ</p></div>
+ </div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* لوح الكتابة */
+const cv=$('#cv'),ctx=cv.getContext('2d');let drawing=false,last=null;
+function fit(){const r=cv.getBoundingClientRect();if(!r.width)return;const d=window.devicePixelRatio||1;const img=cv.width?ctx.getImageData(0,0,cv.width,cv.height):null;
+ cv.width=r.width*d;cv.height=r.height*d;ctx.scale(d,d);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#0d7a6f';ctx.lineWidth=5}
+const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.beginPath();ctx.moveTo(...last);ctx.lineTo(...p);ctx.stroke();last=p});
+['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,()=>{if(drawing)U.markDone(cv.closest('.slide'));drawing=false}));
+$('#clr').onclick=()=>{ctx.clearRect(0,0,cv.width,cv.height)};
+const GL=['تَرْجو النَّجاةَ وَلَمْ تَسْلُكْ مَسالِكَها','إنَّ السَّفينَةَ لا تَجْري عَلى اليَبَسِ','سـ مسالـ تجرس حوحا بجا'];
+$$('[data-line]').forEach(b=>b.onclick=()=>{$('#guide').textContent=GL[+b.dataset.line];$('#clr').click()});
+$('#tg').onclick=()=>{const g=$('#guide');const h=g.style.visibility==='hidden';g.style.visibility=h?'visible':'hidden';$('#tg').textContent=h?'أخْفِ الدَّليل':'أظْهِرِ الدَّليل'};
+U.onGo((i,s)=>{if(s.contains(cv))requestAnimationFrame(fit)});window.addEventListener('resize',fit);
+/* الإملاء: [الكتابة، النطق مقسّمًا: قبل، الألف، بعد] */
+const L1=[['هَذا','ه','ا','ذا'],['هَذِهِ','ه','ا','ذِهِ'],['ذَلِكَ','ذ','ا','لِكَ'],['هَكَذا','ه','ا','كَذا'],['هَذانِ','ه','ا','ذانِ'],['هَؤُلاءِ','ه','ا','ؤُلاءِ']];
+const L2=[['لَكِنْ','ل','ا','كِنْ'],['طَه','ط','ا','ها'],['الرَّحْمَن','الرَّحْم','ا','ن'],['الله','الل','ا','ه'],['الإلَه','الإل','ا','ه'],['يَس','ي','ا','سين']];
+let seen=new Set();
+const row=w=>`<button type="button" class="wd" aria-pressed="false" data-w="${w[0]}"><span class="w">${w[0]}</span><span class="say">نَقولُ: ${w[1]}<i>${w[2]}</i>${w[3]}</span></button>`;
+$('#l1').innerHTML=L1.map(row).join('');$('#l2').innerHTML=L2.map(row).join('');
+$$('.wd').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));seen.add(b.dataset.w);if(seen.size>=8)U.markDone(b.closest('.slide'))});
+/* أيهما الصحيحة */
+const C=(s,ok,bad)=>({q:s.replace('…','<u>……</u>'),steps:[{choices:[ok,bad],a:0,r:true,then:box=>{$('u',box).textContent=ok}}],ok:'✔ الألِفُ تُنْطَقُ وَلا تُكْتَب'});
+U.drill($('#e1'),[C('… كِتابٌ مُفيدٌ.','هَذا','هاذا'),C('… المُنَظَّمَةُ تُحافِظُ عَلى البيئَةِ.','هَذِهِ','هاذِهِ'),C('… يُلْقونَ النُّفاياتِ في البَحْرِ.','هَؤُلاءِ','هاؤُلاءِ'),
+ C('لَهُمْ أرْضٌ، … لَدَيْهِمْ مُنَظَّماتٌ.','وَلَكِنْ','وَلاكِنْ'),C('… عَمَلٌ طَيِّبٌ.','ذَلِكَ','ذالِكَ'),C('… نَحْمي البيئَةَ.','هَكَذا','هاكَذا'),
+ C('بِسْمِ اللهِ … الرَّحيمِ.','الرَّحْمَنِ','الرَّحْمانِ'),C('… مَصْنَعانِ كَبيرانِ.','هَذانِ','هاذانِ'),C('لا … إلّا اللهُ.','إلَهَ','إلاهَ')],{prog:'#p1',shuffle:true});
+/* الإملاء */
+const DT=['هَذِهِ رِسالَةُ مُنَظَّمَتِنا.','هَؤُلاءِ يُلْقونَ النُّفاياتِ في البَرِّ.','ذَلِكَ عَمَلٌ طَيِّبٌ.','لَهُمْ أرْضٌ مِثْلُنا، وَلَكِنْ لَدَيْهِمْ مُنَظَّماتٌ.','هَكَذا نَحْمي البيئَةَ مِنَ التَّلَوُّثِ.','بِسْمِ اللهِ الرَّحْمَنِ الرَّحيمِ.','هَذانِ مَصْنَعانِ يُلَوِّثانِ الهَواءَ.','لا إلَهَ إلّا اللهُ.'];
+let di=0;const dshow=()=>{$('#dn').textContent=`${AR(di+1)} / ${AR(DT.length)}`;$('#dw').textContent=DT[di];$('#dw').classList.add('hide')};
+$('#show').onclick=()=>{$('#dw').classList.remove('hide');if(di===DT.length-1)U.markDone($('#dw').closest('.slide'))};$('#dnext').onclick=()=>{di=(di+1)%DT.length;dshow()};dshow();
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🌱 نِقاطُكَ: ${AR(U.score())} — أتْمَمْتَ الوَحْدَةَ الخامِسَةَ عَشْرَة 🌍`});
+U.init();
+}
+</script></body></html>

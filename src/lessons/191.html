@@ -1,0 +1,143 @@
+<!--META {"num":"١٩١","title":"فَهْمُ المَسْموع","title_plain":"فهم المسموع","kind":"فهم المسموع والتكلّم","desc":"درس فهم المسموع التفاعلي: خبر عن ارتفاع درجة حرارة الأرض بصوت كتاب المعلم، وإكمال العبارات، ونشاطا التكلّم — العربية بين يديك ٢، الدرس ١٩١"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «نَشْرَةُ الأخْبار» — الخبر يُسمَع أوّلًا بلا نصّ، وميزان الحرارة يرتفع مع كل إجابة صحيحة، ثم يُكشف النص. */
+.news{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:16px;align-items:start}
+@media(max-width:700px){.news{grid-template-columns:1fr}.thermo{display:none}}
+.thermo{position:sticky;top:90px;text-align:center}
+.thermo .tube{position:relative;width:34px;height:260px;margin:0 auto;border-radius:20px;background:#fff;border:3px solid #c9cdd3;overflow:hidden}
+.thermo .fill{position:absolute;bottom:0;inset-inline:0;height:8%;background:linear-gradient(#f3a53a,#e2452f);transition:height .6s}
+.thermo .bulb{width:56px;height:56px;border-radius:50%;background:#e2452f;margin:-10px auto 0;border:3px solid #c9cdd3}
+.thermo small{display:block;font-weight:700;color:var(--u-mute);margin-top:6px}
+.ql{list-style:none;display:flex;flex-direction:column;gap:8px}
+.ql li{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:8px 12px;font-family:var(--u-r);font-size:clamp(1.35rem,2.8vw,1.8rem);line-height:1.8}
+.ql li .dots{color:var(--u-smog);letter-spacing:2px}
+.rep{font:700 .95rem var(--u-h);border:2px solid var(--u-main);color:var(--u-main-d);background:var(--u-main-s);border-radius:var(--leaf-s);padding:4px 12px;cursor:pointer;margin-top:6px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.key{background:#fff;border:2px solid var(--u-line);border-inline-start:6px solid var(--u-alt);border-radius:var(--leaf);padding:12px 14px}
+.key b{font-family:var(--u-r);font-size:1.7rem;display:block;line-height:1.6}
+.key span{color:var(--u-mute);font-size:1.05rem}
+.para{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:16px 18px}
+.para .u-line{display:inline;font-family:var(--u-r);font-size:clamp(1.45rem,3vw,1.95rem);line-height:2.1}
+.locked{text-align:center;padding:40px 10px;color:var(--u-mute);font-weight:700;font-size:1.2rem}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pics figure{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);overflow:hidden}
+.pics figcaption{text-align:center;font-weight:700;padding:6px}
+.starters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.starters span{font-family:var(--u-r);font-size:1.35rem;background:var(--u-main-s);color:var(--u-main-d);border-radius:var(--leaf-s);padding:2px 12px}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.team,.pics{grid-template-columns:1fr}}
+.col{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:12px;min-height:230px}
+.col h3{color:var(--c);text-align:center;margin-bottom:8px}
+.col ol{padding-inline-start:26px;display:flex;flex-direction:column;gap:6px}
+.col li{font-family:var(--u-r);font-size:1.35rem;background:#fff;border-radius:10px;padding:0 8px;min-height:2.2em}
+.c-good{--c:#3f8f34;--s:#e6f3df}.c-bad{--c:#c95a0c;--s:#fcebdc}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.chip{font-family:var(--u-r);font-size:1.3rem;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:4px 12px}
+.chip .bb{display:inline-flex;gap:4px;margin-inline-start:8px;vertical-align:middle}
+.chip .bb button{font:700 .9rem var(--u-h);border-radius:8px;padding:2px 8px;cursor:pointer;border:2px solid var(--c);color:var(--c);background:var(--s)}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة الخامسة عشرة · التَّلَوُّث</div>
+  <h1>فَهْمُ المَسْموع</h1>
+  <p class="sub">فهم المسموع والتكلّم · الدرس ١٩١ · نَشْرَةُ الأخْبار: الأرْضُ تَسْخُن</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c191"></div></div>
+</section>
+
+<section class="slide" data-t="قبل الاستماع">
+ <h2 class="u-h2">قَبْلَ الاسْتِماع: كَلِماتٌ في الخَبَر</h2>
+ <p class="u-lead">اقْرَأْ هَذِهِ الكَلِماتِ وَمَعانِيَها؛ سَتَسْمَعُها في الخَبَر.</p>
+ <div class="keys">
+  <div class="key"><b>ارْتِفاعُ دَرَجَةِ الحَرارَة</b><span>الجَوُّ يَصيرُ أسْخَنَ مِنْ قَبْل.</span></div>
+  <div class="key"><b>الدُّوَلُ النّامِيَة</b><span>دُوَلٌ ما زالَتْ تَبْني صِناعَتَها وَاقْتِصادَها.</span></div>
+  <div class="key"><b>هِجْرَة</b><span>أنْ يَتْرُكَ النّاسُ بِلادَهُمْ إلى بِلادٍ أُخْرى.</span></div>
+  <div class="key"><b>طَبَقَةُ الأوزون</b><span>طَبَقَةٌ في السَّماءِ تَحْمينا مِنْ أشِعَّةِ الشَّمْسِ الضّارَّة.</span></div>
+  <div class="key"><b>تَآكُل</b><span>أنْ يَنْقُصَ الشَّيْءُ وَيَذْهَبَ قَليلًا قَليلًا.</span></div>
+  <div class="key"><b>المَجاعات</b><span>أنْ لا يَجِدَ النّاسُ ما يَأْكُلون.</span></div>
+ </div>
+</section>
+
+<section class="slide" data-t="استمع" data-ex>
+ <h2 class="u-h2">اسْتَمِعْ إلى الخَبَر، ثُمَّ أكْمِلِ العِباراتِ التّالِيَة</h2>
+ <div class="u-audio"><span class="lbl">📻 الخَبَر</span><audio id="aud" controls preload="auto" src="{{AUDIO:191}}"></audio><button type="button" class="u-btn" id="playNews">▶ اسْمَعِ الخَبَر</button></div>
+ <div class="news"><div><div class="u-prog"><i id="p1"></i></div><div id="e1"></div></div>
+ <div class="thermo" aria-hidden="true"><div class="tube"><div class="fill" id="fill"></div></div><div class="bulb"></div><small>حَرارَةُ الأرْض</small></div></div>
+</section>
+
+<section class="slide" data-t="النص">
+ <h2 class="u-h2">نَصُّ الخَبَر</h2>
+ <p class="u-lead">اسْمَعْ واقْرَأْ مَعًا. اضْغَطْ أيَّ جُمْلَةٍ لِتَسْمَعَها.</p>
+ <div id="textBox"><div class="para locked">🔒 أكْمِلِ العِباراتِ أوَّلًا، ثُمَّ يَظْهَرُ النَّصّ.<br><button type="button" class="u-btn ghost" id="unlock" style="margin-top:12px">أظْهِرِ النَّصَّ الآن (لِلْمُعَلِّم)</button></div></div>
+</section>
+
+<section class="slide" data-t="تكلّم ١">
+ <h2 class="u-h2">تَكَلَّمْ: التَّدْريب (١) قارِنْ بَيْنَ الصّورَتَيْن <span class="u-tag">نَشاطٌ ثُنائِيّ</span></h2>
+ <div class="pics"><figure><div data-art="speakA"></div><figcaption>الصّورَةُ الأولى</figcaption></figure><figure><div data-art="speakB"></div><figcaption>الصّورَةُ الثّانِيَة</figcaption></figure></div>
+ <div class="starters"><span>في الصّورَةِ الأولى…</span><span>أمّا في الصّورَةِ الثّانِيَةِ فَـ…</span><span>هَؤُلاءِ الشَّبابُ…</span><span>هَذِهِ الأرْضُ…</span><span>أُحِبُّ الصّورَةَ… لِأنَّ…</span></div>
+ <div id="model1"></div>
+</section>
+
+<section class="slide" data-t="تكلّم ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢): قارِنْ في فَريقٍ بَيْنَ مَجْموعَتَيْن <span class="u-tag">نَشاطُ الفَريق</span></h2>
+ <p class="u-lead">ضَعْ كُلَّ عَمَلٍ في عَمودِه، ثُمَّ يَقْرَأُ كُلُّ فَريقٍ عَمودَهُ ويَزيدُ عَمَلًا مِنْ عِنْدِه.</p>
+ <div class="chips" id="chips"></div>
+ <div class="team"><div class="col c-bad"><h3>أعْمالُ المَجْموعَةِ الَّتي تُفْسِدُ البيئَة</h3><ol id="colBad"></ol></div><div class="col c-good"><h3>أعْمالُ المَجْموعَةِ الَّتي تُحافِظُ عَلى البيئَة</h3><ol id="colGood"></ol></div></div>
+ <div class="u-fb" id="tfb" role="status" aria-live="polite"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">ماذا عَرَفْنا مِنَ الخَبَر؟</h2>
+ <div class="u-sum">
+  <div><b>المُشْكِلَة</b><p class="u-text">ارْتِفاعُ دَرَجَةِ حَرارَةِ الأرْض.</p></div>
+  <div><b>السَّبَبُ الرَّئيس</b><p class="u-text">غازُ ثاني أُكْسيدِ الكَرْبون، وتَآكُلُ طَبَقَةِ الأوزون.</p></div>
+  <div><b>النَّتائِج</b><p class="u-text">مَوْتُ النّاسِ والنَّباتِ والحَيَوان، والهِجْرَة، والمَجاعات.</p></div>
+ </div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+const au=$('#aud');const S=U.syncAudio(au,[]);
+$('#playNews').onclick=()=>S.seg(14.3,101);
+/* المقاطع: [بداية، نهاية] لكل عبارة */
+const SEG=[[14.3,20],[40.6,47.8],[42.7,52.6],[52.4,66.3],[66.1,73.8],[86.4,100.9]];
+const R=(i)=>`<button type="button" class="rep" data-seg="${i}">🔊 أعِدِ المَقْطَع</button>`;
+const Q=(i,q,a,w)=>({q:`${q} <span class="dots">……</span><br>${R(i)}`,steps:[{choices:[a,...w],a:0,r:true}],ok:`✔ ${q} <b>${a}</b>`,after:()=>{$('#fill').style.height=(20+i*15)+'%'}});
+const T=[Q(0,'أكْبَرُ مُشْكِلَةٍ تُواجِهُ العالَمَ:','ارْتِفاعُ دَرَجَةِ حَرارَةِ الأرْضِ.',['قِلَّةُ الماءِ العَذْبِ.','كَثْرَةُ السَّيّاراتِ في المُدُنِ.']),
+ Q(1,'أدّى تَغَيُّرُ الجَوِّ إلى','مَوْتِ ١٠٠ ألْفِ شَخْصٍ في أنْحاءِ الأرْضِ.',['هِجْرَةِ ١٠ أشْخاصٍ فَقَطْ.','ارْتِفاعِ سَطْحِ البَحْرِ ٦ أمْتارٍ.']),
+ Q(2,'مُعْظَمُ الَّذينَ ماتوا مِنَ','الدُّوَلِ النّامِيَةِ؛ مِثْلَ الهِنْدِ وَفَنْزُويلا.',['الدُّوَلِ الصِّناعِيَّةِ الكَبيرَةِ.','الوِلاياتِ المُتَّحِدَةِ وَحْدَها.']),
+ Q(3,'عَدَدُ الَّذينَ هاجَروا مِنْ بِلادِهِمْ بِسَبَبِ ارْتِفاعِ الحَرارَةِ:','٣٠٠ مِلْيونِ شَخْصٍ.',['١٠٠ ألْفِ شَخْصٍ.','٦٠ مِلْيونَ شَخْصٍ.']),
+ Q(4,'تَغَيَّرَ جَوُّ الأرْضِ ما بَيْنَ','١٠ وَ٥٠ مَرَّةً.',['٦ وَ٦٠ مَرَّةً.','١٠٠ وَ٣٠٠ مَرَّةٍ.']),
+ Q(5,'قَدْ يُؤَدّي ارْتِفاعُ حَرارَةِ الأرْضِ إلى','مَوْتِ النَّباتِ وَالحَيَوانِ، وَوُقوعِ المَجاعاتِ.',['كَثْرَةِ الأمْطارِ وَالأشْجارِ.','بِناءِ مُدُنٍ جَديدَةٍ.'])];
+U.drill($('#e1'),T,{prog:'#p1',end:'📻 أحْسَنْت! فَهِمْتَ الخَبَرَ كُلَّه. انْتَقِلْ إلى النَّصّ.',onEnd:showText});
+document.addEventListener('click',e=>{const b=e.target.closest('.rep');if(b){const [s,t]=SEG[+b.dataset.seg];S.seg(s,t)}});
+/* النص المتزامن */
+const TX=[[14.3,19.9,'يَخافُ العالَمُ الآنَ مِنَ ارْتِفاعِ دَرَجَةِ حَرارَةِ الأرْضِ،'],[19.9,25.5,'وَقَدْ كُتِبَتْ تَقاريرُ عَديدَةٌ في هَذا المَوْضوعِ، قالَ أحَدُها:'],[25.5,36.3,'إنَّ دَرَجَةَ الحَرارَةِ، رُبَّما تَرْتَفِعُ ٦ دَرَجاتٍ مِئَوِيَّةٍ في الوِلاياتِ المُتَّحِدَةِ ابْتِداءً مِنْ سَنَةِ ٢١٠٠م،'],[36.3,40.7,'وَأنَّ مُسْتَوى سَطْحِ البَحْرِ سَيَرْتَفِعُ ٦٠ سَنْتيمِتْرًا.'],
+ [40.7,47.7,'وَقالَ أحَدُ العُلَماءِ: إنَّ تَغَيُّرَ الجَوِّ أدّى إلى مَوْتِ ١٠٠ ألْفِ شَخْصٍ في أنْحاءِ الأرْضِ،'],[47.7,52.5,'أغْلَبُهُمْ مِنَ الدُّوَلِ النّامِيَةِ؛ مِثْلَ الهِنْدِ وَفَنْزُويلا.'],[52.5,66.2,'وَقالَ عالِمٌ آخَرُ: إنَّ ارْتِفاعَ دَرَجَةِ حَرارَةِ الأرْضِ، أدّى إلى هِجْرَةِ ٣٠٠ مِلْيونِ شَخْصٍ مِنْ بِلادِهِمْ، مُنْذُ سَنَةِ ١٩٩٧م،'],
+ [66.2,73.7,'وَأضافَ أنَّ جَوَّ الأرْضِ تَغَيَّرَ في السَّنَواتِ الأخيرَةِ ما بَيْنَ ١٠ وَ٥٠ مَرَّةً.'],[73.7,86.5,'وَيَقولُ العُلَماءُ: إنَّ غازَ ثاني أُكْسيدِ الكَرْبونِ هُوَ السَّبَبُ الرَّئيسُ في تَآكُلِ طَبَقَةِ الأوزونِ، وَهَذا يُؤَدّي إلى تَغَيُّرِ دَرَجَةِ الحَرارَةِ عَلى الأرْضِ،'],
+ [86.5,95.6,'وَمِنْ ناحِيَةٍ أُخْرى، يُؤَدّي ارْتِفاعُ دَرَجَةِ حَرارَةِ الأرْضِ إلى مَوْتِ النَّباتِ وَالحَيَوانِ، وَوُقوعِ المَجاعاتِ،'],[95.6,100.9,'وَقَدْ يُؤَدّي هَذا إلى القَضاءِ عَلى الإنْسانِ، إذا قَدَّرَ اللهُ ذَلِكَ.']];
+function showText(){const tb=$('#textBox');if(tb.dataset.on)return;tb.dataset.on=1;
+ tb.innerHTML=`<div class="u-audio"><span class="lbl">🔊</span><audio id="aud2" controls preload="auto" src="${au.src}"></audio><button type="button" class="u-btn" id="pAll2">▶ النَّصُّ كامِلًا</button></div><div class="para">${TX.map(([s,e,t])=>`<span class="u-line" data-s="${s}" data-e="${e}">${t}</span> `).join('')}</div>`;
+ const s2=U.syncAudio($('#aud2'),$$('.para .u-line',tb));$('#pAll2').onclick=()=>s2.seg(14.3,101)}
+$('#unlock').onclick=showText;
+/* تكلّم ١ */
+U.reveal($('#model1'),[{q:'مِثالٌ لِلْمُقارَنَة',a:'في الصّورَةِ الأولى أرْضٌ مَليئَةٌ بِالنُّفاياتِ، وَلا أحَدَ يُنَظِّفُها، وَهَذا يُفْسِدُ البيئَةَ. أمّا في الصّورَةِ الثّانِيَةِ فَشَبابٌ يَجْمَعونَ النُّفاياتِ في أكْياسٍ، وَيُحافِظونَ عَلى البيئَةِ. أُحِبُّ الصّورَةَ الثّانِيَةَ؛ لِأنَّ هَؤُلاءِ الشَّبابَ يَعْمَلونَ عَمَلًا طَيِّبًا.'}],{btn:'أظْهِرْ مِثالًا (بَعْدَ أنْ تَتَكَلَّم)'});
+/* تكلّم ٢ */
+const CH=[['يُلْقونَ النُّفاياتِ في الشّارِعِ',0],['يَحْرِقونَ الغاباتِ',0],['يُسْرِفونَ في اسْتِهْلاكِ الماءِ',0],['يَقْتُلونَ الحَيَواناتِ النّادِرَةَ',0],['يَغْرِسونَ الأشْجارَ',1],['يَجْمَعونَ النُّفاياتِ مِنَ الأرْضِ',1],['يُبَيِّنونَ أخْطارَ التَّلَوُّثِ',1],['يُحافِظونَ عَلى الحَيَواناتِ النّادِرَةِ',1]];
+let left=CH.length;
+$('#chips').innerHTML=U.shuffle(CH.map((c,i)=>i)).map(i=>`<span class="chip" data-i="${i}">${CH[i][0]}<span class="bb"><button type="button" class="c-bad" data-to="0" aria-label="تُفْسِد">🔥</button><button type="button" class="c-good" data-to="1" aria-label="تُحافِظ">🌱</button></span></span>`).join('');
+$$('#chips .chip').forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{const it=CH[+c.dataset.i],fb=$('#tfb');
+ if(+b.dataset.to!==it[1]){fb.className='u-fb bad';fb.textContent='فَكِّرْ مَرَّةً أُخْرى 🌱';b.disabled=true;return}
+ $(it[1]?'#colGood':'#colBad').insertAdjacentHTML('beforeend',`<li>${it[0]}</li>`);c.remove();U.addScore(2);fb.className='u-fb ok';fb.textContent='✔';
+ if(--left===0){fb.textContent='👏 الآنَ يَقْرَأُ كُلُّ فَريقٍ عَمودَهُ، ويَزيدُ عَمَلًا خامِسًا مِنْ عِنْدِه.';U.markDone($('#chips').closest('.slide'))}}));
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🌱 نِقاطُكَ: ${AR(U.score())}`});
+U.init();
+}
+</script></body></html>
