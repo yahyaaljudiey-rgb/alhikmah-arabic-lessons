@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسودّة الكاتب — الدرس ١٥٥</title>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FBF7EE;--paper2:#F3ECDC;--ink:#1E3A5F;--ink2:#2F5D8A;--red:#C0392B;--hl:#FFE873;--text:#23262E;--muted:#6B6A63;--line:#D9CFBA;--ok:#2E7D4F;--margin:#E8A0A0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#E9E3D3;color:var(--text);font-family:"Noto Naskh Arabic",serif;font-size:20px;line-height:1.9}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--ink2);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 70px}
+.head{font-family:"El Messiri",sans-serif}
+
+/* hero: a notebook page with tape */
+.hero{max-width:980px;margin:22px auto 0;padding:0 16px}
+.page{position:relative;background:var(--paper);border-radius:6px;box-shadow:0 10px 30px rgba(60,40,10,.18);padding:40px 64px 34px 30px;background-image:repeating-linear-gradient(transparent 0 37px,#CFE0EE 37px 38px);background-position:0 18px}
+.page:before{content:"";position:absolute;top:0;bottom:0;right:44px;width:2px;background:var(--margin)}
+.tape{position:absolute;top:-12px;width:120px;height:30px;background:rgba(255,232,115,.75);transform:rotate(-4deg);right:40%}
+.hero .kick{color:var(--red);font-size:17px}
+.hero h1{font-family:"El Messiri",sans-serif;font-size:clamp(48px,9vw,90px);line-height:1.15;margin:6px 0;color:var(--ink)}
+.hero h1 span{background:linear-gradient(transparent 58%,var(--hl) 58% 88%,transparent 88%)}
+.hero p{margin:0;max-width:600px;color:#3A3F4A}
+.pen{position:absolute;left:28px;bottom:26px;width:150px;opacity:.9}
+.score{display:inline-block;margin-top:10px;border:2px dashed var(--ink2);border-radius:999px;padding:0 14px;color:var(--ink);font-size:17px}
+
+nav{position:sticky;top:0;z-index:5;background:#E9E3D3;display:flex;gap:6px;overflow-x:auto;padding:12px 16px;justify-content:center}
+nav button{white-space:nowrap;padding:5px 16px;border-radius:8px;background:var(--paper);border:2px solid var(--ink);color:var(--ink);font-weight:700;font-size:17px;box-shadow:2px 2px 0 var(--ink)}
+nav button[aria-current=true]{background:var(--ink);color:#fff}
+.act{margin-top:20px}
+.sheet{background:var(--paper);border-radius:6px;box-shadow:0 6px 18px rgba(60,40,10,.12);padding:24px 26px}
+.act h2{font-family:"El Messiri",sans-serif;font-size:clamp(28px,4.5vw,38px);margin:0;color:var(--ink)}
+.lead{margin:2px 0 16px;color:var(--muted)}
+.msg{min-height:1.9em;font-size:17px;color:var(--muted)}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--red)}
+
+/* act 1 */
+.step{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start;border-bottom:1px dashed var(--line);padding:12px 0}
+.bubble{background:#fff;border:2px solid var(--ink);border-radius:16px 16px 4px 16px;padding:8px 14px;font-size:19px;position:relative}
+.bubble b{color:var(--red);font-family:"El Messiri",sans-serif}
+.choices{display:grid;gap:8px}
+.choices button{text-align:right;background:var(--paper2);border:2px solid var(--line);border-radius:12px;padding:6px 12px;font-size:18px;line-height:1.7}
+.choices button:hover{border-color:var(--ink2)}
+.choices button.no{border-color:var(--red);color:var(--red)}
+.story{margin-top:18px;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:16px 20px;font-family:"Amiri",serif;font-size:24px;line-height:2.1;min-height:120px;background-image:repeating-linear-gradient(transparent 0 49px,#E3EBF3 49px 50px)}
+.story .s{animation:ink .8s ease}
+.story .v{color:var(--red);font-weight:700}
+@keyframes ink{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
+.story h3{margin:0 0 4px;font-family:"El Messiri",sans-serif;color:var(--ink);font-size:22px}
+
+/* act 2 */
+.para{font-family:"Amiri",serif;font-size:clamp(23px,3.6vw,28px);line-height:2.3;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:16px 22px}
+.blank{display:inline-block;min-width:120px;border-bottom:3px solid var(--ink2);text-align:center;color:var(--ink2);font-family:"Noto Naskh Arabic",serif;font-weight:700;cursor:pointer;padding:0 6px;border-radius:6px 6px 0 0}
+.blank.sel{background:var(--hl)}
+.blank.ok{border-color:var(--ok);color:var(--ok);cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips button{background:var(--hl);border:2px solid #C9A800;border-radius:6px;padding:2px 16px;font-weight:700;font-size:20px;transform:rotate(-1.5deg);box-shadow:2px 2px 0 rgba(0,0,0,.12)}
+.chips button:nth-child(even){transform:rotate(1.5deg)}
+.chips button.used{opacity:.35;pointer-events:none}
+
+/* act 3 */
+.titles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.titles button{border:2px solid var(--ink);border-radius:999px;padding:2px 16px;font-weight:700;color:var(--ink)}
+.titles button[aria-pressed=true]{background:var(--ink);color:#fff}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.zone{background:#fff;border:2px dashed var(--ink2);border-radius:10px;padding:10px;min-height:120px}
+.zone h4{margin:0 0 6px;font-family:"El Messiri",sans-serif;color:var(--ink)}
+.zone div{font-size:16px;background:var(--paper2);border-radius:8px;padding:4px 8px;margin-bottom:6px;animation:ink .6s}
+.card{background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:8px}
+.card .t{font-size:18px}
+.card .b{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.card .b button{font-size:15px;border:1.5px solid var(--ink2);border-radius:999px;padding:0 10px;color:var(--ink2)}
+.card.done{display:none}
+
+/* act 4 */
+.desk{display:grid;grid-template-columns:1fr 260px;gap:14px}
+textarea{width:100%;min-height:340px;resize:vertical;border:2px solid var(--ink);border-radius:8px;padding:10px 18px;font-family:"Amiri",serif;font-size:24px;line-height:50px;background:#fff repeating-linear-gradient(transparent 0 49px,#CFE0EE 49px 50px);background-attachment:local;color:var(--ink)}
+.side{background:#fff;border:2px solid var(--ink);border-radius:8px;padding:12px}
+.timer{font-family:"El Messiri",sans-serif;font-size:44px;color:var(--ink);text-align:center;line-height:1.2}
+.side button.go{width:100%;background:var(--ink);color:#fff;border-radius:8px;font-weight:700;margin:6px 0}
+.check{list-style:none;padding:0;margin:8px 0 0;font-size:17px}
+.check li:before{content:"☐ ";color:var(--muted)}
+.check li.on{color:var(--ok)}
+.check li.on:before{content:"☑ ";color:var(--ok)}
+.wc{text-align:center;font-size:17px;color:var(--muted)}
+.stamp{display:none;margin-top:10px;text-align:center;color:var(--red);border:3px solid var(--red);border-radius:10px;transform:rotate(-6deg);font-family:"El Messiri",sans-serif;font-size:24px;padding:4px}
+.stamp.show{display:block;animation:ink .5s}
+footer{text-align:center;color:var(--muted);font-size:15px;margin-top:36px}
+@media (max-width:700px){
+ body{font-size:18px}.page{padding:32px 52px 28px 18px}.pen{display:none}
+ .step{grid-template-columns:1fr}.plan{grid-template-columns:1fr}.desk{grid-template-columns:1fr}
+ .sheet{padding:18px 14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+
+<header class="hero"><div class="page">
+ <div class="tape"></div>
+ <div class="kick">الدرس ١٥٥ · تعبيرٌ موجَّه · الوحدة ١٢: الشباب</div>
+ <h1><span>مسودّةُ الكاتب</span></h1>
+ <p>اليومَ نكتبُ نحن! نحوّلُ الحوارَ إلى قصّة، ونربطُ الجملَ بالروابط، ونرتّبُ أفكارَنا، ثمّ نكتبُ موضوعًا كاملًا.</p>
+ <div class="score">صفحاتٌ مكتملة: <span id="stars">٠</span> ✎</div>
+ <svg class="pen" viewBox="0 0 200 40" aria-hidden="true"><rect x="20" y="12" width="140" height="16" rx="3" fill="#1E3A5F"/><rect x="140" y="12" width="22" height="16" fill="#C9A800"/><polygon points="20,12 2,20 20,28" fill="#E9D8B0"/><polygon points="8,17 2,20 8,23" fill="#1E3A5F"/></svg>
+</div></header>
+
+<nav aria-label="أقسام الدرس">
+ <button data-p="a" aria-current="true">١ من الحوار إلى القصّة</button>
+ <button data-p="b">٢ حقيبةُ الروابط</button>
+ <button data-p="c">٣ مخطّطُ الموضوع</button>
+ <button data-p="d">٤ اكتبِ الآن</button>
+</nav>
+
+<main class="wrap">
+
+<section class="act" id="a"><div class="sheet">
+ <h2>١. من الحوار إلى القصّة</h2>
+ <p class="lead">الحوارُ: كلامُ الأشخاصِ بألسنتِهم. القصّةُ (النصُّ السرديّ): نحكيه نحن بأفعالٍ مثل: <b>قال، سأل، أجاب، نصح، اعترف</b>. اخترِ الجملةَ السرديّةَ الصحيحة لكلّ كلام.</p>
+ <div id="steps"></div>
+ <div class="story" aria-live="polite"><h3>قصّةُ عمرَ وأبيه</h3><span class="s">أصبحَ والدُ عمرَ قلقًا على ابنِه؛ لأنّه يخرجُ من البيتِ دونَ أنْ يُخبرَه.</span> <span id="storyBody"></span></div>
+</div></section>
+
+<section class="act" id="b" hidden><div class="sheet">
+ <h2>٢. حقيبةُ الروابط</h2>
+ <p class="lead">الروابطُ تجعلُ الجملَ فقرةً واحدةً متماسكة. اضغطِ الفراغ، ثمّ اخترِ الرابطَ المناسب.</p>
+ <div class="chips" id="chips"></div>
+ <div class="para" id="para"></div>
+ <div class="msg" id="msgB"></div>
+</div></section>
+
+<section class="act" id="c" hidden><div class="sheet">
+ <h2>٣. مخطّطُ الموضوع</h2>
+ <p class="lead">كلُّ موضوعٍ له <b>مقدّمة</b> و<b>عرض</b> و<b>خاتمة</b>. اخترِ العنوان، ثمّ ضعْ كلَّ فكرةٍ في مكانِها، واحذفِ الفكرةَ التي لا تناسبُ العنوان.</p>
+ <div class="titles" id="titles"></div>
+ <div id="cards"></div>
+ <div class="msg" id="msgC"></div>
+ <div class="plan"><div class="zone" id="z1"><h4>المقدّمة</h4></div><div class="zone" id="z2"><h4>العرض</h4></div><div class="zone" id="z3"><h4>الخاتمة</h4></div></div>
+</div></section>
+
+<section class="act" id="d" hidden><div class="sheet">
+ <h2>٤. اكتبِ الآن</h2>
+ <p class="lead">اخترْ عنوانًا من عناوين الكتاب، واكتبْ فقرةً في ثماني دقائق. القائمةُ على اليسار تتابعُك وأنت تكتب.</p>
+ <div class="titles" id="titles2"></div>
+ <div class="desk">
+  <textarea id="pad" placeholder="ابدأْ هنا… (مقدّمة ← عرض ← خاتمة)" aria-label="مساحة الكتابة"></textarea>
+  <div class="side">
+   <div class="timer" id="clock">٨:٠٠</div>
+   <button class="go" id="go">ابدأ المؤقّت</button>
+   <div class="wc">عددُ الكلمات: <b id="wc">٠</b></div>
+   <ul class="check">
+    <li id="c1">٤٠ كلمةً على الأقلّ</li>
+    <li id="c2">ثلاثةُ روابط أو أكثر</li>
+    <li id="c3">ذكرتُ مشكلةً أو سببًا (لأنّ / بسبب)</li>
+    <li id="c4">خاتمة (وأخيرًا / في النهاية)</li>
+   </ul>
+   <div class="stamp" id="stamp">أحسنتَ يا كاتب!</div>
+  </div>
+ </div>
+</div></section>
+
+<footer>العربيّة بين يديك ٢ · الوحدة ١٢ · الدرس ١٥٥ (ص ٣١٩–٣٢٠) · Sec. Arabic Advanced-B</footer>
+</main>
+
+<script>
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+let stars=0;const star=()=>{stars++;document.getElementById('stars').textContent=AR(stars)};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-current',x===b));document.querySelectorAll('.act').forEach(s=>s.hidden=s.id!==b.dataset.p);window.scrollTo({top:0,behavior:'smooth'})});
+
+/* act 1 */
+const S=[
+ ['الخال','هذا شعورٌ طبيعيّ، ولكنْ لا تنسَ أنّ ابنَك عمرَ أتمَّ السادسةَ عشرةَ من عمرِه، وهو الآنَ في مرحلةِ المراهقة، ولا بدَّ أنْ تعاملَه بحكمة.',
+  ['فقالَ الخالُ إنّ هذا شعورٌ طبيعيّ، فعمرُ في السادسةَ عشرةَ من عمرِه، ولا بدّ أنْ يعاملَه أبوه بحكمة.','فقالَ الخالُ: هذا شعورٌ طبيعيّ، ولا بدّ أنْ تعاملَه بحكمة.'],'قالَ'],
+ ['الأب','كيفَ أعاملُه بحكمة؟',
+  ['فسألَه الأبُ عن طريقةِ معاملةِ ابنِه بحكمة.','فسألَه الأبُ: كيفَ أعاملُه بحكمة؟'],'سألَه'],
+ ['الخال','يشعرُ عمرُ الآنَ بأنّه رجلٌ، يعرفُ ما ينفعُه وما يضرُّه.',
+  ['فأجابَه الخالُ بأنّ عمرَ يشعرُ الآنَ بأنّه رجلٌ يعرفُ ما ينفعُه وما يضرُّه.','فأجابَه الخالُ: أنا رجلٌ أعرفُ ما ينفعُني.'],'أجابَه'],
+ ['الأب','في الحقيقة، أنا أعاملُ عمرَ كالطفل: افعلْ كذا، لا تفعلْ كذا…',
+  ['فاعترفَ الأبُ بأنّه يعاملُ ابنَه كالطفل، ويأمرُه وينهاه في كلِّ شيء.','فاعترفَ الأبُ: أنا أعاملُ عمرَ كالطفل.'],'اعترفَ'],
+ ['الخال','هذا أسلوبٌ غيرُ سليم… غيِّرْ أسلوبَك مع ابنِك، تحاورْ معه، واحترمْ آراءَه، وسيعودُ إليك.',
+  ['فنصحَه الخالُ بأنْ يغيّرَ أسلوبَه، ويتحاورَ مع ابنِه، ويحترمَ آراءَه؛ لأنّ معاملةَ الشبابِ تختلفُ عن معاملةِ الأطفال.','فنصحَه الخالُ: غيِّرْ أسلوبَك مع ابنِك.'],'نصحَه'],
+ ['الأب','جزاكَ اللهُ خيرًا يا خالَ عمر.',
+  ['فشكرَه الأبُ، وقرّرَ أنْ يكونَ صديقًا لابنِه.','فقالَ الأبُ: جزاكَ اللهُ خيرًا يا خالَ عمر.'],'شكرَه']];
+let sDone=0;
+S.forEach(([who,line,opts,verb],i)=>{const d=document.createElement('div');d.className='step';
+ d.innerHTML=`<div class="bubble"><b>${who}:</b> «${line}»</div><div><div class="choices"></div><div class="msg"></div></div>`;
+ const ch=d.querySelector('.choices'),ms=d.querySelector('.msg');const order=i%2?[1,0]:[0,1];
+ order.forEach(k=>{const b=document.createElement('button');b.textContent=opts[k];b.onclick=()=>{if(d.dataset.done)return;
+  if(k===0){d.dataset.done=1;ch.innerHTML='';const p=document.createElement('div');p.className='bubble';p.style.borderStyle='dashed';p.textContent=opts[0];ch.appendChild(p);ms.className='msg ok';ms.textContent='صحيح ✓ أضفناها إلى القصّة';
+   const sp=document.createElement('span');sp.className='s';sp.innerHTML=opts[0].replace(verb,`<span class="v">${verb}</span>`)+' ';document.getElementById('storyBody').appendChild(sp);if(++sDone===S.length)star()}
+  else{b.classList.add('no');ms.className='msg no';ms.textContent='هذه ما زالت حوارًا (كلامٌ بين علامتَي التنصيص بضمير المتكلّم). اخترِ الأخرى.'}};ch.appendChild(b)});
+ document.getElementById('steps').appendChild(d)});
+
+/* act 2 */
+const P=['الشبابُ أهمُّ مراحلِ العمر؛ ','{لأنّ}',' فيها القوّةَ والنشاط. ','{لذلك}',' يجبُ على الشابّ أنْ يستفيدَ من وقتِه في العلمِ والعمل. ','{بالإضافةِ إلى ذلك}','، عليه أنْ يبرَّ والديه ويحترمَ الكبار. ','{ولكنّ}',' بعضَ الشبابِ يضيّعون أوقاتَهم فيما لا ينفع. ','{وأخيرًا}','، الشبابُ أملُ الأمّةِ وثروتُها.'];
+const para=document.getElementById('para'),blanks=[];let sel=null,bDone=0;
+P.forEach(t=>{if(t[0]==='{'){const s=document.createElement('span');s.className='blank';s.dataset.a=t.slice(1,-1);s.textContent='…';s.tabIndex=0;s.onclick=()=>{if(s.classList.contains('ok'))return;blanks.forEach(x=>x.classList.remove('sel'));s.classList.add('sel');sel=s};blanks.push(s);para.appendChild(s)}else para.append(t)});
+const chipsEl=document.getElementById('chips');['وأخيرًا','لأنّ','ولكنّ','لذلك','بالإضافةِ إلى ذلك'].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>{const m=document.getElementById('msgB');const t=sel||blanks.find(x=>!x.classList.contains('ok'));if(!t)return;
+ if(t.dataset.a===c){t.textContent=c;t.classList.remove('sel');t.classList.add('ok');b.classList.add('used');sel=null;m.className='msg ok';m.textContent='أحسنت ✓';if(++bDone===blanks.length){m.textContent='فقرةٌ متماسكة! اقرأْها بصوتٍ عالٍ ✎';star()}}
+ else{m.className='msg no';m.textContent='فكّرْ في معنى الجملة: سبب؟ نتيجة؟ إضافة؟ استدراك؟ نهاية؟'}};chipsEl.appendChild(b)});
+blanks[0].classList.add('sel');sel=blanks[0];
+
+/* act 3 */
+const T={
+ 'الشباب':[['الشبابُ مرحلةٌ مهمّةٌ بين الطفولةِ والشيخوخة.',1],['في الشبابِ قوّةٌ في الجسمِ والعقل.',2],['كان الصحابةُ الشبابُ يحملون مسؤوليّاتٍ كبيرة.',2],['على الشبابِ أنْ يستفيدوا من أوقاتهم.',3],['أحبُّ أكلَ البيتزا يومَ الجمعة.',0]],
+ 'العلاقة بين الشباب والشيوخ':[['يعيشُ في كلّ مجتمعٍ جيلان: الشبابُ والشيوخ.',1],['عند الشيوخِ خبرةٌ وحكمة.',2],['وعند الشبابِ قوّةٌ ونشاط.',2],['تحتاجُ الأمّةُ إلى قوّةِ الشبابِ وخبرةِ الشيوخِ معًا.',3],['ملعبُ كرةِ القدمِ في مدينتي كبير.',0]],
+ 'من مشكلات الشباب اليوم':[['يواجهُ الشبابُ اليومَ مشكلاتٍ كثيرة.',1],['بعضُ وسائلِ الإعلامِ تنشرُ أفكارًا ضارّة.',2],['بعضُ الشبابِ يضيّعون أوقاتَهم أمامَ الشاشات.',2],['على المجتمعِ أنْ يعملَ على حلِّ مشكلاتِ الشباب.',3],['السيّارةُ الحمراءُ أسرعُ من الزرقاء.',0]]};
+const ZN={1:'مقدّمة',2:'عرض',3:'خاتمة',0:'لا يناسب'};
+function drawT(name){document.querySelectorAll('#titles button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===name));
+ ['z1','z2','z3'].forEach(z=>{const e=document.getElementById(z);e.innerHTML=e.querySelector('h4').outerHTML});
+ const box=document.getElementById('cards');box.innerHTML='';let left=T[name].length;const m=document.getElementById('msgC');m.textContent='';
+ [...T[name]].sort((a,b)=>a[0].length%3-b[0].length%3).forEach(([t,k])=>{const c=document.createElement('div');c.className='card';c.innerHTML=`<div class="t">${t}</div><div class="b"></div>`;
+  [1,2,3,0].forEach(z=>{const b=document.createElement('button');b.textContent=ZN[z];b.onclick=()=>{if(z===k){c.classList.add('done');if(z){const d=document.createElement('div');d.textContent=t;document.getElementById('z'+z).appendChild(d)}m.className='msg ok';m.textContent=z?'في مكانها ✓':'صحيح، لا علاقةَ لها بالعنوان ✓';if(--left===0){m.textContent='مخطّطٌ كامل! الآن تستطيعُ أنْ تكتب ✎';star()}}else{m.className='msg no';m.textContent='لا. المقدّمةُ تعرّفُ بالموضوع، والعرضُ يشرح، والخاتمةُ تنصحُ أو تلخّص.'}};c.querySelector('.b').appendChild(b)});box.appendChild(c)})}
+Object.keys(T).forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>drawT(n);document.getElementById('titles').appendChild(b)});
+drawT('الشباب');
+
+/* act 4 */
+const TT=['الشباب','كيف تكون العلاقة بين الشباب والشيوخ؟','من مشكلات الشباب اليوم'];let title=TT[0];
+TT.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',i===0);b.onclick=()=>{title=n;document.querySelectorAll('#titles2 button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('pad').placeholder='العنوان: '+n+'\nابدأْ هنا… (مقدّمة ← عرض ← خاتمة)'};document.getElementById('titles2').appendChild(b)});
+const pad=document.getElementById('pad');const CONN=['لأنّ','لأن','لذلك','ثمّ','ثم','بالإضافة','ولكنّ','ولكن','لكنّ','لكن','وأخيرًا','وأخيرا','أيضًا','أيضا','كما أنّ','كما أن','فـ','أوّلًا','أولا','في النهاية','بسبب'];
+let stamped=false;
+pad.oninput=()=>{const t=pad.value;const w=t.trim()?t.trim().split(/\s+/).length:0;document.getElementById('wc').textContent=AR(w);
+ const used=new Set(CONN.filter(c=>c!=='فـ'&&t.includes(c)).map(c=>c.replace(/[ًّ]/g,'').replace('لكن','ولكن').replace('وولكن','ولكن').replace('ثم','ثمّ')));
+ const on=(id,v)=>document.getElementById(id).classList.toggle('on',v);
+ on('c1',w>=40);on('c2',used.size>=3);on('c3',/لأن|بسبب/.test(t));on('c4',/أخير|في النهاية|ختام/.test(t));
+ if(w>=40&&used.size>=3&&!stamped){stamped=true;document.getElementById('stamp').classList.add('show');star()}};
+let left=480,iv=null;const clock=document.getElementById('clock');const fmt=s=>AR(Math.floor(s/60))+':'+AR(String(s%60).padStart(2,'0'));
+document.getElementById('go').onclick=e=>{if(iv){clearInterval(iv);iv=null;e.target.textContent='تابع المؤقّت';return}e.target.textContent='إيقاف مؤقّت';iv=setInterval(()=>{left--;clock.textContent=fmt(Math.max(left,0));if(left<=0){clearInterval(iv);iv=null;clock.style.color='var(--red)';e.target.textContent='انتهى الوقت'}},1000)};
+</script>
+</body></html>

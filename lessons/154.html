@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مسرح الضمائر — الدرس ١٥٤</title>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--velvet:#5B0E1E;--velvet2:#7A1428;--night:#1B0B10;--gold:#E3B84F;--gold2:#F6DE96;--cream:#FBF4E6;--ink:#2A1418;--muted:#7A6266;--line:#E6D6C2;
+--p1:#C2412D;--p2:#1F6FA8;--p3:#2E7D4F;--ok:#2E7D4F;--bad:#B3261E}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Noto Naskh Arabic",serif;font-size:20px;line-height:1.9}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.kufi{font-family:"Reem Kufi",sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px 70px}
+
+/* hero: a theatre with curtains and a spotlight */
+.hero{position:relative;overflow:hidden;background:var(--night);color:#fff;padding:56px 16px 44px;text-align:center}
+.hero:before,.hero:after{content:"";position:absolute;top:0;bottom:0;width:22%;background:repeating-linear-gradient(90deg,var(--velvet) 0 18px,var(--velvet2) 18px 30px,#470a17 30px 40px);box-shadow:inset 0 -30px 40px rgba(0,0,0,.35)}
+.hero:before{right:0;border-bottom-left-radius:60% 30%}
+.hero:after{left:0;border-bottom-right-radius:60% 30%}
+.valance{position:absolute;top:0;left:0;right:0;height:26px;background:repeating-radial-gradient(circle at 20px -6px,var(--velvet2) 0 18px,transparent 19px) 0 0/40px 26px;z-index:2}
+.beam{position:absolute;left:50%;top:-40px;width:520px;height:520px;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 30%,rgba(246,222,150,.28),transparent 62%);pointer-events:none}
+.hero .in{position:relative;z-index:1;max-width:640px;margin:0 auto}
+.kick{color:var(--gold2);font-size:17px}
+.hero h1{font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:clamp(46px,9vw,88px);line-height:1.15;margin:4px 0 8px;color:var(--gold2);text-shadow:0 4px 24px rgba(227,184,79,.35)}
+.hero p{margin:0 auto;color:#F1E3D3;max-width:520px}
+.score{display:inline-flex;gap:8px;align-items:center;margin-top:16px;background:rgba(0,0,0,.35);border:1px solid rgba(246,222,150,.4);border-radius:999px;padding:4px 16px;color:var(--gold2);font-size:17px}
+
+/* acts nav */
+nav{position:sticky;top:0;z-index:5;background:var(--cream);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 16px;justify-content:center}
+nav button{white-space:nowrap;padding:6px 16px;border-radius:999px;border:2px solid var(--velvet);color:var(--velvet);font-weight:700;font-size:17px}
+nav button[aria-current=true]{background:var(--velvet);color:var(--gold2)}
+.act{margin-top:28px}
+.act h2{font-family:"Reem Kufi",sans-serif;font-size:clamp(28px,4.5vw,40px);margin:0;color:var(--velvet)}
+.act .lead{margin:2px 0 18px;color:var(--muted)}
+
+/* act 1: the stage */
+.stage{background:var(--night);border-radius:22px;padding:22px;color:#fff;position:relative;overflow:hidden}
+.stage .spot{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(246,222,150,.22),transparent 60%);pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;position:relative}
+.lbl{width:100%;text-align:center;color:var(--gold2);font-size:16px;margin-top:8px}
+.chip{padding:4px 16px;border-radius:999px;border:2px solid rgba(246,222,150,.45);color:#F6E9D6;font-size:19px}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--night);font-weight:700}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;position:relative}
+.role{border-radius:16px;padding:10px 6px;border:2px solid transparent;background:rgba(255,255,255,.06);text-align:center;font-weight:700}
+.role small{display:block;font-weight:400;color:#E5D2C0;font-size:15px}
+.role[aria-pressed=true]{border-color:var(--gold);background:rgba(227,184,79,.16)}
+.role .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-left:6px}
+.word{position:relative;text-align:center;margin:22px 0 6px;font-size:clamp(64px,13vw,120px);line-height:1.3;font-weight:700}
+.word .suf{color:var(--gold2);text-shadow:0 0 28px rgba(246,222,150,.6);animation:glow .6s ease}
+@keyframes glow{from{text-shadow:0 0 0 transparent}to{text-shadow:0 0 28px rgba(246,222,150,.6)}}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.cap{text-align:center;color:#E9D7C5;position:relative;font-size:19px}
+.cap b{color:var(--gold2)}
+.table{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.col{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.col h3{margin:0 0 6px;font-family:"Reem Kufi",sans-serif;font-size:22px}
+.col div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);font-size:19px}
+.col div:last-child{border:0}
+.col span:last-child{font-weight:700}
+
+/* act 2: verses */
+.verse{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:12px}
+.verse .t{font-size:clamp(24px,4vw,30px);line-height:2.1;text-align:center}
+.verse .t button{padding:0 4px;border-radius:8px;transition:background .2s}
+.verse .t button:hover{background:#F6EAD3}
+.verse .t button.f1{background:#F7DCD6;color:var(--p1)}
+.verse .t button.f2{background:#D8E8F4;color:var(--p2)}
+.verse .t button.f3{background:#DAEEDF;color:var(--p3)}
+.verse .t button.x{text-decoration:line-through wavy var(--bad)}
+.verse .ref{text-align:center;color:var(--muted);font-size:15px}
+.verse .ask{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.verse .ask button{border:2px solid currentColor;border-radius:999px;padding:2px 14px;font-weight:700}
+.msg{text-align:center;font-size:17px;min-height:1.9em;color:var(--muted)}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--bad)}
+.legend{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;font-size:17px}
+.legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-left:6px;background:var(--c)}
+
+/* act 3: choose */
+.q{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:12px}
+.q .s{font-size:clamp(22px,3.6vw,27px);line-height:2}
+.slot{display:inline-block;min-width:110px;border-bottom:3px dashed var(--gold);text-align:center;color:var(--velvet);font-weight:700;padding:0 6px}
+.slot.ok{border-bottom-style:solid;border-color:var(--ok);color:var(--ok)}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.opts button{border:2px solid var(--line);border-radius:12px;padding:2px 16px;font-size:21px;background:var(--cream)}
+.opts button:hover{border-color:var(--gold)}
+.opts button.no{border-color:var(--bad);color:var(--bad);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(4px)}75%{transform:translateX(-4px)}}
+
+/* act 4: keys */
+.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;background:var(--night);padding:14px;border-radius:18px;position:sticky;top:58px;z-index:3;margin-bottom:14px}
+.keys button{background:linear-gradient(#3A1A22,#2A1218);border:1px solid rgba(246,222,150,.35);color:var(--gold2);border-radius:12px;font-size:24px;font-weight:700;padding:4px 0}
+.keys button:hover{border-color:var(--gold)}
+.q.cur{outline:3px solid var(--gold)}
+#fill .slot{min-width:56px}
+.tag{font-size:15px;border-radius:999px;padding:0 10px;color:#fff;margin-left:6px;vertical-align:middle}
+.done{display:none;text-align:center;background:var(--night);color:var(--gold2);border-radius:18px;padding:18px;margin-top:16px;font-size:22px}
+.done.show{display:block;animation:pop .4s}
+footer{text-align:center;color:var(--muted);font-size:15px;margin-top:40px}
+@media (max-width:640px){
+ body{font-size:18px}
+ .roles{grid-template-columns:1fr 1fr 1fr;gap:6px}.role{font-size:16px}
+ .table{grid-template-columns:1fr}
+ .keys{grid-template-columns:repeat(4,1fr);top:54px}
+ .hero:before,.hero:after{width:14%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<header class="hero">
+ <div class="valance"></div><div class="beam"></div>
+ <div class="in">
+  <div class="kick">الدرس ١٥٤ · ملاحظة نحويّة · الوحدة ١٢</div>
+  <h1>مسرحُ الضمائر</h1>
+  <p>ضمائرُ الجرِّ المتّصلة: حرفٌ صغيرٌ يلتصقُ بالكلمة، فيخبرُك <b>مَن يتكلّم</b>، و<b>مَن تُخاطِب</b>، و<b>عمّن تتحدّث</b>.</p>
+  <div class="score">نجومُك: <span id="stars">٠</span> ★</div>
+ </div>
+</header>
+
+<nav aria-label="فصول الدرس">
+ <button data-p="a" aria-current="true">الفصل ١: الخشبة</button>
+ <button data-p="b">الفصل ٢: صيدُ الآيات</button>
+ <button data-p="c">الفصل ٣: اخترِ الضمير</button>
+ <button data-p="d">الفصل ٤: لوحةُ المفاتيح</button>
+</nav>
+
+<main class="wrap">
+
+<section class="act" id="a">
+ <h2>الفصل الأوّل: مَن على الخشبة؟</h2>
+ <p class="lead">اخترِ الكلمة، ثمّ اخترْ مَن يتكلّم أو مَن نُخاطِب أو مَن نتحدّث عنه، وانظرْ كيف يتغيّر آخرُ الكلمة تحت الضوء.</p>
+ <div class="stage">
+  <div class="spot"></div>
+  <div class="row" id="words"></div>
+  <div class="roles" id="roles">
+   <button class="role" data-r="1" aria-pressed="true"><span class="dot" style="background:var(--p1)"></span>المتكلّم<small>أنا · نحن</small></button>
+   <button class="role" data-r="2" aria-pressed="false"><span class="dot" style="background:var(--p2)"></span>المخاطَب<small>أنتَ · أنتِ · أنتم…</small></button>
+   <button class="role" data-r="3" aria-pressed="false"><span class="dot" style="background:var(--p3)"></span>الغائب<small>هو · هي · هم…</small></button>
+  </div>
+  <div class="lbl">مَن بالضبط؟</div>
+  <div class="row" id="who"></div>
+  <div class="word" id="big" aria-live="polite"></div>
+  <div class="cap" id="cap"></div>
+ </div>
+ <div class="table" id="tbl"></div>
+</section>
+
+<section class="act" id="b" hidden>
+ <h2>الفصل الثاني: صيدُ الضمائر في الآيات</h2>
+ <p class="lead">اضغطْ كلَّ كلمةٍ فيها ضميرُ جرٍّ متّصل، ثمّ حدِّدْ نوعَه. احذرْ: ليس كلُّ ضميرٍ ضميرَ جرّ!</p>
+ <div class="legend"><span style="--c:var(--p1)">متكلّم</span><span style="--c:var(--p2)">مخاطَب</span><span style="--c:var(--p3)">غائب</span></div>
+ <div id="verses"></div>
+</section>
+
+<section class="act" id="c" hidden>
+ <h2>الفصل الثالث: اخترِ الضميرَ المناسب</h2>
+ <p class="lead">اقرأ الجملة جيّدًا: مَن المقصود؟ ثمّ اضغطِ الكلمةَ المناسبة.</p>
+ <div id="choose"></div>
+ <div class="done" id="doneC">أحسنت! أتممتَ الفصل الثالث ★</div>
+</section>
+
+<section class="act" id="d" hidden>
+ <h2>الفصل الرابع: لوحةُ المفاتيح</h2>
+ <p class="lead">أكملِ الكلمةَ المحدَّدة بالمفتاح المناسب. الجملُ الثلاث الأولى <b>للمخاطَب</b>، والثلاث الأخيرة <b>للغائب</b>.</p>
+ <div class="keys" id="keys"></div>
+ <div id="fill"></div>
+ <div class="done" id="doneD">انتهى العرض! صفّق لنفسك 👏</div>
+</section>
+
+<footer>العربيّة بين يديك ٢ · الوحدة ١٢ · الدرس ١٥٤ (ص ٣١٧–٣١٨) · Sec. Arabic Advanced-B</footer>
+</main>
+
+<script>
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+let stars=0;const star=()=>{stars++;document.getElementById('stars').textContent=AR(stars)};
+
+/* tabs */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-current',x===b));
+ document.querySelectorAll('.act').forEach(s=>s.hidden=s.id!==b.dataset.p);window.scrollTo({top:0,behavior:'smooth'})});
+
+/* act 1 */
+const P=[ // role, pronoun, suffix, label
+ [1,'أنا','ي','المتكلّم وحدَه'],[1,'نحن','نا','المتكلّمون'],
+ [2,'أنتَ','كَ','مخاطَب مذكّر'],[2,'أنتِ','كِ','مخاطَبة مؤنّثة'],[2,'أنتما','كُما','مثنّى'],[2,'أنتم','كُمْ','جمع مذكّر'],[2,'أنتنّ','كُنَّ','جمع مؤنّث'],
+ [3,'هو','هُ','غائب مذكّر'],[3,'هي','ها','غائبة مؤنّثة'],[3,'هما','هُما','مثنّى'],[3,'هم','هُمْ','جمع مذكّر'],[3,'هنّ','هُنَّ','جمع مؤنّث']];
+const W=[ // label, stem, vowel before suffix, form with ي, example sentence pattern
+ {w:'كِتاب',st:'كِتاب',v:'ُ',y:'كِتابي',ex:'هذا … جديد.'},
+ {w:'بَيْت',st:'بَيْت',v:'ُ',y:'بَيْتي',ex:'… قريبٌ من المسجد.'},
+ {w:'عِنْدَ',st:'عِنْد',v:'َ',y:'عِنْدي',ex:'… سؤالٌ مهمّ.'},
+ {w:'مَعَ',st:'مَع',v:'َ',y:'مَعي',ex:'اللهُ …'},
+ {w:'لِـ',st:'ل',v:'َ',y:'لي',ex:'هذه الهديّةُ …'}];
+let wi=0,role=1,pi=0;
+const roleCol={1:'var(--p1)',2:'var(--p2)',3:'var(--p3)'};
+function drawWords(){const r=document.getElementById('words');r.innerHTML='';W.forEach((o,i)=>{const b=document.createElement('button');b.className='chip';b.textContent=o.w;b.setAttribute('aria-pressed',i===wi);b.onclick=()=>{wi=i;drawWords();show()};r.appendChild(b)})}
+function drawWho(){const r=document.getElementById('who');r.innerHTML='';P.forEach((p,i)=>{if(p[0]!==role)return;const b=document.createElement('button');b.className='chip';b.textContent=p[1];b.setAttribute('aria-pressed',i===pi);b.onclick=()=>{pi=i;drawWho();show()};r.appendChild(b)})}
+function form(o,p){return p[2]==='ي'?[o.y.slice(0,-1),'ي']:[o.st+o.v,p[2]]}
+function show(){const o=W[wi],p=P[pi],[a,s]=form(o,p);
+ document.getElementById('big').innerHTML=`${a}<span class="suf">${s}</span>`;
+ const full=a+s;document.getElementById('cap').innerHTML=`${p[1]} ← <b>${s}</b> (${p[3]})<br>${o.ex.replace('…','<b>'+full+'</b>')}`}
+document.querySelectorAll('.role').forEach(b=>b.onclick=()=>{role=+b.dataset.r;document.querySelectorAll('.role').forEach(x=>x.setAttribute('aria-pressed',x===b));pi=P.findIndex(p=>p[0]===role);drawWho();show()});
+document.getElementById('tbl').innerHTML=[[1,'المتكلّم'],[2,'المخاطَب'],[3,'الغائب']].map(([r,t])=>`<div class="col"><h3 style="color:${roleCol[r]}">${t}</h3>${P.filter(p=>p[0]===r).map(p=>`<div><span>${p[1]}</span><span>${p[2]}</span></div>`).join('')}</div>`).join('');
+drawWords();drawWho();show();
+
+/* act 2 */
+const V=[ // words: [text, type 0=none 1/2/3, trap note]
+ {ref:'الشرح: ٤',w:[['وَرَفَعْنَا'],['لَكَ',2],['ذِكْرَكَ',2]]},
+ {ref:'النساء: ٢٩',w:[['إِنَّ'],['اللَّهَ'],['كَانَ'],['بِكُمْ',2],['رَحِيمًا']]},
+ {ref:'البقرة: ٢٢٨',w:[['وَلَهُنَّ',3],['مِثْلُ'],['الَّذِي'],['عَلَيْهِنَّ',3]]},
+ {ref:'الإخلاص: ٤',w:[['وَلَمْ'],['يَكُن'],['لَّهُ',3],['كُفُوًا'],['أَحَدٌ']]},
+ {ref:'الكافرون: ٦',w:[['لَكُمْ',2],['دِينُكُمْ',2],['وَلِيَ',1],['دِينِ']]},
+ {ref:'الكوثر: ٣',w:[['إِنَّ'],['شَانِئَكَ',2],['هُوَ',0,'«هو» ضميرٌ منفصل، لا يلتصق بالكلمة.'],['الْأَبْتَرُ']]},
+ {ref:'الماعون: ٥',w:[['الَّذِينَ'],['هُمْ',0,'«هم» هنا ضميرٌ منفصل.'],['عَن'],['صَلَاتِهِمْ',3],['سَاهُونَ']]},
+ {ref:'الزلزلة: ٤',w:[['يَوْمَئِذٍ'],['تُحَدِّثُ'],['أَخْبَارَهَا',3]]}];
+const TN={1:'متكلّم',2:'مخاطَب',3:'غائب'};
+V.forEach((v,vi)=>{const d=document.createElement('div');d.className='verse';
+ d.innerHTML=`<div class="t">﴿ </div><div class="ref">[${v.ref}]</div><div class="ask" hidden></div><div class="msg"></div>`;
+ const t=d.querySelector('.t'),ask=d.querySelector('.ask'),msg=d.querySelector('.msg');let need=v.w.filter(x=>x[1]).length,got=0;
+ v.w.forEach(([tx,ty,note])=>{const b=document.createElement('button');b.textContent=tx;t.append(b,' ');
+  b.onclick=()=>{if(b.dataset.done)return;
+   if(!ty){msg.className='msg no';msg.textContent=note||'ليس في هذه الكلمة ضميرُ جرٍّ متّصل.';if(note)b.classList.add('x');return}
+   msg.className='msg';msg.textContent=`«${tx}»: ما نوعُ الضمير؟`;ask.hidden=false;ask.innerHTML='';
+   [1,2,3].forEach(k=>{const o=document.createElement('button');o.textContent=TN[k];o.style.color=roleCol[k];
+    o.onclick=()=>{if(k===ty){b.dataset.done=1;b.classList.add('f'+ty);ask.hidden=true;got++;
+      msg.className='msg ok';msg.textContent=got===need?'أحسنت! وجدتَ كلَّ الضمائر ★':`صحيح، ضميرٌ ${TN[ty]}. بقي ${AR(need-got)}.`;if(got===need)star()}
+     else{msg.className='msg no';msg.textContent='انظرْ مرّةً أخرى: مَن المقصود بالضمير؟'}};ask.appendChild(o)})}});
+ t.append('﴾');document.getElementById('verses').appendChild(d)});
+
+/* act 3 */
+const C=[
+ ['الشُّيوخُ يُريدونَ فَرْضَ','على الشَّباب.',['آرائِهِم','آرائِهِنَّ','آرائِهِما'],0],
+ ['أبي لا يَسْتَمِعُ إليَّ، ولا يَتَحاوَرُ','.',['مَعَنا','مَعي','مَعَكَ'],1],
+ ['أبي يَحْتَرِمُ آرائي، وأَتَّبِعُ','.',['نَصائِحي','نَصائِحَهُ','نَصائِحَها'],1],
+ ['يا أخي، لا تَنْسَ أنَّ','في مَرْحَلَةِ المُراهَقَة.',['ابْنَكَ','ابْنَكِ','ابْنَكُنَّ'],0],
+ ['','كِتابَ اللهِ يا بَناتي.',['عَلَيْكِ','عَلَيْكُم','عَلَيْكُنَّ'],2],
+ ['يا طالِبَتانِ، هَلْ','اسْتِراحَةٌ الآن؟',['عِنْدَكُنَّ','عِنْدَهُما','عِنْدَكُما'],2]];
+let cDone=0;
+C.forEach(([a,b,o,k])=>{const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<div class="s">${a} <span class="slot">؟</span> ${b}</div><div class="opts"></div><div class="msg"></div>`;
+ const sl=d.querySelector('.slot'),ms=d.querySelector('.msg');
+ o.forEach((t,i)=>{const bt=document.createElement('button');bt.textContent=t;bt.onclick=()=>{if(sl.classList.contains('ok'))return;
+  if(i===k){sl.textContent=t;sl.classList.add('ok');ms.className='msg ok';ms.textContent='صحيح ✓';star();if(++cDone===C.length)document.getElementById('doneC').classList.add('show')}
+  else{bt.classList.remove('no');void bt.offsetWidth;bt.classList.add('no');ms.className='msg no';ms.textContent='فكّرْ: مَن المقصود في الجملة؟'}};d.querySelector('.opts').appendChild(bt)});
+ document.getElementById('choose').appendChild(d)});
+
+/* act 4 */
+const KEYS=['ي','نا','كَ','كِ','كُما','كُمْ','كُنَّ','هُ','ها','هُما','هِما','هُمْ','هُنَّ','هِنَّ'];
+const F=[
+ ['يا طالِبَةُ، أَيْنَ','كِتابُ','؟','كِ','مخاطَب'],
+ ['أَيُّها الطّالِبانِ، أَيْنَ','فَصْلُ','؟','كُما','مخاطَب'],
+ ['يا طُلّابُ، كَيْفَ','حالُ','؟','كُمْ','مخاطَب'],
+ ['الشَّهادَتانِ مِفْتاحُ الدُّخولِ إلى الإسْلامِ، و','بِـ','يَدْخُلُ المُسْلِمُ الجَنَّة.','هِما','غائب'],
+ ['النِّساءُ انْتَهَيْنَ مِنْ','عَمَلِ','.','هِنَّ','غائب'],
+ ['ابْنَتُكُم','أَخْلاقُ','طَيِّبَة.','ها','غائب']];
+let cur=0;const qs=[];
+const kb=document.getElementById('keys');KEYS.forEach(k=>{const b=document.createElement('button');b.textContent='ـ'+k;b.onclick=()=>press(k);kb.appendChild(b)});
+F.forEach(([a,w,b,ans,ty],i)=>{const d=document.createElement('div');d.className='q';
+ d.innerHTML=`<div class="s"><span class="tag" style="background:${ty==='غائب'?'var(--p3)':'var(--p2)'}">${ty}</span>${a} <b>${w}</b><span class="slot">&nbsp;</span> ${b}</div><div class="msg"></div>`;
+ d.onclick=()=>{if(!d.dataset.done){cur=i;mark()}};qs.push(d);document.getElementById('fill').appendChild(d)});
+function mark(){qs.forEach((d,i)=>d.classList.toggle('cur',i===cur))}
+function press(k){const d=qs[cur];if(!d||d.dataset.done)return;const [,, ,ans]=F[cur];const ms=d.querySelector('.msg'),sl=d.querySelector('.slot');
+ if(k===ans){const bw=d.querySelector('.s b');bw.innerHTML=F[cur][1].replace('ـ','')+'<span style="color:var(--ok)">'+k+'</span>';sl.hidden=true;ms.className='msg ok';ms.textContent='صحيح ✓';d.dataset.done=1;star();
+  const n=qs.findIndex(x=>!x.dataset.done);if(n<0){d.classList.remove('cur');document.getElementById('doneD').classList.add('show')}else{cur=n;mark()}}
+ else{ms.className='msg no';ms.textContent='ليس هذا. مَن المقصود: مفرد؟ مثنّى؟ جمع؟ مذكّر أم مؤنّث؟'}}
+mark();
+</script>
+</body></html>

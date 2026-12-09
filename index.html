@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مكتبة الدروس التفاعلية — العربية بين يديك ٢/٢ · Sec. Arabic Advanced-B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfaf6;--ink:#141a26;--mute:#5a6273;--line:#e6e2d6;--u12:#1d63d8;--u13:#1f8a3c;--u15:#e2600b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic",serif;line-height:1.7}
+header{background:linear-gradient(135deg,#123a6b,#1d63d8);color:#fff;padding:34px 20px 28px;text-align:center}
+header h1{font-family:Amiri,serif;font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.3}
+header p{opacity:.92;font-size:1.05rem}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 60px}
+.search{width:100%;font:1.1rem "Noto Naskh Arabic";padding:12px 16px;border:2px solid var(--line);border-radius:14px;margin-bottom:18px;background:#fff}
+section{margin-bottom:26px}
+h2{font-family:Amiri,serif;font-size:1.7rem;color:var(--c);border-bottom:3px solid var(--c);display:inline-block;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+a.card{display:block;text-decoration:none;color:inherit;background:#fff;border:2px solid var(--line);border-inline-start:6px solid var(--c);border-radius:16px;padding:14px 16px;transition:.15s}
+a.card:hover,a.card:focus{transform:translateY(-3px);box-shadow:0 8px 20px #0001;border-color:var(--c)}
+.num{font-weight:700;color:var(--c);font-size:.95rem}
+.t{font-family:Amiri,serif;font-weight:700;font-size:1.4rem;line-height:1.5}
+.k{color:var(--mute);font-size:.92rem}
+.new{background:#fff3c4;color:#7a5500;font-size:.75rem;font-weight:700;border-radius:99px;padding:1px 10px;margin-inline-start:6px}
+footer{text-align:center;color:var(--mute);font-size:.9rem;padding:20px}
+</style></head><body>
+<header><h1>مكتبة الدروس التفاعلية</h1><p>العربية بين يديك · المستوى الثاني، الجزء الثاني · Sec. Arabic Advanced-B · Al-Hikmah Kids Academy</p></header>
+<main>
+<input class="search" id="q" type="search" placeholder="🔎 ابحث برقم الدرس أو عنوانه…" aria-label="بحث">
+<div id="list"></div>
+</main>
+<footer>اضغط الدرس ليفتح مباشرة في المتصفح · تُضاف الدروس الجديدة هنا يومًا بيوم</footer>
+<script>
+const U=[
+ {u:'الوحدة ١٢: الشباب',c:'var(--u12)',L:[
+  ['147','الدرس ١٤٧','بين جيلين','فهم المسموع والتكلّم'],
+  ['148','الدرس ١٤٨','مرحلة الشباب','القراءة'],
+  ['148-tadribat','الدرس ١٤٨','تدريبات مرحلة الشباب','تدريبات'],
+  ['149','الدرس ١٤٩','النكرة والمعرفة','ملاحظة نحوية'],
+  ['150','الدرس ١٥٠','العلاقة بين الآباء والأبناء','حوار'],
+  ['151','الدرس ١٥١','إنَّ وأنَّ','ملاحظة نحوية'],
+  ['152','الدرس ١٥٢','الشباب بين التعليم والزواج','فهم المسموع والتكلّم'],
+  ['153','الدرس ١٥٣','من مشكلات الشباب','القراءة'],
+  ['154','الدرس ١٥٤','ضمائر الجرّ المتّصلة','ملاحظة نحوية'],
+  ['155','الدرس ١٥٥','تعبير موجّه — الشباب','الكتابة'],
+  ['156','الدرس ١٥٦','ألف واو الجماعة','الإملاء والخطّ']]},
+ {u:'الوحدة ١٣: العالم الإسلامي',c:'var(--u13)',L:[
+  ['157','الدرس ١٥٧','مسابقة إسلامية','حوار']]},
+ {u:'الوحدة ١٥: التلوّث',c:'var(--u15)',L:[
+  ['183','الدرس ١٨٣','دفن النفايات','حوار'],
+  ['184-185','الدرسان ١٨٤–١٨٥','أصوات وقواعد','الأصوات · القواعد'],
+  ['186','الدرس ١٨٦','فهم المسموع والتكلّم','فهم المسموع'],
+  ['187','الدرس ١٨٧','أنواع تلوّث البيئة','القراءة (١)'],
+  ['188','الدرس ١٨٨','علامات الرفع في الأسماء والأفعال','ملاحظة نحوية']]}];
+const latest='188';
+function draw(q){q=(q||'').trim();const toW=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+ const box=document.getElementById('list');box.textContent='';
+ U.forEach(g=>{const L=g.L.filter(l=>!q||toW(l.join(' ')).includes(toW(q)));if(!L.length)return;
+  const s=document.createElement('section');s.style.setProperty('--c',g.c);
+  const h=document.createElement('h2');h.textContent=g.u;s.appendChild(h);
+  const gr=document.createElement('div');gr.className='grid';
+  L.forEach(([f,n,t,k])=>{const a=document.createElement('a');a.className='card';a.href='lessons/'+f+'.html';
+   a.innerHTML=`<div class="num"></div><div class="t"></div><div class="k"></div>`;
+   a.children[0].textContent=n;if(f===latest){const b=document.createElement('span');b.className='new';b.textContent='جديد';a.children[0].appendChild(b)}
+   a.children[1].textContent=t;a.children[2].textContent=k;gr.appendChild(a)});
+  s.appendChild(gr);box.appendChild(s)})}
+document.getElementById('q').oninput=e=>draw(e.target.value);draw();
+</script></body></html>

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مطبعة إنَّ وأنَّ — الدرس ١٥١</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=El+Messiri:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#24262C;--bench:#2F323A;--wood:#D8B47A;--wood2:#B98F52;--ink:#1D1F24;--paper:#F3EEE3;--nasb:#D23A2E;--raf:#2F78C8;--ok:#3FA36B;--muted:#A9ADB8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--paper);font-family:"El Messiri",sans-serif;font-size:19px;line-height:1.8}
+.wrap{max-width:1040px;margin:0 auto;padding:26px 16px 70px}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--wood);outline-offset:3px}
+.amiri{font-family:"Amiri",serif}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:26px}
+.hero .kick{color:var(--wood);font-size:20px}
+.hero h1{margin:0;font-size:clamp(40px,6.4vw,72px);line-height:1.25;font-weight:700}
+.hero h1 .n{color:var(--nasb)}.hero h1 .r{color:var(--raf)}
+.hero p{margin:4px 0 0;color:var(--muted);max-width:60ch}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:18px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:16px;height:16px;border-radius:3px;display:inline-block}
+
+/* rule plate */
+.plate{background:var(--paper);color:var(--ink);border-radius:6px;padding:16px 22px;font-family:"Amiri",serif;font-size:25px;line-height:1.9;margin:18px 0 6px;border-right:10px solid var(--wood2)}
+.plate b.n{color:var(--nasb)}.plate b.r{color:var(--raf)}
+
+/* tabs */
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 16px}
+nav.tabs button{background:transparent;border:2px solid #4A4E58;border-radius:40px;padding:4px 18px;font-size:18px}
+nav.tabs button[aria-selected="true"]{background:var(--wood);border-color:var(--wood);color:var(--ink);font-weight:700}
+section.pg{display:none}section.pg.on{display:block}
+h2{font-size:30px;margin:0}
+.tip{color:var(--muted);margin:2px 0 16px}
+
+/* press */
+.press{background:var(--bench);border-radius:10px;padding:22px 20px 18px}
+.line{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:flex-start;min-height:150px;padding:10px 0}
+.blk{display:flex;flex-direction:column;align-items:center;gap:6px;animation:none}
+.type{font-family:"Amiri",serif;font-weight:700;font-size:clamp(36px,5.6vw,58px);line-height:1.5;background:var(--wood);color:var(--ink);padding:0 18px;border-radius:6px;box-shadow:inset 0 -6px 0 var(--wood2),0 4px 0 #15161A;min-width:70px;text-align:center;transition:background .35s,color .35s}
+.type.raf{background:var(--raf);color:#fff;box-shadow:inset 0 -6px 0 #215A99,0 4px 0 #15161A}
+.type.nasb{background:var(--nasb);color:#fff;box-shadow:inset 0 -6px 0 #9E2A21,0 4px 0 #15161A}
+.type.part{background:var(--paper);color:var(--ink);box-shadow:inset 0 -6px 0 #CFC6B3,0 4px 0 #15161A}
+.tag{font-size:15px;color:var(--muted);text-align:center;line-height:1.4;min-height:44px}
+.tag b{display:block;color:var(--paper);font-size:16px}
+.new .type{animation:drop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes drop{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
+.flip .type{animation:flip .55s ease}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.ctrl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.btn{background:var(--wood);color:var(--ink);border:0;border-radius:6px;padding:6px 22px;font-weight:700;font-size:19px}
+.btn.ghost{background:transparent;color:var(--paper);border:2px solid #4A4E58}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.dots button{width:14px;height:14px;border-radius:50%;border:0;background:#4A4E58;padding:0}
+.dots button.on{background:var(--wood)}
+.note{text-align:center;color:var(--wood);min-height:1.8em;margin-top:6px}
+
+/* vault */
+.vault{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:start}
+.lock{background:var(--bench);border-radius:10px;padding:18px;text-align:center;position:sticky;top:12px}
+.lock svg{width:150px;height:150px}
+.lock .cnt{font-size:22px}
+.lights{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px auto 0;width:150px}
+.lights i{height:12px;border-radius:6px;background:#4A4E58}
+.lights i.on{background:var(--ok)}
+.card{background:var(--paper);color:var(--ink);border-radius:8px;padding:14px 18px;margin-bottom:12px}
+.card .s{font-family:"Amiri",serif;font-size:27px;line-height:1.9}
+.card .s .x{border-bottom:3px solid var(--ink);padding:0 4px;font-weight:700}
+.card .s .x.done-n{color:var(--nasb);border-color:var(--nasb)}
+.card .s .x.done-r{color:var(--raf);border-color:var(--raf)}
+.card .ch{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.card .ch button{border:2px solid var(--ink);background:#fff;border-radius:6px;padding:2px 14px;font-size:17px;color:var(--ink)}
+.card .ch button.n{border-color:var(--nasb)}.card .ch button.r{border-color:var(--raf)}
+.card .res{font-size:17px;font-weight:700;margin-top:4px}
+.card.ok{outline:3px solid var(--ok)}.card.bad{outline:3px solid #E07A30}
+
+/* sort */
+.sort{display:grid;gap:10px}
+.srow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--bench);border-radius:8px;padding:10px 16px}
+.srow .s{font-family:"Amiri",serif;font-size:26px;flex:1;min-width:240px}
+.slot{display:inline-block;min-width:64px;text-align:center;border-bottom:3px dashed var(--wood);color:var(--wood);font-weight:700}
+.srow .opts button{border:2px solid var(--wood);background:transparent;border-radius:6px;padding:0 16px;font-family:"Amiri",serif;font-size:24px;font-weight:700;margin-left:6px}
+.srow.ok{box-shadow:inset -6px 0 0 var(--ok)}.srow.bad{box-shadow:inset -6px 0 0 #E07A30}
+.why{width:100%;font-size:16px;color:var(--muted)}
+
+/* builder */
+.rack{display:grid;gap:14px}
+.rack .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rack .lab{width:100%;color:var(--muted);font-size:16px}
+.pick{font-family:"Amiri",serif;font-size:24px;font-weight:700;background:var(--wood);color:var(--ink);border:0;border-radius:6px;padding:0 16px;box-shadow:0 3px 0 var(--wood2)}
+.pick.sel{background:var(--paper);box-shadow:0 0 0 3px var(--wood)}
+.out{background:var(--paper);color:var(--ink);border-radius:8px;padding:16px;margin-top:16px;text-align:center}
+.out .s{font-family:"Amiri",serif;font-size:36px;font-weight:700}
+.end{display:inline-flex;gap:6px;margin:6px 10px}
+.end button{border:2px solid var(--ink);background:#fff;border-radius:6px;font-family:"Amiri",serif;font-size:22px;padding:0 12px;color:var(--ink)}
+.out .fb{font-weight:700;min-height:1.8em}
+.score{font-size:22px;color:var(--wood);margin-top:10px}
+.foot{text-align:center;color:var(--muted);font-size:15px;margin-top:34px}
+
+@media (max-width:760px){
+ .vault{grid-template-columns:1fr}.lock{position:static;display:flex;align-items:center;gap:16px;text-align:right}
+ .lock svg{width:80px;height:80px}.lights{width:120px}
+ .type{padding:0 10px}.plate{font-size:21px}.card .s{font-size:23px}.srow .s{font-size:22px}.out .s{font-size:28px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+
+<header class="hero">
+  <div class="kick">الدرس ١٥١ · ملاحظة نحوية · العربية بين يديك ٢، ص ٣١٣</div>
+  <h1>مطبعةُ <span class="n">إنَّ</span> و<span class="n">أنَّ</span></h1>
+  <p>حرفانِ صغيرانِ يدخلانِ على الجملة الاسمية فيُغيّرانِ حركةَ أوّلِ كلمةٍ فيها. جرّبْ بنفسك في المطبعة.</p>
+  <div class="legend"><span><i style="background:var(--raf)"></i>مرفوع (ـُ ـٌ)</span><span><i style="background:var(--nasb)"></i>منصوب (ـَ ـً)</span><span><i style="background:var(--paper)"></i>الحرف الناسخ</span></div>
+</header>
+
+<div class="plate">إنَّ / أنَّ حرفُ توكيدٍ، يدخلُ على الجملة الاسمية: <b class="n">فيَنصِبُ المبتدأَ</b> ويُسمّى <b class="n">اسمَ إنَّ أو أنَّ</b>، <b class="r">ويَرفعُ الخبرَ</b> ويُسمّى <b class="r">خبرَها</b>.</div>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" aria-selected="true" data-p="a">المطبعة</button>
+  <button role="tab" aria-selected="false" data-p="b">الخزنة</button>
+  <button role="tab" aria-selected="false" data-p="c">إنَّ أم أنَّ؟</button>
+  <button role="tab" aria-selected="false" data-p="d">اطبعْ جملتك</button>
+</nav>
+
+<section class="pg on" id="a">
+  <h2>المطبعة</h2>
+  <p class="tip">انظرْ إلى الجملة الاسمية، ثمّ أدخِلِ الحرفَ، وراقبْ لونَ المبتدأ وحركتَه.</p>
+  <div class="press">
+    <div class="line" id="line" aria-live="polite"></div>
+    <div class="note" id="note"></div>
+    <div class="ctrl"><button class="btn" id="go"></button><button class="btn ghost" id="back">أعِدِ الجملة</button></div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<section class="pg" id="b">
+  <h2>الخزنة</h2>
+  <p class="tip">اضبطِ الكلمةَ المسطَّرة واخترِ السبب. كلُّ إجابةٍ صحيحةٍ تُضيءُ قفلًا، وثمانيةُ أقفالٍ تفتحُ الخزنة.</p>
+  <div class="vault">
+    <div class="lock"><svg viewBox="0 0 100 100" id="safe"><rect x="8" y="8" width="84" height="84" rx="10" fill="#3A3E47" stroke="#D8B47A" stroke-width="4"/><circle cx="50" cy="50" r="22" fill="#24262C" stroke="#D8B47A" stroke-width="4"/><g id="dial"><line x1="50" y1="50" x2="50" y2="32" stroke="#D8B47A" stroke-width="5" stroke-linecap="round"/></g></svg>
+      <div><div class="cnt" id="cnt">٠ / ٨</div><div class="lights" id="lights"></div></div></div>
+    <div id="cards"></div>
+  </div>
+</section>
+
+<section class="pg" id="c">
+  <h2>إنَّ أم أنَّ؟</h2>
+  <p class="tip"><b style="color:var(--wood)">إنَّ</b> في أوّلِ الكلام وبعد «قال». <b style="color:var(--wood)">أنَّ</b> في وسطِ الجملة بعد فعلٍ مثل: أعتقدُ، يرى، عرفتُ، أشهدُ.</p>
+  <div class="sort" id="sort"></div>
+  <div class="score" id="sscore"></div>
+</section>
+
+<section class="pg" id="d">
+  <h2>اطبعْ جملتك</h2>
+  <p class="tip">اخترْ قطعةً من كلّ صفّ، ثمّ ضعِ الحركةَ الصحيحةَ في آخرِ الاسمِ والخبر.</p>
+  <div class="press">
+    <div class="rack" id="rack"></div>
+    <div class="out" id="out" hidden>
+      <div class="s" id="osent"></div>
+      <div><span class="end" id="e1"></span><span class="end" id="e2"></span></div>
+      <div class="fb" id="ofb" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<p class="foot">العربية بين يديك ٢ · الوحدة ١٢: الشباب · الدرس ١٥١ · Sec. Arabic Advanced-B</p>
+</div>
+<script>
+const AR=n=>n.toLocaleString('ar-EG');
+/* ---------- 1 press ---------- */
+const S=[
+ {btn:'أدخِلْ إنَّ',note:'إنَّ في أوّل الكلام: صار «الله» اسمَ إنَّ منصوبًا.',
+  a:[['اللهُ','raf','مبتدأ','مرفوع'],['غفورٌ','raf','خبر','مرفوع'],['رحيمٌ','raf','','']],
+  b:[['إنَّ','part','حرف توكيد',''],['اللهَ','nasb','اسم إنَّ','منصوب'],['غفورٌ','raf','خبر إنَّ','مرفوع'],['رحيمٌ','raf','','']]},
+ {btn:'أدخِلْ إنَّ',note:'الوضوءُ ← الوضوءَ: الضمّة صارت فتحة.',
+  a:[['الوضوءُ','raf','مبتدأ','مرفوع'],['نظافةٌ','raf','خبر','مرفوع'],['مستمرّةٌ','raf','','']],
+  b:[['إنَّ','part','حرف توكيد',''],['الوضوءَ','nasb','اسم إنَّ','منصوب'],['نظافةٌ','raf','خبر إنَّ','مرفوع'],['مستمرّةٌ','raf','','']]},
+ {btn:'أدخِلْ أنَّ',note:'أنَّ في وسط الجملة بعد «أشهدُ»: محمّدٌ ← محمّدًا.',
+  a:[['محمّدٌ','raf','مبتدأ','مرفوع'],['رسولُ','raf','خبر','مرفوع'],['اللهِ','','','']],
+  b:[['أشهدُ','','',''],['أنَّ','part','حرف توكيد',''],['محمّدًا','nasb','اسم أنَّ','منصوب'],['رسولُ','raf','خبر أنَّ','مرفوع'],['اللهِ','','','']]},
+ {btn:'أدخِلْ أنَّ',note:'من حوار أمس: أرى أنَّ الحوارَ مهمٌّ.',
+  a:[['الحوارُ','raf','مبتدأ','مرفوع'],['مهمٌّ','raf','خبر','مرفوع']],
+  b:[['أرى','','',''],['أنَّ','part','حرف توكيد',''],['الحوارَ','nasb','اسم أنَّ','منصوب'],['مهمٌّ','raf','خبر أنَّ','مرفوع']]}
+];
+let si=0,done=false;const line=document.getElementById('line'),go=document.getElementById('go');
+function draw(arr,anim){line.innerHTML='';arr.forEach((w,i)=>{const d=document.createElement('div');d.className='blk';
+ if(anim&&(w[1]==='part'||(w[0]==='أشهدُ'||w[0]==='أرى')))d.classList.add('new');
+ if(anim&&w[1]==='nasb')d.classList.add('flip');
+ d.innerHTML=`<span class="type ${w[1]}">${w[0]}</span><span class="tag">${w[2]?`<b>${w[2]}</b>`:''}${w[3]}</span>`;line.appendChild(d)})}
+function show(i){si=i;done=false;draw(S[i].a);go.textContent=S[i].btn;go.disabled=false;document.getElementById('note').textContent='جملة اسمية: المبتدأ والخبر مرفوعان.';
+ document.querySelectorAll('#dots button').forEach((b,j)=>b.classList.toggle('on',j===i))}
+go.onclick=()=>{if(done){show((si+1)%S.length);return}draw(S[si].b,true);done=true;document.getElementById('note').textContent=S[si].note;go.textContent=si<S.length-1?'الجملة التالية':'من البداية'};
+document.getElementById('back').onclick=()=>show(si);
+S.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','الجملة '+AR(i+1));b.onclick=()=>show(i);document.getElementById('dots').appendChild(b)});
+show(0);
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ document.querySelectorAll('section.pg').forEach(s=>s.classList.toggle('on',s.id===b.dataset.p))});
+
+/* ---------- 2 vault ---------- */
+const V=[
+ ['أعتقدُ أنَّكِ','طالبة','طالبةٌ','جديدةٌ.','k','أنَّ'],
+ ['يرى أنَّ','العمل','العملَ','حقٌّ للمرأةِ.','i','أنَّ'],
+ ['يطلبُ الطالبُ الشهادةَ لأنَّها','وسيلة','وسيلةٌ','إلى العملِ.','k','أنَّ'],
+ ['لا تنسَ أنَّ','ابنك','ابنَكَ','أتمَّ السادسةَ عشرةَ.','i','أنَّ'],
+ ['لأنَّ','الإسلام','الإسلامَ','يحثُّ المسلمَ على النظافةِ.','i','أنَّ'],
+ ['إنَّهم','أغنياء','أغنياءُ','في هذه الدولِ.','k','إنَّ'],
+ ['إنَّ','العولمة','العولمةَ','ستؤدّي إلى هيمنةِ الدولِ الغنيّةِ.','i','إنَّ'],
+ ['يقولُ إنَّ فرصَ التعليمِ العالي','قليلة','قليلةٌ','.','k','إنَّ']
+];
+let vs=0;const L=document.getElementById('lights'),C=document.getElementById('cards');
+V.forEach(()=>L.appendChild(document.createElement('i')));
+V.forEach((v,i)=>{const c=document.createElement('div');c.className='card';
+ c.innerHTML=`<div class="s">${v[0]} <span class="x">${v[1]}؟</span>${v[3]==='.'?'.':' '+v[3]}</div>
+ <div class="ch"><button class="n" data-a="i">ـَ منصوب — اسمُ ${v[5]}</button><button class="r" data-a="k">ـُ مرفوع — خبرُ ${v[5]}</button></div><div class="res"></div>`;
+ C.appendChild(c);
+ c.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  const ok=b.dataset.a===v[4];const x=c.querySelector('.x');
+  x.textContent=v[2];x.classList.add(v[4]==='i'?'done-n':'done-r');
+  c.classList.add(ok?'ok':'bad');
+  c.querySelector('.res').textContent=(ok?'✓ صحيح: ':'✗ الصواب: ')+(v[4]==='i'?`اسمُ ${v[5]} منصوب`:`خبرُ ${v[5]} مرفوع`);
+  c.querySelector('.ch').remove();
+  if(ok){vs++;L.children[vs-1].classList.add('on');document.getElementById('dial').setAttribute('transform',`rotate(${vs*45} 50 50)`)}
+  document.getElementById('cnt').textContent=vs===8?'فُتِحَتِ الخزنة!':`${AR(vs)} / ٨`;
+ })});
+
+/* ---------- 3 sort ---------- */
+const T=[
+ ['','الصدقَ نجاةٌ.','إنَّ','في أوّل الكلام.'],
+ ['أعتقدُ','الرياضةَ مفيدةٌ.','أنَّ','بعد الفعل «أعتقدُ».'],
+ ['قال المعلّمُ:','الامتحانَ سهلٌ.','إنَّ','بعد «قال».'],
+ ['يرى يوسفُ','المجتمعَ يحتاجُ إلى الشيوخِ.','أنَّ','بعد الفعل «يرى».'],
+ ['','الشبابَ قوّةُ الأمّةِ.','إنَّ','في أوّل الكلام.'],
+ ['عرفتُ','الحوارَ مفيدٌ.','أنَّ','بعد الفعل «عرفتُ».']
+];
+let ts=0,td=0;const SO=document.getElementById('sort');
+T.forEach(t=>{const r=document.createElement('div');r.className='srow';
+ r.innerHTML=`<div class="s">${t[0]} <span class="slot">؟</span> ${t[1]}</div><div class="opts"><button>إنَّ</button><button>أنَّ</button></div><div class="why"></div>`;
+ SO.appendChild(r);
+ r.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const ok=b.textContent===t[2];td++;if(ok)ts++;
+  r.querySelector('.slot').textContent=t[2];r.classList.add(ok?'ok':'bad');r.querySelector('.opts').remove();
+  r.querySelector('.why').textContent=(ok?'✓ ':'✗ ')+t[2]+' — '+t[3];
+  if(td===T.length)document.getElementById('sscore').textContent=`نتيجتُك: ${AR(ts)} من ${AR(T.length)}`})});
+
+/* ---------- 4 builder ---------- */
+const R=[
+ {lab:'١) الحرف',items:[['إنَّ','إنَّ'],['أرى أنَّ','أنَّ'],['أعتقدُ أنَّ','أنَّ'],['عرفتُ أنَّ','أنَّ']]},
+ {lab:'٢) الاسم',items:[['الحوار','الحوارَ','الحوارُ'],['الاحترام','الاحترامَ','الاحترامُ'],['الأب','الأبَ','الأبُ'],['العلم','العلمَ','العلمُ']]},
+ {lab:'٣) الخبر',items:[['مهمّ','مهمٌّ','مهمًّا'],['ضروريّ','ضروريٌّ','ضروريًّا'],['نور','نورٌ','نورًا'],['طريق النجاح','طريقُ النجاحِ','طريقَ النجاحِ']]}
+];
+const sel=[null,null,null];const rack=document.getElementById('rack');
+R.forEach((row,ri)=>{const d=document.createElement('div');d.className='row';d.innerHTML=`<span class="lab">${row.lab}</span>`;
+ row.items.forEach((it,ii)=>{const b=document.createElement('button');b.className='pick';b.textContent=it[0];
+  b.onclick=()=>{d.querySelectorAll('.pick').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel[ri]=ii;build()};d.appendChild(b)});
+ rack.appendChild(d)});
+let ans={};
+function build(){if(sel.includes(null))return;ans={i:null,k:null};
+ const p=R[0].items[sel[0]],i=R[1].items[sel[1]],k=R[2].items[sel[2]];
+ document.getElementById('out').hidden=false;document.getElementById('ofb').textContent='';
+ const render=()=>{document.getElementById('osent').innerHTML=`${p[0]} <span style="color:${ans.i===null?'#1D1F24':ans.i?'var(--nasb)':'#999'}">${ans.i===null?i[0]+'؟':(ans.i?i[1]:i[2])}</span> <span style="color:${ans.k===null?'#1D1F24':ans.k?'var(--raf)':'#999'}">${ans.k===null?k[0]+'؟':(ans.k?k[1]:k[2])}</span>`};
+ render();
+ const mk=(id,label,opts,key,good)=>{const e=document.getElementById(id);e.innerHTML=`<span style="font-family:'El Messiri';font-size:16px">${label}</span>`;
+  opts.forEach((o,oi)=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{ans[key]=oi===good;render();check()};e.appendChild(b)})};
+ mk('e1','حركة الاسم:',['ـَ','ـُ'],'i',0);
+ mk('e2','حركة الخبر:',['ـَ','ـُ'],'k',1);
+}
+function check(){if(ans.i===null||ans.k===null)return;const f=document.getElementById('ofb');
+ f.textContent=ans.i&&ans.k?'أحسنت! اسمُ '+R[0].items[sel[0]][1]+' منصوب، وخبرُها مرفوع. اقرأْ جملتك بصوتٍ عالٍ.':'راجِعِ القاعدة: اسمُ إنَّ وأنَّ منصوبٌ (ـَ)، وخبرُهما مرفوعٌ (ـُ).';
+ f.style.color=ans.i&&ans.k?'var(--ok)':'#C0562A'}
+</script>
+</body></html>
