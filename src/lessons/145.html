@@ -1,0 +1,168 @@
+<!--META {"unit":12,"num":"١٤٥","title":"الْتِقاءُ الصَّوْتَيْنِ المِثْلَيْنِ","title_plain":"التقاء الصوتين المثلين","kind":"أصوات","desc":"درس أصوات تفاعلي: التقاء الصوتين المثلين وإدغامهما صوتًا واحدًا مشددًا — «مِكْبَسُ المِثْلَيْن» يفحص الشرطين ثم يكبس، مع آيات الكتاب وتدريبيه بوضع «المعلّم يقرأ» — العربية بين يديك ٢، الدرس ١٤٥"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «مِكْبَسُ المِثْلَيْن» — آلة بمصباحين تفحص الشرطين: هل الصوتان مِثْلان؟ وهل الأول ساكن؟
+   إن أضاء المصباحان نزل المكبس فصارا حرفًا واحدًا مشدّدًا، وإن انطفأ أحدهما رفضت الآلة ومرّ الحرفان منفصلين. */
+.rule{background:#fff;border:3px solid var(--u-main);border-radius:var(--leaf);padding:12px 18px;font-family:var(--u-r);font-size:clamp(1.4rem,3vw,1.9rem);line-height:2;color:#b23a22;text-align:center}
+.note2{text-align:center;font-family:var(--u-r);font-size:clamp(1.25rem,2.6vw,1.6rem);margin:8px 0 2px;color:var(--u-ink)}
+.note2 b{font-family:var(--u-h);color:var(--u-main-d)}
+.press{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;margin-top:12px}
+@media(max-width:760px){.press{grid-template-columns:1fr}}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+@media(max-width:760px){.pairs{grid-template-columns:repeat(4,1fr)}}
+.pairs button{font:700 1.3rem var(--u-r);border:2px solid var(--u-line);background:#fff;border-radius:var(--leaf-s);padding:4px;cursor:pointer;min-height:48px}
+.pairs button.trap{border-style:dashed}
+.pairs button[aria-pressed="true"]{background:var(--u-main);border-color:var(--u-main);color:#fff}
+.mach{background:linear-gradient(#f3f6fb,#fff);border:3px solid var(--u-main);border-radius:var(--leaf);padding:10px 14px 14px;text-align:center;position:relative;overflow:hidden}
+.ram{width:62%;margin:0 auto;height:26px;background:#5c6b80;border-radius:0 0 10px 10px;position:relative;transition:transform .45s cubic-bezier(.6,0,.4,1);transform:translateY(-8px)}
+.ram::before{content:"";position:absolute;left:50%;top:-60px;width:14px;height:60px;margin-left:-7px;background:#8794a6}
+.mach.hit .ram{transform:translateY(62px)}
+.lamps{display:flex;justify-content:center;gap:18px;margin:8px 0 2px;flex-wrap:wrap}
+.lamp{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--u-mute);font-size:1.02rem}
+.lamp i{width:20px;height:20px;border-radius:50%;background:#d6dae4;display:inline-block;transition:.3s}
+.lamp.ok i{background:#2fb36b;box-shadow:0 0 8px #2fb36b}.lamp.ok{color:#1f7a47}
+.lamp.no i{background:#e0533b;box-shadow:0 0 8px #e0533b}.lamp.no{color:#b23a22}
+.tray{display:flex;justify-content:center;align-items:center;gap:14px;direction:rtl;min-height:150px;margin-top:6px}
+.tile{font:700 clamp(3.2rem,8vw,4.8rem)/1.5 var(--u-r);background:#fff;border:3px solid var(--u-line);border-radius:18px;min-width:1.5em;padding:0 .12em;transition:transform .45s,opacity .45s,border-color .3s}
+.tile.a{color:#c4462c}.tile.b{color:var(--u-main-d)}
+.mach.merge .tile.a{transform:translateX(-60%) scale(.6);opacity:0}
+.mach.merge .tile.b{border-color:#2fb36b;background:#e2f3e8;transform:scale(1.12)}
+.mach.reject .tile{border-color:#e0533b;animation:u-sh .4s}
+.plus{font:700 2rem var(--u-h);color:var(--u-mute);transition:opacity .3s}
+.mach.merge .plus{opacity:0}
+.verdict{font-weight:700;font-size:clamp(1.05rem,2.2vw,1.3rem);min-height:3.2em;line-height:1.7}
+.verdict .w{font-family:var(--u-r);font-size:1.3em;color:var(--u-main-d)}
+@media(prefers-reduced-motion:reduce){.ram,.tile{transition:none}}
+/* الآيات والجمل */
+.ay{font-family:var(--u-r);font-size:clamp(1.7rem,4vw,2.45rem);line-height:2.1}
+.ay i{font-style:normal;transition:color .4s}
+.lit i{color:#d2452f}
+.ref{font-family:var(--u-h);font-size:1rem;color:var(--u-mute);font-weight:700}
+.prs{font:700 1.15rem var(--u-r);color:var(--u-mute);display:block}
+.teacher{display:flex;align-items:center;gap:10px;justify-content:center;font-weight:700;color:var(--u-alt);font-size:1.15rem}
+.teacher svg{width:54px;height:54px}
+.veil{position:relative;border:2px dashed var(--u-line);border-radius:var(--leaf-s);padding:8px;margin-top:6px;min-height:3.4em}
+.veil .ay{filter:blur(10px);user-select:none;transition:filter .5s}
+.veil.open .ay{filter:none;user-select:auto}
+.veil .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 1.05rem var(--u-h);color:var(--u-mute)}
+.veil.open .hint{display:none}
+.peek{font:700 .95rem var(--u-h);border:2px solid var(--u-line);color:var(--u-mute);background:#fff;border-radius:var(--leaf-s);padding:3px 12px;cursor:pointer;margin-top:6px}
+.mini{display:inline-flex;align-items:center;gap:6px;direction:rtl;font:700 1.35rem var(--u-r);background:#fff;border:2px solid var(--u-line);border-radius:12px;padding:0 10px;vertical-align:middle}
+.mini b{color:#c4462c}.mini .r{color:#1f7a47;animation:pop .5s}
+@keyframes pop{from{transform:scale(1.6)}}
+.sumpairs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.sumpairs span{font:700 1.4rem var(--u-r);background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:2px 14px}
+.sumpairs b{color:#c4462c}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة الثانية عشرة · الشَّباب</div>
+  <h1>الْتِقاءُ الصَّوْتَيْنِ المِثْلَيْنِ</h1>
+  <p class="sub">أصوات · الدرس ١٤٥ · مِكْبَسُ المِثْلَيْن: مِصْباحانِ… ثُمَّ كَبْسَة!</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c145"></div></div>
+</section>
+
+<section class="slide" data-t="القاعدة والمكبس">
+ <h2 class="u-h2">أصْوات: المِثْلان</h2>
+ <div class="rule">كُلُّ صَوتَينِ مِثْلَيْنِ الْتَقَيا، وَأَوَّلُهُما ساكِنٌ، وَجَبَ إِدْغامُهُما وَنُطْقُهُما صَوتاً واحِداً مُشَدَّداً.</div>
+ <p class="note2"><b>لاحِظْ:</b> مْـ + مُـ = مّـ، نْ + نُ – نّ، لْ + لِ – لّ، بْ + بِ–بّ... إلخ.</p>
+ <div class="press">
+  <div class="pairs" id="pairs" aria-label="أزواج الحروف"></div>
+  <div class="mach" id="mach">
+   <div class="ram" aria-hidden="true"></div>
+   <div class="tray" id="tray" aria-live="polite"></div>
+   <div class="lamps"><span class="lamp" id="l1"><i></i>مِثْلان؟</span><span class="lamp" id="l2"><i></i>الأوَّلُ ساكِن؟</span></div>
+   <div class="verdict" id="verdict"></div>
+   <button type="button" class="u-btn alt" id="go">⬇ اكْبِس</button>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-t="استمع ولاحظ" data-ex>
+ <h2 class="u-h2">اِسْتَمِعْ ولاحِظْ</h2>
+ <p class="u-lead">🧑‍🏫 <b>المُعَلِّمُ يَقْرَأُ</b> الآيَةَ، وأنْتَ تَسْتَمِعُ وتَنْظُرُ: أيُّ مِثْلَيْنِ الْتَقَيا فَصارا صَوْتًا واحِدًا مُشَدَّدًا؟</p>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="التدريب ١" data-ex>
+ <h2 class="u-h2">التَّدْريب (١) اسْتَمِعْ، وَأَعِدْ.</h2>
+ <p class="u-lead">🧑‍🏫 الآيَةُ مَخْفِيَّة: <b>المُعَلِّمُ يَقْرَأُها</b>، وأنْتَ تَسْتَمِع. اخْتَرِ المِثْلَيْنِ اللَّذَيْنِ سَمِعْتَهُما صَوْتًا واحِدًا، فَتَظْهَرُ الآيَة، ثُمَّ أعِدْ قِراءَتَها.</p>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢) ضَعْ عَلامَةَ ( ✓ ) أمامَ الجُمْلَةِ التي يُنْطَقُ فيها المِثْلانِ صَوتاً واحِداً مُشَدَّداً.</h2>
+ <p class="u-lead">اقْرَأِ الجُمْلَةَ بِصَوْتٍ مَسْموع، ثُمَّ أرْسِلْها إلى المِكْبَس: هَلْ يُضيءُ المِصْباحان؟</p>
+ <div class="u-prog"><i id="p3"></i></div><div id="e3"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة: مِصْباحانِ ثُمَّ كَبْسَة</h2>
+ <div class="u-sum">
+  <div><b>المِصْباحُ الأوَّل</b><p class="u-text">صَوْتانِ مِثْلان: الحَرْفُ نَفْسُه.</p></div>
+  <div><b>المِصْباحُ الثّاني</b><p class="u-text">الأوَّلُ ساكِن.</p></div>
+  <div><b>الكَبْسَة</b><p class="u-text">نَنْطِقُهُما صَوْتًا واحِدًا مُشَدَّدًا.</p></div>
+ </div>
+ <div class="sumpairs" id="sp"></div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* المكبس: [الأول، الثاني، الناتج، مثال، فخ] */
+const P=[['مْ','مِ','مِّ','وَهُمْ مِنْ خَشْيَتِهِ'],['نْ','نَ','نَّ','عَنْ نَفْسٍ'],['لْ','لَ','لَّ','وَقُلْ لَهُمْ'],['بْ','بِ','بِّ','فَاضْرِبْ بِهِ'],['تْ','تِ','تِّ','رَبِحَتْ تِجَارَتُهُمْ'],['دْ','دَ','دَّ','وَقَدْ دَخَلُوْا'],['ذْ','ذَ','ذَّ','إِذْ ذَهَبَ'],['فْ','فِ','فِّ','يُسْرِفْ فِيْ'],
+ ['لَ','لُ','','دَخَلَ لُقْمانُ',1],['تُ','تُ','','رَأَيْتُ تُرْكيا',1],['دْ','خَ','','قَدْ خَرَجَ',2]];
+let cp=0,pressed=false;
+function drawP(){$('#pairs').innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}" class="${p[4]?'trap':''}" aria-pressed="${i===cp}">${p[0]} + ${p[1]}</button>`).join('');
+ $$('#pairs button').forEach(b=>b.onclick=()=>{cp=+b.dataset.i;pressed=false;drawP()});
+ const p=P[cp];$('#mach').className='mach';$('#l1').className='lamp';$('#l2').className='lamp';
+ $('#tray').innerHTML=`<span class="tile a">${p[0]}</span><span class="plus">+</span><span class="tile b">${p[1]}</span>`;
+ $('#verdict').innerHTML=`مِثال: <span class="w">${p[3]}</span>`;$('#go').textContent='⬇ اكْبِس'}
+$('#go').onclick=()=>{const p=P[cp],m=$('#mach');if(pressed){pressed=false;drawP();return}pressed=true;
+ const same=p[4]!==2,still=p[4]!==1;
+ $('#l1').className='lamp '+(same?'ok':'no');setTimeout(()=>{$('#l2').className='lamp '+(still?'ok':'no')},300);
+ setTimeout(()=>{m.classList.add('hit');
+  if(same&&still){m.classList.add('merge');setTimeout(()=>{$('.tile.b',m).textContent=p[2]},250);
+   $('#verdict').innerHTML=`✔ صارا صَوْتًا واحِدًا مُشَدَّدًا: <span class="w">${p[2]}</span> — <span class="w">${p[3]}</span>`}
+  else{m.classList.add('reject');$('#verdict').innerHTML=!same?`✗ لَيْسا مِثْلَيْن (${p[0][0]} غَيْرُ ${p[1][0]}): لا كَبْسَ هُنا — <span class="w">${p[3]}</span>`:`✗ الأوَّلُ مُتَحَرِّكٌ (${p[0]}): يُنْطَقُ الحَرْفانِ كِلاهُما — <span class="w">${p[3]}</span>`}
+  setTimeout(()=>m.classList.remove('hit'),500);$('#go').textContent='↺ أعِد'},700)};
+drawP();
+/* استمع ولاحظ — آيات الكتاب الثماني كما طُبعت، والمثلان بين <i> */
+const PL=['بْ + بِ','تْ + تِ','دْ + دَ','ذْ + ذَ','لْ + لَ','مْ + مِ','نْ + نَ','كْ + كُ'];
+const L1=[['﴿فَاضْرِ<i>بْ</i> <i>بِ</i>هِ﴾',0],['﴿فَمَا رَبِحَ<i>تْ</i> <i>تِ</i>جَارَتُهُمْ﴾',1],['﴿وَقَ<i>دْ</i> <i>دَ</i>خَلُوْا بِالْكُفْرِ﴾',2],['﴿وَذَا النُّوْنِ إِ<i>ذْ</i> <i>ذَ</i>هَبَ مُغَاضِباً﴾',3],
+ ['﴿وَقُ<i>لْ</i> <i>لَ</i>هُمْ فِي أَنْفُسِهِمْ قَوْلاً بَلِيْغاً﴾',4],['﴿وَهُ<i>مْ</i> <i>مِ</i>نْ خَشْيَتِهِ مُشْفِقُوْنَ﴾',5],['﴿لا تَجْزِيْ نَفْسٌ عَ<i>نْ</i> <i>نَ</i>فْسٍ شَيْئًا﴾',6],['﴿أَيْنَمَا تَكُوْنُوْا يُدْرِ<i>كْكُّ</i>مُ الْمَوْتُ﴾',7]];
+const pick=(k,n=3)=>[PL[k],...U.shuffle(PL.filter((_,i)=>i!==k)).slice(0,n-1)];
+U.drill($('#e1'),L1.map(([t,k])=>({q:`<span class="ay">${t}</span>`,
+ steps:[{ask:'أيُّ مِثْلَيْنِ الْتَقَيا وَالأوَّلُ ساكِن؟',choices:pick(k),a:0,r:true,then:b=>$('.u-q .ay',b).classList.add('lit')}],
+ ok:(([x,y])=>`✔ <span class="mini"><b>${x}</b>+<b>${y}</b>←<span class="r">${y[0]}ّ${y.slice(1)}</span></span> صَوْتٌ واحِدٌ مُشَدَّد.`)(PL[k].split(' + '))})),{prog:'#p1',end:'🌟 لاحَظْتَ الآياتِ الثَّمانِيَ كُلَّها!'});
+/* التدريب ١ — المعلّم يقرأ والآية مخفية */
+const TEACH=ART.svg('0 0 60 60',`<circle cx="30" cy="30" r="29" fill="#e3edfb"/>${ART.person(30,58,'#1d5fbf',{cap:'#fff',s:.62,arm:'up'})}`,'المعلّم');
+const T1=[['مْ + م / نْ + نَ','﴿وَمَأْوَاكُمُ النَّارُ وَمَا لَكُ<i>مْ</i> <i>مِ</i><i>نْ</i> <i>نَ</i>اصِرِينَ﴾','العنكبوت: ٢٥'],
+ ['مْ+ مَ / لْ+ لَ','﴿ضَرَبَ لَكُ<i>مْ</i> <i>مَ</i>ثَلاً مِنْ أَنْفُسِكُمْ هَ<i>لْ</i> <i>لَ</i>كُمْ مِنْ مَا مَلَكَتْ أَيْمَانُكُمْ مِنْ شُرَكَاءَ﴾','الروم: ٢٨'],
+ ['لْ + لَ','﴿كَلّا بَ<i>لْ</i> <i>لا</i> يَخَافُوْنَ الآخِرَةَ﴾','المدثر: ٥٣'],
+ ['بْ + بِ','﴿اذْهَ<i>بْ</i> <i>بِ</i>كِتَابِيْ هَذَا﴾','النمل: ٢٨'],
+ ['فْ + فِ','﴿فَلا يُسْرِ<i>فْ</i> <i>فِ</i>يْ الْقَتْلِ﴾','الإسراء: ٣٣'],
+ ['ذْ + ذَ','﴿وَذَا النُّوْنِ إِ<i>ذْ</i> <i>ذَ</i>هَبَ مُغَاضِباً﴾','الأنبياء: ٨٧']];
+const L=T1.map(x=>x[0]);
+U.drill($('#e2'),T1.map(([pr,t,r],k)=>({q:`<div class="teacher">${TEACH}<span>المُعَلِّمُ يَقْرَأُ الآيَةَ… اسْتَمِعْ جَيِّدًا</span></div><div class="veil"><div class="ay">${t} <span class="ref">[${r}]</span></div><div class="hint">🔒 الآيَةُ مَخْفِيَّة</div></div><button type="button" class="peek">👁 أظْهِرِ الآيَة (لِلْمُعَلِّم)</button>`,
+ steps:[{ask:'أيُّ مِثْلَيْنِ سَمِعْتَهُما صَوْتًا واحِدًا مُشَدَّدًا؟',choices:[pr,...U.shuffle(L.filter((_,i)=>i!==k)).slice(0,2)],a:0,r:true,then:b=>{$('.veil',b).classList.add('open');$('.veil .ay',b).classList.add('lit');const p=$('.peek',b);if(p)p.remove()}}],
+ ok:'✔ الآنَ 🔁 أعِدْ قِراءَةَ الآيَةِ مَعَ المُعَلِّم، وأدْغِمِ المِثْلَيْن.'})),{prog:'#p2',end:'🌟 اسْتَمَعْتَ وأعَدْتَ الآياتِ السِّتّ!'});
+document.addEventListener('click',e=>{const k=e.target.closest('.peek');if(k){const v=k.previousElementSibling;v.classList.toggle('open');k.textContent=v.classList.contains('open')?'🙈 أخْفِ الآيَة':'👁 أظْهِرِ الآيَة (لِلْمُعَلِّم)'}});
+/* التدريب ٢ — عشر جمل الكتاب: [الجملة بـ<i>، يُدغم؟، الأول، الثاني، الناتج/السبب] */
+const Y='( ✓ ) صَوْتٌ واحِدٌ مُشَدَّد',N='( ✗ ) لا إدْغام';
+const T2=[['اسْتَيْقَ<i>ظَ</i> <i>ظَ</i>هيرٌ.',0,'ظَ','ظَ','الظّاءُ الأولى مُتَحَرِّكَة'],['لَمْ يَجْلِ<i>سْ</i> <i>سا</i>لِمٌ.',1,'سْ','سا','سّا'],['ما السَّبَبُ في ذَلِكَ؟',0,'بَ','بُ','لا مِثْلانِ أوَّلُهُما ساكِن (الباءانِ في «السَّبَبُ» مُتَحَرِّكَتان)'],
+ ['قَ<i>دْ</i> <i>دَ</i>خَلَ الطَّبيبُ.',1,'دْ','دَ','دَّ'],['هَ<i>لْ</i> <i>لا</i>قَيْتَ أَخي؟',1,'لْ','لا','لّا'],['دَخَ<i>لَ</i> <i>لُ</i>قْمانُ.',0,'لَ','لُ','اللّامُ الأولى مُتَحَرِّكَة'],
+ ['رَأَيْ<i>تُ</i> <i>تُ</i>رْكيا.',0,'تُ','تُ','التّاءُ الأولى مُتَحَرِّكَة'],['زَيْنَبُ رَأَ<i>تْ</i> <i>تُ</i>رْكيا.',1,'تْ','تُ','تُّ'],['هَ<i>لْ</i> <i>لَ</i>كَ أَطْفالٌ؟',1,'لْ','لَ','لَّ'],['سافَ<i>رَ</i> <i>رَ</i>جُلانِ.',0,'رَ','رَ','الرّاءُ الأولى مُتَحَرِّكَة']];
+U.drill($('#e3'),T2.map(([t,ok,a,b,r])=>({q:`<span class="ay">${t}</span>`,steps:[{choices:[Y,N],a:ok?0:1,keep:true,then:x=>{if(ok)$('.u-q .ay',x).classList.add('lit')}}],
+ ok:ok?`✔ 💡💡 <span class="mini"><b>${a}</b>+<b>${b}</b>←<span class="r">${r}</span></span> كَبْسَة!`:`✔ 💡 انْطَفَأ مِصْباح: ${r}.`})),{prog:'#p3',end:'🌟 أحْسَنْت! أنْتَ الآنَ تُشَغِّلُ المِكْبَسَ بِأُذُنِك.'});
+$('#sp').innerHTML=P.filter(p=>!p[4]).map(p=>`<span><b>${p[0]}</b> + ${p[1]} ← <b>${p[2]}</b></span>`).join('');
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🌟 نِقاطُكَ: ${AR(U.score())} — مِكْبَسُكَ يَعْمَلُ بِدِقَّة!`});
+U.init();
+}
+</script></body></html>

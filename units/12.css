@@ -1,0 +1,28 @@
+/* =====================================================================
+   هوية الوحدة ١٢ «الشَّباب» — «دَرَجاتُ العُمْر»
+   فكرة الهوية: صعودٌ من مرحلة إلى مرحلة؛ أزرق صافٍ ومرجاني وأخضر.
+   الشكل: زوايا مائلة كالشريط، ونقش درجات صاعدة تحت الشريط العلوي.
+   © 2026 الأستاذ يحيى الجديعي — أكاديمية الحكمة
+   ===================================================================== */
+:root{
+  --u-main:#1d5fbf;      /* أزرق صافٍ — الرئيسي */
+  --u-main-d:#14468f;
+  --u-main-s:#e3edfb;
+  --u-alt:#c4462c;       /* مرجاني — الثانوي */
+  --u-alt-s:#fbe7e1;
+  --u-leaf:#2a8a55;      /* الصواب */
+  --u-leaf-s:#e2f3e8;
+  --u-smog:#6b7280;
+  --u-smog-s:#eef0f3;
+  --u-sky:#eaf2fd;
+  --u-ink:#141c2b;
+  --u-mute:#525c6d;
+  --u-paper:#f7f9fc;
+  --u-line:#dde4ee;
+  --u-gold:#f0b429;
+  --u-r:"AmiriL","Amiri",serif;
+  --u-h:"NaskhL","Noto Naskh Arabic",serif;
+  --leaf:8px 28px 8px 28px;               /* شريط مائل */
+  --leaf-s:5px 16px 5px 16px;
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='24' viewBox='0 0 60 24'%3E%3Cpath d='M0 20h12v-5h12v-5h12v-5h12v-5' fill='none' stroke='%231d5fbf' stroke-opacity='.28' stroke-width='2'/%3E%3C/svg%3E");
+}

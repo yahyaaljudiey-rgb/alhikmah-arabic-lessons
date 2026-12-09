@@ -1,0 +1,171 @@
+<!--META {"unit":12,"num":"١٤٦","title":"جَزْمُ الفِعْلِ المُضارِعِ المُعْتَلِّ الآخِرِ","title_plain":"جزم الفعل المضارع المعتل الآخر","kind":"ملاحظة نحوية","desc":"درس قواعد تفاعلي: جزم الفعل المضارع المعتل الآخر بحذف حرف العلة وإبقاء الحركة قبلها — «الحرف يسقط ويبقى أثره»، مع تدريبي الكتاب — العربية بين يديك ٢، الدرس ١٤٦"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «يَسْقُطُ الحَرْفُ وَيَبْقى أثَرُه» — حرف العلة (العليل) يقف على حافة آخر الفعل؛ يأتي الجازم فيسقط في البئر،
+   لكنه يترك أثره على الحرف قبله: الحركة التي من جنسه (ى/ا ← فتحة، و ← ضمة، ي ← كسرة). مقصّ الدرس ١٩٣ يقصّ؛ هنا نتتبّع الأثر الباقي. */
+.f-a{--c:#c4462c;--s:#fbe7e1}.f-w{--c:#1d5fbf;--s:#e3edfb}.f-y{--c:#2a8a55;--s:#e2f3e8}
+.rule{background:#fff;border:3px solid var(--u-main);border-radius:var(--leaf);padding:14px 18px;font-family:var(--u-r);font-size:clamp(1.45rem,3vw,1.95rem);line-height:2;color:#b23a22;text-align:center;margin-bottom:14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+.col{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:10px 14px}
+.col h3{text-align:center;color:var(--u-main-d);font-size:1.3rem}
+.col p{font-family:var(--u-r);font-size:clamp(1.45rem,3vw,1.9rem);line-height:1.9;border-radius:10px;padding:0 8px;cursor:pointer}
+.col p:hover,.col p.pair{background:var(--u-main-s)}
+.col .v{color:#d2452f}
+.hintline{text-align:center;font-weight:700;color:var(--u-mute);margin-top:10px;min-height:1.6em}
+/* البئر */
+.well{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px}
+@media(max-width:760px){.well{grid-template-columns:1fr}}
+.vlist{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.vlist button{font:700 1.3rem var(--u-r);border:2px solid var(--u-line);background:#fff;border-radius:var(--leaf-s);padding:4px 12px;cursor:pointer;min-height:48px;flex:1 1 90px}
+.vlist button[aria-pressed="true"]{background:var(--u-main);color:#fff;border-color:var(--u-main)}
+.vlist button.seen:not([aria-pressed="true"]){border-color:var(--u-leaf)}
+.bench{background:#fff;border:3px solid var(--c);border-radius:var(--leaf);padding:14px;text-align:center;position:relative;overflow:hidden;min-height:330px}
+.wordrow{display:flex;justify-content:center;align-items:flex-end;gap:.25em;font-family:var(--u-r);font-weight:700;font-size:clamp(3rem,9vw,5.2rem);line-height:1.6;direction:rtl;min-height:1.7em}
+.jz{color:var(--u-main-d);opacity:0;transform:translateX(-30px);transition:.5s}
+.on-jz .jz{opacity:1;transform:none}
+.mid{border-radius:14px;transition:background .5s,box-shadow .5s;padding:0 2px}
+.on-left .mid{background:var(--s);box-shadow:0 0 0 3px var(--c)}
+.weak{display:inline-block;color:var(--c);position:relative;transition:transform .9s cubic-bezier(.55,-.25,.75,1),opacity .5s .45s}
+.weak::after{content:"🩹";position:absolute;font-size:.28em;top:.1em;inset-inline-end:-.2em}
+.on-fall .weak{transform:translateY(170px) rotate(25deg);opacity:0}
+.pit{width:180px;height:34px;margin:0 auto;border-radius:50%;background:radial-gradient(#5b4a3a,#8c7a66 70%,#c8bba9);box-shadow:inset 0 6px 10px #0006}
+.pitlab{font-weight:700;color:var(--u-mute);font-size:.95rem;margin-top:4px}
+.trace{margin-top:10px;font-weight:700;font-size:clamp(1.05rem,2.2vw,1.3rem);min-height:3.4em;line-height:1.8}
+.trace b{color:var(--c)}
+.fam{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+.fam span{border:2px solid var(--c);background:var(--s);color:var(--c);font:700 1.15rem var(--u-r);border-radius:99px;padding:0 14px}
+@media(prefers-reduced-motion:reduce){.weak,.jz{transition:none}}
+/* الجدول */
+.t1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+@media(max-width:820px){.t1{grid-template-columns:1fr}}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);overflow:hidden;margin-bottom:14px}
+.tbl th{background:var(--u-main-s);color:var(--u-main-d);font-size:1.05rem;padding:6px}
+.tbl td{text-align:center;font-family:var(--u-r);font-size:clamp(1.3rem,2.8vw,1.7rem);padding:2px 6px;border-top:1px solid var(--u-line)}
+.tbl td.n{font-family:var(--u-h);font-size:1rem;color:var(--u-mute);width:2em}
+.tbl tr.cur td{background:#fffbe9}
+.tbl .red{color:#d2452f}
+.tbl .dots{color:#b7c0cd;letter-spacing:2px}
+.ex{font-family:var(--u-r);font-size:clamp(1.4rem,3vw,1.85rem);background:#fff;border:2px dashed var(--u-line);border-radius:var(--leaf-s);padding:6px 14px;margin-bottom:12px;text-align:center}
+.ex .red{color:#d2452f}
+.ex small{font-family:var(--u-h);color:var(--u-mute);font-size:1.05rem}
+.u-q .par{display:block;font-family:var(--u-h);font-size:1.05rem;color:var(--u-mute)}
+.sum3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.sum3{grid-template-columns:1fr}}
+.sum3>div{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:12px;text-align:center}
+.sum3 h3{color:var(--c)}.sum3 p{font-family:var(--u-r);font-size:1.6rem;line-height:1.9}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة الثانية عشرة · الشَّباب</div>
+  <h1>جَزْمُ الفِعْلِ المُضارِعِ المُعْتَلِّ الآخِرِ</h1>
+  <p class="sub">ملاحظة نحوية · الدرس ١٤٦ · يَسْقُطُ الحَرْفُ… وَيَبْقى أثَرُه</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c146"></div></div>
+</section>
+
+<section class="slide" data-t="ادرس ولاحظ">
+ <h2 class="u-h2">أُدْرُسْ ولاحِظْ</h2>
+ <div class="rule">يُجْزَمُ الفِعْلُ المُضارِعُ المُعْتَلُّ الآخِرِ بِحَذْفِ حَرْفِ العِلَّةِ، وَإِبْقاءِ الحَرَكَةِ قَبْلَها.</div>
+ <div class="cols">
+  <div class="col"><h3>(أ)</h3>
+   <p data-k="0"><span class="v">يَسْعَى</span> الرَّجُلُ إلى الخَيرِ.</p>
+   <p data-k="1"><span class="v">يَدْعو</span> الوَلَدُ صَديقَهُ.</p>
+   <p data-k="2"><span class="v">يَقْضي</span> الطَّبيبُ عُطْلَتَهُ.</p>
+   <p data-k="3"><span class="v">يُصَلّي</span> أَحْمَدُ الظُّهْرَ.</p></div>
+  <div class="col"><h3>(ب)</h3>
+   <p data-k="0">لَمْ <span class="v">يَسْعَ</span> الرَّجُلُ إلى الشَّرِّ.</p>
+   <p data-k="1">لَمْ <span class="v">يَدْعُ</span> الوَلَدُ صَديقَهُ.</p>
+   <p data-k="2">لَمْ <span class="v">يَقْضِ</span> الطَّبيبُ عُطْلَتَهُ.</p>
+   <p data-k="3">لَمْ <span class="v">يُصَلِّ</span> المُهْمِلُ الظُّهْرَ.</p></div>
+ </div>
+ <div class="hintline" id="hl">اضْغَطْ جُمْلَةً لِتَرى أُخْتَها في القائِمَةِ الأُخْرى.</div>
+</section>
+
+<section class="slide" data-t="الأثر الباقي">
+ <h2 class="u-h2">يَسْقُطُ الحَرْفُ… وَيَبْقى أثَرُه</h2>
+ <p class="u-lead">حَرْفُ العِلَّةِ في آخِرِ الفِعْلِ «عَليلٌ» 🩹. اخْتَرْ فِعْلًا، ثُمَّ أدْخِلْ «لَمْ»: يَسْقُطُ الحَرْفُ، وَتَبْقى قَبْلَهُ الحَرَكَةُ الَّتي مِنْ جِنْسِه.</p>
+ <div class="well"><div class="vlist" id="vlist"></div>
+  <div class="bench f-a" id="bench">
+   <div class="wordrow" id="wrow"></div>
+   <div class="pit"></div><div class="pitlab">بِئْرُ الجَزْم</div>
+   <div class="trace" id="trace"></div>
+   <button type="button" class="u-btn" id="drop">⬇ أدْخِلْ «لَمْ»</button>
+  </div></div>
+ <div class="fam"><span class="f-a">ى / ا ← ـَـ فَتْحَة</span><span class="f-w">و ← ـُـ ضَمَّة</span><span class="f-y">ي ← ـِـ كَسْرَة</span></div>
+</section>
+
+<section class="slide" data-t="التدريب ١" data-ex>
+ <h2 class="u-h2">التَّدْريب (١) هاتِ المُضارِعَ مِنَ الأَفْعالِ التّالِيَةِ مَسْبوقاً بِجازِمٍ، وَاضْبِطْ آخِرَهُ بِالشَّكْلِ، كَما في المِثالِ.</h2>
+ <div class="t1"><table class="tbl" id="tbl"><thead><tr><th></th><th>الماضي</th><th>مُضارِع مَرْفوع</th><th>مُضارِع مَجْزوم</th></tr></thead><tbody></tbody></table>
+ <div><div class="u-prog"><i id="p1"></i></div><div id="e1"></div></div></div>
+</section>
+
+<section class="slide" data-t="التدريب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢) اخْتَرِ الفِعْلَ المُضارِعَ الصَّحيحَ مِمّا بَيْنَ القَوْسَيْنِ، كَما في المِثالِ.</h2>
+ <div class="ex"><small>المِثالُ:</small> لا <span class="red">تَدْعُ</span> مَعَ اللهِ أَحَداً. <small>(تَدْعو / تَدْعُ / تَدْعُوانِ)</small></div>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة: حَرْفٌ يَسْقُطُ، وَحَرَكَةٌ تَبْقى</h2>
+ <div class="sum3">
+  <div class="f-a"><h3>ى / ا ← فَتْحَة</h3><p>يَسْعَى ← لَمْ يَسْعَ</p></div>
+  <div class="f-w"><h3>و ← ضَمَّة</h3><p>يَدْعو ← لَمْ يَدْعُ</p></div>
+  <div class="f-y"><h3>ي ← كَسْرَة</h3><p>يَقْضي ← لَمْ يَقْضِ</p></div>
+ </div>
+ <p class="u-lead" style="text-align:center;margin-top:14px">الجازِمُ: «لَمْ» أوْ «لا» النّاهِيَة. قُلْ جُمْلَتَيْنِ عَنْ نَفْسِكَ: «لَمْ أنْسَ…»، «لا تَرْمِ…».</p>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+const FAM={a:['f-a','الفَتْحَة','الألِف'],w:['f-w','الضَّمَّة','الواو'],y:['f-y','الكَسْرَة','الياء']};
+/* أدرس ولاحظ: كل جملة تضيء أختها */
+const NOTE=['يَسْعَى ← لَمْ يَسْعَ: سَقَطَتِ الألِفُ، وَبَقِيَتِ الفَتْحَة.','يَدْعو ← لَمْ يَدْعُ: سَقَطَتِ الواوُ، وَبَقِيَتِ الضَّمَّة.','يَقْضي ← لَمْ يَقْضِ: سَقَطَتِ الياءُ، وَبَقِيَتِ الكَسْرَة.','يُصَلّي ← لَمْ يُصَلِّ: سَقَطَتِ الياءُ، وَبَقِيَتِ الكَسْرَة.'];
+$$('.col p').forEach(p=>p.onclick=()=>{$$('.col p').forEach(q=>q.classList.toggle('pair',q.dataset.k===p.dataset.k));$('#hl').textContent=NOTE[+p.dataset.k]});
+/* البئر: [المضارع: قبل، الحرف الأخير بحركته، حرف العلة، العائلة] */
+const V=[['يَسْ','عَ','ى','a'],['يَدْ','عُ','و','w'],['يَقْ','ضِ','ي','y'],['يُصَ','لِّ','ي','y'],['يُعْ','طِ','ي','y'],['يَدْ','نُ','و','w'],['يَرْ','مِ','ي','y'],['يَنْ','سَ','ى','a'],['يَسْ','مُ','و','w'],['يَرْ','جُ','و','w']];
+let cv=0,fell=false;const seen=new Set();
+function drawV(){$('#vlist').innerHTML=V.map((v,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cv}" class="${seen.has(i)?'seen':''}">${v[0]+v[1]+v[2]}</button>`).join('');
+ $$('#vlist button').forEach(b=>b.onclick=()=>{cv=+b.dataset.i;fell=false;drawV()});
+ const v=V[cv],f=FAM[v[3]];const bench=$('#bench');bench.className='bench '+f[0];
+ $('#wrow').innerHTML=`<span class="jz">لَمْ</span><span><span>${v[0]}</span><span class="mid">${v[1]}&zwj;</span><span class="weak">&zwj;${v[2]}</span></span>`;
+ $('#trace').innerHTML=`حَرْفُ العِلَّةِ هُنا: <b>${f[2]}</b> (${v[2]}).`;$('#drop').textContent='⬇ أدْخِلْ «لَمْ»'}
+$('#drop').onclick=()=>{const v=V[cv],f=FAM[v[3]],b=$('#bench');
+ if(fell){fell=false;drawV();return}
+ fell=true;b.classList.add('on-jz');setTimeout(()=>b.classList.add('on-fall'),450);
+ setTimeout(()=>{b.classList.add('on-left');$('.weak',b).remove();$('.mid',b).textContent=v[1];
+  $('#trace').innerHTML=`سَقَطَتْ <b>${f[2]}</b> في البِئْر… وَبَقِيَ أثَرُها: <b>${f[1]}</b> عَلى «${v[1]}».<br>لَمْ <b>${v[0]+v[1]}</b>`;
+  $('#drop').textContent='↺ أعِد';seen.add(cv);$$('#vlist button')[cv].classList.add('seen')},1400)};
+drawV();
+/* التدريب ١: الجدول يمتلئ */
+const T=[['أَعْطَى','يُعْطي','لَمْ يُعْطِ'],['دَنا','يَدْنو','لَمْ يَدْنُ',['يَدْني','يَدْنى'],['لَمْ يَدْنِ','لَمْ يَدْنو'],'و','الضَّمَّة'],
+ ['رَمَى','يَرْمي','لَمْ يَرْمِ',['يَرْمو','يَرْمى'],['لَمْ يَرْمُ','لَمْ يَرْمي'],'ي','الكَسْرَة'],
+ ['كَوَى','يَكْوي','لَمْ يَكْوِ',['يَكْوو','يَكْوى'],['لَمْ يَكْوَ','لَمْ يَكْوي'],'ي','الكَسْرَة'],
+ ['سَما','يَسْمو','لَمْ يَسْمُ',['يَسْمي','يَسْمى'],['لَمْ يَسْمِ','لَمْ يَسْمو'],'و','الضَّمَّة']];
+const tb=$('#tbl tbody');
+tb.innerHTML=T.map((r,i)=>`<tr data-r="${i}"><td class="n">${AR(i+1)}</td><td>${r[0]}</td><td class="${i?'':'red'}" data-c="1">${i?'<span class="dots">……</span>':r[1]}</td><td class="${i?'':'red'}" data-c="2">${i?'<span class="dots">……</span>':r[2]}</td></tr>`).join('');
+const fill=(i,c)=>()=>{const td=$(`tr[data-r="${i}"] td[data-c="${c}"]`,tb);td.textContent=T[i][c];td.classList.add('red')};
+const cur=i=>()=>$$('tr',tb).forEach(t=>t.classList.toggle('cur',+t.dataset.r===i));
+U.drill($('#e1'),T.slice(1).map((r,k)=>{const i=k+1;return {q:r[0],
+ steps:[{ask:'١) المُضارِعُ المَرْفوع:',choices:[r[1],...r[3]],a:0,r:true,then:fill(i,1)},{ask:'٢) مَسْبوقًا بِجازِمٍ — اضْبِطْ آخِرَه:',choices:[r[2],...r[4]],a:0,r:true,then:fill(i,2)}],
+ ok:`✔ سَقَطَتِ «${r[5]}» وَبَقِيَتْ <b>${r[6]}</b>: ${r[2]}`,after:cur(i+1)}}),{prog:'#p1',end:'🌟 امْتَلأ الجَدْوَل!'});
+U.onGo((i,s)=>{if(s.querySelector('#tbl'))cur(1)()});
+/* التدريب ٢ */
+const C=(pre,post,opts,a,why)=>({q:`${pre} <u>……</u> ${post} <span class="par">(${opts.join(' / ')})</span>`,steps:[{choices:opts,a,keep:true,r:true,then:b=>{$('.u-q u',b).textContent=opts[a]}}],ok:'✔ '+why});
+U.drill($('#e2'),[C('لَمْ','عُمَرُ مُعْظَمَ الوَقْتِ مَعَ أَصْدِقائِهِ.',['يَقْضي','تَقْضِ','يَقْضِ'],2,'عُمَرُ مُذَكَّرٌ غائِب ← يَـ، وَبَعْدَ «لَمْ» سَقَطَتِ الياءُ وَبَقِيَتِ الكَسْرَة.'),
+ C('لِماذا لَمْ','الحَجَّ هَذا العامَ؟',['تُؤَدِّ','تُؤَدّي','تُؤَدّينَ'],0,'«لَمْ» تُسْقِطُ الياء: لَمْ تُؤَدِّ.'),
+ C('لا','مُتَأَخِّراً يا مُحَمَّدُ.',['تَأْتي','تَأْتِ','يَأْتِ'],1,'«لا» النّاهِيَةُ لِلْمُخاطَب: لا تَأْتِ.'),
+ C('لا','مِنَ الكَسْلانِ خَيْراً.',['تَرْجُوانِ','تَرْجو','تَرْجُ'],2,'سَقَطَتِ الواوُ وَبَقِيَتِ الضَّمَّة: لا تَرْجُ.'),
+ C('لِماذا لَمْ','الدِّراسَةَ يا بُنَيِّ؟',['تُنْهِ','تُنْهي','تُنْهِيا'],0,'«يا بُنَيِّ» واحِد: لَمْ تُنْهِ.'),
+ C('لا','بِثِيابٍ فيها قَذارَةٌ.',['تُصَلّي','تُصَلِّ','يُصَلِّيا'],1,'سَقَطَتِ الياءُ وَبَقِيَتِ الكَسْرَة: لا تُصَلِّ.')],{prog:'#p2'});
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🌟 نِقاطُكَ: ${AR(U.score())} — عَرَفْتَ أثَرَ كُلِّ حَرْف!`});
+U.init();
+}
+</script></body></html>
