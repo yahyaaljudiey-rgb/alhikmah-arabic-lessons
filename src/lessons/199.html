@@ -1,0 +1,181 @@
+<!--META {"unit":16,"num":"١٩٩","title":"فَهْمُ المَسْموع","title_plain":"فهم المسموع","kind":"فهم المسموع والتكلّم","desc":"درس فهم المسموع التفاعلي: خبر عن الماء في العالم العربي بصوت كتاب المعلم، يُسمع أولًا بلا نص ثم يُكشف النص متزامنًا، وكل إجابة صحيحة تسقي حقلًا في الصحراء؛ مع نشاطَي التكلّم عن الكهرباء والماء — العربية بين يديك ٢، الدرس ١٩٩"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «الصَّحْراءُ تَخْضَرّ» — الخبر يُسمَع أوّلًا بلا نصّ؛ وكلّ إجابة صحيحة تمدّ ماء محطّة التحلية الشمسية إلى حقل جديد في الصحراء، ثم يُكشف النص. */
+.farm{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);overflow:hidden;margin-bottom:12px}
+.farm #farm{background:#e9eefb}.farm svg{display:block;width:100%;height:auto;max-height:170px;margin:auto}
+.farm .cap{display:flex;justify-content:space-between;gap:8px;padding:4px 14px 8px;font-weight:700;color:var(--u-mute)}
+.farm .cap b{color:var(--u-leaf)}
+.bl{display:inline-block;min-width:4.5em;line-height:1.5!important;border-bottom:3px dashed var(--u-smog);color:var(--u-smog);text-align:center;line-height:1.6}
+.bl.on{border-bottom:3px solid var(--u-leaf);color:var(--u-leaf);font-weight:700}
+.reps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:4px}
+.rep{font:700 .95rem var(--u-h);border:2px solid var(--u-main);color:var(--u-main-d);background:var(--u-main-s);border-radius:var(--leaf-s);padding:4px 12px;cursor:pointer;min-height:38px}
+.rep.q{border-color:var(--u-alt);color:var(--u-alt);background:var(--u-alt-s)}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.key{background:#fff;border:2px solid var(--u-line);border-inline-start:6px solid var(--u-sea,#3b7fb0);border-radius:var(--leaf);padding:12px 14px}
+.key b{font-family:var(--u-r);font-size:1.7rem;display:block;line-height:1.6}
+.key span{color:var(--u-mute);font-size:1.05rem}
+.goal{margin-top:14px;background:var(--u-alt-s);border-radius:var(--leaf-s);padding:10px 14px;font-weight:700;font-size:1.12rem}
+.para{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:16px 18px;margin-bottom:10px}
+.para .u-line{display:inline;font-family:var(--u-r);font-size:clamp(1.45rem,3vw,1.95rem);line-height:2.1}
+.locked{text-align:center;padding:40px 10px;color:var(--u-mute);font-weight:700;font-size:1.2rem}
+.num{color:var(--u-main-d);font-weight:700;background:var(--u-main-s);border-radius:6px;padding:0 4px}
+/* تكلّم ١: مِشْتَرَكُ الكَهْرَباء */
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:#eef1f8;border:3px solid #c3cbe0;border-radius:var(--leaf);padding:12px}
+@media(max-width:700px){.strip{grid-template-columns:1fr}}
+.sk{display:flex;align-items:center;gap:10px;background:#fff;border:2px dashed #b9c3dc;border-radius:var(--leaf-s);padding:8px 10px;min-height:64px;font-family:var(--u-r);font-size:1.3rem;line-height:1.6}
+.sk i{flex:none;width:34px;height:34px;border-radius:50%;background:#dfe4ee;display:grid;place-items:center;font-style:normal;font-family:var(--u-h);font-weight:700;color:var(--u-mute)}
+.sk.on{border:2px solid var(--u-gold);background:#fffaf0}
+.sk.on i{background:var(--u-gold);color:#fff;box-shadow:0 0 12px 3px #f2b70566}
+.plugs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.plug{font:400 1.25rem var(--u-r);background:#fff;border:2px solid var(--u-main);color:var(--u-main-d);border-radius:var(--leaf-s);padding:4px 12px;cursor:pointer;min-height:46px}
+.plug[disabled]{opacity:.3;cursor:default}
+.starters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.starters span{font-family:var(--u-r);font-size:1.3rem;background:var(--u-main-s);color:var(--u-main-d);border-radius:var(--leaf-s);padding:2px 12px}
+/* تكلّم ٢ */
+.team{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.team{grid-template-columns:1fr}}
+.col{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:12px;min-height:220px}
+.col h3{color:var(--c);text-align:center;margin-bottom:8px}
+.col ol{padding-inline-start:26px;display:flex;flex-direction:column;gap:6px}
+.col li{font-family:var(--u-r);font-size:1.3rem;background:#fff;border-radius:10px;padding:0 8px;min-height:2.2em}
+.c-w{--c:#2f7fb5;--s:#e3f1fa}.c-e{--c:#b06a00;--s:#fdf0d5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.chip{font-family:var(--u-r);font-size:1.28rem;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:4px 12px}
+.chip .bb{display:inline-flex;gap:4px;margin-inline-start:8px;vertical-align:middle}
+.chip .bb button{font:700 .95rem var(--u-h);border-radius:8px;padding:2px 8px;cursor:pointer;border:2px solid var(--c);color:var(--c);background:var(--s);min-height:34px}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة السادسة عشرة · الطّاقَة</div>
+  <h1>فَهْمُ المَسْموع</h1>
+  <p class="sub">فهم المسموع والتكلّم · الدرس ١٩٩ · الصَّحْراءُ تَخْضَرّ: كُلُّ إجابَةٍ تَسْقي حَقْلاً</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c199"></div></div>
+</section>
+
+<section class="slide" data-t="قبل الاستماع">
+ <h2 class="u-h2">قَبْلَ الاسْتِماع: كَلِماتٌ في الخَبَر</h2>
+ <p class="u-lead">اقْرَأْ هَذِهِ الكَلِماتِ وَمَعانِيَها؛ سَتَسْمَعُها في الخَبَر.</p>
+ <div class="keys">
+  <div class="key"><b>تَحْلِيَةُ المِياه</b><span>نَأْخُذُ المِلْحَ مِنْ ماءِ البَحْرِ؛ فَيَصيرُ عَذْباً نَشْرَبُه.</span></div>
+  <div class="key"><b>التَّصَحُّر</b><span>أنْ تَصيرَ الأرْضُ الخَضْراءُ صَحْراءَ.</span></div>
+  <div class="key"><b>زِيادَةُ السُّكّان</b><span>يَكْثُرُ عَدَدُ النّاسِ في البَلَد.</span></div>
+  <div class="key"><b>حُسْنُ الاسْتِهْلاك</b><span>نَسْتَعْمِلُ الشَّيْءَ بِقَدْرِ الحاجَةِ، بِلا إسْراف.</span></div>
+  <div class="key"><b>الأراضي الصّالِحَةُ لِلزِّراعَة</b><span>أرْضٌ يُمْكِنُ أنْ نَزْرَعَها.</span></div>
+  <div class="key"><b>مُرْتَفِعَةُ التَّكاليف</b><span>غالِيَة: تَحْتاجُ مالاً كَثيراً.</span></div>
+ </div>
+ <div class="goal">🎧 اسْمَعِ الخَبَرَ أوَّلاً بِلا نَصّ، وانْتَبِهْ: أسْماءُ أنْهارٍ، وأسْماءُ بِحارٍ، ودَوْلَتانِ، ونَوْعانِ مِنَ الطّاقَة.</div>
+</section>
+
+<section class="slide" data-t="استمع" data-ex>
+ <h2 class="u-h2">اسْتَمِعْ إلى الخَبَرِ، ثُمَّ أجِبْ عَنِ الأسْئِلَةِ التّالِيَةِ باخْتِصار</h2>
+ <div class="u-audio"><span class="lbl">📻 الخَبَر</span><audio id="aud" controls preload="auto" src="{{AUDIO:199}}"></audio><button type="button" class="u-btn" id="playNews">▶ اسْمَعِ الخَبَر</button></div>
+ <div class="farm"><div id="farm"></div><div class="cap"><span>💧 مَحَطَّةُ التَّحْلِيَةِ تَعْمَلُ بِالشَّمْس</span><span id="farmc"></span></div></div>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="النص">
+ <h2 class="u-h2">نَصُّ الخَبَر</h2>
+ <p class="u-lead">اسْمَعْ واقْرَأْ مَعاً. اضْغَطْ أيَّ جُمْلَةٍ لِتَسْمَعَها.</p>
+ <div id="textBox"><div class="para locked">🔒 أجِبْ عَنِ الأسْئِلَةِ أوَّلاً، ثُمَّ يَظْهَرُ النَّصّ.<br><button type="button" class="u-btn ghost" id="unlock" style="margin-top:12px">أظْهِرِ النَّصَّ الآن (لِلْمُعَلِّم)</button></div></div>
+</section>
+
+<section class="slide" data-t="تكلّم ١">
+ <h2 class="u-h2">تَكَلَّمْ: التَّدْريب (١) ناقِشِ المَوْضوعَ التّالي مَعَ فَريقٍ مِنْ زُمَلائِكَ <span class="u-tag">نَشاطٌ جَماعِيّ</span></h2>
+ <p class="u-lead"><b>فَوائِدُ الكَهْرَباءِ في حَياةِ الإنْسانِ:</b> كُلُّ فائِدَةٍ يَذْكُرُها الفَريقُ قابِسٌ في المِشْتَرَك 🔌 — اضْغَطْ فائِدَةً لِتَصِلَها، أوْ قولوا فَوائِدَ مِنْ عِنْدِكُم.</p>
+ <div class="strip" id="strip"></div>
+ <div class="plugs" id="plugs"></div>
+ <div class="starters"><span>مِنْ فَوائِدِ الكَهْرَباءِ أنَّها…</span><span>بِالكَهْرَباءِ نَسْتَطيعُ أنْ…</span><span>لَوْلا الكَهْرَباءُ لَما…</span></div>
+ <div id="model1"></div>
+</section>
+
+<section class="slide" data-t="تكلّم ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢) ناقِشِ المَوْضوعَيْنِ التّالِيَيْنِ مَعَ فَريقٍ مِنْ زُمَلائِكَ <span class="u-tag">نَشاطُ الفَريق</span></h2>
+ <p class="u-lead">ضَعْ كُلَّ عادَةٍ في عَمودِها، ثُمَّ يَشْرَحُ الفَريقُ: لِماذا هِيَ مُفيدَة؟ ويَزيدُ رَأْياً مِنْ عِنْدِه.</p>
+ <div class="chips" id="chips"></div>
+ <div class="team"><div class="col c-w"><h3>أ- اسْتِهْلاكُ الماءِ 💧</h3><ol id="colW"></ol></div><div class="col c-e"><h3>ب- اسْتِهْلاكُ الكَهْرَباءِ ⚡</h3><ol id="colE"></ol></div></div>
+ <div class="u-fb" id="tfb" role="status" aria-live="polite"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">ماذا عَرَفْنا مِنَ الخَبَر؟</h2>
+ <div class="u-sum">
+  <div><b>عِنْدَنا</b><p class="u-text">أنْهارٌ وبِحارٌ كَثيرَة: النّيل، ودِجْلَة، والفُرات، والبَحْرُ الأحْمَر…</p></div>
+  <div><b>وَلَكِنْ</b><p class="u-text">مُشْكِلَةٌ في المِياه، تَزيدُ مَعَ زِيادَةِ السُّكّانِ والمَشاريع.</p></div>
+  <div><b>الحَلّ</b><p class="u-text">حُسْنُ الاسْتِهْلاك، ومُواجَهَةُ التَّصَحُّر، وتَحْلِيَةُ المِياهِ بِالطّاقَةِ الشَّمْسِيَّة.</p></div>
+ </div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+const au=$('#aud');const S=U.syncAudio(au,[]);
+$('#playNews').onclick=()=>S.seg(9.6,114.7);
+/* الحقول: n حقول مَسْقِيَّة من ٦ */
+function farm(n){const P=6,x0=24,w=70;
+ const plots=[...Array(P)].map((_,i)=>{const x=440-i*(w+4)-w,on=i<n;
+  return `<g><rect x="${x}" y="118" width="${w}" height="40" rx="6" fill="${on?'#8a6a3f':'#ead3a2'}"/>${on?`<path d="M${x+6} 130 h${w-12} M${x+6} 142 h${w-12}" stroke="#6f532f" stroke-width="2"/>
+   ${[14,35,56].map(dx=>`<g transform="translate(${x+dx} 128)"><path d="M0 0 V-16" stroke="#1f8a5c" stroke-width="3"/><path d="M0 -10 q-9 -3 -11 -12 q9 1 11 9z M0 -14 q9 -3 11 -12 q-9 1 -11 9z" fill="#2fa36b"/></g>`).join('')}`
+   :`<path d="M${x+10} 150 q8 -6 16 0 M${x+40} 140 q8 -6 16 0" stroke="#d9bd84" stroke-width="2" fill="none"/>`}
+   <path d="M${x+w/2} 104 V116" stroke="${on?'#3b7fb0':'#c8ccd6'}" stroke-width="4"/>${on?`<path d="M${x+w/2} 112 c-4 5 -4 8 0 9 c4 -1 4 -4 0 -9z" fill="#5fa8d3"/>`:''}</g>`}).join('');
+ const reach=n?440-(n-1)*(w+4)-w+w/2:470;
+ return ART.svg('0 50 600 120',`<rect width="600" height="170" fill="#e9eefb"/><circle cx="575" cy="72" r="12" fill="#f2b705"/>
+  <path d="M0 160 H600 V170 H0Z" fill="#d9bd84"/><path d="M520 120 Q545 112 570 120 T620 120 V170 H520Z" fill="#5fa8d3"/>
+  <g transform="translate(470 70)"><rect x="0" y="0" width="54" height="48" rx="4" fill="#dfe4ee"/><rect x="6" y="-14" width="42" height="12" fill="#2b4c9b" transform="skewX(-14)"/><circle cx="27" cy="26" r="11" fill="#5fa8d3"/><path d="M27 19 c-5 7 -5 11 0 13 c5 -2 5 -6 0 -13z" fill="#fff"/><path d="M54 40 H60" stroke="#3b7fb0" stroke-width="6"/></g>
+  <path d="M470 104 H${x0}" stroke="#c8ccd6" stroke-width="8" stroke-linecap="round"/>${n?`<path d="M470 104 H${reach}" stroke="#3b7fb0" stroke-width="8" stroke-linecap="round"/>`:''}
+  ${plots}`,'محطة تحلية بالشمس تسقي حقولًا في الصحراء')}
+let fields=0;const water=n=>{fields=Math.max(fields,n);$('#farm').innerHTML=farm(fields);$('#farmc').innerHTML=fields===6?'<b>🌿 اخْضَرَّتِ الصَّحْراءُ كُلُّها!</b>':`🌱 حُقولٌ مَسْقِيَّة: ${AR(fields)} / ٦`};water(0);
+/* المقاطع: [السؤال في الكتاب] و[موضع الجواب في الخبر] */
+const QA=[[115.2,123.6],[123.6,131.0],[131.0,139.3],[139.3,148.0],[148.0,152.4],[152.4,167.8]];
+const NA=[[16.9,29.9],[29.9,41.2],[48.2,63.6],[87.2,104.4],[104.4,114.7],[63.6,87.2]];
+const R=i=>`<div class="reps"><button type="button" class="rep q" data-q="${i}">🔊 اسْمَعِ السُّؤال</button><button type="button" class="rep" data-n="${i}">🔁 أعِدْ مَقْطَعَ الخَبَر</button></div>`;
+const BL=k=>`<span class="bl" data-b="${k}">………</span>`;
+const fillB=(k,t)=>box=>{const b=$(`.bl[data-b="${k}"]`,box);b.textContent=t;b.classList.add('on')};
+/* q: النص مع {0} {1} للفراغات؛ st: [[الصحيح، خطأ، خطأ], …] */
+function Q(i,q,st,ok){return {q:`${q.replace('{0}',BL(0)).replace('{1}',BL(1))}${R(i)}`,
+ steps:st.map((c,k)=>({ask:st.length>1?`الفَراغُ ${k?'الثّاني':'الأوَّل'}:`:'',choices:c,a:0,r:true,then:fillB(k,c[0]),hint:'اسْمَعِ المَقْطَعَ مَرَّةً أُخْرى 🔁'})),ok:`✔ ${ok}`,after:()=>water(i+1)}}
+const T=[Q(0,'١- مِنَ الأنْهارِ العَرَبِيَّةِ نَهْرُ {0} وَنَهْرُ {1}',[['النّيلِ','الأمازونِ','الدّانوبِ'],['دِجْلَةَ','الرّاينِ','الغانْجِ']],'نَهْرُ النّيلِ وَنَهْرُ دِجْلَةَ (وَمِنْها أيْضاً: الفُراتُ وَالليطانيّ).'),
+ Q(1,'٢- مِنَ البِحارِ في العالَمِ العَرَبِيِّ بَحْرُ {0} وَالبَحْرُ {1}',[['العَرَبِ','الشَّمالِ','الصّينِ'],['الأحْمَرُ','الأسْوَدُ','البارِدُ']],'بَحْرُ العَرَبِ وَالبَحْرُ الأحْمَرُ (وَالبَحْرُ الأبْيَضُ المُتَوَسِّطُ أيْضاً).'),
+ Q(2,'٣- سَتَزيدُ مُشْكِلَةُ المِياهِ في العالَمِ العَرَبِيِّ في المُسْتَقْبَلِ بِسَبَبِ {0} و{1}',[['زِيادَةِ السُّكّانِ','قِلَّةِ الأمْطارِ','ارْتِفاعِ الحَرارَةِ'],['إقامَةِ المَشاريعِ الزِّراعيّةِ وَالصِّناعيّةِ وَالاجْتِماعيّةِ','كَثْرَةِ الأنْهارِ','تَحْلِيَةِ المِياهِ']],'بِسَبَبِ زِيادَةِ السُّكّانِ، وَإقامَةِ المَشاريعِ الزِّراعيّةِ وَالصِّناعيّةِ وَالاجْتِماعيّةِ.'),
+ Q(3,'٤- البَلَدانِ العَرَبِيّانِ اللّذانِ بِهِما أكْبَرُ عَمَلِيَّةٍ لِتَحْلِيَةِ المِياهِ هُما {0} و{1}',[['السُّعوديّةُ','مِصْرُ','المَغْرِبُ'],['الكُوَيْتُ','العِراقُ','لُبْنانُ']],'السُّعوديّةُ وَالكُوَيْتُ، وَتَمْلِكانِ ٤٠٪ مِنَ الطّاقَةِ العالَمِيَّةِ لِتَحْلِيَةِ المِياهِ.'),
+ Q(4,'٥- الطّاقَةُ الشَّمْسِيَّةُ أقَلُّ تَكْلُفَةً مِنْ {0}',[['الطّاقَةِ النِّفْطيّةِ','طاقَةِ الرِّياحِ','الطّاقَةِ المائِيَّةِ']],'مِنَ الطّاقَةِ النِّفْطيّةِ «مُرْتَفِعَةِ التَّكاليفِ».'),
+ Q(5,'٦- مِساحَةُ الصَّحْراءِ أكْبَرُ مِنْ مِساحَةِ الأرْضِ {0} في العالَمِ العَرَبِيِّ.',[['الصّالِحَةِ لِلزِّراعَةِ','المَزْروعَةِ بِالنَّخيلِ','القَريبَةِ مِنَ البَحْرِ']],'الأرْضُ الصّالِحَةُ لِلزِّراعَةِ لا تَزيدُ عَلى ١٣٪ مِنْ مِساحَةِ العالَمِ العَرَبِيِّ.')];
+U.drill($('#e1'),T,{prog:'#p1',end:'🌿 أحْسَنْت! اخْضَرَّتِ الصَّحْراءُ وفَهِمْتَ الخَبَرَ كُلَّه. انْتَقِلْ إلى النَّصّ.',onEnd:showText});
+document.addEventListener('click',e=>{const b=e.target.closest('.rep');if(!b)return;const [s,t]=b.dataset.q!==undefined?QA[+b.dataset.q]:NA[+b.dataset.n];S.seg(s,t)});
+/* النص المتزامن */
+const P1=[[16.9,29.9,'تُوجَدُ في العالَمِ العَرَبيِّ كَثيرٌ مِنَ الأنْهارِ، كَنَهْرِ النّيلِ، وَدِجْلَةَ، وَالفُراتِ وَالليطانيّ.'],[29.9,41.2,'كَما توجَدُ فيهِ عَديدٌ مِنَ البِحارِ مِثْلُ: البَحْرِ الأحْمَرِ، وَبَحْرِ العَرَبِ، وَالبَحْرِ الأبْيَضِ المُتَوَسِّطِ.'],
+ [41.2,48.2,'وَمَعَ ذَلِكَ تُواجِهُ بَعْضُ الدُّوَلِ العَرَبِيّةِ مُشْكِلَةً في الحُصولِ عَلى المياهِ.'],[48.2,63.6,'وَسَتَحْتاجُ أكْثَرُ الدُّوَلِ العَرَبِيّةِ في المُسْتَقْبَلِ إلى مَزيدٍ مِنَ المياهِ، بِسَبَبِ زِيادَةِ السُّكّانِ، وَإقامَةِ المَشاريعِ الزِّراعيّةِ وَالصِّناعيّةِ وَالاجْتِماعيّةِ.']];
+const P2=[[63.6,71.8,'يَجِبُ عَلى الدُّوَلِ العَرَبيّةِ حُسْنُ اسْتِهْلاكِ المياهِ، وَمُواجَهَةُ مُشْكِلَةِ التَّصَحُّرِ،'],[71.8,87.2,'حَيْثُ تُغَطّي الصَّحْراءُ ما بَيْنَ <span class="num">١٨ و ٢٠ ٪</span> مِنَ الأراضي الصّالِحَةِ لِلزِّراعَةِ، وَهِيَ لا تَزيدُ عَلى <span class="num">١٣ ٪</span> مِنْ مِساحَةِ العالَمِ العَرَبيِّ كُلِّهِ.'],
+ [87.2,104.4,'وَتوجَدُ في العالَمِ العَرَبيِّ أكْبَرُ عَمَليّةٍ لِتَحْلِيَةِ المياهِ في العالَمِ، في السُّعوديّةِ وَالكُوَيْتِ، وَتَمْلِكُ الدَّوْلَتانِ <span class="num">٤٠ ٪</span> مِنَ الطّاقَةِ العالَميّةِ لِتَحْلِيَةِ المياهِ.'],[104.4,114.7,'وَتَقومُ بَعْضُ الدُّوَلِ العَرَبيّةِ بِاسْتِخْدامِ الطّاقَةِ الشَّمْسِيّةِ بَدَلاً عَنِ الطّاقَةِ النِّفْطيّةِ مُرْتَفِعَةِ التَّكاليفِ.']];
+const para=L=>`<div class="para">${L.map(([s,e,t])=>`<span class="u-line" data-s="${s}" data-e="${e}">${t}</span> `).join('')}</div>`;
+function showText(){const tb=$('#textBox');if(tb.dataset.on)return;tb.dataset.on=1;
+ tb.innerHTML=`<div class="u-audio"><span class="lbl">🔊</span><audio id="aud2" controls preload="auto" src="${au.src}"></audio><button type="button" class="u-btn" id="pAll2">▶ النَّصُّ كامِلاً</button></div>${para(P1)}${para(P2)}`;
+ const s2=U.syncAudio($('#aud2'),$$('.para .u-line',tb));$('#pAll2').onclick=()=>s2.seg(16.9,114.7)}
+$('#unlock').onclick=showText;
+/* تكلّم ١: المِشْتَرَك */
+const BEN=['تُضيءُ البُيوتَ وَالشَّوارِعَ لَيْلاً','تَحْفَظُ الطَّعامَ في الثَّلّاجَةِ','تُبَرِّدُ البُيوتَ وَتُدَفِّئُها','تُشَغِّلُ المَصانِعَ','تُشَغِّلُ أجْهِزَةَ المُسْتَشْفَياتِ','نَتَعَلَّمُ وَنَتَواصَلُ بِالحاسوبِ وَالهاتِف','تَضُخُّ الماءَ إلى البُيوتِ','تُحَلّي ماءَ البَحْرِ'];
+let plugged=0;
+$('#strip').innerHTML=[...Array(6)].map((_,i)=>`<div class="sk" data-k="${i}"><i>${AR(i+1)}</i><span>……</span></div>`).join('');
+$('#plugs').innerHTML=BEN.map((b,i)=>`<button type="button" class="plug" data-i="${i}">🔌 ${b}</button>`).join('');
+$$('#plugs .plug').forEach(b=>b.onclick=()=>{if(plugged>=6)return;const sk=$(`.sk[data-k="${plugged}"]`);sk.classList.add('on');$('span',sk).textContent=BEN[+b.dataset.i];b.disabled=true;plugged++;U.addScore(1);
+ if(plugged===6)$$('#plugs .plug').forEach(x=>x.disabled=true)});
+U.reveal($('#model1'),[{q:'مِثالٌ لِما يَقولُهُ الفَريق',a:'مِنْ فَوائِدِ الكَهْرَباءِ في حَياةِ الإنْسانِ أنَّها تُضيءُ البُيوتَ لَيْلاً، وَتَحْفَظُ الطَّعامَ في الثَّلّاجَةِ، وَتُشَغِّلُ المَصانِعَ وَأجْهِزَةَ المُسْتَشْفَياتِ. وَلَوْلا الكَهْرَباءُ لَما اسْتَطَعْنا أنْ نَسْتَخْدِمَ الحاسوبَ وَالهاتِفَ.'}],{btn:'أظْهِرْ مِثالاً (بَعْدَ أنْ تَتَكَلَّموا)'});
+/* تكلّم ٢ */
+const CH=[['أُغْلِقُ الصُّنْبورَ وَأنا أُنَظِّفُ أسْناني',0],['أُصْلِحُ الصُّنْبورَ الَّذي يَتَسَرَّبُ مِنْهُ الماءُ',0],['أسْقي الحَديقَةَ في الصَّباحِ أوِ المَساءِ',0],
+ ['أُطْفِئُ المِصْباحَ حينَ أخْرُجُ مِنَ الغُرْفَةِ',1],['لا أتْرُكُ التِّلْفازَ يَعْمَلُ وَلا أحَدَ يُشاهِدُهُ',1],['أسْتَخْدِمُ المَصابيحَ المُوَفِّرَةَ لِلطّاقَةِ',1]];
+let left=CH.length;
+$('#chips').innerHTML=U.shuffle(CH.map((c,i)=>i)).map(i=>`<span class="chip" data-i="${i}">${CH[i][0]}<span class="bb"><button type="button" class="c-w" data-to="0" aria-label="الماء">💧</button><button type="button" class="c-e" data-to="1" aria-label="الكهرباء">⚡</button></span></span>`).join('');
+$$('#chips .chip').forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{const it=CH[+c.dataset.i],fb=$('#tfb');
+ if(+b.dataset.to!==it[1]){fb.className='u-fb bad';fb.textContent='فَكِّرْ: هَلْ هَذِهِ العادَةُ تُوَفِّرُ الماءَ أمِ الكَهْرَباء؟ 🌱';b.disabled=true;return}
+ $(it[1]?'#colE':'#colW').insertAdjacentHTML('beforeend',`<li>${it[0]}</li>`);c.remove();U.addScore(2);fb.className='u-fb ok';fb.textContent='✔';
+ if(--left===0){fb.textContent='👏 الآنَ يَشْرَحُ كُلُّ فَريقٍ عَمودَهُ، ويَزيدُ رَأْياً رابِعاً مِنْ عِنْدِه.';U.markDone($('#chips').closest('.slide'))}}));
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`⚡ نِقاطُكَ: ${AR(U.score())} — 🌿 حُقولُكَ المَسْقِيَّة: ${AR(fields)} / ٦`});
+U.init();
+}
+</script></body></html>

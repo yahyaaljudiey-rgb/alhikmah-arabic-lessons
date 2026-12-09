@@ -1,0 +1,168 @@
+<!--META {"unit":16,"num":"٢٠٧","title":"تَعْبيرٌ مُوَجَّهٌ","title_plain":"تعبير موجّه","kind":"تعبير موجّه","desc":"درس التعبير الموجّه التفاعلي: دائرة كهربائية للموضوع لا يضيء مصباحها إلا إذا اكتملت مقدمته وأفكاره وخاتمته؛ ثلاثة موضوعات: مشكلة استهلاك الكهرباء في البيت، والنفط أهم مصدر للطاقة، وأزمة النفط — العربية بين يديك ٢، الدرس ٢٠٧"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «دائِرَةُ المَوْضوع» — كل موضوع دائرة كهربائية: القلمُ بطاريتها، وكل جزء من الموضوع (مقدمة، أفكار، خاتمة) قطعةُ سلك؛ لا يضيء المصباح إلا إذا اكتملت الدائرة وبلغ الموضوع أربعين كلمة. */
+.ws{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+@media(max-width:860px){.ws{grid-template-columns:1fr}}
+.nb{position:sticky;top:84px;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:12px 16px 16px}
+@media(max-width:860px){.nb{position:static;order:-1}}
+.nb h3{font-size:1.15rem;color:var(--u-main-d);margin-bottom:6px}
+.circ{display:flex;flex-wrap:wrap;align-items:center;row-gap:6px;background:var(--u-main-d);border-radius:var(--leaf-s);padding:8px 10px;margin-bottom:10px}
+.circ .bat{font-size:1.4rem;line-height:1}
+.circ .wr{display:inline-block;width:16px;height:4px;border-radius:2px;background:#5b6690;flex:none}
+.circ .wr.on{background:var(--u-gold)}
+.circ.full .wr{background:repeating-linear-gradient(90deg,var(--u-gold) 0 6px,#fff6c9 6px 10px);background-size:20px 4px;animation:flow .6s linear infinite}
+@keyframes flow{to{background-position:-20px 0}}
+@media(prefers-reduced-motion:reduce){.circ.full .wr{animation:none}}
+.circ .nd{font:700 .88rem/1.3 var(--u-h);color:#cfd8f2;border:2px solid #5b6690;border-radius:10px 10px 10px 3px;padding:3px 8px;white-space:nowrap}
+.circ .nd.on{background:var(--u-gold);border-color:var(--u-gold);color:var(--u-ink)}
+.circ .bulb{width:42px;height:42px;flex:none}
+.circ .bulb svg{width:100%;height:100%}
+.plan{display:flex;flex-direction:column;gap:10px}
+.grp{background:#fff;border:2px solid var(--u-line);border-inline-start:6px solid var(--c,var(--u-main));border-radius:var(--leaf-s);padding:10px 12px}
+.grp h4{color:var(--c,var(--u-main-d));font-size:1.08rem;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--u-r);font-size:1.15rem;line-height:1.6;border:2px solid var(--u-line);background:#fff;border-radius:12px;padding:3px 10px;cursor:pointer;text-align:start}
+.chip[aria-pressed="true"]{border-color:var(--u-leaf);background:var(--u-leaf-s)}
+.chip.lnk{font-family:var(--u-h);font-weight:700;font-size:1rem;background:var(--u-alt-s);border-color:#f0d9a8}
+textarea.draft{width:100%;min-height:14em;font-family:var(--u-r);font-size:1.35rem;line-height:2.1;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:10px 12px;resize:vertical;
+ background:repeating-linear-gradient(transparent 0 calc(2.1em - 1px),#e3e8f3 calc(2.1em - 1px) 2.1em);background-attachment:local}
+.meter{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-weight:700;color:var(--u-mute);flex-wrap:wrap}
+.meter .kwh{font-family:ui-monospace,monospace;background:var(--u-ink);color:#9ff0c0;border-radius:6px;padding:2px 10px;direction:ltr}
+.lit{display:none;color:var(--u-leaf);font-weight:700;text-align:center;margin-top:6px}
+.nb.full .lit{display:block}
+.c-intro{--c:#2b4c9b}.c-a{--c:#b06a00}.c-b{--c:#1f8a5c}.c-c{--c:#7a4fb0}.c-d{--c:#c0392b}.c-end{--c:#1d3573}.c-lnk{--c:#d98c00}
+.demo{display:flex;justify-content:center;margin:0 0 12px}
+.demo .circ{max-width:560px;justify-content:center}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة السادسة عشرة · الطّاقَة</div>
+  <h1>تَعْبيرٌ مُوَجَّهٌ</h1>
+  <p class="sub">تعبير موجّه · الدرس ٢٠٧ · دائِرَةُ المَوْضوع: لا يُضيءُ المِصْباحُ إلّا إذا اكْتَمَلَ مَوْضوعُك</p>
+  <button type="button" class="u-btn go" data-go="1">صِلِ الدّائِرَة</button></div>
+  <div class="art" data-art="c207"></div></div>
+</section>
+
+<section class="slide" data-t="دائرة الموضوع" data-ex>
+ <h2 class="u-h2">قَبْلَ الكِتابَة: مِمَّ تَتَكَوَّنُ دائِرَةُ المَوْضوع؟</h2>
+ <p class="u-lead">كُلُّ مَوْضوعٍ: <b>مُقَدِّمَةٌ</b> تُعَرِّفُ بِالفِكْرَة، ثُمَّ <b>عَرْضٌ</b> فيهِ الأفْكارُ مُرَتَّبَة، ثُمَّ <b>خاتِمَةٌ</b> تَجْمَعُها. أيْنَ مَكانُ كُلِّ جُمْلَة؟</p>
+ <div class="demo"><div class="circ" id="demo"></div></div>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="التدريب ١">
+ <h2 class="u-h2">التَّدْريب (١) اُكْتُبْ مَوْضوعاً بِعُنْوانِ: مُشْكِلَةُ اسْتِهلاكِ الكَهْرَباءِ في البَيْتِ</h2>
+ <p class="u-lead">تَذَكَّرْ حِوارَ «فاتورَةُ الكَهْرَباء» (الدَّرْس ١٩٦). اضْغَطِ الأفْكارَ لِتَدْخُلَ المُسَوَّدَة، ثُمَّ عَدِّلْها بِأُسْلوبِك.</p>
+ <div class="ws"><div class="plan" id="plan1"></div>
+  <div class="nb" id="nb1"><h3>📝 مُشْكِلَةُ اسْتِهْلاكِ الكَهْرَباءِ في البَيْت</h3><div class="circ" id="k1"></div>
+   <textarea class="draft" id="d1" aria-label="مسودة موضوع مشكلة استهلاك الكهرباء في البيت"></textarea>
+   <div class="meter"><span>عَدّادُ الكَلِمات: <span class="kwh" id="w1">0</span></span><button type="button" class="u-btn ghost" id="x1">امْسَحِ المُسَوَّدَة</button></div>
+   <p class="lit">💡 أضاءَ المِصْباح! اكْتَمَلَتْ دائِرَةُ مَوْضوعِك.</p><div id="m1" style="margin-top:8px"></div></div></div>
+</section>
+
+<section class="slide" data-t="التدريب ٢">
+ <h2 class="u-h2">التَّدْريب (٢) اُكْتُبْ مَوْضوعاً بِعُنْوانِ: النِّفْطُ أَهَمُّ مَصْدَرٍ لِلطّاقَةِ</h2>
+ <p class="u-lead">مُسْتَعينًا بِنَصِّ «النِّفْط» (الدَّرْس ٢٠٠): لِماذا هُوَ أهَمُّ مَصْدَرٍ لِلطّاقَة؟</p>
+ <div class="ws"><div class="plan" id="plan2"></div>
+  <div class="nb" id="nb2"><h3>📝 النِّفْطُ أهَمُّ مَصْدَرٍ لِلطّاقَة</h3><div class="circ" id="k2"></div>
+   <textarea class="draft" id="d2" aria-label="مسودة موضوع النفط أهم مصدر للطاقة"></textarea>
+   <div class="meter"><span>عَدّادُ الكَلِمات: <span class="kwh" id="w2">0</span></span><button type="button" class="u-btn ghost" id="x2">امْسَحِ المُسَوَّدَة</button></div>
+   <p class="lit">💡 أضاءَ المِصْباح! اكْتَمَلَتْ دائِرَةُ مَوْضوعِك.</p><div id="m2" style="margin-top:8px"></div></div></div>
+</section>
+
+<section class="slide" data-t="التدريب ٣">
+ <h2 class="u-h2">التَّدْريب (٣) اُكْتُبْ مَوْضوعاً بِعُنْوانِ: أَزْمَةُ النِّفْطِ</h2>
+ <p class="u-lead">تَذَكَّرْ حِوارَ «أزْمَةُ النِّفْط» (الدَّرْس ٢٠٢): مَظاهِرُها، وَأسْبابُها، وَمَنْ يَتَضَرَّرُ مِنْها، وَكَيْفَ نَخْرُجُ مِنْها.</p>
+ <div class="ws"><div class="plan" id="plan3"></div>
+  <div class="nb" id="nb3"><h3>📝 أزْمَةُ النِّفْط</h3><div class="circ" id="k3"></div>
+   <textarea class="draft" id="d3" aria-label="مسودة موضوع أزمة النفط"></textarea>
+   <div class="meter"><span>عَدّادُ الكَلِمات: <span class="kwh" id="w3">0</span></span><button type="button" class="u-btn ghost" id="x3">امْسَحِ المُسَوَّدَة</button></div>
+   <p class="lit">💡 أضاءَ المِصْباح! اكْتَمَلَتْ دائِرَةُ مَوْضوعِك.</p><div id="m3" style="margin-top:8px"></div></div></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">أسْرارُ الدّائِرَةِ المُضيئَة</h2>
+ <div class="u-sum">
+  <div><b>🔋 المُقَدِّمَة</b><p class="u-text">جُمْلَةٌ أوْ جُمْلَتانِ تُعَرِّفانِ بِالمَوْضوع.</p></div>
+  <div><b>⚡ العَرْض</b><p class="u-text">أفْكارٌ مُرَتَّبَة: المُشْكِلَة، أسْبابُها، آثارُها، حُلولُها.</p></div>
+  <div><b>💡 الخاتِمَة</b><p class="u-text">وَأخيرًا… خُلاصَةٌ وَدُعاءٌ أوْ نَصيحَة.</p></div>
+  <div><b>🔗 الرَّوابِط</b><p class="u-text">أوَّلًا، ثانِيًا، كَذَلِكَ، لِذَلِكَ، وَمَعَ ذَلِكَ، وَأخيرًا.</p></div>
+ </div>
+ <p class="u-lead" style="text-align:center;margin-top:14px">انْقُلْ مَوْضوعَكَ إلى دَفْتَرِكَ بِخَطٍّ واضِح ✍️</p>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+const bulb=on=>ART.svg('0 0 40 40',`${on?'<circle cx="20" cy="17" r="17" fill="#f2b705" opacity=".4"/>':''}<path d="M20 5a11 11 0 0 1 7 19.5V29H13v-4.5A11 11 0 0 1 20 5z" fill="${on?'#f2b705':'#8d96ad'}"/><rect x="14" y="30" width="12" height="5" rx="2" fill="#c9cdd3"/>`,on?'مصباح مضاء':'مصباح مطفأ');
+function circuit(el,labels,on,full){el.classList.toggle('full',!!full);
+ el.innerHTML=`<span class="bat" title="القلم بطارية الدائرة">🔋</span>`+labels.map((l,i)=>`<i class="wr${on[i]?' on':''}"></i><span class="nd${on[i]?' on':''}">${l}</span>`).join('')+`<i class="wr${full?' on':''}"></i><span class="bulb">${bulb(full)}</span>`}
+/* تطبيع النص للبحث عن الأفكار: بلا تشكيل ولا همزات */
+const N=s=>s.replace(/[ً-ْٰـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+/* ---------- دائرة الموضوع: تدريب ---------- */
+const PARTS=['مُقَدِّمَة','عَرْض','خاتِمَة'];let cnt=[0,0,0];
+const drawDemo=()=>circuit($('#demo'),PARTS.map((p,i)=>`${p} ${cnt[i]?'✔':''}`),cnt.map(c=>c>0),cnt.every(c=>c>=2));drawDemo();
+const P=(s,a,why)=>({q:`<span style="font-size:.85em">${s}</span>`,steps:[{choices:PARTS,a,keep:true,hint:'💡 المُقَدِّمَةُ تُعَرِّفُ بِالمَوْضوع، وَالعَرْضُ فيهِ التَّفاصيل، وَالخاتِمَةُ تَخْتِمُ وَتَجْمَع.'}],ok:'✔ '+why,after:()=>{cnt[a]++;drawDemo()}});
+U.drill($('#e1'),[P('الكَهْرَباءُ نِعْمَةٌ عَظيمَةٌ، لا نَسْتَغْني عَنْها في بُيوتِنا.',0,'تُعَرِّفُ بِالمَوْضوعِ في أوَّلِه.'),
+ P('وَيَتْرُكُ بَعْضُ الأوْلادِ الأجْهِزَةَ وَالإضاءَةَ تَعْمَلُ طولَ اليَوْمِ، وَهَذا تَبْذيرٌ.',1,'تَفْصيلٌ لِلْمُشْكِلَة: مِنَ العَرْض.'),
+ P('وَأخيرًا، النِّفْطُ نِعْمَةٌ مِنَ اللهِ، فَلْنَشْكُرْها وَلا نُسْرِفْ فيها.',2,'«وَأخيرًا» وَالنَّصيحَةُ: خاتِمَة.'),
+ P('تَتَجَدَّدُ أزْمَةُ النِّفْطِ بَيْنَ حينٍ وَآخَرَ، فَتُؤَثِّرُ في حَياةِ النّاسِ جَميعًا.',0,'تُقَدِّمُ المَوْضوعَ كُلَّه: مُقَدِّمَة.'),
+ P('وَمِنْ أسْبابِها الخِلافُ بَيْنَ الدُّوَلِ الصِّناعِيَّةِ وَالدُّوَلِ المُنْتِجَةِ لِلنِّفْطِ.',1,'سَبَبٌ مِنَ الأسْباب: مِنَ العَرْض.'),
+ P('إذا تَعاوَنَ أفْرادُ الأُسْرَةِ، انْخَفَضَتِ الفاتورَةُ، وَحافَظْنا عَلى نِعْمَةِ الكَهْرَباءِ.',2,'تَجْمَعُ الحُلولَ في جُمْلَةٍ أخيرَة: خاتِمَة.')],
+ {prog:'#p1',shuffle:true,end:'💡 أضاءَتِ الدّائِرَة! الآنَ إلى الكِتابَة.'});
+/* ---------- المحطّة: الكتابة ---------- */
+const LNK=['أوَّلًا،','ثانِيًا،','كَذَلِكَ','وَمِنْ ناحِيَةٍ أُخْرى،','لِذَلِكَ','وَمَعَ ذَلِكَ،','وَأخيرًا،'];
+function station(n,groups,checks,model){
+ const plan=$('#plan'+n),draft=$('#d'+n),wc=$('#w'+n),k=$('#k'+n),nb=$('#nb'+n),key='hk207-d'+n;
+ const save=()=>{try{localStorage.setItem(key,draft.value)}catch(e){}};
+ try{draft.value=localStorage.getItem(key)||''}catch(e){}
+ const count=()=>{const v=draft.value.trim(),nv=N(v),w=v?v.split(/\s+/).length:0;wc.textContent=String(w).padStart(3,'0')+' كلمة';
+  const on=checks.map(([,ws])=>ws===0?v.length>=20:ws.some(x=>nv.includes(N(x))));const full=on.every(Boolean)&&w>=40;
+  circuit(k,checks.map(c=>c[0]),on,full);nb.classList.toggle('full',full);if(full)U.markDone(nb.closest('.slide'))};
+ plan.innerHTML=groups.map((g,gi)=>`<div class="grp ${g.c}"><h4>${g.h}</h4><div class="chips">${g.s.map((s,si)=>`<button type="button" class="chip" data-g="${gi}" data-s="${si}" aria-pressed="false">${s}</button>`).join('')}</div></div>`).join('')
+  +`<div class="grp c-lnk"><h4>🔗 رَوابِطُ تَصِلُ الأسْلاك (تُضافُ مَكانَ المُؤَشِّر)</h4><div class="chips">${LNK.map(l=>`<button type="button" class="chip lnk" data-l="${l}">${l}</button>`).join('')}</div></div>`;
+ $$('.chip[data-g]',plan).forEach(b=>b.onclick=()=>{const g=groups[+b.dataset.g],s=g.s[+b.dataset.s];if(b.getAttribute('aria-pressed')==='true')return;
+  b.setAttribute('aria-pressed','true');draft.value=(draft.value.trim()?draft.value.trim()+(g.nl?'\n':' '):'')+s;save();count();U.addScore(1)});
+ $$('.chip[data-l]',plan).forEach(b=>b.onclick=()=>{const p=draft.selectionStart??draft.value.length,v=draft.value,ins=(p&&!/\s$/.test(v.slice(0,p))?' ':'')+b.dataset.l+' ';
+  draft.value=v.slice(0,p)+ins+v.slice(p);draft.focus();draft.selectionStart=draft.selectionEnd=p+ins.length;save();count()});
+ draft.addEventListener('input',()=>{save();count()});
+ $('#x'+n).onclick=()=>{draft.value='';save();count();$$('.chip[data-g]',plan).forEach(b=>b.setAttribute('aria-pressed','false'))};
+ U.reveal($('#m'+n),[{q:'نَموذَجٌ لِلْمُقارَنَة',a:model}],{btn:'أظْهِرْ نَموذَجًا (بَعْدَ أنْ تَكْتُب)'});count()}
+
+station(1,[
+ {h:'المُقَدِّمَة',c:'c-intro',s:['الكَهْرَباءُ نِعْمَةٌ عَظيمَةٌ، لا نَسْتَغْني عَنْها في بُيوتِنا.','وَلَكِنَّ كَثيرًا مِنَ الأُسَرِ تُعاني مِنْ مُشْكِلَةِ اسْتِهْلاكِ الكَهْرَباءِ.']},
+ {h:'١) مَظاهِرُ المُشْكِلَة',c:'c-a',nl:true,s:['أصْبَحْنا نَسْتَهْلِكُ الكَهْرَباءَ كَثيرًا: في الإضاءَةِ، وَالحاسوبِ، وَالغَسّالَةِ، وَالفُرْنِ الكَهْرَبائِيِّ.','وَيَتْرُكُ بَعْضُ الأوْلادِ الأجْهِزَةَ وَالإضاءَةَ تَعْمَلُ طولَ اليَوْمِ، وَهَذا تَبْذيرٌ.']},
+ {h:'٢) آثارُها',c:'c-d',nl:true,s:['فَتَتَضاعَفُ فاتورَةُ الكَهْرَباءِ، وَيُؤَثِّرُ ذَلِكَ في ميزانِيَّةِ البَيْتِ.','وَالتَّبْذيرُ مِمّا نَهى عَنْهُ الإسْلامُ.']},
+ {h:'٣) الحُلول',c:'c-b',nl:true,s:['وَمِنَ الحُلولِ: أنْ نُطْفِئَ الأجْهِزَةَ وَالمَصابيحَ الَّتي لا نَحْتاجُ إلَيْها.','وَأنْ نُشَجِّعَ الأوْلادَ بِمُكافَأَةٍ إذا انْخَفَضَ الاسْتِهْلاكُ.','وَيُمْكِنُ أنْ نَسْتَعْمِلَ الألْواحَ الشَّمْسِيَّةَ لِتَسْخينِ الماءِ.']},
+ {h:'الخاتِمَة',c:'c-end',nl:true,s:['وَأخيرًا، إذا تَعاوَنَ أفْرادُ الأُسْرَةِ، انْخَفَضَتِ الفاتورَةُ، وَحافَظْنا عَلى نِعْمَةِ الكَهْرَباءِ.']}],
+ [['مُقَدِّمَة',0],['المَظاهِر',['نستهلك','يستهلك','الاجهز','الاضاء','المصابيح','تبذير','يتركون','يترك']],['الآثار',['فاتور','ميزاني','تتضاعف','المال']],['الحُلول',['نطفئ','اطفاء','يطفئ','مكافا','نوفر','ترشيد','الشمسي','نقتصد']],['خاتِمَة',['اخيرا','ختاما','الختام']]],
+ 'الكَهْرَباءُ نِعْمَةٌ عَظيمَةٌ لا نَسْتَغْني عَنْها، وَلَكِنَّ كَثيرًا مِنَ البُيوتِ تُعاني مِنْ كَثْرَةِ اسْتِهْلاكِها. أوَّلًا: أصْبَحْنا نَسْتَعْمِلُ الكَهْرَباءَ في كُلِّ شَيْءٍ: في الإضاءَةِ وَالحاسوبِ وَالغَسّالَةِ وَالفُرْنِ، وَيَتْرُكُ بَعْضُ الأوْلادِ الأجْهِزَةَ تَعْمَلُ طولَ اليَوْمِ، وَهَذا تَبْذيرٌ. ثانِيًا: تَتَضاعَفُ الفاتورَةُ، فَيَتَأثَّرُ ميزانُ البَيْتِ. لِذَلِكَ يَجِبُ أنْ نُطْفِئَ ما لا نَحْتاجُ إلَيْهِ، وَأنْ نُكافِئَ الأوْلادَ إذا انْخَفَضَ الاسْتِهْلاكُ، كَما فَعَلَ أبو أحْمَدَ في الحِوارِ. وَأخيرًا، إذا تَعاوَنَتِ الأُسْرَةُ نَجَحَتْ في حَلِّ المُشْكِلَةِ بِإذْنِ اللهِ.');
+
+station(2,[
+ {h:'المُقَدِّمَة',c:'c-intro',s:['النِّفْطُ مِنْ أهَمِّ الثَّرَواتِ الطَّبيعِيَّةِ في العالَمِ، وَيُسَمّيهِ بَعْضُ النّاسِ الذَّهَبَ الأسْوَدَ.']},
+ {h:'١) النَّقْلُ وَالكَهْرَباء',c:'c-a',nl:true,s:['فَهُوَ شَرْيانُ الحَياةِ؛ لِأنَّ السَّيّاراتِ وَالقِطاراتِ وَالسُّفُنَ وَالطّائِراتِ تَعْتَمِدُ عَلَيْهِ.','وَتُؤْخَذُ مِنْهُ الكَهْرَباءُ الَّتي نَسْتَخْدِمُها في البُيوتِ.','وَيُوَفِّرُ النِّفْطُ نِصْفَ الطّاقَةِ الَّتي يَسْتَهْلِكُها الإنْسانُ.']},
+ {h:'٢) الصِّناعَة',c:'c-b',nl:true,s:['وَيُسْتَخْدَمُ في صِناعَةِ المَنْسوجاتِ، وَالمُنَظِّفاتِ، وَالبِلاسْتيكِ، وَالأسْمِدَةِ.','وَمِنْ أهَمِّ المَناطِقِ الَّتي يوجَدُ فيها: دُوَلُ الخَليجِ العَرَبِيِّ.']},
+ {h:'٣) المُحافَظَةُ عَلَيْه',c:'c-d',nl:true,s:['وَلَكِنَّ النِّفْطَ مَحْدودٌ، وَسَيَنْتَهي في يَوْمٍ مِنَ الأيّامِ؛ فَيَجِبُ أنْ نُحافِظَ عَلَيْهِ.','وَالعُلَماءُ يَبْحَثونَ عَنْ بَديلٍ لَهُ، مِثْلِ الطّاقَةِ الشَّمْسِيَّةِ.']},
+ {h:'الخاتِمَة',c:'c-end',nl:true,s:['وَأخيرًا، النِّفْطُ نِعْمَةٌ مِنَ اللهِ، فَلْنَشْكُرْها وَلا نُسْرِفْ فيها.']}],
+ [['مُقَدِّمَة',0],['النَّقْل',['سيار','قطار','طائر','سفن','مركبات','وقود','شاحن']],['الكَهْرَباء',['كهرباء','نصف الطاقه','الطاقه']],['الصِّناعَة',['صناع','بلاستيك','منسوج','اسمد','منظف']],['المُحافَظَة',['سينتهي','ينتهي','محدود','نحافظ','ينفد','سينفد','بديل']],['خاتِمَة',['اخيرا','ختاما','الختام']]],
+ 'النِّفْطُ مِنْ أهَمِّ الثَّرَواتِ الطَّبيعِيَّةِ في العالَمِ، حَتّى سُمِّيَ الذَّهَبَ الأسْوَدَ. أوَّلًا: هُوَ شَرْيانُ الحَياةِ؛ فَالسَّيّاراتُ وَالقِطاراتُ وَالسُّفُنُ وَالطّائِراتُ تَعْتَمِدُ عَلَيْهِ، وَمِنْهُ تُؤْخَذُ الكَهْرَباءُ، وَهُوَ يُوَفِّرُ نِصْفَ الطّاقَةِ الَّتي يَسْتَهْلِكُها الإنْسانُ. ثانِيًا: يَدْخُلُ في صِناعَةِ المَنْسوجاتِ وَالبِلاسْتيكِ وَالأسْمِدَةِ وَمِئاتِ المُنْتَجاتِ. وَمَعَ ذَلِكَ، فَالنِّفْطُ مَحْدودٌ وَسَيَنْتَهي يَوْمًا ما؛ لِذَلِكَ يَجِبُ أنْ نُحافِظَ عَلَيْهِ، وَأنْ نَبْحَثَ عَنْ بَديلٍ كَالطّاقَةِ الشَّمْسِيَّةِ. وَأخيرًا، النِّفْطُ نِعْمَةٌ مِنَ اللهِ، فَلْنَشْكُرْها وَلا نُسْرِفْ فيها.');
+
+station(3,[
+ {h:'المُقَدِّمَة',c:'c-intro',s:['تَتَجَدَّدُ أزْمَةُ النِّفْطِ بَيْنَ حينٍ وَآخَرَ، فَتُؤَثِّرُ في حَياةِ النّاسِ جَميعًا.']},
+ {h:'١) مَظاهِرُ الأزْمَة',c:'c-a',nl:true,s:['فَتَقْفِزُ أسْعارُ الوَقودِ، وَيَقِلُّ المَعْروضُ مِنْهُ في مَحَطّاتِ الوَقودِ.','فَيَتْرُكُ بَعْضُ النّاسِ سَيّاراتِهِمْ، وَيَذْهَبونَ إلى أعْمالِهِمْ بِالحافِلَةِ.']},
+ {h:'٢) أسْبابُها',c:'c-c',nl:true,s:['وَمِنْ أسْبابِها الخِلافُ بَيْنَ الدُّوَلِ الصِّناعِيَّةِ وَالدُّوَلِ المُنْتِجَةِ لِلنِّفْطِ.','فَالدُّوَلُ الصِّناعِيَّةُ تَدَّعي أنَّ الدُّوَلَ المُنْتِجَةَ تَرْفَعُ الأسْعارَ، وَالدُّوَلُ المُنْتِجَةُ تَقولُ إنَّ الدُّوَلَ الصِّناعِيَّةَ تَفْرِضُ ضَرائِبَ عالِيَةً عَلى الوَقودِ.']},
+ {h:'٣) مَنْ يَتَضَرَّر؟',c:'c-d',nl:true,s:['وَأكْثَرُ مَنْ يَتَضَرَّرُ الدُّوَلُ الفَقيرَةُ؛ فَلَيْسَ لَدَيْها صِناعاتٌ تَبيعُها، وَلا نِفْطٌ تُصَدِّرُهُ.']},
+ {h:'٤) الحُلول',c:'c-b',nl:true,s:['وَلِلْخُروجِ مِنَ الأزْمَةِ: نَقْتَصِدُ في اسْتِهْلاكِ الوَقودِ، وَنَسْتَعْمِلُ الحافِلاتِ.','وَنَسْتَفيدُ مِنْ مَصادِرِ الطّاقَةِ الأُخْرى كَالطّاقَةِ الشَّمْسِيَّةِ.']},
+ {h:'الخاتِمَة',c:'c-end',nl:true,s:['وَأخيرًا، نَسْألُ اللهَ أنْ يَكونَ في عَوْنِ الفُقَراءِ، وَأنْ تَتَعاوَنَ الدُّوَلُ لِحَلِّ هَذِهِ الأزْمَةِ.']}],
+ [['مُقَدِّمَة',0],['المَظاهِر',['اسعار','سعر','محطات','الحافله','المعروض','يقل']],['الأسْباب',['خلاف','ضرائب','المنتجه','الصناعيه','سبب','اسباب']],['المُتَضَرِّرون',['فقير','فقراء']],['الحُلول',['نقتصد','نستعمل','نستفيد','الشمسيه','حل','نوفر']],['خاتِمَة',['اخيرا','ختاما','الختام']]],
+ 'تَتَجَدَّدُ أزْمَةُ النِّفْطِ بَيْنَ حينٍ وَآخَرَ، فَيَشْعُرُ بِها النّاسُ جَميعًا. فَمِنْ مَظاهِرِها: أنَّ أسْعارَ الوَقودِ تَقْفِزُ، وَيَقِلُّ المَعْروضُ في المَحَطّاتِ، فَيَتْرُكُ بَعْضُ النّاسِ سَيّاراتِهِمْ وَيَرْكَبونَ الحافِلَةَ. وَمِنْ أسْبابِها: الخِلافُ بَيْنَ الدُّوَلِ الصِّناعِيَّةِ وَالدُّوَلِ المُنْتِجَةِ؛ فَكُلٌّ مِنْهُما تَتَّهِمُ الأُخْرى بِرَفْعِ الأسْعارِ أوْ فَرْضِ الضَّرائِبِ. وَأكْثَرُ مَنْ يَتَضَرَّرُ الدُّوَلُ الفَقيرَةُ الَّتي لا صِناعَةَ لَها وَلا نِفْطَ. لِذَلِكَ عَلَيْنا أنْ نَقْتَصِدَ في الوَقودِ، وَأنْ نَسْتَفيدَ مِنَ الطّاقَةِ الشَّمْسِيَّةِ. وَأخيرًا، كانَ اللهُ في عَوْنِ الفُقَراءِ.');
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`⚡ نِقاطُكَ: ${AR(U.score())} — كاتِبٌ يُضيءُ أفْكارَه 💡`});
+U.init();
+}
+</script></body></html>

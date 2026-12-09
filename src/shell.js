@@ -5,7 +5,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const AR=n=>Number(n).toLocaleString('ar-EG');
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 let score=0;const done=new Set();
-function addScore(d){score+=d;const el=$('#score');if(el)el.textContent='🌱 '+AR(score)}
+function addScore(d){score+=d;const el=$('#score');if(el)el.textContent=(el.dataset.i||'🌱')+' '+AR(score)}
 /* ---------- الشرائح ---------- */
 let S=[],cur=0,onGo=[];
 function dots(){const d=$('#dots');if(!d)return;d.innerHTML=S.map((s,i)=>`<button type="button" class="${i===cur?'on':''} ${done.has(i)?'done':''}" data-i="${i}" title="${s.dataset.t}" aria-label="${s.dataset.t}">${AR(i+1)}</button>`).join('');

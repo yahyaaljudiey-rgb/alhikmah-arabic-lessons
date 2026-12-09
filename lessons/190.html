@@ -30,6 +30,8 @@
   --leaf-s:16px 4px 16px 4px;
   --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='24' viewBox='0 0 120 24'%3E%3Cpath d='M0 12c15 0 15-8 30-8s15 8 30 8 15-8 30-8 15 8 30 8' fill='none' stroke='%230d7a6f' stroke-opacity='.22' stroke-width='2'/%3E%3Cpath d='M0 20c15 0 15-6 30-6s15 6 30 6 15-6 30-6 15 6 30 6' fill='none' stroke='%230d7a6f' stroke-opacity='.12' stroke-width='2'/%3E%3C/svg%3E");
 }
+/* مكوّنات الدروس المشتركة لكل الوحدات — تعتمد على متغيّرات هوية الوحدة (units/<n>.css).
+   © 2026 الأستاذ يحيى الجديعي — أكاديمية الحكمة */
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--u-paper);color:var(--u-ink);font-family:var(--u-h);line-height:1.7;overflow-x:clip;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
@@ -354,7 +356,25 @@ function syncAudio(audio,lines,opt={}){let stopAt=null;
   l.onclick=play;l.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play()}}});
  return {playAll:()=>ready(()=>{stopAt=null;audio.currentTime=opt.from||0;audio.play().catch(()=>{})}),
   seg:(s,e)=>ready(()=>{audio.currentTime=s;stopAt=e;audio.play().catch(()=>{})})}}
-return {$,$$,AR,shuffle,init,go,drill,reveal,syncAudio,addScore,markDone,onGo:f=>onGo.push(f),score:()=>score};
+/* ---------- ترتيب الكلمات لبناء جملة ----------
+ items: [{w:'الكلمة', tiles:['…'], ok:[[ترتيبات صحيحة بالفهارس]] (اختياري؛ الأصل ترتيب tiles)}] */
+function order(box,items,opt={}){let i=0;const sl=box.closest('.slide');const prog=opt.prog?$(opt.prog):null;
+ function draw(){if(i>=items.length){if(prog)prog.style.width='100%';box.innerHTML=`<div class="u-card u-done"><div class="big">${opt.end||'🌳 أحْسَنْت!'}</div><button type="button" class="u-btn ghost" data-r>أعِد</button></div>`;$('[data-r]',box).onclick=()=>{i=0;draw()};markDone(sl);return}
+  const it=items[i];if(prog)prog.style.width=(i/items.length*100)+'%';const valid=it.ok||[it.tiles.map((_,k)=>k)];let picked=[],miss=0;
+  const ord=shuffle(it.tiles.map((_,k)=>k));
+  box.innerHTML=`<div class="u-card"><div class="u-num">${AR(i+1)} / ${AR(items.length)}</div>${it.w?`<div class="u-step">الكَلِمَة: <span class="u-kind" style="font-size:1.2rem">${it.w}</span></div>`:''}
+   <div class="u-q" data-line style="min-height:2em;border-bottom:3px dashed var(--u-line)">&nbsp;</div><div class="u-opts" data-t>${ord.map(k=>`<button type="button" class="u-opt r" data-k="${k}">${it.tiles[k]}</button>`).join('')}</div>
+   <div class="u-fb" role="status" aria-live="polite"></div><button type="button" class="u-btn ghost" data-undo style="margin-top:8px">↺ ابْدَأْ مِنْ جَديد</button></div>`;
+  const line=$('[data-line]',box),fb=$('.u-fb',box);
+  const render=()=>{line.innerHTML=picked.length?picked.map(k=>it.tiles[k]).join(' '):'&nbsp;'};
+  $('[data-undo]',box).onclick=()=>{picked=[];render();$$('[data-t] .u-opt',box).forEach(b=>{b.disabled=false;b.classList.remove('yes','no')});fb.textContent=''};
+  $$('[data-t] .u-opt',box).forEach(b=>b.onclick=()=>{const k=+b.dataset.k;const nxt=[...picked,k];
+   if(!valid.some(v=>nxt.every((x,j)=>it.tiles[v[j]]===it.tiles[x]))){b.classList.add('no');miss++;fb.className='u-fb bad';fb.textContent='لَيْسَتْ هَذِهِ الكَلِمَةَ التّالِيَة';setTimeout(()=>b.classList.remove('no'),400);return}
+   picked=nxt;b.disabled=true;b.classList.add('yes');fb.textContent='';render();
+   if(picked.length===it.tiles.length){fb.className='u-fb ok';fb.innerHTML=it.okMsg||'✔ جُمْلَةٌ صَحيحَة';addScore(miss?1:2);$('[data-undo]',box).remove();
+    const n=document.createElement('button');n.type='button';n.className='u-btn u-next';n.textContent='التّالي';n.onclick=()=>{i++;draw()};$('.u-card',box).appendChild(n);n.focus()}})}
+ draw()}
+return {$,$$,AR,shuffle,init,go,drill,reveal,order,syncAudio,addScore,markDone,onGo:f=>onGo.push(f),score:()=>score};
 })();
 
 document.querySelectorAll('[data-art]').forEach(e=>{const k=e.dataset.art;e.innerHTML=k==='emblem'?ART.emblem():ART.S[k]()});

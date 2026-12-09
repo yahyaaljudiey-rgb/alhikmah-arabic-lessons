@@ -1,0 +1,189 @@
+<!--META {"unit":16,"num":"٢٠٨","title":"الخَطُّ وَالإمْلاءُ: حَذْفُ ياءِ المَنْقوصِ","title_plain":"الخط والإملاء: حذف ياء المنقوص","kind":"الخطّ والإملاء","ruqaa":true,"desc":"درس الخط والإملاء التفاعلي: تتبّع خط الرقعة، وحذف ياء المنقوص (محامٍ، غالٍ، مراعٍ، داعٍ) بمختبر يُري الياء تختفي مع التنوين وتعود مع «ال» والإضافة والنصب، وتدريب وإملاء — العربية بين يديك ٢، الدرس ٢٠٨"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «الياءُ الهارِبَة» — ياء المنقوص تطير من آخر الكلمة حين يأتي التنوين في الرفع والجر، وتعود إليها مع «ال» والإضافة والنصب. والخط: لوحٌ نتتبّع عليه الرقعة. */
+.rq{font-family:"ArefRuqaa",var(--u-r)}
+.letters{font-size:clamp(2.6rem,7vw,4.6rem);text-align:center;line-height:1.6;color:var(--u-ink);background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:6px 12px;word-spacing:.5em}
+.verse{text-align:center;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.7;margin:8px 0}
+.verse small{font-family:var(--u-h);font-size:.4em;color:var(--u-mute)}
+.boardwrap{position:relative;background:#fffdf7;border:2px solid #e0d8c4;border-radius:var(--leaf);overflow:hidden;touch-action:none}
+.boardwrap .guide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 16px;font-size:clamp(2rem,4.6vw,3.4rem);color:#15212b;opacity:.16;pointer-events:none;text-align:center;line-height:1.4;user-select:none}
+.boardwrap canvas{display:block;width:100%;height:clamp(200px,34vh,300px);cursor:crosshair}
+.boardwrap .base{position:absolute;inset-inline:16px;bottom:34%;border-bottom:2px dashed #e0d8c4;pointer-events:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.rule{background:#fff;border:3px solid #c0392b;border-radius:var(--leaf-s);padding:10px 14px;text-align:center;font-weight:700;font-size:clamp(1.15rem,2.4vw,1.4rem);color:#c0392b;margin-bottom:14px;line-height:1.8}
+.study{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.study{grid-template-columns:1fr}}
+.tbl{width:100%;border-collapse:separate;border-spacing:0 6px}
+.tbl th{color:var(--u-main-d);font-size:1.2rem}
+.tbl td{padding:0}
+.row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;width:100%;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:4px 10px;cursor:pointer;font:inherit}
+.row:hover,.row[aria-pressed="true"]{border-color:var(--u-main)}
+.row .w{font-family:var(--u-r);font-weight:700;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.6}
+.row .arr{color:var(--u-mute);font-size:1.2rem}
+.ya{color:#c0392b}.tn{color:var(--u-main)}
+.stage{background:var(--u-sky);border:2px solid var(--u-line);border-radius:var(--leaf);padding:18px 12px;text-align:center;min-height:250px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.wbox{position:relative;display:inline-block;margin:0 auto;padding:0 10px}
+.wbox .lw{font-family:var(--u-r);font-weight:700;font-size:clamp(3rem,8vw,5rem);line-height:1.5;color:var(--u-ink)}
+.ghost{position:absolute;left:0;top:0;line-height:1.5;font-family:var(--u-r);font-weight:700;color:#c0392b;opacity:0;pointer-events:none}
+.ghost.out{animation:yaOut 1s ease-in forwards}.ghost.in{animation:yaIn .8s ease-out forwards}
+@keyframes yaOut{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(-30px,-60px) rotate(-30deg)}}
+@keyframes yaIn{0%{opacity:0;transform:translate(-30px,-60px) rotate(-30deg)}75%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@media(prefers-reduced-motion:reduce){.ghost.out,.ghost.in{animation:none}}
+.state{font-weight:700;font-size:1.2rem}
+.state.gone{color:#c0392b}.state.kept{color:var(--u-leaf)}
+.sent{font-family:var(--u-r);font-size:clamp(1.3rem,2.8vw,1.7rem);color:var(--u-mute)}
+.picker{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:10px}
+.picker button{font-family:var(--u-r);font-size:1.35rem;border:2px solid var(--u-line);background:#fff;border-radius:12px;padding:2px 14px;cursor:pointer}
+.picker button[aria-pressed="true"]{border-color:var(--u-main);background:var(--u-main-s)}
+.modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+@media(max-width:640px){.modes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.modes button{font:700 1.02rem/1.4 var(--u-h);border:2.5px solid var(--u-line);background:#fff;border-radius:var(--leaf-s);padding:8px 6px;cursor:pointer;min-height:58px}
+.modes button small{display:block;font-weight:400;color:var(--u-mute);font-size:.85rem}
+.modes button[aria-pressed="true"]{border-color:var(--u-main);background:var(--u-main-s)}
+.modes button.cut[aria-pressed="true"]{border-color:#c0392b;background:#fdecea}
+.dict{text-align:center}
+.dict .big{font-family:var(--u-r);font-size:clamp(2rem,5vw,3.3rem);min-height:1.7em;line-height:1.7}
+.dict .hide{filter:blur(14px);user-select:none}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة السادسة عشرة · الطّاقَة</div>
+  <h1>الخَطُّ وَالإمْلاءُ: حَذْفُ ياءِ المَنْقوصِ</h1>
+  <p class="sub">الخطّ والإملاء · الدرس ٢٠٨ · خَطُّ الرُّقْعَة · الياءُ الهارِبَة</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c208"></div></div>
+</section>
+
+<section class="slide" data-t="الخطّ: لاحظ">
+ <h2 class="u-h2">الخَطّ: لاحِظْ</h2>
+ <p class="u-lead">هَذِهِ حُروفٌ بِخَطِّ الرُّقْعَة: لاحِظِ الكافَ وَالألِفَ بَعْدَها، وَالهاءَ، وَالسّينَ بِلا أسْنان.</p>
+ <div class="letters rq">كا  با  ر  هـ  حسا  ذ</div>
+ <p class="u-lead" style="margin-top:14px">والآنَ اقْرَأِ البَيْتَ:</p>
+ <div class="verse rq">وَإِذا كانت النُّفوسُ كبارًا ... تَعِبتْ فِي مُرادِهَا الأُجسَام <small>(بَيْتُ شِعْر)</small></div>
+ <p class="u-lead" style="text-align:center">💡 مَعْناه: صاحِبُ الهِمَّةِ العالِيَةِ وَالأهْدافِ الكَبيرَةِ يَتْعَبُ جِسْمُهُ في تَحْقيقِها؛ فَالهِمَّةُ طاقَةٌ لا تَنْفَد.</p>
+</section>
+
+<section class="slide" data-t="الخطّ: اكتب">
+ <h2 class="u-h2">اُكْتُبْ بِخَطِّ الرُّقْعَة</h2>
+ <p class="u-lead">تَتَبَّعِ الحُروفَ بِإصْبَعِكَ أوْ بِالفَأْرَة، ثُمَّ اكْتُبْها في دَفْتَرِك.</p>
+ <div class="boardwrap"><div class="guide rq" id="guide">وَإِذا كانت النُّفوسُ كبارًا</div><div class="base"></div><canvas id="cv" aria-label="لوح الكتابة"></canvas></div>
+ <div class="tools"><button type="button" class="u-btn ghost" data-line="0">الشَّطْرُ الأوَّل</button><button type="button" class="u-btn ghost" data-line="1">الشَّطْرُ الثّاني</button><button type="button" class="u-btn ghost" data-line="2">حُروفٌ لِلتَّدْريب</button><button type="button" class="u-btn ghost" id="tg">أخْفِ الدَّليل</button><button type="button" class="u-btn alt" id="clr">امْسَحِ اللَّوْح</button></div>
+</section>
+
+<section class="slide" data-t="الإملاء: ادرس ولاحظ">
+ <h2 class="u-h2">الإمْلاء: حَذْفُ ياءِ المَنْقوصِ</h2>
+ <div class="rule">تُحْذَفُ ياءُ المَنْقوصِ إذا جُرِّدَ الاسْمُ مِنْ ( الْ ) في حالَتَيْ الرَّفْعِ والجَرِّ إذا لَمْ يَكُنْ مُضافاً.</div>
+ <p class="u-lead">اُدْرُسْ وَلاحِظْ: اضْغَطْ كُلَّ سَطْرٍ لِتَرى الياءَ تَهْرُبُ ثُمَّ تَعود.</p>
+ <div class="study"><table class="tbl"><thead><tr><th>أ</th><th>ب</th></tr></thead><tbody><tr><td colspan="2"><div id="rows"></div></td></tr></tbody></table>
+  <div class="stage"><div><span class="wbox"><span class="lw" id="sw">المُحامي</span><span class="ghost" id="sg" aria-hidden="true">ي</span></span></div><div class="state" id="ss" aria-live="polite"></div><div class="sent" id="sn"></div></div></div>
+</section>
+
+<section class="slide" data-t="مختبر الياء">
+ <h2 class="u-h2">مُخْتَبَرُ الياءِ الهارِبَة</h2>
+ <p class="u-lead">اخْتَرْ كَلِمَة، ثُمَّ غَيِّرْ حالَها: مَتى تَهْرُبُ الياءُ، وَمَتى تَبْقى؟</p>
+ <div class="picker" id="pick" role="group" aria-label="الكلمات"></div>
+ <div class="stage"><div><span class="wbox"><span class="lw" id="lw"></span><span class="ghost" id="lg" aria-hidden="true">ي</span></span></div><div class="state" id="ls" aria-live="polite"></div><div class="sent" id="ln"></div></div>
+ <div class="modes" id="modes" role="group" aria-label="حال الكلمة">
+  <button type="button" data-m="al" aria-pressed="true">مَعَ «الـ»<small>المُحامي</small></button>
+  <button type="button" data-m="tr" class="cut" aria-pressed="false">تَنْوينُ رَفْعٍ أوْ جَرّ<small>مُحامٍ</small></button>
+  <button type="button" data-m="ns" aria-pressed="false">تَنْوينُ نَصْب<small>مُحامِيًا</small></button>
+  <button type="button" data-m="md" aria-pressed="false">مُضاف<small>مُحامي القَرْيَةِ</small></button>
+ </div>
+</section>
+
+<section class="slide" data-t="تدريب: تبقى أم تُحذف" data-ex>
+ <h2 class="u-h2">الياءُ: تَبْقى أمْ تُحْذَف؟</h2>
+ <p class="u-lead">اخْتَرِ الكِتابَةَ الصَّحيحَة، ثُمَّ السَّبَب.</p>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="تدريب: الإملاء">
+ <h2 class="u-h2">تَدْريب: اُكْتُبْ ما يُمْلَى عَلَيْكَ</h2>
+ <p class="u-lead">المُعَلِّمُ يَقْرَأُ الجُمْلَة، وَأنْتَ تَكْتُبُها في دَفْتَرِك، ثُمَّ نَكْشِفُها لِتُصَحِّحَ بِنَفْسِك.</p>
+ <div class="u-card dict"><div class="u-num" id="dn"></div><div class="big hide" id="dw"></div>
+  <div class="tools"><button type="button" class="u-btn" id="show">👁️ اكْشِفِ الجُمْلَة</button><button type="button" class="u-btn ghost" id="dnext">الجُمْلَةُ التّالِيَة</button></div></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة</h2>
+ <div class="u-sum">
+  <div><b>✂ تُحْذَفُ الياء</b><p class="u-text">نَكِرَةٌ مَرْفوعَةٌ أوْ مَجْرورَة: هَذا مُحامٍ · مَرَرْتُ بِمُحامٍ</p></div>
+  <div><b>✔ تَبْقى الياء</b><p class="u-text">مَعَ «ال»: المُحامي · مُضاف: مُحامي القَرْيَةِ · مَنْصوب: رَأيْتُ مُحامِيًا</p></div>
+  <div><b>بَيْتُ الشِّعْر</b><p class="u-text rq">تَعِبتْ فِي مُرادِهَا الأُجسَام</p></div>
+ </div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* ---------- لوح الكتابة ---------- */
+const cv=$('#cv'),ctx=cv.getContext('2d');let drawing=false,last=null;
+function fit(){const r=cv.getBoundingClientRect();if(!r.width)return;const d=window.devicePixelRatio||1;
+ cv.width=r.width*d;cv.height=r.height*d;ctx.scale(d,d);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#2b4c9b';ctx.lineWidth=5}
+const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.beginPath();ctx.moveTo(...last);ctx.lineTo(...p);ctx.stroke();last=p});
+['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,()=>{drawing=false}));
+$('#clr').onclick=()=>{ctx.clearRect(0,0,cv.width,cv.height)};
+const GL=['وَإِذا كانت النُّفوسُ كبارًا','تَعِبتْ فِي مُرادِهَا الأُجسَام','كا  با  ر  هـ  حسا  ذ'];
+$$('[data-line]').forEach(b=>b.onclick=()=>{$('#guide').textContent=GL[+b.dataset.line];$('#clr').click()});
+$('#tg').onclick=()=>{const g=$('#guide');const h=g.style.visibility==='hidden';g.style.visibility=h?'visible':'hidden';$('#tg').textContent=h?'أخْفِ الدَّليل':'أظْهِرِ الدَّليل'};
+U.onGo((i,s)=>{if(s.contains(cv))requestAnimationFrame(fit)});window.addEventListener('resize',fit);
+
+/* ---------- الياء الهاربة: تحريك ---------- */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function morph(w,g,st,sn,html,hasYa,prevYa,msg,sent){
+ g.classList.remove('out','in');void g.offsetWidth;
+ const info=()=>{st.className='state '+(hasYa?'kept':'gone');st.textContent=msg;sn.innerHTML=sent||''};
+ const place=()=>{const y=w.querySelector('.ya');if(!y)return false;const b=w.parentNode.getBoundingClientRect(),r=y.getBoundingClientRect();
+  g.style.fontSize=getComputedStyle(w).fontSize;const gr=g.getBoundingClientRect();
+  g.style.left=(r.left-b.left+r.width/2-gr.width/2)+'px';g.style.top=(r.top-b.top+r.height/2-gr.height/2)+'px';return true};
+ if(prevYa&&!hasYa&&!reduce){place();g.classList.add('out');w.innerHTML=html;info()}
+ else if(!prevYa&&hasYa&&!reduce){w.innerHTML=html;info();const y=w.querySelector('.ya');if(y)y.style.opacity=0;place();g.classList.add('in');setTimeout(()=>{if(y)y.style.opacity=''},650)}
+ else{w.innerHTML=html;info()}}
+/* جدول الكتاب: [أ، ب، سبب البقاء في أ] */
+const T=[['المُحام<span class="ya">ي</span>','مُحا<span class="tn">مٍ</span>','مَعَ «ال» تَبْقى الياء'],['الغال<span class="ya">ي</span>','غا<span class="tn">لٍ</span>','مَعَ «ال» تَبْقى الياء'],['مَراع<span class="ya">ي</span> الغَنَم','مَرا<span class="tn">عٍ</span> لِلْغَنَمِ','مُضافٌ: تَبْقى الياء'],['داعِ<span class="ya">يَ</span> القَوْمِ','دا<span class="tn">عٍ</span> لِقَوْمِهِ','مُضافٌ: تَبْقى الياء']];
+let rowState=T.map(()=>0),sYa=true;
+$('#rows').innerHTML=T.map((r,i)=>`<button type="button" class="row" data-i="${i}" aria-pressed="false"><span class="w">${r[0]}</span><span class="arr">⟵</span><span class="w">${r[1]}</span></button>`).join('');
+const stage=(i,toB)=>{const r=T[i];morph($('#sw'),$('#sg'),$('#ss'),$('#sn'),toB?r[1]:r[0],!toB,sYa,toB?'✂ هَرَبَتِ الياء: نَكِرَةٌ بِلا «ال» وَلا إضافَة':'✔ '+r[2],toB?'وَعِوَضًا عَنْها: التَّنْوينُ (ـٍ)':'');sYa=!toB};
+$$('.row').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;$$('.row').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ const toB=!(rowState[i]===1);rowState=rowState.map(()=>0);rowState[i]=toB?1:0;if(innerWidth<820)$('#sw').closest('.stage').scrollIntoView({block:'nearest',behavior:'smooth'});stage(i,toB)});
+$('#sw').innerHTML=T[0][0];$('#ss').className='state kept';$('#ss').textContent='✔ '+T[0][2];
+
+/* ---------- المختبر ---------- */
+const W={
+ 'المُحامي':{al:['المُحام<span class="ya">ي</span>','جاءَ المُحامي.'],tr:['مُحا<span class="tn">مٍ</span>','جاءَ مُحامٍ · مَرَرْتُ بِمُحامٍ'],ns:['مُحامِ<span class="ya">يًا</span>','رَأيْتُ مُحامِيًا'],md:['مُحام<span class="ya">ي</span> القَرْيَةِ','جاءَ مُحامي القَرْيَةِ']},
+ 'القاضي':{al:['القاض<span class="ya">ي</span>','حَكَمَ القاضي.'],tr:['قا<span class="tn">ضٍ</span>','هَذا قاضٍ · سَلَّمْتُ عَلى قاضٍ'],ns:['قاضِ<span class="ya">يًا</span>','رَأيْتُ قاضِيًا'],md:['قاض<span class="ya">ي</span> المَدينَةِ','هَذا قاضي المَدينَةِ']},
+ 'النّادي':{al:['النّاد<span class="ya">ي</span>','ذَهَبْتُ إلى النّادي.'],tr:['نا<span class="tn">دٍ</span>','هَذا نادٍ · ذَهَبْتُ إلى نادٍ'],ns:['نادِ<span class="ya">يًا</span>','زُرْتُ نادِيًا'],md:['ناد<span class="ya">ي</span> الشَّبابِ','هَذا نادي الشَّبابِ']},
+ 'الوادي':{al:['الواد<span class="ya">ي</span>','الوادي واسِعٌ.'],tr:['وا<span class="tn">دٍ</span>','هَذا وادٍ · مَشَيْتُ في وادٍ'],ns:['وادِ<span class="ya">يًا</span>','رَأيْتُ وادِيًا'],md:['واد<span class="ya">ي</span> النَّخيلِ','هَذا وادي النَّخيلِ']},
+ 'الدّاعي':{al:['الدّاع<span class="ya">ي</span>','سَمِعْتُ الدّاعِيَ.'],tr:['دا<span class="tn">عٍ</span>','هَذا داعٍ لِقَوْمِهِ'],ns:['داعِ<span class="ya">يًا</span>','أرْسَلَ اللهُ داعِيًا'],md:['داع<span class="ya">يَ</span> القَوْمِ','سَمِعْتُ داعِيَ القَوْمِ']}};
+const MSG={al:'✔ تَبْقى الياء: الاسْمُ فيهِ «ال»',tr:'✂ هَرَبَتِ الياء: نَكِرَةٌ مَرْفوعَةٌ أوْ مَجْرورَة، وَجاءَ التَّنْوينُ مَكانَها',ns:'✔ تَبْقى الياء: الاسْمُ مَنْصوب (القاعِدَةُ في الرَّفْعِ وَالجَرِّ فَقَط)',md:'✔ تَبْقى الياء: الاسْمُ مُضاف'};
+let word='المُحامي',mode='al',labYa=true;
+$('#pick').innerHTML=Object.keys(W).map(k=>`<button type="button" data-w="${k}" aria-pressed="${k===word}">${k}</button>`).join('');
+const lab=()=>{const f=W[word][mode],ya=mode!=='tr';morph($('#lw'),$('#lg'),$('#ls'),$('#ln'),f[0],ya,labYa,MSG[mode],f[1]);labYa=ya;
+ const base=W[word];$$('#modes button').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.m===mode));$('small',b).innerHTML=base[b.dataset.m][0].replace(/<[^>]+>/g,'')})};
+$$('#pick button').forEach(b=>b.onclick=()=>{word=b.dataset.w;$$('#pick button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));labYa=mode!=='tr';lab()});
+$$('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;lab()});
+lab();
+
+/* ---------- التدريب: الكتابة ثم السبب ---------- */
+const WHY=['نَكِرَةٌ مَرْفوعَةٌ أوْ مَجْرورَةٌ ← تُحْذَفُ الياء','فيهِ «ال» ← تَبْقى الياء','مُضافٌ ← تَبْقى الياء','مَنْصوبٌ ← تَبْقى الياء'];
+const Q=(s,ok,bad,r)=>({q:s.replace('…','<u>……</u>'),steps:[{ask:'١) الكِتابَةُ الصَّحيحَة:',choices:[ok,bad],a:0,r:true,then:box=>{$('u',box).textContent=ok}},{ask:'٢) لِماذا؟',choices:WHY,a:r,keep:true,hint:'تَذَكَّرْ: تُحْذَفُ الياءُ في الرَّفْعِ وَالجَرِّ فَقَط، بِلا «ال» وَبِلا إضافَة.'}],ok:'✔ '+WHY[r]});
+U.drill($('#e1'),[Q('هَذا … ماهِرٌ.','مُحامٍ','مُحامي',0),Q('حَكَمَ … العادِلُ.','القاضي','القاضِ',1),Q('رَأيْتُ … واسِعًا.','وادِيًا','وادٍ',3),
+ Q('هَذا … المَدينَةِ.','قاضي','قاضٍ',2),Q('ذَهَبْتُ إلى … كَبيرٍ.','نادٍ','نادي',0),Q('في الصَّحْراءِ … لِلْإبِلِ.','مَراعٍ','مَراعي',0),
+ Q('سَمِعْتُ … القَوْمِ.','داعِيَ','داعٍ',2),Q('تَكَلَّمْتُ مَعَ … مَشْهورٍ.','مُحامٍ','مُحامي',0),Q('النِّفْطُ مَصْدَرُ طاقَةٍ … الثَّمَنِ.','غالي','غالٍ',2)],{prog:'#p1',shuffle:true,end:'✍️ أحْسَنْت! عَرَفْتَ مَتى تَهْرُبُ الياءُ وَمَتى تَبْقى.'});
+
+/* ---------- الإملاء ---------- */
+const DT=['هَذا مُحامٍ ماهِرٌ، وَذاكَ قاضٍ عادِلٌ.','جاءَ المُحامي إلى النّادي.','في الصَّحْراءِ مَراعٍ واسِعَةٌ لِلْغَنَمِ.','سَمِعْتُ داعِيَ القَوْمِ يَدْعو إلى الخَيْرِ.','لِلطّاقَةِ الشَّمْسِيَّةِ ثَمَنٌ غالٍ، وَلَكِنَّها نَظيفَةٌ.','رَأيْتُ وادِيًا جَميلًا فيهِ نَخْلٌ.'];
+let di=0;const dshow=()=>{$('#dn').textContent=`${AR(di+1)} / ${AR(DT.length)}`;$('#dw').textContent=DT[di];$('#dw').classList.add('hide')};
+$('#show').onclick=()=>{$('#dw').classList.remove('hide')};$('#dnext').onclick=()=>{di=(di+1)%DT.length;dshow()};dshow();
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`⚡ نِقاطُكَ: ${AR(U.score())} — أتْمَمْتَ الوَحْدَةَ السّادِسَةَ عَشْرَة ☀️`});
+U.init();
+}
+</script></body></html>

@@ -1,0 +1,190 @@
+<!--META {"unit":16,"num":"١٩٨","title":"عَلاماتُ جَرِّ الاسْمِ","title_plain":"علامات جر الاسم","kind":"ملاحظة نحوية","desc":"درس قواعد تفاعلي: علامات جرّ الاسم الثلاث (الكسرة، الياء، الفتحة) مع المغناطيس الذي يجرّ آخر الاسم، وتدريبات الكتاب بالآيات — العربية بين يديك ٢، الدرس ١٩٨"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «المِغْناطيس» — ما قبل الاسم (حرف الجر) مغناطيس يجرّ آخره: يقترب فيتغيّر الآخر إلى كسرة أو ياء أو فتحة. ثلاثة ألوان ثابتة في الدرس كله. */
+.k-k{--c:#2b4c9b;--s:#e3eafb}.k-y{--c:#1f8a5c;--s:#e2f4ea}.k-f{--c:#b06a00;--s:#fdf0d5}
+.mk{color:var(--c)}.prep{color:#d2452f}
+/* الشجرة */
+.tree{text-align:center}
+.root{display:inline-block;font-weight:700;font-size:clamp(1.3rem,2.8vw,1.7rem);background:var(--u-main-d);color:#fff;border-radius:var(--leaf-s);padding:6px 22px}
+.arrows{height:34px;position:relative;margin:0 auto;max-width:760px}
+.arrows svg{width:100%;height:100%}
+.mags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.mags{grid-template-columns:1fr}.arrows{display:none}}
+.mg{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:10px;cursor:pointer;font-family:var(--u-h);text-align:center}
+.mg[aria-pressed="true"]{background:var(--c);color:#fff}
+.mg .nm{font-weight:700;font-size:1.45rem;color:var(--c)}
+.mg[aria-pressed="true"] .nm,.mg[aria-pressed="true"] .ct{color:#fff}
+.mg .ct{font-size:.95rem;color:var(--u-mute);font-weight:700}
+.mg svg{width:54px;height:42px}
+.mg[aria-pressed="true"] svg path{fill:#fff}
+.show{margin-top:14px;border:3px solid var(--c,var(--u-line));border-radius:var(--leaf);background:#fff;padding:14px;min-height:170px}
+.show .rule{font-weight:700;font-size:clamp(1.1rem,2.3vw,1.35rem);color:var(--c);margin-bottom:10px;text-align:center}
+.exs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.ex{border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:6px 18px;text-align:center}
+.ex .w{font-family:var(--u-r);font-weight:700;font-size:clamp(1.9rem,4.6vw,2.8rem);line-height:1.6}
+.ex .w u{text-decoration-color:var(--c);text-decoration-thickness:3px;text-underline-offset:10px}
+.ex .t{font-size:.95rem;color:var(--u-mute);font-weight:700}
+/* المغناطيس */
+.mach{display:grid;grid-template-columns:230px 1fr;gap:16px}
+@media(max-width:760px){.mach{grid-template-columns:1fr}.words{flex-direction:row!important;flex-wrap:wrap}.words button{flex:1 1 30%}}
+.words{display:flex;flex-direction:column;gap:7px}
+.words button{font:700 1.15rem var(--u-r);border:2px solid var(--u-line);background:#fff;border-radius:var(--leaf-s);padding:6px;cursor:pointer;min-height:46px}
+.words button[aria-pressed="true"]{background:var(--u-main);border-color:var(--u-main);color:#fff}
+.stage{background:#fff;border:3px solid var(--c,var(--u-line));border-radius:var(--leaf);padding:16px;text-align:center;overflow:hidden}
+.track{display:flex;align-items:center;justify-content:center;gap:10px;min-height:150px;direction:rtl}
+.mag{display:flex;flex-direction:column;align-items:center;transition:transform .55s cubic-bezier(.3,1.4,.5,1);transform:translateX(0)}
+.mag svg{width:84px;height:66px}
+.mag b{font-family:var(--u-r);font-size:clamp(1.8rem,4.5vw,2.6rem);color:#d2452f;line-height:1.2}
+.track.far .mag{transform:translateX(90px)}
+.noun{font-family:var(--u-r);font-weight:700;font-size:clamp(2.6rem,7vw,4.2rem);line-height:1.5;transition:transform .3s}
+.track.pulled .noun{animation:tug .4s}
+@keyframes tug{40%{transform:translateX(18px)}}
+.stage .from{font-family:var(--u-r);font-size:1.5rem;color:var(--u-mute)}
+.stage .why{margin-top:8px;font-weight:700;font-size:1.2rem;color:var(--c)}
+.again{margin-top:8px}
+/* آيات */
+.ayah{font-family:var(--u-r);font-size:clamp(1.7rem,3.8vw,2.4rem);line-height:2}
+.ayah u{text-decoration-thickness:3px;text-underline-offset:10px;text-decoration-color:#d2452f}
+.ref{font-family:var(--u-h);font-size:.55em;color:var(--u-mute)}
+.excard{background:var(--u-alt-s);border-radius:var(--leaf-s);padding:8px 14px;margin-bottom:12px;text-align:center}
+.excard .ayah{font-size:clamp(1.4rem,3vw,1.9rem)}
+/* الفرز */
+.bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:700px){.bins{grid-template-columns:1fr}}
+.bin{border:3px dashed var(--c);background:var(--s);border-radius:var(--leaf);padding:8px;min-height:120px}
+.bin h3{color:var(--c);text-align:center;font-size:1.25rem}
+.bin ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.bin li{font-family:var(--u-r);font-size:1.4rem;background:#fff;border-radius:10px;padding:0 10px;text-align:center}
+.pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{background:#fff;border:2.5px solid var(--u-line);border-radius:var(--leaf-s);padding:6px 10px;text-align:center}
+.chip .t{font-family:var(--u-r);font-weight:700;font-size:1.6rem;line-height:1.6}
+.chip .bb{display:flex;gap:5px;justify-content:center}
+.chip .bb button{font:700 .95rem var(--u-h);border-radius:10px;padding:4px 8px;cursor:pointer;border:2px solid var(--c);color:var(--c);background:var(--s);min-height:38px}
+.chip .bb button[disabled]{opacity:.35;cursor:default}
+.sumf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.sumf{grid-template-columns:1fr}}
+.sumf>div{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:12px}
+.sumf h3{color:var(--c);font-size:1.35rem}.sumf p{font-family:var(--u-r);font-size:1.5rem;line-height:1.9}.sumf small{color:var(--u-mute);font-weight:700}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة السادسة عشرة · الطّاقَة</div>
+  <h1>عَلاماتُ جَرِّ الاسْمِ</h1>
+  <p class="sub">ملاحظة نحوية · الدرس ١٩٨ · المِغْناطيس: حَرْفُ الجَرِّ يَجُرُّ آخِرَ الاسْم</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c198"></div></div>
+</section>
+
+<section class="slide" data-t="الشجرة">
+ <h2 class="u-h2">لِلْجَرِّ ثَلاثُ عَلامات</h2>
+ <p class="u-lead">عَرَفْنا عَلاماتِ الرَّفْعِ وَالنَّصْب. واليَوْمَ: عَلاماتُ <b>الجَرّ</b>. اضْغَطْ كُلَّ مِغْناطيسٍ لِتَرى أمْثِلَةَ الكِتاب.</p>
+ <div class="tree"><span class="root">عَلاماتُ جَرِّ الاسْمِ</span>
+  <div class="arrows" aria-hidden="true"><svg viewBox="0 0 760 34" preserveAspectRatio="none"><path d="M380 0 V12 H127 V30 M380 12 H633 V30 M380 12 V30" stroke="#9aa1b3" stroke-width="3" fill="none"/></svg></div></div>
+ <div class="mags" id="mags"></div>
+ <div class="show" id="show"><p class="u-lead" style="text-align:center;margin:44px 0">اخْتَرْ مِغْناطيسًا لِتَرى أمْثِلَتَهُ 🧲</p></div>
+</section>
+
+<section class="slide" data-t="المغناطيس">
+ <h2 class="u-h2">قَرِّبِ المِغْناطيسَ مِنَ الاسْم</h2>
+ <p class="u-lead">الاسْمُ بَعْدَ حَرْفِ الجَرِّ (مِنْ، إلى، في، عَلى، بِـ…) أوْ بَعْدَ (عِنْدَ، لَدَى) يَكونُ <b>مَجْرورًا</b>. اخْتَرِ اسْمًا، وَانْظُرْ كَيْفَ يَتَغَيَّرُ آخِرُه.</p>
+ <div class="mach"><div class="words" id="words"></div>
+  <div class="stage" id="stage"><div class="track far" id="track"><div class="mag" id="mag"></div><div class="noun" id="noun"></div></div><div class="from" id="from"></div><div class="why" id="why"></div><button type="button" class="u-btn ghost again" id="again">🧲 مَرَّةً أُخْرى</button></div></div>
+</section>
+
+<section class="slide" data-t="التدريب ١" data-ex>
+ <h2 class="u-h2">التَّدْريب (١): ضَعِ الأسْماءَ التّالِيَةَ في جُمَلٍ، بِحَيْثُ تَكونُ مَجْرورَةً</h2>
+ <p class="u-lead">المِثال: بِلال ← <span style="font-family:var(--u-r);font-size:1.3em">ذَهَبْتُ <span class="prep">إلى</span> <span class="k-k mk">بِلالٍ</span></span> — اخْتَرِ العَلامَة، ثُمَّ الجُمْلَةَ الصَّحيحَة، ثُمَّ قُلْ جُمْلَةً مِنْ عِنْدِك.</p>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢): اذْكُرْ نَوْعَ الاسْمِ المَجْرورِ الّذي تَحْتَهُ خَطٌّ وَعَلامَةَ جَرِّه</h2>
+ <div class="excard"><b>المِثال:</b> <span class="ayah">﴿قَالَ سَنَشُدُّ عَضُدَكَ <u>بِأَخِيكَ</u>﴾ <span class="ref">[القصص: ٣٥]</span></span><br><b>نَوْعُ الاسْم:</b> مِنَ الأسْماءِ الخَمْسَة · <b>عَلامَةُ الجَرّ:</b> <span class="k-y mk"><b>الياء</b></span></div>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="المغانط الثلاثة" data-ex>
+ <h2 class="u-h2">أيُّ مِغْناطيسٍ جَرَّ الاسْم؟</h2>
+ <p class="u-lead">عِباراتٌ مِنْ وَحْدَةِ الطّاقَة: ما عَلامَةُ جَرِّ الاسْمِ في كُلٍّ مِنْها؟</p>
+ <div class="pool" id="pool"></div>
+ <div class="bins"><div class="bin k-k"><h3>الكَسْرَة</h3><ul data-b="k"></ul></div><div class="bin k-y"><h3>الياء</h3><ul data-b="y"></ul></div><div class="bin k-f"><h3>الفَتْحَة</h3><ul data-b="f"></ul></div></div>
+ <div class="u-fb" id="sfb" role="status" aria-live="polite"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة</h2>
+ <div class="sumf" id="sum"></div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+const magSVG=c=>`<svg viewBox="0 0 84 66" aria-hidden="true"><path d="M12 8 v26 a30 30 0 0 0 60 0 v-26 h-18 v26 a12 12 0 0 1 -24 0 v-26z" fill="${c||'#d2452f'}"/><rect x="12" y="2" width="18" height="10" fill="#c9cdd3"/><rect x="54" y="2" width="18" height="10" fill="#c9cdd3"/></svg>`;
+const K={k:{nm:'الكَسْرَة',ct:['المُفْرَد','جَمْعُ التَّكْسير','جَمْعُ المُؤَنَّثِ السّالِم'],rule:'الأصْلُ في الجَرِّ الكَسْرَة: في المُفْرَدِ، وَجَمْعِ التَّكْسيرِ، وَجَمْعِ المُؤَنَّثِ السّالِم.',col:'#2b4c9b'},
+ y:{nm:'الياء',ct:['المُثَنّى','جَمْعُ المُذَكَّرِ السّالِم','الأسْماءُ الخَمْسَة'],rule:'المُثَنّى، وَجَمْعُ المُذَكَّرِ السّالِمِ، وَالأسْماءُ الخَمْسَةُ تُجَرُّ بِالياء.',col:'#1f8a5c'},
+ f:{nm:'الفَتْحَة',ct:['المَمْنوعُ مِنَ الصَّرْف'],rule:'المَمْنوعُ مِنَ الصَّرْفِ يُجَرُّ بِالفَتْحَةِ نِيابَةً عَنِ الكَسْرَة.',col:'#b06a00'}};
+const ORDER=['k','y','f'];
+/* [حرف، جذع، علامة، بقية] — أمثلة الكتاب */
+const J=(w,k)=>`<span class="prep">${w[0]}</span><u>${w[1]}<span class="k-${k} mk">${w[2]}</span>${w[3]||''}</u>`;
+const EX={k:[[['مِنَ ','المدرس','ةِ'],'المُفْرَد'],[['لَدَى ','الطُّلا','بِ'],'جَمْعُ التَّكْسير'],[['مِنَ ','المُدَرِّسا','تِ'],'جَمْعُ المُؤَنَّثِ السّالِم']],
+ y:[[['مِنَ ','الطالِبَ','ي','نِ'],'المُثَنّى'],[['عِنْدَ ','المُهَنْدِس','ي','نَ'],'جَمْعُ المُذَكَّرِ السّالِم'],[['عِنْدَ ','أب','ي','كَ'],'الأسْماءُ الخَمْسَة']],
+ f:[[['مِنْ ','أحْمَ','دَ'],'المَمْنوعُ مِنَ الصَّرْف'],[['في ','مَكّ','ةَ'],'المَمْنوعُ مِنَ الصَّرْف']]};
+$('#mags').innerHTML=ORDER.map(k=>`<button type="button" class="mg k-${k}" data-k="${k}" aria-pressed="false">${magSVG(K[k].col)}<div class="nm">${K[k].nm}</div><div class="ct">${K[k].ct.join(' · ')}</div></button>`).join('');
+$$('.mg').forEach(b=>b.onclick=()=>{const k=b.dataset.k;$$('.mg').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ const s=$('#show');s.className='show k-'+k;s.innerHTML=`<div class="rule">${K[k].rule}</div><div class="exs">${EX[k].map(([w,t])=>`<div class="ex k-${k}"><div class="w">${J(w,k)}</div><div class="t">${t}</div></div>`).join('')}</div>`});
+/* المغناطيس */
+const M=[{w:'المَدْرَسَةُ',p:'مِنَ',r:['المَدْرَسَ','ةُ'],j:['المَدْرَسَ','ةِ'],k:'k',why:'مُفْرَد: الضَّمَّةُ صارَتْ كَسْرَة'},
+ {w:'الطُّلّابُ',p:'لَدَى',r:['الطُّلّا','بُ'],j:['الطُّلّا','بِ'],k:'k',why:'جَمْعُ تَكْسير: الضَّمَّةُ صارَتْ كَسْرَة'},
+ {w:'المُدَرِّساتُ',p:'مِنَ',r:['المُدَرِّسا','تُ'],j:['المُدَرِّسا','تِ'],k:'k',why:'جَمْعُ مُؤَنَّثٍ سالِم: الضَّمَّةُ صارَتْ كَسْرَة'},
+ {w:'الطّالِبانِ',p:'مِنَ',r:['الطّالِب','ا','نِ'],j:['الطّالِبَ','يْ','نِ'],k:'y',why:'مُثَنّى: الألِفُ صارَتْ ياءً'},
+ {w:'المُهَنْدِسونَ',p:'عِنْدَ',r:['المُهَنْدِس','و','نَ'],j:['المُهَنْدِس','ي','نَ'],k:'y',why:'جَمْعُ مُذَكَّرٍ سالِم: الواوُ صارَتْ ياءً'},
+ {w:'أبوكَ',p:'عِنْدَ',r:['أب','و','كَ'],j:['أب','ي','كَ'],k:'y',why:'مِنَ الأسْماءِ الخَمْسَة: الواوُ صارَتْ ياءً'},
+ {w:'أحْمَدُ',p:'مِنْ',r:['أحْمَ','دُ'],j:['أحْمَ','دَ'],k:'f',why:'مَمْنوعٌ مِنَ الصَّرْف: الضَّمَّةُ صارَتْ فَتْحَةً، لا كَسْرَة!'},
+ {w:'مَكَّةُ',p:'في',r:['مَكَّ','ةُ'],j:['مَكَّ','ةَ'],k:'f',why:'مَمْنوعٌ مِنَ الصَّرْف: يُجَرُّ بِالفَتْحَة'}];
+let cm=0,tm=[];
+const part=(a,k,cls)=>a.length===3?`${a[0]}<span class="${cls}">${a[1]}</span>${a[2]}`:`${a[0]}<span class="${cls}">${a[1]}</span>`;
+function pull(){const m=M[cm],tr=$('#track');tm.forEach(clearTimeout);$('#stage').className='stage k-'+m.k;
+ tr.className='track far';$('#noun').innerHTML=part(m.r,m.k,'');$('#mag').innerHTML=`${magSVG()}<b>${m.p}</b>`;
+ $('#from').innerHTML=`قَبْلَ المِغْناطيس: <b>${part(m.r,m.k,'')}</b>`;$('#why').textContent='';
+ tm=[setTimeout(()=>{tr.className='track'},350),setTimeout(()=>{tr.className='track pulled';$('#noun').innerHTML=part(m.j,m.k,'mk');$('#why').textContent='✔ '+m.why},900)]}
+function drawM(){$('#words').innerHTML=M.map((m,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cm}">${m.w}</button>`).join('');
+ $$('#words button').forEach(b=>b.onclick=()=>{cm=+b.dataset.i;drawM();pull()})}
+drawM();$('#again').onclick=pull;U.onGo((i,s)=>{if(s.contains($('#stage')))pull()});
+/* التدريب ١ */
+const TY=['المُفْرَد','جَمْعُ التَّكْسير','جَمْعُ المُؤَنَّثِ السّالِم','المُثَنّى','جَمْعُ المُذَكَّرِ السّالِم','الأسْماءُ الخَمْسَة','المَمْنوعُ مِنَ الصَّرْف'];
+const T1=[['سُلَيْمان','f','سَلَّمْتُ عَلى سُلَيْمانَ',['سَلَّمْتُ عَلى سُلَيْمانٍ','سَلَّمْتُ عَلى سُلَيْمانُ'],'مَمْنوعٌ مِنَ الصَّرْف'],
+ ['صُحُف','k','قَرَأْتُ في الصُّحُفِ',['قَرَأْتُ في الصُّحُفَ','قَرَأْتُ في الصُّحُفُ'],'جَمْعُ تَكْسير'],
+ ['مَسْجِدانِ','y','صَلَّيْتُ في المَسْجِدَيْنِ',['صَلَّيْتُ في المَسْجِدانِ','صَلَّيْتُ في المَسْجِدونَ'],'مُثَنّى'],
+ ['مُعَلِّمات','k','سَلَّمْتُ عَلى المُعَلِّماتِ',['سَلَّمْتُ عَلى المُعَلِّماتَ','سَلَّمْتُ عَلى المُعَلِّماتُ'],'جَمْعُ مُؤَنَّثٍ سالِم'],
+ ['قادِمونَ','y','رَحَّبْتُ بِالقادِمينَ',['رَحَّبْتُ بِالقادِمونَ','رَحَّبْتُ بِالقادِمانِ'],'جَمْعُ مُذَكَّرٍ سالِم'],
+ ['أخوكَ','y','ذَهَبْتُ إلى أخيكَ',['ذَهَبْتُ إلى أخوكَ','ذَهَبْتُ إلى أخاكَ'],'مِنَ الأسْماءِ الخَمْسَة'],
+ ['نائِمونَ','y','مَرَرْتُ بِالنّائِمينَ',['مَرَرْتُ بِالنّائِمونَ','مَرَرْتُ بِالنّائِمَيْنِ'],'جَمْعُ مُذَكَّرٍ سالِم']];
+U.drill($('#e1'),T1.map(([w,k,ok,bad,t])=>({q:`<span style="font-family:var(--u-r);font-size:1.3em">${w}</span>`,
+ steps:[{ask:'١) بِأيِّ عَلامَةٍ يُجَرُّ هَذا الاسْم؟',choices:ORDER.map(x=>K[x].nm),a:ORDER.indexOf(k),keep:true,hint:'ما نَوْعُ الاسْم؟ مُفْرَد؟ جَمْع؟ مُثَنّى؟ 🧲'},
+  {ask:'٢) اخْتَرِ الجُمْلَةَ الصَّحيحَة:',choices:[ok,...bad],a:0,r:true}],
+ ok:`<span class="k-${k}" style="color:var(--c)">✔ ${t}، يُجَرُّ بِـ${K[k].nm}: «${ok}»</span><br><span style="color:var(--u-mute)">🗣 والآنَ قُلْ جُمْلَةً أُخْرى مِنْ عِنْدِكَ بِحَرْفِ جَرٍّ آخَر.</span>`})),{prog:'#p1',end:'🧲 أحْسَنْت! جَرَرْتَ كُلَّ الأسْماء.'});
+/* التدريب ٢ — الآيات */
+const A=[['وَمِنَ {الْأَعْرَابِ} مَنْ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الْآخِرِ','التوبة: ٩٩',1,'k'],['لَقَدْ رَأَىٰ مِنْ {آيَاتِ} رَبِّهِ الْكُبْرَىٰ','النجم: ١٨',2,'k'],['{وَبِالْوَالِدَيْنِ} إِحْسَانًا','',3,'y'],
+ ['يَوْمَ يَفِرُّ الْمَرْءُ مِنْ {أَخِيهِ}','عبس: ٣٤',5,'y'],['سَلَامٌ عَلَىٰ {إِبْرَاهِيمَ}','الصافات: ١٠٩',6,'f'],['وَيَتُوبَ اللَّهُ عَلَى {الْمُؤْمِنِينَ}','الأحزاب: ٧٣',4,'y']];
+U.drill($('#e2'),A.map(([t,ref,ty,k])=>({q:`<span class="ayah">﴿${t.replace(/\{(.*?)\}/,'<u>$1</u>')}﴾${ref?` <span class="ref">[${ref}]</span>`:''}</span>`,
+ steps:[{ask:'١) نَوْعُ الاسْم:',choices:TY,a:ty,keep:true},{ask:'٢) عَلامَةُ الجَرّ:',choices:ORDER.map(x=>K[x].nm),a:ORDER.indexOf(k),keep:true}],
+ ok:`<span class="k-${k}" style="color:var(--c)">✔ ${TY[ty]} — عَلامَةُ جَرِّهِ ${K[k].nm}</span>`})),{prog:'#p2',end:'🧲 أحْسَنْت! عَرَفْتَ عَلاماتِ الجَرِّ في الآيات.'});
+/* الفرز */
+const S=[[['في ','الفاتورَ','ةِ'],'k'],[['مِنَ ','الأجْهِزَ','ةِ'],'k'],[['عَنِ ','السَّيّارا','تِ'],'k'],[['في ','المَصْنَعَ','يْ','نِ'],'y'],[['لِ','لْمُهَنْدِس','ي','نَ'],'y'],[['إلى ','أب','ي','كَ'],'y'],[['في ','مَصانِ','عَ'],'f'],[['إلى ','عُمَ','رَ'],'f']];
+let left=S.length;const plain=w=>w.join('');
+$('#pool').innerHTML=U.shuffle(S.map((s,i)=>i)).map(i=>`<div class="chip" data-i="${i}"><div class="t">${plain(S[i][0])}</div><div class="bb">${ORDER.map(k=>`<button type="button" class="k-${k}" data-to="${k}">${K[k].nm}</button>`).join('')}</div></div>`).join('');
+$$('#pool .chip').forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{const [w,k]=S[+c.dataset.i],fb=$('#sfb');
+ if(b.dataset.to!==k){b.disabled=true;fb.className='u-fb bad';fb.textContent='انْظُرْ إلى آخِرِ الاسْم، وَفَكِّرْ: ما نَوْعُه؟';return}
+ $(`.bin ul[data-b="${k}"]`).insertAdjacentHTML('beforeend',`<li>${J(w,k)}</li>`);c.remove();U.addScore(2);fb.className='u-fb ok';fb.textContent='✔ أحْسَنْت';
+ if(--left===0){fb.textContent='🧲 أحْسَنْت! فَرَزْتَ كُلَّ العِبارات.';U.markDone($('#pool').closest('.slide'))}}));
+$('#sum').innerHTML=ORDER.map(k=>`<div class="k-${k}"><h3>${magSVG(K[k].col).replace('<svg','<svg style="width:34px;height:26px;vertical-align:middle"')} ${K[k].nm}</h3><p>${EX[k].map(([w])=>J(w,k)).join('، ')}</p><small>${K[k].ct.join(' · ')}</small></div>`).join('');
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`⚡ نِقاطُكَ: ${AR(U.score())} — أنْتَ الآنَ تَعْرِفُ عَلاماتِ الجَرِّ الثَّلاث.`});
+U.init();
+}
+</script></body></html>

@@ -1,0 +1,95 @@
+/* مكوّنات الدروس المشتركة لكل الوحدات — تعتمد على متغيّرات هوية الوحدة (units/<n>.css).
+   © 2026 الأستاذ يحيى الجديعي — أكاديمية الحكمة */
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--u-paper);color:var(--u-ink);font-family:var(--u-h);line-height:1.7;overflow-x:clip;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--u-gold);outline-offset:2px}
+
+/* ---------- الشريط العلوي ---------- */
+.u-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:8px 16px;background:#fff;border-bottom:1px solid var(--u-line)}
+.u-top::after{content:"";position:absolute;inset-inline:0;bottom:-7px;height:6px;background:var(--wave) repeat-x;background-size:60px 12px;pointer-events:none}
+.u-top .em{width:40px;height:40px;flex:none}
+.u-top b{font-size:1.12rem;line-height:1.3;display:block}
+.u-top small{color:var(--u-mute);font-size:.85rem}
+.u-dots{display:flex;gap:6px;margin-inline-start:auto;flex-wrap:wrap;justify-content:flex-end}
+.u-dots button{width:30px;height:30px;border-radius:50% 50% 50% 4px;border:2px solid var(--u-line);background:#fff;font:700 .8rem var(--u-h);color:var(--u-mute);cursor:pointer}
+.u-dots button.on{background:var(--u-main);border-color:var(--u-main);color:#fff}
+.u-dots button.done:not(.on){border-color:var(--u-leaf);color:var(--u-leaf)}
+.u-score{font-weight:700;background:var(--u-leaf-s);color:var(--u-leaf);border:1px solid #bfdcb4;border-radius:var(--leaf-s);padding:3px 12px;white-space:nowrap}
+@media(max-width:640px){.u-top small{display:none}.u-dots button{width:26px;height:26px}}
+
+/* ---------- الشرائح ---------- */
+main.u-main{flex:1 0 auto;width:100%;max-width:1100px;margin:0 auto;padding:22px 18px 40px}
+.slide{display:none}.slide.on{display:block;animation:u-in .35s ease-out}
+@keyframes u-in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.slide.on{animation:none}*{transition:none!important}}
+.u-h2{font-size:clamp(1.55rem,3.4vw,2.3rem);line-height:1.35;margin-bottom:4px}
+.u-lead{font-size:clamp(1.08rem,2.1vw,1.3rem);color:var(--u-mute);line-height:1.8;margin-bottom:16px}
+.u-text{font-family:var(--u-r);font-size:clamp(1.55rem,3.3vw,2.15rem);line-height:2.05}
+.u-kind{display:inline-block;font-weight:700;font-size:.95rem;color:var(--u-main-d);background:var(--u-main-s);border-radius:var(--leaf-s);padding:2px 12px;margin-bottom:8px}
+
+/* ---------- غلاف الدرس ---------- */
+.u-cover{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:center;min-height:min(62vh,520px)}
+@media(max-width:780px){.u-cover{grid-template-columns:1fr}}
+.u-cover .unit{display:flex;align-items:center;gap:10px;color:var(--u-main-d);font-weight:700;font-size:1.05rem}
+.u-cover .unit svg{width:46px;height:46px}
+.u-cover h1{font-family:var(--u-r);font-weight:700;font-size:clamp(2.4rem,6vw,4.1rem);line-height:1.35;margin:10px 0 6px;color:var(--u-ink)}
+.u-cover .sub{font-size:clamp(1.1rem,2.3vw,1.35rem);color:var(--u-mute)}
+.u-cover .art{border-radius:var(--leaf);overflow:hidden;background:var(--u-sky);border:2px solid var(--u-line);aspect-ratio:4/3}
+.u-cover .art svg{display:block;width:100%;height:100%}
+.u-cover .go{margin-top:18px}
+
+/* ---------- البطاقات والأزرار ---------- */
+.u-card{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:20px 18px}
+.u-card.c-main{border-color:var(--u-main);background:linear-gradient(#fff,#fff) padding-box}
+.u-btn{font:700 1.12rem var(--u-h);background:var(--u-main);color:#fff;border:0;border-radius:var(--leaf-s);padding:10px 24px;cursor:pointer;min-height:48px}
+.u-btn:hover{background:var(--u-main-d)}
+.u-btn.ghost{background:#fff;color:var(--u-main-d);border:2px solid var(--u-main)}
+.u-btn.alt{background:var(--u-alt)}
+.u-btn[disabled]{opacity:.45;cursor:default}
+.u-opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.u-opt{font:700 1.18rem var(--u-h);border:2.5px solid var(--u-line);background:#fff;color:var(--u-ink);border-radius:var(--leaf-s);padding:10px 18px;cursor:pointer;min-height:52px;min-width:110px;line-height:1.5}
+.u-opt:hover:not([disabled]){border-color:var(--u-main)}
+.u-opt.r{font-family:var(--u-r);font-size:1.45rem}
+.u-opt.yes{border-color:var(--u-leaf);background:var(--u-leaf-s);color:#245c1d}
+.u-opt.no{border-color:var(--u-alt);background:var(--u-alt-s);opacity:.6;animation:u-sh .35s}
+@keyframes u-sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.u-fb{min-height:2.1em;font-weight:700;font-size:1.15rem;margin-top:10px}
+.u-fb.ok{color:var(--u-leaf)}.u-fb.bad{color:var(--u-alt)}
+.u-prog{height:10px;background:#e4ece9;border-radius:99px;overflow:hidden;margin:4px 0 14px}
+.u-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--u-main),var(--u-leaf));transition:width .4s}
+.u-num{font-weight:700;color:var(--u-mute)}
+.u-q{font-family:var(--u-r);font-size:clamp(1.6rem,3.8vw,2.5rem);line-height:1.9;margin:6px 0 12px;text-align:center}
+.u-q u{text-decoration:none;border-bottom:4px solid var(--u-ink);padding:0 3px}
+.u-step{font-weight:700;font-size:1.12rem;margin:10px 0 8px;text-align:center}
+.u-next{display:block;margin:12px auto 0}
+.u-done{text-align:center}
+.u-done .big{font-family:var(--u-r);font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;margin-bottom:10px}
+
+/* ---------- الصوت ---------- */
+.u-audio{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff;border:2px solid var(--u-main);border-radius:var(--leaf-s);padding:8px 12px;margin-bottom:14px}
+.u-audio audio{flex:1 1 260px;height:44px}
+.u-audio .lbl{font-weight:700;color:var(--u-main-d)}
+.u-line{display:block;border-radius:12px;padding:2px 8px;transition:background .2s}
+.u-line.now{background:var(--u-main-s);box-shadow:inset 4px 0 0 var(--u-main)}
+.u-line[data-a]{cursor:pointer}
+
+/* ---------- الخلاصة ---------- */
+.u-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.u-sum>div{background:#fff;border:2px solid var(--u-line);border-inline-start:6px solid var(--u-main);border-radius:var(--leaf);padding:14px 16px}
+.u-badge{text-align:center;margin-top:18px;font-size:1.25rem;font-weight:700;color:var(--u-main-d)}
+
+/* ---------- التنقل السفلي ---------- */
+.u-nav{position:sticky;bottom:0;z-index:6;background:#fffffff2;border-top:1px solid var(--u-line);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 18px}
+.u-nav button{font:700 1.08rem var(--u-h);border:2px solid var(--u-main);background:#fff;color:var(--u-main-d);border-radius:var(--leaf-s);padding:8px 20px;cursor:pointer;min-height:46px}
+.u-nav button.pri{background:var(--u-main);color:#fff}
+.u-nav button[disabled]{opacity:.35;cursor:default}
+.u-nav span{color:var(--u-mute);font-weight:700;text-align:center}
+
+/* ---------- رموز صغيرة ---------- */
+.u-tag{display:inline-block;font-size:.9rem;font-weight:700;border-radius:99px;padding:1px 10px;background:var(--u-smog-s);color:var(--u-mute)}
+.u-hl{background:linear-gradient(transparent 60%,#ffe7a3 60%)}
+.u-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.u-grid2{grid-template-columns:1fr}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}

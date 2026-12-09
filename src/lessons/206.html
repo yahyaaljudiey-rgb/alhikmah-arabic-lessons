@@ -1,0 +1,156 @@
+<!--META {"unit":16,"num":"٢٠٦","title":"مُراجَعاتٌ نَحْوِيَّةٌ (٢)","title_plain":"مراجعات نحوية (2) ومراجعة نحوية (3)","kind":"مراجعة نحوية","desc":"درس مراجعة نحوية تفاعلي: لوحة مفاتيح بتسع قواعد (الضمائر، النواسخ، الحروف، المثنى، جمع المذكر السالم، الأسماء الخمسة، بناء الماضي، علامات الإعراب) تضيء كل قاعدة حين تكمل أمثلتها، ثم تدريبات المراجعة (٣) — العربية بين يديك ٢، الدرس ٢٠٦"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «لَوْحَةُ المَفاتيح» — تسعة مفاتيح كهربائية، لكل قاعدة مفتاح؛ تفتح المخطط الشجري، فإذا وضعتَ مثالًا تحت كل فرع سرى التيار في الفرع، وإذا اكتملت الفروع أضاء مصباح القاعدة. */
+.sb{display:grid;grid-template-columns:300px minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.sb{grid-template-columns:1fr}}
+.board{background:var(--u-main-d);border-radius:var(--leaf);padding:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:sticky;top:84px}
+@media(max-width:860px){.board{position:static}.sw{min-height:78px;font-size:.78rem}.sw .bl{width:22px;height:22px}}
+.sw{display:flex;flex-direction:column;align-items:center;gap:4px;background:#2f427a;border:2px solid transparent;border-radius:14px 14px 14px 4px;padding:8px 4px 6px;color:#dfe6fa;cursor:pointer;font:700 .82rem/1.35 var(--u-h);min-height:96px;text-align:center}
+.sw:hover{border-color:#9fb4ea}
+.sw.cur{border-color:var(--u-gold)}
+.sw .bl{width:28px;height:28px}
+.sw .nm{display:block}
+.sw .tg{width:34px;height:18px;border-radius:99px;background:#1d2747;position:relative;flex:none}
+.sw .tg::after{content:"";position:absolute;top:2px;inset-inline-start:2px;width:14px;height:14px;border-radius:50%;background:#8d96ad;transition:.3s}
+.sw.lit .tg{background:var(--u-leaf)}.sw.lit .tg::after{inset-inline-start:18px;background:#fff}
+.sw.lit{background:#3a4f8c;color:#fff}
+.meterline{grid-column:1/-1;color:#fff;text-align:center;font-weight:700;font-size:.95rem;padding-top:4px}
+.panel{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:14px 14px 16px;min-height:340px}
+.panel h3{font-size:clamp(1.2rem,2.6vw,1.55rem);color:var(--u-main-d);text-align:center;margin-bottom:4px}
+.tree{--wire:#c4cbdc;margin:4px 0 10px}
+.root{display:block;width:max-content;max-width:100%;margin:0 auto;background:var(--u-main);color:#fff;font-weight:700;border-radius:var(--leaf-s);padding:6px 16px;font-size:1.1rem}
+.root.on{background:var(--u-leaf)}
+.kids{display:flex;justify-content:center;position:relative;padding-top:18px}
+.kids::before{content:"";position:absolute;top:0;left:50%;height:18px;border-left:3px solid var(--wire)}
+.kid{position:relative;flex:1 1 0;padding:18px 4px 0;text-align:center}
+.kid::before,.kid::after{content:"";position:absolute;top:0;width:50%;height:18px;border-top:3px solid var(--wire)}
+.kid::before{right:50%}.kid::after{left:50%;border-left:3px solid var(--wire)}
+.kid:first-child::after,.kid:last-child::before{border-top:0}
+.kid.on::before,.kid.on::after{border-color:var(--u-gold)}
+.tree.on .kids::before{border-color:var(--u-gold)}
+.kid .lb{display:inline-block;background:var(--u-main-s);color:var(--u-main-d);font-weight:700;border-radius:10px;padding:2px 10px;font-size:1rem}
+.kid.now .lb{background:var(--u-gold);color:var(--u-ink)}
+.kid .ar{display:block;color:var(--u-mute);line-height:1.2}
+.kid .ex{display:block;min-height:2.4em;border:2px dashed var(--u-line);border-radius:12px;padding:4px;font-family:var(--u-r);font-size:clamp(1.05rem,2.2vw,1.35rem);line-height:1.6;color:var(--u-mute)}
+.kid.on .ex{border-style:solid;border-color:#bfdcb4;background:var(--u-leaf-s);color:var(--u-ink);animation:u-in .4s}
+.ex i,.u-opt i,.mk{font-style:normal;color:#c0392b}
+.ask{text-align:center;font-weight:700;font-size:1.1rem;margin:8px 0}
+.panel .u-opt{font-size:1.3rem}
+.done-msg{text-align:center;color:var(--u-leaf);font-weight:700;font-size:1.2rem}
+.tag3{display:inline-block;background:var(--u-alt-s);color:var(--u-alt);border-radius:10px;padding:2px 10px;font-family:var(--u-h);font-size:1rem;font-weight:700}
+.allon{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:520px;margin:0 auto}
+.allon div{background:var(--u-main-d);color:#fff;border-radius:12px 12px 12px 4px;padding:8px;text-align:center;font-weight:700;font-size:.95rem}
+.allon div::before{content:"💡 "}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة السادسة عشرة · الطّاقَة</div>
+  <h1>مُراجَعاتٌ نَحْوِيَّةٌ (٢)</h1>
+  <p class="sub" style="font-family:var(--u-r);font-size:clamp(1.4rem,3vw,1.9rem);color:var(--u-ink)">وَمُراجَعَةٌ نَحْوِيَّةٌ (٣)</p>
+  <p class="sub">مراجعة نحوية · الدرس ٢٠٦ · لَوْحَةُ المَفاتيح: تِسْعُ قَواعِدَ تُضيءُ بِأمْثِلَتِك</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="review"></div></div>
+</section>
+
+<section class="slide" data-t="لوحة المفاتيح" data-ex>
+ <h2 class="u-h2">مُراجَعاتٌ نَحْوِيَّةٌ (٢): هَلْ تَتَذَكَّرُ هذِهِ القَواعِدَ؟</h2>
+ <p class="u-lead">ضَعْ مِثالًا مُناسِبًا مَكانَ النُّقَطِ. افْتَحْ أيَّ مِفْتاح، وَاخْتَرْ مِثالًا لِكُلِّ فَرْع: يَسْري التَّيّارُ في الفَرْع، وَإذا اكْتَمَلَتِ الفُروعُ أضاءَ مِصْباحُ القاعِدَة 💡</p>
+ <div class="sb"><div class="board" id="board" role="group" aria-label="لوحة مفاتيح القواعد"></div><div class="panel" id="panel" aria-live="polite"></div></div>
+</section>
+
+<section class="slide" data-t="مراجعة ٣ (أ)" data-ex>
+ <h2 class="u-h2">مُراجَعَةٌ نَحْوِيَّةٌ (٣) — أ</h2>
+ <p class="u-lead">أَعِدْ كِتابَةَ الجُمَلِ التّالِيَةِ مُنَفِّذًا المَطْلوبَ بَيْنَ القَوْسَيْنِ، وَغَيِّرْ ما يَلْزَمُ. (اخْتَرِ الجُمْلَةَ الصَّحيحَة، ثُمَّ اكْتُبْها في دَفْتَرِك.)</p>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="مراجعة ٣ (ب)" data-ex>
+ <h2 class="u-h2">مُراجَعَةٌ نَحْوِيَّةٌ (٣) — ب</h2>
+ <p class="u-lead">اخْتَرِ الكَلِمَةَ المُناسِبَةَ مِمّا بَيْنَ القَوْسَيْنِ.</p>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="مراجعة ٣ (ج)" data-ex>
+ <h2 class="u-h2">مُراجَعَةٌ نَحْوِيَّةٌ (٣) — ج</h2>
+ <p class="u-lead">ضَعِ الأَسْماءَ الخَمْسَةَ الّتي بَيْنَ القَوْسَيْنِ في صورَتِها الصَّحيحَةِ.</p>
+ <div class="u-prog"><i id="p3"></i></div><div id="e3"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">لَوْحَتُكَ مُضاءَة</h2>
+ <div class="allon" id="allon"></div>
+ <div class="u-sum" style="margin-top:14px">
+  <div><b>المُثَنّى</b><p class="u-text">بِالألِفِ رَفْعًا، وَبِالياءِ نَصْبًا وَجَرًّا.</p></div>
+  <div><b>جَمْعُ المُذَكَّرِ السّالِم</b><p class="u-text">بِالواوِ رَفْعًا، وَبِالياءِ نَصْبًا وَجَرًّا.</p></div>
+  <div><b>الأسْماءُ الخَمْسَة</b><p class="u-text">بِالواوِ رَفْعًا، وَبِالألِفِ نَصْبًا، وَبِالياءِ جَرًّا.</p></div>
+ </div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR,shuffle}=U;
+/* ---------- القواعد التسع: [الفرع، المثال الصحيح] + خيارات خاطئة إضافية ---------- */
+const R=[
+ {t:'ضَمائِرُ الرَّفْعِ المُنْفَصِلَة',k:[['مُتَكَلِّم','أنا، نَحْنُ'],['مُخاطَب','أنْتَ، أنْتِ، أنْتُما، أنْتُمْ، أنْتُنَّ'],['غائِب','هُوَ، هِيَ، هُما، هُمْ، هُنَّ']],h:'المُتَكَلِّمُ يَتَحَدَّثُ عَنْ نَفْسِه، وَالمُخاطَبُ نُكَلِّمُه، وَالغائِبُ نَتَحَدَّثُ عَنْه.'},
+ {t:'ضَمائِرُ النَّصْبِ المُتَّصِلَة',k:[['مُتَكَلِّم','أكْرَمَ<i>ني</i>، أكْرَمَ<i>نا</i>'],['مُخاطَب','أكْرَمَ<i>كَ</i>، أكْرَمَ<i>كِ</i>، أكْرَمَ<i>كُمْ</i>'],['غائِب','أكْرَمَ<i>هُ</i>، أكْرَمَ<i>ها</i>، أكْرَمَ<i>هُمْ</i>']],h:'الياءُ وَ«نا» لِلْمُتَكَلِّم، وَالكافُ لِلْمُخاطَب، وَالهاءُ لِلْغائِب.'},
+ {t:'النَّواسِخ',k:[['كانَ','كانَ الجَوُّ حارًّا'],['إنَّ','إنَّ اللهَ غَفورٌ رَحيمٌ']],x:['كانَ الجَوُّ حارٌّ','إنَّ اللهُ غَفورٌ رَحيمٌ'],h:'كانَ تَرْفَعُ الاسْمَ وَتَنْصِبُ الخَبَر، وَإنَّ تَنْصِبُ الاسْمَ وَتَرْفَعُ الخَبَر.'},
+ {t:'الحُروف',k:[['صَحيحَة','ب، ت، ك، م'],['مُعْتَلَّة','ا، و، ي']],x:['ب، و، ك'],h:'حُروفُ العِلَّةِ ثَلاثَةٌ فَقَط: الألِفُ وَالواوُ وَالياء.'},
+ {t:'إعْرابُ المُثَنّى',k:[['مَرْفوعٌ','جاءَ الطّالِبَ<i>ا</i>نِ'],['مَنْصوبٌ','رَأيْتُ الطّالِبَ<i>يْ</i>نِ'],['مَجْرورٌ','سَلَّمْتُ عَلى الطّالِبَ<i>يْ</i>نِ']],h:'المُثَنّى: الألِفُ لِلرَّفْع، وَالياءُ لِلنَّصْبِ وَالجَرّ. انْظُرْ إلى الفِعْلِ أوْ حَرْفِ الجَرّ.'},
+ {t:'إعْرابُ جَمْعِ المُذَكَّرِ السّالِم',k:[['مَرْفوعٌ','جاءَ المُسْلِمُ<i>و</i>نَ'],['مَنْصوبٌ','رَأيْتُ المُسْلِمِ<i>ي</i>نَ'],['مَجْرورٌ','سَلَّمْتُ عَلى المُسْلِمِ<i>ي</i>نَ']],h:'جَمْعُ المُذَكَّرِ السّالِم: الواوُ لِلرَّفْع، وَالياءُ لِلنَّصْبِ وَالجَرّ.'},
+ {t:'إعْرابُ الأسْماءِ الخَمْسَة',k:[['مَرْفوعَةٌ','جاءَ أبُ<i>و</i>كَ'],['مَنْصوبَةٌ','رَأيْتُ أبَ<i>ا</i>كَ'],['مَجْرورَةٌ','سَلَّمْتُ عَلى أبِ<i>ي</i>كَ']],h:'الأسْماءُ الخَمْسَة: الواوُ رَفْعًا، وَالألِفُ نَصْبًا، وَالياءُ جَرًّا.'},
+ {t:'بِناءُ الفِعْلِ الماضي',k:[['عَلى الفَتْح','كَتَ<i>بَ</i>'],['عَلى السُّكون','كَتَ<i>بْ</i>تُ'],['عَلى الضَّمّ','كَتَ<i>بُ</i>وا']],h:'انْظُرْ إلى حَرَكَةِ آخِرِ الفِعْل: مَعَ «تُ» يُسَكَّن، وَمَعَ واوِ الجَماعَةِ يُضَمّ.'},
+ {t:'عَلاماتُ الإعْرابِ الأصْلِيَّة',k:[['الضَّمَّة','يَكْتُ<i>بُ</i> مُحَمَّ<i>دٌ</i>'],['الفَتْحَة','لَنْ يَكْتُ<i>بَ</i> · رَأيْتُ مُحَمَّ<i>دًا</i>'],['الكَسْرَة','مَرَرْتُ بِمُحَمَّ<i>دٍ</i>'],['السُّكون','لَمْ يَكْتُ<i>بْ</i>']],h:'الضَّمَّةُ لِلرَّفْع، وَالفَتْحَةُ لِلنَّصْب، وَالكَسْرَةُ لِلْجَرّ، وَالسُّكونُ لِلْجَزْم.'}];
+const bulb=on=>ART.svg('0 0 40 40',`${on?'<circle cx="20" cy="17" r="17" fill="#f2b705" opacity=".35"/>':''}<path d="M20 5a11 11 0 0 1 7 19.5V29H13v-4.5A11 11 0 0 1 20 5z" fill="${on?'#f2b705':'#5b6690'}"/><rect x="14" y="30" width="12" height="5" rx="2" fill="#c9cdd3"/>`,on?'مصباح مضاء':'مصباح مطفأ');
+const st=R.map(r=>({n:0,miss:0}));let cur=0;const sl=$('#board').closest('.slide');
+function board(){const lit=st.filter((s,i)=>s.n>=R[i].k.length).length;
+ $('#board').innerHTML=R.map((r,i)=>{const on=st[i].n>=r.k.length;return `<button type="button" class="sw${on?' lit':''}${i===cur?' cur':''}" data-i="${i}" aria-pressed="${i===cur}" aria-label="${AR(i+1)}- ${r.t}${on?' (مضاءة)':''}"><span class="bl">${bulb(on)}</span><span class="nm">${AR(i+1)}- ${r.t}</span><span class="tg"></span></button>`}).join('')+`<div class="meterline">💡 ${AR(lit)} / ${AR(R.length)}</div>`;
+ $$('.sw').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;board();panel();if(innerWidth<860)$('#panel').scrollIntoView({behavior:'smooth',block:'start'})});
+ if(lit===R.length)U.markDone(sl)}
+function panel(){const r=R[cur],s=st[cur],P=$('#panel'),full=s.n>=r.k.length;
+ P.innerHTML=`<h3>${AR(cur+1)}- ${r.t}</h3><div class="tree${full?' on':''}"><span class="root${full?' on':''}">${r.t}</span><div class="kids">${r.k.map(([lb,ex],j)=>`<div class="kid${j<s.n?' on':''}${j===s.n?' now':''}"><span class="lb">${lb}</span><span class="ar">↓</span><span class="ex">${j<s.n?ex:'........'}</span></div>`).join('')}</div></div><div data-q></div><div class="u-fb" role="status"></div>`;
+ const q=$('[data-q]',P),fb=$('.u-fb',P);
+ if(full){q.innerHTML=`<p class="done-msg">💡 أضاءَتِ القاعِدَة! ${r.h}</p>`;const nx=st.findIndex((t,i)=>t.n<R[i].k.length);
+  if(nx>=0){const b=document.createElement('button');b.type='button';b.className='u-btn u-next';b.textContent='⚡ المِفْتاحُ التّالي';b.onclick=()=>{cur=nx;board();panel()};P.appendChild(b)}
+  else P.insertAdjacentHTML('beforeend','<p class="done-msg" style="margin-top:8px">🎉 أضاءَتِ القَواعِدُ التِّسْعُ كُلُّها!</p>');return}
+ const [lb,ex]=r.k[s.n];const opts=shuffle([ex,...r.k.filter((_,j)=>j!==s.n).map(k=>k[1]),...(r.x||[])].filter((v,i,a)=>a.indexOf(v)===i)).slice(0,4);
+ if(!opts.includes(ex))opts[0]=ex;
+ q.innerHTML=`<p class="ask">مِثالٌ لِـ«${lb}»:</p><div class="u-opts">${shuffle(opts).map(o=>`<button type="button" class="u-opt r" data-ok="${o===ex?1:0}">${o}</button>`).join('')}</div>`;
+ $$('.u-opt',q).forEach(b=>b.onclick=()=>{if(b.dataset.ok!=='1'){b.classList.add('no');b.disabled=true;s.miss++;fb.className='u-fb bad';fb.innerHTML='💡 '+r.h;return}
+  U.addScore(s.miss?1:2);s.miss=0;s.n++;board();panel()})}
+board();panel();
+/* ---------- مراجعة ٣ (أ) ---------- */
+const A=(s,ins,ok,w,why)=>({q:`${s}<br><span class="tag3">${ins}</span>`,steps:[{choices:[ok,...w],a:0,r:true}],ok:'✔ '+why});
+U.drill($('#e1'),[
+ A('شَكَرَني المُديرُ اليَوْمَ.','حَوِّلْ الضَّميرَ إلى المُفْرَدِ الغائِبِ','شَكَرَهُ المُديرُ اليَوْمَ.',['شَكَرَكَ المُديرُ اليَوْمَ.','شَكَرَهُمُ المُديرُ اليَوْمَ.'],'«ـني» ضَميرُ نَصْبٍ لِلْمُتَكَلِّم، وَ«ـهُ» لِلْمُفْرَدِ الغائِب. (القاعِدَة ٢)'),
+ A('كانَ اللهُ غَفوراً رَحيماً.','أَدْخِلْ إنَّ عَلى الجُمْلَةِ','إنَّ اللهَ غَفورٌ رَحيمٌ.',['إنَّ اللهُ غَفوراً رَحيماً.','إنَّ اللهَ غَفوراً رَحيماً.'],'إنَّ تَنْصِبُ الاسْمَ (اللهَ) وَتَرْفَعُ الخَبَرَ (غَفورٌ رَحيمٌ). (القاعِدَة ٣)'),
+ A('حَضَرَ مُحَمَّدٌ مُبَكِّراً.','حَوِّلِ الفِعْلَ الصَّحيحَ إلى مُعْتَلٍّ','جاءَ مُحَمَّدٌ مُبَكِّراً.',['خَرَجَ مُحَمَّدٌ مُبَكِّراً.','دَخَلَ مُحَمَّدٌ مُبَكِّراً.'],'«جاءَ» فيهِ حَرْفُ عِلَّة (الألِف)، وَيَصِحُّ أيْضًا: أتى مُحَمَّدٌ مُبَكِّراً. (القاعِدَة ٤)'),
+ A('مَعَ مَنْ تَحَدَّثْتَ؟','أَجِبْ بِاسْتِخْدامِ المُثَنّى المَجْرورِ','تَحَدَّثْتُ مَعَ المُعَلِّمَيْنِ.',['تَحَدَّثْتُ مَعَ المُعَلِّمانِ.','تَحَدَّثْتُ مَعَ المُعَلِّمِينَ.'],'المُثَنّى المَجْرورُ بِالياء: المُعَلِّمَيْنِ (وَ«المُعَلِّمِينَ» جَمْع). (القاعِدَة ٥)'),
+ A('كَمْ رَكْعَةً صَلَّيْتَ؟','أَجِبْ بِاسْتِخْدامِ المُثَنّى المَنْصوبِ','صَلَّيْتُ رَكْعَتَيْنِ.',['صَلَّيْتُ رَكْعَتانِ.','صَلَّيْتُ رَكْعَةً.'],'«رَكْعَتَيْنِ» مَفْعولٌ بِهِ مَنْصوبٌ بِالياءِ؛ لِأنَّهُ مُثَنّى. (القاعِدَة ٥)'),
+ A('مَنْ تَغَيَّبَ اليَوْمَ؟','أَجِبْ بِاسْتِخْدامِ المُثَنّى المَرْفوعِ','تَغَيَّبَ الطّالِبانِ.',['تَغَيَّبَ الطّالِبَيْنِ.','تَغَيَّبَ الطُّلّابُ.'],'«الطّالِبانِ» فاعِلٌ مَرْفوعٌ بِالألِفِ؛ لِأنَّهُ مُثَنّى. وَيَصِحُّ أيُّ مُثَنّى مَرْفوع. (القاعِدَة ٥)')],{prog:'#p1',end:'⚡ أعَدْتَ كِتابَةَ الجُمَلِ السِّتّ!'});
+/* ---------- مراجعة ٣ (ب) ---------- */
+const B=(s,ch,a,why)=>({q:s.replace('…','<u>........</u>'),steps:[{choices:ch,a,r:true,keep:true,then:box=>{$('u',box).textContent=ch[a]}}],ok:'✔ '+why});
+U.drill($('#e2'),[
+ B('يَسْتَعينُ … بِاللهِ تعالى في أمورهم.',['المُسْلِمُ','المُسْلِمونَ','المُسْلِمينَ'],1,'«المُسْلِمونَ» فاعِلٌ مَرْفوعٌ بِالواو، وَ«أمورِهِمْ» تَدُلُّ عَلى الجَمْع.'),
+ B('غَفَرَ اللهُ لِجَميعِ …',['المُؤْمِنينَ','المُؤْمِنونَ','المُؤْمِنِ'],0,'«المُؤْمِنينَ» مُضافٌ إلَيْهِ مَجْرورٌ بِالياء.'),
+ B('إنَّ … لا يَنامونَ كَثيراً.',['المُجاهِدَ','المُجاهِدونَ','المُجاهِدينَ'],2,'«المُجاهِدينَ» اسْمُ إنَّ مَنْصوبٌ بِالياء، وَ«يَنامونَ» تَدُلُّ عَلى الجَمْع.'),
+ B('… يَسْتَخْدِمونَ النِّفْطَ في المصانعِ.',['المُهَنْدِسونَ','المُهَنْدِسينَ','المُهَنْدِسُ'],0,'«المُهَنْدِسونَ» مُبْتَدَأٌ مَرْفوعٌ بِالواو.'),
+ B('شَكَرْتُ … عَلى جُهودِهِمْ.',['المُعَلِّمُ','المُعَلِّمونَ','المُعَلِّمينَ'],2,'«المُعَلِّمينَ» مَفْعولٌ بِهِ مَنْصوبٌ بِالياء.')],{prog:'#p2'});
+/* ---------- مراجعة ٣ (ج) ---------- */
+const C=(s,w,ch,a,why)=>({q:s.replace(w,`(<u>${w}</u>)`),steps:[{choices:ch,a,r:true,keep:true,then:box=>{$('u',box).textContent=ch[a]}}],ok:'✔ '+why});
+U.drill($('#e3'),[
+ C('إنَّ أبو هُرَيْرَةَ مِنْ أَصْحابِ الرَّسولِ ﷺ','أبو',['أبو','أبا','أبي'],1,'«أبا» اسْمُ إنَّ مَنْصوبٌ بِالألِف.'),
+ C('هَلْ سَلَّمْتَ عَلى أبو بَكْرٍ؟','أبو',['أبو','أبا','أبي'],2,'«أبي» مَجْرورٌ بِـ«عَلى» وَعَلامَةُ جَرِّهِ الياء.'),
+ C('أَيْنَ أخا مُحَمَّدٍ؟','أخا',['أخو','أخا','أخي'],0,'«أخو» خَبَرٌ (أوْ مُبْتَدَأٌ مُؤَخَّر) مَرْفوعٌ بِالواو.'),
+ C('الأَفْضَلُ أَنْ تُنَظِّفَ فوك بِالسِّواكِ.','فوك',['فوكَ','فاكَ','فيكَ'],1,'«فاكَ» مَفْعولٌ بِهِ مَنْصوبٌ بِالألِف.'),
+ C('جاءَ أخي مُحَمَّدٍ مُبَكِّراً.','أخي',['أخو','أخا','أخي'],0,'«أخو» فاعِلٌ مَرْفوعٌ بِالواو.')],{prog:'#p3'});
+$('#allon').innerHTML=R.map(r=>`<div>${r.t}</div>`).join('');
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`⚡ نِقاطُكَ: ${AR(U.score())} — لَوْحَةُ القَواعِدِ مُضاءَة 💡`});
+U.init();
+}
+</script></body></html>

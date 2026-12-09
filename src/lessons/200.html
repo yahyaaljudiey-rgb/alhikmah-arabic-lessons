@@ -1,0 +1,208 @@
+<!--META {"unit":16,"num":"٢٠٠","title":"النِّفْطُ","title_plain":"النفط","kind":"القراءة","desc":"درس قراءة تفاعلي: النفط بصوت الكتاب والنص المظلَّل، وأنبوب نفط يمرّ بمحطات النص الخمس مع القراءة، وبرميل العالم يُملأ بأرقام الاحتياط، وتدريبات الاستيعاب والمفردات — العربية بين يديك ٢، الدرس ٢٠٠"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «رِحْلَةُ النِّفْط» — أنبوبٌ يسري فيه النفط من البئر ويمرّ بخمس محطّات = أفكار الفقرات الخمس، يمتلئ مع القراءة؛ ثم «بَرْميلُ العالَم» يُملأ بأرقام الاحتياط حين يجيب الطالب. */
+.read{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:start}
+@media(max-width:860px){.read{grid-template-columns:1fr}.pipe{position:static!important}}
+.pp{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:12px 16px;margin-bottom:10px;position:relative}
+.pp .n{position:absolute;inset-inline-start:-12px;top:-12px;width:30px;height:30px;border-radius:50% 50% 50% 4px;background:var(--u-smog);color:#fff;font-weight:700;display:grid;place-items:center}
+.pp .u-line{display:inline;font-family:var(--u-r);font-size:clamp(1.4rem,2.9vw,1.9rem);line-height:2.1}
+.num{color:var(--u-main-d);font-weight:700;background:var(--u-main-s);border-radius:6px;padding:0 4px}
+.gw{color:var(--u-main-d);border-bottom:2px dotted var(--u-main);background:none;border-top:0;border-inline:0;font:inherit;padding:0;cursor:pointer}
+/* الأنبوب */
+.pipe{position:sticky;top:90px;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:10px 12px}
+.pipe h3{text-align:center;color:var(--u-smog);font-size:1.05rem;margin-bottom:4px}
+.track{position:relative;padding-inline-start:0}
+.tube{position:absolute;top:30px;bottom:24px;inset-inline-start:25px;width:12px;border-radius:8px;background:#e4e7ef;overflow:hidden}
+.tube i{position:absolute;top:0;inset-inline:0;height:0;background:linear-gradient(#2e2e35,#55555f);transition:height .6s}
+.st{position:relative;display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;padding:6px 0;cursor:pointer;text-align:start;font:700 1.02rem var(--u-h);color:var(--u-mute)}
+.st .ic{flex:none;width:62px;height:62px;border-radius:50%;background:#f0f1f5;border:3px solid #d3d7e2;display:grid;place-items:center;position:relative;z-index:1;transition:all .4s}
+.st .ic svg{width:38px;height:38px}
+.st.on{color:var(--u-ink)}
+.st.on .ic{background:#fff7dd;border-color:var(--u-gold);box-shadow:0 0 0 4px #f2b70530}
+.st.now .ic{border-color:var(--u-main);box-shadow:0 0 0 5px var(--u-main-s)}
+.st small{display:block;font-weight:400;color:var(--u-mute);font-size:.88rem}
+.gloss{margin-top:8px;min-height:3em;background:var(--u-paper);border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:8px 10px;font-size:1rem}
+.warm{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.warm .u-card{text-align:center}
+.warm .u-card .u-text{font-size:1.55rem}
+.warm .u-card i{display:block;font-style:normal;font-weight:700;color:var(--u-alt);font-size:2rem}
+/* برميل العالم */
+.world{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+@media(max-width:820px){.world{grid-template-columns:1fr}}
+.bar{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:10px}
+.bar svg{display:block;width:100%;height:auto;max-height:430px}
+.legend{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.legend div{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1.02rem;color:var(--u-mute)}
+.legend div.on{color:var(--u-ink)}
+.legend b{width:18px;height:18px;border-radius:4px;flex:none}
+.sumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.sumo>div{background:#fff;border:2px solid var(--u-line);border-top:6px solid var(--u-smog);border-radius:var(--leaf);padding:12px 14px}
+.sumo b{color:var(--u-smog);font-size:1.15rem}
+.sumo p{font-family:var(--u-r);font-size:1.45rem;line-height:1.8}
+.say{background:var(--u-main-s);border-radius:var(--leaf-s);padding:8px 12px;margin-top:10px;font-weight:700;text-align:center}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة السادسة عشرة · الطّاقَة</div>
+  <h1>النِّفْطُ</h1>
+  <p class="sub">القراءة · الدرس ٢٠٠ · رِحْلَةُ النِّفْطِ مِنَ البِئْرِ إلى حَياتِنا</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c200"></div></div>
+</section>
+
+<section class="slide" data-t="تهيئة">
+ <h2 class="u-h2">تَهْيِئَة: فَكِّرْ في الإجابَةِ عَنِ الأسْئِلَةِ التّالِيَة</h2>
+ <p class="u-lead">تَكَلَّمْ مَعَ زَميلِكَ دَقيقَةً لِكُلِّ سُؤال، ثُمَّ ابْحَثْ عَنِ الجَوابِ في النَّصّ.</p>
+ <div class="warm">
+  <div class="u-card"><i>١</i><p class="u-text">ما أهَمُّ أنْواعِ الطّاقَةِ؟</p></div>
+  <div class="u-card"><i>٢</i><p class="u-text">ما أهَمُّ المَناطِقِ الّتي يُوجَدُ فيها النِّفْطُ؟</p></div>
+  <div class="u-card"><i>٣</i><p class="u-text">ما أكْثَرُ الدُّوَلِ إنْتاجاً لِلنِّفْطِ؟</p></div>
+  <div class="u-card"><i>٤</i><p class="u-text">ما أكْثَرُ الدُّوَلِ اسْتِهْلاكاً لِلنِّفْطِ؟ لِماذا؟</p></div>
+ </div>
+</section>
+
+<section class="slide" data-t="النص">
+ <h2 class="u-h2">النَّصّ: اسْمَعْ واقْرَأْ</h2>
+ <div class="u-audio"><span class="lbl">🔊 صَوْتُ الكِتاب</span><audio id="aud" controls preload="auto" src="{{AUDIO:200}}"></audio><button type="button" class="u-btn" id="playAll">▶ النَّصُّ كامِلاً</button></div>
+ <div class="read"><div id="txt">
+  <div class="pp"><span class="n">١</span>
+   <span class="u-line" data-s="9.4" data-e="13.6">النِّفْطُ مِنْ أهَمِّ <button type="button" class="gw" data-g="0">الثَّرَواتِ</button> الطَّبيعِيَّةِ في العالَمِ.</span>
+   <span class="u-line" data-s="13.6" data-e="22.6">وَلِذلِكَ يَعُدُّهُ بَعْضُ النّاسِ الذَّهَبَ الأسْوَدَ، وَيَعُدُّهُ آخَرونَ <button type="button" class="gw" data-g="1">شَرْيانَ</button> الحَياةِ؛</span>
+   <span class="u-line" data-s="22.6" data-e="29.2">لأنَّ السَيّاراتِ وَالشّاحِناتِ وَالقِطاراتِ وَالسُّفُنَ وَالطائِراتِ تَعْتَمِدُ عَلَيْهِ.</span></div>
+  <div class="pp"><span class="n">٢</span>
+   <span class="u-line" data-s="29.2" data-e="38.8">كَما أنَّ الكَهْرَباءَ الّتي تُسْتَخْدَمُ في البُيوتِ، وَأماكِنَ كَثيرَةٍ أُخْرَى، تُؤْخَذُ مِنْهُ.</span></div>
+  <div class="pp"><span class="n">٣</span>
+   <span class="u-line" data-s="38.8" data-e="45.0">وَ<button type="button" class="gw" data-g="2">يُوَفِّرُ</button> النِّفْطُ نِصْفَ الطّاقَةِ، الّتي يَسْتَهْلِكُها الإنْسانُ.</span></div>
+  <div class="pp"><span class="n">٤</span>
+   <span class="u-line" data-s="45.0" data-e="53.3">تَعْتَمِدُ مُعْظَمُ الدُّوَلِ الصِّناعِيَّةِ عَلى النِّفْطِ، وَتَسْتَخْدِمُهُ في أشْياءَ كَثيرَةٍ، مِنْها:</span>
+   <span class="u-line" data-s="53.3" data-e="70.8">اسْتِخْدامُهُ <button type="button" class="gw" data-g="3">وَقوداً</button> لِلْمَرْكَباتِ، وَاسْتِخْدامُهُ في صِناعَةِ <button type="button" class="gw" data-g="4">المَنْسوجاتِ</button>، وَ<button type="button" class="gw" data-g="5">مُسْتَحْضَراتِ التَّجْميلِ</button>، وَالمُنَظِّفاتِ، وَالسَّجّادِ، وَالبِلاسْتيكِ، وَ<button type="button" class="gw" data-g="6">الأسْمِدَةِ</button>، وَمِئاتِ المُنْتَجاتِ الأُخْرَى.</span>
+   <span class="u-line" data-s="70.8" data-e="82.4">وَيُحاوِلُ العُلَماءُ البَحْثَ عَنْ <button type="button" class="gw" data-g="7">بَديلٍ</button> آخَرَ لِلنِّفْطِ، وَلَكِنْ يَبْدو أنَّ البَحْثَ <button type="button" class="gw" data-g="8">سَيَسْتَغْرِقُ</button> وَقْتاً طَويلاً.</span></div>
+  <div class="pp"><span class="n">٥</span>
+   <span class="u-line" data-s="82.4" data-e="94.4">يوجَدُ النِّفْطُ في كَثيرٍ مِنَ الدُّوَلِ، وَيُقالُ إنَّ <button type="button" class="gw" data-g="9">احْتياطَ</button> النِّفْطِ في العالَمِ، يَصِلُ إلى نَحْوِ <span class="num">٩٠٠ مِلْيارِ</span> بَرْميلٍ.</span>
+   <span class="u-line" data-s="94.4" data-e="106.6">وَمِنْ أهَمِّ المَناطِقِ الّتي يوجَدُ فيها النِّفْطُ: دُوَلُ الخَليجِ العَرَبِيِّ، وَبِها نَحْوُ <span class="num">٦٦٠ مِلْيارِ</span> بَرْميلٍ.</span>
+   <span class="u-line" data-s="106.6" data-e="111.5">وَفي السُّعودِيَّةِ نَحْوُ <button type="button" class="gw" data-g="10">خُمْسِ</button> احْتياطِ العالَمِ.</span>
+   <span class="u-line" data-s="111.5" data-e="121.3">وَفي الإماراتِ العَرَبِيَّةِ المُتَّحِدَةِ، وَإيرانَ، وَالعِراقِ، وَالكُوَيْتِ نَحْوُ <button type="button" class="gw" data-g="11">عُشْرِ</button> احْتياطِ العالَمِ.</span>
+   <span class="u-line" data-s="121.3" data-e="134.6">وَالنِّفْطُ مَحْدودٌ في العالَمِ، وَسَيَنْتَهي في يَوْمٍ مِنَ الأيّامِ، وَلِذلِكَ يَجِبُ عَلى الأفْرادِ وَالدُّوَلِ المُحافَظَةُ عَلَيْهِ.</span></div>
+ </div>
+ <aside class="pipe"><h3>🛢️ رِحْلَةُ النِّفْط</h3><div class="track"><div class="tube"><i id="oil"></i></div><div id="stations"></div></div>
+  <div class="gloss" id="gloss">💡 اضْغَطْ كَلِمَةً مُنَقَّطَة، أوْ مَحَطَّةً لِتَسْمَعَ فِقْرَتَها.</div></aside></div>
+</section>
+
+<section class="slide" data-t="برميل العالم" data-ex>
+ <h2 class="u-h2">بَرْميلُ العالَم: احْتياطُ النِّفْطِ بِالأرْقام</h2>
+ <p class="u-lead">أجِبْ مِنَ الفِقْرَةِ الخامِسَة؛ وكُلُّ إجابَةٍ صَحيحَةٍ تَمْلأُ جُزْءاً مِنَ البَرْميل.</p>
+ <div class="world"><div class="bar"><div id="barrel"></div><div class="legend" id="legend"></div></div>
+  <div><div class="u-prog"><i id="p0"></i></div><div id="e0"></div></div></div>
+</section>
+
+<section class="slide" data-t="استيعاب ١" data-ex>
+ <h2 class="u-h2">التَّدْريب (١) ضَعْ عَلامَةَ (✓) أوْ عَلامَةَ (✗) ثُمَّ صَحِّحِ الخَطأَ</h2>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="استيعاب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢) أجِبْ باخْتِصارٍ عَمّا يَلي</h2>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="مفردات ١" data-ex>
+ <h2 class="u-h2">مُفْرَدات (١) صِلْ بَيْنَ الكَلِمَتَيْنِ اللَّتَيْنِ تأتِيانِ مَعاً</h2>
+ <p class="u-lead">ثُمَّ اسْتَعْمِلْهُما في جُمْلَةٍ مِنْ إنْشائِكَ.</p>
+ <div class="u-prog"><i id="p3"></i></div><div id="e3"></div>
+</section>
+
+<section class="slide" data-t="مفردات ٢" data-ex>
+ <h2 class="u-h2">مُفْرَدات (٢) ابْحَثْ عَنِ الكَلِماتِ التّالِيَةِ في مُعْجَمٍ عَرَبِيٍّ</h2>
+ <p class="u-lead">الجَذْرُ أمامَكَ كَما في الكِتاب؛ اخْتَرِ المَعْنى الَّذي تَجِدُهُ في المُعْجَم.</p>
+ <div class="u-prog"><i id="p4"></i></div><div id="e4"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">النِّفْطُ في خَمْسِ مَحَطّات</h2>
+ <div class="sumo">
+  <div><b>١. الذَّهَبُ الأسْوَد</b><p>شَرْيانُ الحَياة: تَعْتَمِدُ عَلَيْهِ السَّيّاراتُ والطّائِرات.</p></div>
+  <div><b>٢. الكَهْرَباء</b><p>تُؤْخَذُ مِنْهُ لِلْبُيوتِ وأماكِنَ كَثيرَة.</p></div>
+  <div><b>٣. نِصْفُ الطّاقَة</b><p>يُوَفِّرُ نِصْفَ الطّاقَةِ الَّتي يَسْتَهْلِكُها الإنْسان.</p></div>
+  <div><b>٤. مِئاتُ المُنْتَجات</b><p>وَقود، مَنْسوجات، بِلاسْتيك، أسْمِدَة…</p></div>
+  <div><b>٥. مَحْدود</b><p>٩٠٠ مِلْيارِ بَرْميل، وسَيَنْتَهي؛ فَلْنُحافِظْ عَلَيْه.</p></div>
+ </div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+const OIL='#2e2e35',GOLD='#f2b705';
+/* أيقونات المحطات (رسوم أصلية بسيطة) */
+const I={car:`<svg viewBox="0 0 40 40"><path d="M5 26v-6l5-8h18l6 8v6z" fill="#2b4c9b"/><rect x="12" y="14" width="14" height="6" rx="1" fill="#cfe0ff"/><circle cx="12" cy="27" r="4" fill="${OIL}"/><circle cx="29" cy="27" r="4" fill="${OIL}"/></svg>`,
+ bolt:`<svg viewBox="0 0 40 40"><path d="M6 20 L20 8 L34 20 V34 H6Z" fill="#dfe4ee"/><path d="M22 12 L13 24 h6 l-3 10 L27 20 h-6z" fill="${GOLD}"/></svg>`,
+ half:`<svg viewBox="0 0 40 40"><path d="M6 28 A14 14 0 0 1 34 28" fill="none" stroke="#dfe4ee" stroke-width="6"/><path d="M6 28 A14 14 0 0 1 20 14" fill="none" stroke="${OIL}" stroke-width="6"/><path d="M20 28 L20 13" stroke="#d2452f" stroke-width="3" stroke-linecap="round"/><text x="20" y="38" font-size="9" text-anchor="middle" font-weight="700" fill="#545d70">½</text></svg>`,
+ prod:`<svg viewBox="0 0 40 40"><path d="M8 12 l6 -4 h4 q2 3 4 0 h4 l6 4 -3 5 -3 -2 v15 h-16 v-15 l-3 2z" fill="#1f8a5c"/><rect x="26" y="20" width="9" height="15" rx="2" fill="#b06a00"/><rect x="28" y="17" width="5" height="4" fill="#545d70"/></svg>`,
+ barrel:`<svg viewBox="0 0 40 40"><rect x="10" y="6" width="20" height="30" rx="4" fill="${OIL}"/><path d="M10 15h20M10 27h20" stroke="#8c8c99" stroke-width="2"/><path d="M20 18c-3 4-3 6 0 7c3-1 3-3 0-7z" fill="${GOLD}"/></svg>`};
+const ST=[['car','الذَّهَبُ الأسْوَد','شَرْيانُ الحَياة'],['bolt','الكَهْرَباء','تُؤْخَذُ مِنْه'],['half','نِصْفُ الطّاقَة','الَّتي يَسْتَهْلِكُها الإنْسان'],['prod','مِئاتُ المُنْتَجات','وَقودٌ وَمَنْسوجاتٌ وأسْمِدَة…'],['barrel','الاحْتياط','٩٠٠ مِلْيارِ بَرْميل']];
+const PS=[9.4,29.2,38.8,45.0,82.4,134.6];
+$('#stations').innerHTML=ST.map(([ic,t,s],i)=>`<button type="button" class="st" data-p="${i}"><span class="ic">${I[ic]}</span><span>${AR(i+1)}. ${t}<small>${s}</small></span></button>`).join('');
+const au=$('#aud');const lines=$$('#txt .u-line');const sync=U.syncAudio(au,lines);$('#playAll').onclick=()=>sync.playAll();
+let reached=-1;
+function flow(t){let cur=-1;for(let i=0;i<5;i++)if(t>=PS[i])cur=i;reached=Math.max(reached,t>=PS[5]-1?4:cur);
+ $$('.st').forEach((b,i)=>{b.classList.toggle('on',i<=reached);b.classList.toggle('now',i===cur&&!au.paused)});
+ $('#oil').style.height=reached<0?'0':Math.min(100,(reached+1)/5*100)+'%'}
+au.addEventListener('timeupdate',()=>flow(au.currentTime));au.addEventListener('pause',()=>flow(au.currentTime));
+$$('.st').forEach(b=>b.onclick=()=>{const i=+b.dataset.p;sync.seg(PS[i],PS[i+1])});
+$$('.pp').forEach((p,i)=>p.addEventListener('click',()=>{reached=Math.max(reached,i);flow(au.currentTime)}));
+const G=[['الثَّرَوات','جَمْعُ ثَرْوَة: المالُ وَالأشْياءُ الغالِيَةُ الكَثيرَة.'],['شَرْيان','أُنْبوبٌ في الجِسْمِ يَحْمِلُ الدَّمَ؛ «شَرْيانُ الحَياةِ»: ما لا تَقومُ الحَياةُ إلّا بِه.'],['يُوَفِّرُ','يُعْطي وَيُقَدِّمُ بِكَثْرَة.'],['وَقود','ما تَشْتَعِلُ بِهِ النّارُ وَتَعْمَلُ بِهِ المُحَرِّكات.'],['المَنْسوجات','الأقْمِشَةُ وَالثِّيابُ المَنْسوجَة.'],['مُسْتَحْضَراتُ التَّجْميل','مَوادُّ لِتَجْميلِ الوَجْهِ وَالشَّعْرِ وَالجِلْد.'],['الأسْمِدَة','ما يُوضَعُ في الأرْضِ لِيَكْثُرَ الزَّرْع.'],['بَديل','شَيْءٌ يَأْخُذُ مَكانَ شَيْءٍ آخَر.'],['يَسْتَغْرِقُ','يَأْخُذُ (وَقْتاً).'],['احْتياط','ما بَقِيَ مَحْفوظاً في الأرْضِ لِلْمُسْتَقْبَل.'],['خُمْس','جُزْءٌ مِنْ خَمْسَةِ أجْزاء (٥/١).'],['عُشْر','جُزْءٌ مِنْ عَشَرَةِ أجْزاء (١٠/١).']];
+$$('.gw').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const g=G[+b.dataset.g];$('#gloss').innerHTML=`<b style="color:var(--u-main-d)">${g[0]}</b>: ${g[1]}`}));
+/* برميل العالم: lvl 0..3 */
+function barrel(l){const H=300,top=40,x=200,w=170,y=v=>top+H-H*v/900;
+ const seg=(a,b,c,lab)=>`<rect x="${x}" y="${y(b)}" width="${w}" height="${y(a)-y(b)}" fill="${c}"/>`;
+ return ART.svg('0 0 400 380',`<rect width="400" height="380" fill="#fff"/>
+  <rect x="${x-6}" y="${top-6}" width="${w+12}" height="${H+12}" rx="22" fill="#eef0f5" stroke="#c8ccd6" stroke-width="3"/>
+  ${l>=1?seg(0,900,'#c8ccd6'):''}${l>=2?seg(0,660,'#55555f'):''}${l>=3?seg(0,180,OIL):''}
+  ${[0.33,0.66].map(f=>`<path d="M${x-6} ${top+H*f} h${w+12}" stroke="#a7acb9" stroke-width="3"/>`).join('')}
+  ${l>=1?`<path d="M${x-8} ${y(900)} h-18" stroke="#8c8c99" stroke-width="2"/><text x="${x-32}" y="${y(900)+6}" font-family="NaskhL,serif" font-size="17" font-weight="700" fill="#141b2e">٩٠٠ مِلْيار: العالَم</text>`:`<text x="${x+w/2}" y="${top+H/2}" font-size="64" text-anchor="middle" fill="#c8ccd6">؟</text>`}
+  ${l>=2?`<path d="M${x-8} ${y(660)} h-18" stroke="#8c8c99" stroke-width="2"/><text x="${x-32}" y="${y(660)+6}" font-family="NaskhL,serif" font-size="17" font-weight="700" fill="#141b2e">٦٦٠ مِلْيار: الخَليج</text>`:''}
+  ${l>=3?`<path d="M${x-8} ${y(180)} h-18" stroke="#8c8c99" stroke-width="2"/><text x="${x-32}" y="${y(180)+6}" font-family="NaskhL,serif" font-size="17" font-weight="700" fill="#141b2e">السُّعودِيَّة: الخُمْس</text>`:''}
+  <text x="${x+w/2}" y="${top+H+34}" font-family="NaskhL,serif" font-size="15" text-anchor="middle" fill="#545d70">بِمِلْياراتِ البَراميل (تَقْريباً)</text>`,'برميل يبين احتياط النفط: العالم ٩٠٠ مليار، الخليج ٦٦٠، السعودية الخمس')}
+let lvl=0;const fillB=n=>{lvl=Math.max(lvl,n);$('#barrel').innerHTML=barrel(lvl);
+ $('#legend').innerHTML=[['#c8ccd6','احْتياطُ العالَمِ كُلِّه'],['#55555f','دُوَلُ الخَليجِ العَرَبِيّ'],[OIL,'السُّعودِيَّة']].map(([c,t],i)=>`<div class="${lvl>i?'on':''}"><b style="background:${lvl>i?c:'#eef0f5'}"></b>${lvl>i?t:'……'}</div>`).join('')};fillB(0);
+const W=(q,c,ok,n)=>({q,steps:[{choices:c,a:0,r:true,hint:'ارْجِعْ إلى الفِقْرَةِ الخامِسَة 🛢️'}],ok:`✔ ${ok}`,after:()=>fillB(n)});
+U.drill($('#e0'),[W('إلى كَمْ يَصِلُ احْتياطُ النِّفْطِ في العالَمِ؟',['نَحْوِ ٩٠٠ مِلْيارِ بَرْميلٍ','نَحْوِ ٩٠٠ مِلْيونِ بَرْميلٍ','نَحْوِ ٦٦٠ مِلْيارِ بَرْميلٍ'],'يَصِلُ إلى نَحْوِ ٩٠٠ مِلْيارِ بَرْميلٍ.',1),
+ W('كَمْ في دُوَلِ الخَليجِ العَرَبِيِّ؟',['نَحْوُ ٦٦٠ مِلْيارِ بَرْميلٍ','نَحْوُ ٩٠٠ مِلْيارِ بَرْميلٍ','نَحْوُ ٦٦ مِلْيونَ بَرْميلٍ'],'وَبِها نَحْوُ ٦٦٠ مِلْيارِ بَرْميلٍ — أكْثَرُ مِنْ نِصْفِ البَرْميل!',2),
+ W('كَمْ في السُّعودِيَّةِ؟',['نَحْوُ خُمْسِ احْتياطِ العالَمِ','نَحْوُ نِصْفِ احْتياطِ العالَمِ','نَحْوُ عُشْرِ احْتياطِ العالَمِ'],'وَفي السُّعودِيَّةِ نَحْوُ خُمْسِ احْتياطِ العالَمِ.',3)],{prog:'#p0',end:'🛢️ امْتَلأَ البَرْميل! والنِّفْطُ مَعَ ذَلِكَ مَحْدودٌ وسَيَنْتَهي.'});
+/* استيعاب ١ */
+const TF=(s,ok,fix,wrong,note)=>{const steps=[{ask:'١) صَوابٌ أمْ خَطَأ؟',choices:['✓ صَواب','✗ خَطَأ'],a:ok?0:1,keep:true,hint:'اقْرَأِ الجُمْلَةَ في النَّصِّ مَرَّةً أُخْرى 👀'}];
+ if(!ok)steps.push({ask:'٢) الصَّوابُ:',choices:[fix,...wrong],a:0,r:true});return {q:s,steps,ok:ok?`✔ صَواب. ${note||''}`:`✔ الصَّوابُ: ${fix} ${note||''}`}};
+U.drill($('#e1'),[TF('١- النِّفْطُ أهَمُّ الثَّرَواتِ الطَّبيعِيَّةِ في العالَمِ.',0,'النِّفْطُ مِنْ أهَمِّ الثَّرَواتِ الطَّبيعِيَّةِ في العالَمِ.',['النِّفْطُ أقَلُّ الثَّرَواتِ الطَّبيعِيَّةِ في العالَمِ.','النِّفْطُ لَيْسَ مِنَ الثَّرَواتِ الطَّبيعِيَّةِ.'],'<br><small>دَقِّقْ: قالَ النَّصُّ «<b>مِنْ</b> أهَمِّ»، أيْ: واحِدٌ مِنْ أهَمِّها.</small>'),
+ TF('٢- الكَهْرَباءُ الّتي نَسْتَخْدِمُها تُؤْخَذُ مِنَ النِّفْطِ.',1),
+ TF('٣- احْتياطُ النِّفْطِ في العالَمِ ٩٠٠ مِلْيونِ بَرْميلٍ.',0,'احْتياطُ النِّفْطِ في العالَمِ نَحْوُ ٩٠٠ مِلْيارِ بَرْميلٍ.',['احْتياطُ النِّفْطِ في العالَمِ ٦٦٠ مِلْيونِ بَرْميلٍ.','احْتياطُ النِّفْطِ في العالَمِ ٩٠٠ ألْفِ بَرْميلٍ.']),
+ TF('٤- في السُّعودِيَّةِ مُعْظَمُ احْتياطِ العالَمِ مِنَ النِّفْطِ.',0,'في السُّعودِيَّةِ نَحْوُ خُمْسِ احْتياطِ العالَمِ.',['في السُّعودِيَّةِ نَحْوُ نِصْفِ احْتياطِ العالَمِ.','في السُّعودِيَّةِ نَحْوُ عُشْرِ احْتياطِ العالَمِ.']),
+ TF('٥- يُسْتَعْمَلُ النِّفْطُ في مُسْتَحْضَراتِ التَّجْميلِ.',1)],{prog:'#p1'});
+/* استيعاب ٢ */
+const A=(q,c,ok)=>({q,steps:[{choices:c,a:0,r:true}],ok:`✔ ${ok||c[0]}`});
+U.drill($('#e2'),[A('١- مِنْ أيْنَ يأخُذُ الإنْسانُ مُعْظَمَ الطّاقَةِ الّتي يَسْتَخْدِمُها؟',['مِنَ النِّفْطِ.','مِنَ الشَّمْسِ.','مِنَ الرِّياحِ.'],'مِنَ النِّفْطِ؛ فَهُوَ يُوَفِّرُ نِصْفَ الطّاقَةِ الّتي يَسْتَهْلِكُها الإنْسانُ.'),
+ A('٢- في أيِّ شَيءٍ يَسْتَعْمِلُ الإنْسانُ النِّفْطَ؟',['وَقوداً لِلْمَرْكَباتِ، وَفي صِناعَةِ المَنْسوجاتِ وَالبِلاسْتيكِ وَالأسْمِدَةِ…','في الشُّرْبِ وَسَقْيِ الزَّرْعِ.','في صِناعَةِ الخُبْزِ وَالحَليبِ.'],'وَقوداً لِلْمَرْكَباتِ، وَفي صِناعَةِ المَنْسوجاتِ، وَمُسْتَحْضَراتِ التَّجْميلِ، وَالمُنَظِّفاتِ، وَالسَّجّادِ، وَالبِلاسْتيكِ، وَالأسْمِدَةِ، وَمِئاتِ المُنْتَجاتِ الأُخْرَى.'),
+ A('٣- ما الدُّوَلُ التي فيها عُشْرُ احْتياطِ العالَمِ مِنَ النِّفْطِ؟',['الإماراتُ العَرَبِيَّةُ المُتَّحِدَةُ، وَإيرانُ، وَالعِراقُ، وَالكُوَيْتُ.','السُّعودِيَّةُ وَحْدَها.','الدُّوَلُ الصِّناعِيَّةُ.']),
+ A('٤- ما الدَّوْلَةُ التي فيها خُمُسُ احْتياطِ العالَمِ مِنَ النِّفْطِ؟',['السُّعودِيَّةُ.','الكُوَيْتُ.','العِراقُ.']),
+ A('٥- ما أهَمُّ مَنْطِقَةٍ يوجَدُ فيها النِّفْطُ؟',['دُوَلُ الخَليجِ العَرَبِيِّ.','الدُّوَلُ الصِّناعِيَّةُ.','البِحارُ البارِدَةُ.'],'دُوَلُ الخَليجِ العَرَبِيِّ، وَبِها نَحْوُ ٦٦٠ مِلْيارِ بَرْميلٍ.')],{prog:'#p2'});
+/* مفردات ١ */
+const LEFT=['الأَسْوَد','التَّجْميل','الكَهْرَبائيَّة','المَنْسوجات','الحَياة','النِّفْطِ'];
+const MT=(r,l,ex)=>({q:`<span class="u-kind" style="font-size:1.6rem">${r}</span> + ؟`,steps:[{ask:'ما الكَلِمَةُ الَّتي تَأْتي مَعَها؟',choices:[l,...LEFT.filter(x=>x!==l)],a:0,r:true}],ok:`✔ <b>${r} ${l}</b><br><span style="font-family:var(--u-r);font-size:1.35rem;color:var(--u-ink)">مِثال: ${ex}</span><div class="say">🎤 الآنَ قُلْ جُمْلَةً مِنْ إنْشائِكَ فيها «${r} ${l}».</div>`});
+U.drill($('#e3'),[MT('صِناعَة','المَنْسوجات','يُسْتَخْدَمُ النِّفْطُ في صِناعَةِ المَنْسوجاتِ.'),MT('احْتياط','النِّفْطِ','يَصِلُ احْتياطُ النِّفْطِ في العالَمِ إلى نَحْوِ ٩٠٠ مِلْيارِ بَرْميلٍ.'),
+ MT('الذَّهَب','الأَسْوَد','يَعُدُّ بَعْضُ النّاسِ النِّفْطَ الذَّهَبَ الأسْوَدَ.'),MT('شَرْيان','الحَياة','الماءُ شَرْيانُ الحَياةِ في المَدينَةِ.'),
+ MT('الأجْهِزَةُ','الكَهْرَبائيَّة','أُطْفِئُ الأجْهِزَةَ الكَهْرَبائيَّةَ قَبْلَ النَّوْمِ.'),MT('مُستَحْضَراتُ','التَّجْميل','تُصْنَعُ بَعْضُ مُسْتَحْضَراتِ التَّجْميلِ مِنَ النِّفْطِ.')],{prog:'#p3',shuffle:true});
+/* مفردات ٢ */
+const D=(w,r,m,mw)=>({q:`${w} <small class="u-tag">(${r})</small>`,steps:[{ask:'المَعْنى:',choices:[m,...mw],a:0}],ok:`✔ ${w}: ${m}`});
+U.drill($('#e4'),[D('الوَقود','و، ق، د','ما تُوقَدُ بِهِ النّارُ وَتُدارُ بِهِ المُحَرِّكاتُ (كالبِنْزين)',['الطَّعامُ وَالشَّرابُ','المالُ الكَثيرُ']),
+ D('الطّاقَة','ط، و، ق','القُدْرَةُ، وَما يُحَرِّكُ الآلاتِ وَيُوَلِّدُ الحَرارَةَ وَالضَّوْءَ',['الطَّريقُ الواسِعُ','النّافِذَةُ الصَّغيرَةُ']),
+ D('المَنْسوجات','ن، س، ج','ما نُسِجَ مِنَ القُماشِ وَالثِّيابِ وَنَحْوِها',['الأدْوِيَةُ','الأطْعِمَةُ المَحْفوظَةُ']),
+ D('يُوَفِّرُ','و، ف، ر','يَجْعَلُ الشَّيْءَ وافِراً كَثيراً، وَيُقَدِّمُهُ',['يَأْخُذُ وَيَحْرِمُ','يُسْرِعُ وَيَجْري']),
+ D('السُّفُنُ','س، ف، ن','جَمْعُ سَفينَةٍ: مَرْكَبُ البَحْرِ',['جَمْعُ سَفَرٍ: الرِّحْلَةُ','جَمْعُ سَيّارَةٍ'])],{prog:'#p4'});
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`⚡ نِقاطُكَ: ${AR(U.score())} — النِّفْطُ مَحْدود، فَحافِظْ عَلى الطّاقَة 🛢️`});
+U.init();
+}
+</script></body></html>

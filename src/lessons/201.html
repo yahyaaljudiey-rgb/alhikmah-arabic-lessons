@@ -1,0 +1,206 @@
+<!--META {"unit":16,"num":"٢٠١","title":"مُراجَعاتٌ نَحْوِيَّةٌ (١)","title_plain":"مراجعات نحوية (1)","kind":"مراجعة نحوية","desc":"درس مراجعة تفاعلي: الظرف، والأسماء الخمسة، وتمييز العدد، والأفعال الخمسة، والمنادى — لوحة كهرباء بخمسة مفاتيح يضيء كلٌّ منها حين تملأ شجرة القاعدة وتحلّ تدريبات الكتاب — العربية بين يديك ٢، الدرس ٢٠١"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «لَوْحَةُ المَفاتيح» — خمس قواعد = خمس دوائر كهربائية. املأ شجرة القاعدة بالأمثلة وحُلَّ تدريب الكتاب فيُضيء مصباحها؛ وحين تضيء الخمسة يضيء المصباح الكبير. */
+.board{background:linear-gradient(#26386e,#1d2b58);border-radius:var(--leaf);padding:18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;box-shadow:inset 0 0 0 4px #31477f}
+@media(max-width:760px){.board{grid-template-columns:repeat(3,minmax(0,1fr));padding:10px;gap:8px}.brk{min-height:0;padding:10px 4px;font-size:.95rem;gap:5px}.brk .lamp{width:30px;height:30px}.brk .sw{width:22px;height:36px}.brk .sw::after{height:14px}.brk.on .sw::after{bottom:18px}}
+.brk{display:flex;flex-direction:column;align-items:center;gap:8px;background:#2f427a;border:0;border-radius:16px 16px 16px 4px;padding:14px 8px 12px;cursor:pointer;color:#fff;font:700 1.12rem var(--u-h);min-height:190px}
+.brk:hover{background:#384f8f}
+.brk .lamp{width:46px;height:46px;border-radius:50%;background:#4b5a86;border:3px solid #6b7bab;transition:all .5s}
+.brk.on .lamp{background:radial-gradient(circle at 40% 35%,#fff6c8,var(--u-gold) 60%);border-color:#ffe27a;box-shadow:0 0 22px 6px #f2b70588}
+.brk .sw{width:30px;height:52px;border-radius:8px;background:#e8ecf7;position:relative}
+.brk .sw::after{content:"";position:absolute;inset-inline:4px;height:20px;border-radius:5px;background:#8d97b5;bottom:4px;transition:all .35s}
+.brk.on .sw::after{bottom:28px;background:var(--u-leaf)}
+.brk .st{font-size:.85rem;color:#c9d3f1;font-weight:400}
+.brk.on .st{color:#ffe27a}
+.mainlamp{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;font-weight:700;font-size:1.2rem;color:var(--u-mute)}
+.mainlamp svg{width:70px;height:70px}
+.mainlamp.on{color:var(--u-alt)}
+/* رأس شريحة القاعدة */
+.rhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mini{width:30px;height:30px;border-radius:50%;background:#c9cfe0;border:3px solid #aab3cc;flex:none;transition:all .5s}
+.mini.on{background:radial-gradient(circle at 40% 35%,#fff6c8,var(--u-gold) 60%);border-color:#ffd54a;box-shadow:0 0 14px 4px #f2b70577}
+.rule{background:var(--u-alt-s);border-inline-start:6px solid var(--u-alt);border-radius:var(--leaf-s);padding:8px 14px;font-weight:700;font-size:clamp(1.05rem,2.2vw,1.25rem);margin:6px 0 12px}
+/* الشجرة */
+.tree{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:14px 10px;margin-bottom:12px;text-align:center}
+.tree .root{display:inline-block;background:var(--u-main);color:#fff;font-family:var(--u-r);font-weight:700;font-size:clamp(1.35rem,3vw,1.8rem);border-radius:var(--leaf-s);padding:4px 20px;line-height:1.9}
+.tree .row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative}
+.tree .row::before{content:"";position:absolute;top:-14px;inset-inline:12%;border-top:3px solid var(--u-main);opacity:.5}
+.tree .g{position:relative;flex:1 1 0;min-width:120px;max-width:340px;background:var(--u-sky);border-radius:var(--leaf-s);padding:8px 6px}
+.tree .g::before{content:"";position:absolute;top:-14px;left:50%;height:14px;border-inline-start:3px solid var(--u-main);opacity:.5}
+.tree .gl{font-weight:700;color:var(--u-main-d);font-size:1.12rem}
+.tree .subs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:4px}
+.tree .sub{flex:1 1 0;min-width:96px}
+.tree .sub small{display:block;color:var(--u-mute);font-weight:700;font-size:.95rem}
+.sock{display:block;min-height:2.1em;font-family:var(--u-r);font-size:clamp(1.2rem,2.6vw,1.55rem);line-height:1.8;border:2.5px dashed #a9b5d6;border-radius:12px;background:#fff;color:var(--u-mute);transition:all .4s}
+.sock.on{border:2.5px solid var(--u-gold);background:#fffaf0;color:var(--u-ink);box-shadow:0 0 0 4px #f2b70533}
+.b{color:var(--u-alt);font-weight:700}
+.nsb{color:var(--u-alt)}.dmm{color:var(--u-main)}
+.say{background:var(--u-main-s);border-radius:var(--leaf-s);padding:8px 12px;margin-top:10px;font-weight:700;text-align:center}
+.sumr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.sumr>div{background:#fff;border:2px solid var(--u-line);border-top:6px solid var(--u-gold);border-radius:var(--leaf);padding:12px}
+.sumr h3{color:var(--u-main-d);font-size:1.25rem}
+.sumr p{font-family:var(--u-r);font-size:1.45rem;line-height:1.8}
+.sumr small{color:var(--u-mute);font-weight:700;font-size:.98rem}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة السادسة عشرة · الطّاقَة</div>
+  <h1>مُراجَعاتٌ نَحْوِيَّةٌ (١)</h1>
+  <p class="sub">مراجعة نحوية · الدرس ٢٠١ · لَوْحَةُ المَفاتيح: خَمْسُ قَواعِدَ، خَمْسَةُ مَصابيح</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="review"></div></div>
+</section>
+
+<section class="slide" data-t="لوحة المفاتيح">
+ <h2 class="u-h2">هَلْ تَتَذَكَّرُ هَذِهِ القَواعِد؟</h2>
+ <p class="u-lead">كُلُّ مِفْتاحٍ قاعِدَةٌ دَرَسْتَها. افْتَحْهُ، وضَعْ مِثالاً مُناسِباً مَكانَ النُّقَط، ثُمَّ حُلَّ تَدْريبَ الكِتابِ فَيُضيءُ مِصْباحُه 💡</p>
+ <div class="board" id="board"></div>
+ <div class="mainlamp" id="mainlamp"></div>
+</section>
+
+<section class="slide" data-t="الظرف" data-ex>
+ <div class="rhead"><span class="mini" data-m="0"></span><h2 class="u-h2">١- الظَّرْف</h2></div>
+ <div class="rule">الظَّرْفُ اسْمٌ مَنْصوبٌ يُبَيِّنُ زَمانَ الفِعْلِ أوْ مَكانَه.</div>
+ <div class="tree" id="t0"></div>
+ <div class="u-prog"><i id="p0"></i></div><div id="e0"></div>
+</section>
+
+<section class="slide" data-t="الأسماء الخمسة" data-ex>
+ <div class="rhead"><span class="mini" data-m="1"></span><h2 class="u-h2">٢- الأسْماءُ الخَمْسَة</h2></div>
+ <div class="rule">تُرْفَعُ بِالواوِ، وتُنْصَبُ بِالألِفِ، وتُجَرُّ بِالياءِ (إذا أُضيفَتْ).</div>
+ <div class="tree" id="t1"></div>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="تمييز العدد" data-ex>
+ <div class="rhead"><span class="mini" data-m="2"></span><h2 class="u-h2">٣- تَمْييزُ العَدَد</h2></div>
+ <div class="rule">٣–١٠ ← جَمْعٌ مَجْرور · ١١–٩٩ ← مُفْرَدٌ مَنْصوب · مِئَة وألْف ← مُفْرَدٌ مَجْرور</div>
+ <div class="tree" id="t2"></div>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="الأفعال الخمسة" data-ex>
+ <div class="rhead"><span class="mini" data-m="3"></span><h2 class="u-h2">٤- الأفْعالُ الخَمْسَة</h2></div>
+ <div class="rule">تُرْفَعُ بِثُبوتِ النّونِ، وتُنْصَبُ وتُجْزَمُ بِحَذْفِ النّون.</div>
+ <div class="tree" id="t3"></div>
+ <div class="u-prog"><i id="p3"></i></div><div id="e3"></div>
+</section>
+
+<section class="slide" data-t="المنادى" data-ex>
+ <div class="rhead"><span class="mini" data-m="4"></span><h2 class="u-h2">٥- المُنادى</h2></div>
+ <div class="rule"><span class="nsb">يُنْصَبُ</span> إذا كانَ مُضافاً أوْ نَكِرَةً غَيْرَ مَقْصودَة، <span class="dmm">ويُبْنى عَلى الضَّمِّ</span> إذا كانَ عَلَماً مُفْرَداً أوْ نَكِرَةً مَقْصودَة.</div>
+ <div class="tree" id="t4"></div>
+ <div class="u-prog"><i id="p4"></i></div><div id="e4"></div>
+</section>
+
+<section class="slide" data-t="هات المنادى" data-ex>
+ <div class="rhead"><span class="mini" data-m="5"></span><h2 class="u-h2">ج)- هاتِ المُنادى المَطْلوبَ في جُمَلٍ مُفيدَة</h2></div>
+ <p class="u-lead">اخْتَرِ الجُمْلَةَ المُناسِبَةَ، ثُمَّ قُلْ جُمْلَةً أُخْرى مِنْ عِنْدِكَ بِالنَّوْعِ نَفْسِه.</p>
+ <div class="u-prog"><i id="p5"></i></div><div id="e5"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة: خَمْسُ دَوائِرَ مُضاءَة</h2>
+ <div class="sumr">
+  <div><h3>الظَّرْف</h3><p>سَأَحْضُرُ <b class="b">مَساءً</b> · يَقِفُ <b class="b">أمامَ</b> الطُّلّاب</p><small>زَمانٌ أوْ مَكان، مَنْصوب</small></div>
+  <div><h3>الأسْماءُ الخَمْسَة</h3><p>أبو، أخو، حَمو، فو، ذو</p><small>رَفْعٌ بِالواو · نَصْبٌ بِالألِف · جَرٌّ بِالياء</small></div>
+  <div><h3>تَمْييزُ العَدَد</h3><p>ثَلاثَةُ <b class="b">طُلّابٍ</b> · عِشْرونَ <b class="b">طالِباً</b> · مِئَةُ <b class="b">طالِبٍ</b></p><small>جَمْعٌ مَجْرور · مُفْرَدٌ مَنْصوب · مُفْرَدٌ مَجْرور</small></div>
+  <div><h3>الأفْعالُ الخَمْسَة</h3><p>يَكْتُبانِ، تَكْتُبونَ، تَكْتُبينَ… لَمْ <b class="b">تَتَناوَلا</b></p><small>ثُبوتُ النّونِ رَفْعاً، وحَذْفُها نَصْباً وجَزْماً</small></div>
+  <div><h3>المُنادى</h3><p><span class="nsb">يا عَبْدَ اللهِ</span> · <span class="dmm">يا مُحَمَّدُ</span></p><small>مُضافٌ ونَكِرَةٌ غَيْرُ مَقْصودَةٍ: نَصْب · عَلَمٌ ونَكِرَةٌ مَقْصودَة: ضَمّ</small></div>
+ </div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+const NAMES=['الظَّرْف','الأسْماءُ الخَمْسَة','تَمْييزُ العَدَد','الأفْعالُ الخَمْسَة','المُنادى'];
+const lit=new Set();
+function bulb(on){return `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6a18 18 0 0 0-10 33c2 2 3 4 3 7h14c0-3 1-5 3-7A18 18 0 0 0 32 6z" fill="${on?'#f2b705':'#d4d9e6'}"/>${on?'<circle cx="32" cy="24" r="26" fill="#f2b705" opacity=".18"/>':''}<rect x="24" y="48" width="16" height="5" rx="2" fill="#8d97b5"/><rect x="26" y="55" width="12" height="4" rx="2" fill="#8d97b5"/></svg>`}
+function drawBoard(){
+ $('#board').innerHTML=NAMES.map((n,i)=>`<button type="button" class="brk${lit.has(i)?' on':''}" data-to="${i+2}"><span class="lamp"></span><span class="sw"></span>${n}<span class="st">${lit.has(i)?'مُضاء ✔':'مُطْفَأ'}</span></button>`).join('');
+ $$('#board .brk').forEach(b=>b.onclick=()=>U.go(+b.dataset.to));
+ const all=[0,1,2,3,4,5].every(i=>lit.has(i));
+ $('#mainlamp').className='mainlamp'+(all?' on':'');
+ $('#mainlamp').innerHTML=`${bulb(all)}<span>${all?'أضاءَتِ اللَّوْحَةُ كُلُّها! راجَعْتَ القَواعِدَ الخَمْس 🌟':`المِصْباحُ الكَبير: ${AR(lit.size)} / ٦ (القَواعِدُ الخَمْسُ وتَدْريبُ المُنادى)`}</span>`;
+ $$('.mini').forEach(m=>m.classList.toggle('on',lit.has(+m.dataset.m)))}
+const light=i=>()=>{lit.add(i);drawBoard()};
+/* الشجرة: groups=[{l, subs:[{l, id}]}] */
+function tree(el,root,groups){$(el).innerHTML=`<div class="root">${root}</div><div class="row">${groups.map(g=>`<div class="g">${g.l?`<div class="gl">${g.l}</div>`:''}<div class="subs">${g.subs.map(s=>`<div class="sub">${s.l?`<small>${s.l}</small>`:''}<span class="sock" data-s="${s.id}">……</span></div>`).join('')}</div></div>`).join('')}</div>`}
+const fill=(id,t)=>()=>{const s=$(`.sock[data-s="${id}"]`);s.innerHTML=t;s.classList.add('on')};
+const SQ=(branch)=>`ضَعْ مِثالاً مُناسِباً مَكانَ النُّقَط:<br><b class="b">${branch}</b>`;
+
+/* ١- الظرف */
+tree('#t0','الظَّرْفُ',[{l:'',subs:[{l:'ظَرْفُ زَمانٍ',id:'z'}]},{l:'',subs:[{l:'ظَرْفُ مَكانٍ',id:'m'}]}]);
+U.drill($('#e0'),[
+ {q:SQ('ظَرْفُ زَمانٍ'),steps:[{choices:['صَباحاً','أمامَ','المَسْجِدُ'],a:0,r:true,then:fill('z','صَباحاً · مَساءً')}],ok:'✔ «صَباحاً» يُبَيِّنُ زَمانَ الفِعْل.'},
+ {q:SQ('ظَرْفُ مَكانٍ'),steps:[{choices:['فَوْقَ','مَساءً','كِتابٌ'],a:0,r:true,then:fill('m','فَوْقَ · أمامَ')}],ok:'✔ «فَوْقَ» يُبَيِّنُ مَكانَ الشَّيْء.'},
+ {q:'سَأَحْضُرُ <u>في المَساءِ</u> إنْ شاءَ اللهُ.<br><small class="u-tag">حَوِّلْ ما تَحْتَهُ خَطٌّ إلى ظَرْفِ زَمانٍ</small>',steps:[{choices:['سَأَحْضُرُ مَساءً إنْ شاءَ اللهُ.','سَأَحْضُرُ مَساءٌ إنْ شاءَ اللهُ.','سَأَحْضُرُ المَساءِ إنْ شاءَ اللهُ.'],a:0,r:true,hint:'الظَّرْفُ مَنْصوب 🌱'}],ok:'✔ سَأَحْضُرُ <b class="b">مَساءً</b> إنْ شاءَ اللهُ. (ظَرْفُ زَمانٍ مَنْصوب)'},
+ {q:'أَيْنَ يَقِفُ المُعَلِّمُ؟<br><small class="u-tag">أَجِبْ مُسْتَخْدِماً ظَرْفاً لِلْمَكانِ</small>',steps:[{choices:['يَقِفُ المُعَلِّمُ أمامَ الطُّلّابِ.','يَقِفُ المُعَلِّمُ صَباحاً.','يَقِفُ المُعَلِّمُ في الفَصْلِ.'],a:0,r:true,hint:'«صَباحاً» زَمان، و«في الفَصْلِ» جارٌّ ومَجْرور. ابْحَثْ عَنْ ظَرْفِ مَكان.'}],ok:'✔ يَقِفُ المُعَلِّمُ <b class="b">أمامَ</b> الطُّلّابِ. (ويَصِحُّ: خَلْفَ، بَيْنَ، عِنْدَ…)'}
+],{prog:'#p0',end:'💡 أضاءَ مِصْباحُ الظَّرْف!',onEnd:light(0)});
+
+/* ٢- الأسماء الخمسة */
+tree('#t1','الأسْماءُ الخَمْسَةُ',[{l:'',subs:[1,2,3,4,5].map(i=>({l:'',id:'a'+i}))}]);
+const A5=[['أبوكَ',['أُمُّكَ','بَيْتُكَ']],['أخوكَ',['ابْنُكَ','صَديقُكَ']],['حَموكَ',['عَمُّكَ','خالُكَ']],['فوكَ',['يَدُكَ','عَيْنُكَ']],['ذو مالٍ',['صاحِبُ مالٍ','غَنِيٌّ']]];
+U.drill($('#e1'),[
+ {q:'املأِ الفُروعَ الخَمْسَة: اخْتَرْ في كُلِّ مَرَّةٍ اسْماً مِنَ الأسْماءِ الخَمْسَة.',steps:A5.map(([w,x],k)=>({ask:`الفَرْعُ ${AR(k+1)}:`,choices:[w,...x],a:0,r:true,then:fill('a'+(k+1),w)})),ok:'✔ أبوكَ، أخوكَ، حَموكَ، فوكَ، ذو مالٍ.'},
+ {q:'صلّى <u>إبْراهيمُ</u> العَصْرَ في المَسْجِدِ.<br><small class="u-tag">حَوِّلْ ما تَحْتَهُ خَطٌّ إلى اسْمٍ مِنَ الأسْماءِ الخَمْسَةِ</small>',steps:[
+  {ask:'١) الجُمْلَةُ الصَّحيحَة:',choices:['صَلّى أبوكَ العَصْرَ في المَسْجِدِ.','صَلّى أباكَ العَصْرَ في المَسْجِدِ.','صَلّى أبيكَ العَصْرَ في المَسْجِدِ.'],a:0,r:true,hint:'هُوَ فاعِلٌ مَرْفوع 🌱'},
+  {ask:'٢) عَلامَةُ رَفْعِ «أبوكَ»:',choices:['الواو','الضَّمَّة','الألِف'],a:0,keep:true}],ok:'✔ صَلّى <b class="b">أبوكَ</b> (أوْ: أخوكَ) العَصْرَ في المَسْجِدِ — فاعِلٌ مَرْفوعٌ بِالواو.'}
+],{prog:'#p1',end:'💡 أضاءَ مِصْباحُ الأسْماءِ الخَمْسَة!',onEnd:light(1)});
+
+/* ٣- تمييز العدد */
+tree('#t2','تَمْييزُ العَدَدِ',[{l:'مُفْرَد',subs:[{l:'مَنْصوبٌ',id:'n1'},{l:'مَجْرورٌ',id:'n2'}]},{l:'جَمْع',subs:[{l:'مَجْرورٌ',id:'n3'}]}]);
+const N3=['عِشْرونَ طالِباً','مِئَةُ طالِبٍ','ثَلاثَةُ طُلّابٍ'];
+const NI=(br,a,id)=>({q:SQ(br),steps:[{choices:N3,a,r:true,then:fill(id,N3[a])}],ok:`✔ ${N3[a]}`});
+const KAM=(form,ch,why)=>({q:`كَمْ عَدَدُ الطُّلابِ هُنا؟<br><small class="u-tag">أَجِبْ بِتَمْييزٍ ${form}</small>`,steps:[{choices:ch,a:0,r:true,hint:'انْظُرْ إلى العَدَد: ٣–١٠، أمْ ١١–٩٩، أمْ مِئَة وألْف؟'}],ok:`✔ ${ch[0]} — ${why}`});
+U.drill($('#e2'),[NI('مُفْرَدٌ مَنْصوبٌ',0,'n1'),NI('مُفْرَدٌ مَجْرورٌ',1,'n2'),NI('جَمْعٌ مَجْرورٌ',2,'n3'),
+ KAM('مُفْرَدٍ مَنْصوبٍ',['خَمْسَةَ عَشَرَ طالِباً','سَبْعَةُ طُلّابٍ','ألْفُ طالِبٍ'],'العَدَدُ مِنْ ١١ إلى ٩٩ تَمْييزُهُ مُفْرَدٌ مَنْصوب.'),
+ KAM('مُفْرَدٍ مَجْرورٍ',['ألْفُ طالِبٍ','ثَلاثونَ طالِباً','عَشَرَةُ طُلّابٍ'],'مِئَة وألْف تَمْييزُهُما مُفْرَدٌ مَجْرور.'),
+ KAM('جَمْعٍ مَجْرورٍ',['سَبْعَةُ طُلّابٍ','أرْبَعونَ طالِباً','مِئَةُ طالِبٍ'],'العَدَدُ مِنْ ٣ إلى ١٠ تَمْييزُهُ جَمْعٌ مَجْرور.')
+],{prog:'#p2',end:'💡 أضاءَ مِصْباحُ تَمْييزِ العَدَد!',onEnd:light(2)});
+
+/* ٤- الأفعال الخمسة */
+tree('#t3','الأفْعالُ الخَمْسَةُ: مُضارِعٌ مُتَّصِلٌ بِـ',[{l:'أَلِفِ الاثْنَيْنِ',subs:[{l:'أنْتُما',id:'f1'},{l:'هُما',id:'f2'}]},{l:'واوِ الجَماعَةِ',subs:[{l:'أنْتُم',id:'f3'},{l:'هُمْ',id:'f4'}]},{l:'ياءِ المُخاطَبَةِ',subs:[{l:'أنْتِ',id:'f5'}]}]);
+const F5=['تَكْتُبانِ','يَكْتُبانِ','تَكْتُبونَ','يَكْتُبونَ','تَكْتُبينَ'],PR=['أنْتُما','هُما','أنْتُم','هُمْ','أنْتِ'];
+const B=(s,v,ch,sign,why)=>({q:s.replace('_','<span class="sock" style="display:inline-block;min-width:4em;vertical-align:middle">……</span>')+` <small class="u-tag">(${v})</small>`,steps:[
+ {ask:'١) الفِعْلُ المُناسِب:',choices:ch,a:0,r:true,then:box=>{const k=$('.u-q .sock',box);k.textContent=ch[0];k.classList.add('on')}},
+ {ask:'٢) عَلامَةُ إعْرابِه:',choices:['ثُبوتُ النّون','حَذْفُ النّون'],a:sign,keep:true}],ok:`✔ ${why}`});
+U.drill($('#e3'),[
+ {q:'املأِ الشَّجَرَةَ بِالفِعْلِ «كَتَبَ»: اخْتَرِ الصّيغَةَ المُناسِبَةَ لِكُلِّ ضَمير.',steps:PR.map((p,k)=>({ask:`${p} …`,choices:F5,a:k,r:true,then:fill('f'+(k+1),F5[k])})),ok:'✔ تَكْتُبانِ، يَكْتُبانِ، تَكْتُبونَ، يَكْتُبونَ، تَكْتُبينَ.'},
+ B('هَلْ _ اللُّغَةَ العَرَبِيَّةَ يا ابْنَتي؟','يَدْرُس',['تَدْرُسينَ','تَدْرُسي','تَدْرُسونَ'],0,'«تَدْرُسينَ» مَرْفوعٌ بِثُبوتِ النّون.'),
+ B('البِنْتانِ لَمْ _ الحَليبَ.','يَتَناوَل',['تَتَناوَلا','تَتَناوَلانِ','يَتَناوَلوا'],1,'«تَتَناوَلا» مَجْزومٌ بِـ«لَمْ» وعَلامَةُ جَزْمِهِ حَذْفُ النّون.'),
+ B('يا أَوْلادُ، لا _ الأَجْهِزَةَ الكَهْرَبائيَّةَ تَعْمَلُ كَثيراً.','يَتْرُك',['تَتْرُكوا','تَتْرُكونَ','تَتْرُكي'],1,'«تَتْرُكوا» مَجْزومٌ بِـ«لا» النّاهِيَةِ وعَلامَةُ جَزْمِهِ حَذْفُ النّون.'),
+ B('ياطالِبَةُ، لَنْ _ هَذا الأُسْلوبَ مَرَّةً أُخْرى.','يُجَرِّب',['تُجَرِّبي','تُجَرِّبينَ','تُجَرِّبوا'],1,'«تُجَرِّبي» مَنْصوبٌ بِـ«لَنْ» وعَلامَةُ نَصْبِهِ حَذْفُ النّون.'),
+ B('النّاسُ _ النِّفْطَ في أَشْياءَ كَثيرَةٍ.','يَسْتَخْدِم',['يَسْتَخْدِمونَ','يَسْتَخْدِموا','تَسْتَخْدِمونَ'],0,'«يَسْتَخْدِمونَ» مَرْفوعٌ بِثُبوتِ النّون.'),
+ B('يا فاطِمَةُ، لِماذا لَمْ _ عَنْ عَمَلٍ آخَرَ؟','يَبْحَث',['تَبْحَثي','تَبْحَثينَ','تَبْحَثا'],1,'«تَبْحَثي» مَجْزومٌ بِـ«لَمْ» وعَلامَةُ جَزْمِهِ حَذْفُ النّون.')
+],{prog:'#p3',end:'💡 أضاءَ مِصْباحُ الأفْعالِ الخَمْسَة!',onEnd:light(3)});
+
+/* ٥- المنادى */
+tree('#t4','المُنادى',[{l:'<span class="nsb">مَنْصوبٌ</span>',subs:[{l:'مُضافٌ',id:'d1'},{l:'نَكِرَةٌ غَيْرُ مَقْصودَةٍ',id:'d2'}]},{l:'<span class="dmm">مَبْنِيٌّ عَلى الضَّمِّ</span>',subs:[{l:'عَلَمٌ',id:'d3'},{l:'نَكِرَةٌ مَقْصودَةٌ',id:'d4'}]}]);
+const D4=['يا عَبْدَ اللهِ','يا غافِلاً تَنَبَّهْ','يا مُحَمَّدُ','يا طالِبُ'];
+const TY=['مُضافٌ (مَنْصوب)','نَكِرَةٌ غَيْرُ مَقْصودَةٍ (مَنْصوب)','عَلَمٌ (مَبْنِيٌّ عَلى الضَّمّ)','نَكِرَةٌ مَقْصودَةٌ (مَبْنِيٌّ عَلى الضَّمّ)'];
+const DI=(br,a,id,note)=>({q:SQ(br),steps:[{choices:D4,a,r:true,then:fill(id,D4[a])}],ok:`✔ ${D4[a]} ${note}`});
+const DC=(s,m,a)=>({q:`${s.replace(m,`<u>${m}</u>`)}<br><small class="u-tag">مِنْ جُمَلِ التَّدْريبِ (ب)</small>`,steps:[{ask:'ما نَوْعُ المُنادى؟',choices:TY,a,keep:true}],ok:`✔ «${m}»: ${TY[a]}`});
+U.drill($('#e4'),[DI('مَنْصوبٌ — مُضافٌ',0,'d1',''),DI('مَنْصوبٌ — نَكِرَةٌ غَيْرُ مَقْصودَةٍ',1,'d2','(تُنادي أيَّ غافِلٍ، لا شَخْصاً بِعَيْنِه)'),DI('مَبْنِيٌّ عَلى الضَّمِّ — عَلَمٌ',2,'d3',''),DI('مَبْنِيٌّ عَلى الضَّمِّ — نَكِرَةٌ مَقْصودَةٌ',3,'d4','(تُنادي طالِباً مُعَيَّناً أمامَك)'),
+ DC('يا فاطِمَةُ، لِماذا لَمْ تَبْحَثي عَنْ عَمَلٍ آخَرَ؟','يا فاطِمَةُ',2),
+ DC('يا أَوْلادُ، لا تَتْرُكوا الأَجْهِزَةَ الكَهْرَبائيَّةَ تَعْمَلُ كَثيراً.','يا أَوْلادُ',3),
+ DC('هَلْ تَدْرُسينَ اللُّغَةَ العَرَبِيَّةَ يا ابْنَتي؟','يا ابْنَتي',0)
+],{prog:'#p4',end:'💡 أضاءَ مِصْباحُ المُنادى!',onEnd:light(4)});
+
+/* ج- هات المنادى */
+const SEN=['يا عَبْدَ اللهِ، أَقْبِلْ.','يا خالِدُ، اجْلِسْ.','يا مُسافِراً، تَمَهَّلْ.','يا طالِبُ، افْتَحِ البابَ.'];
+const GJ=(n,lab,a,start)=>({q:`${AR(n)}- ${lab}`,steps:[{ask:'أيُّ جُمْلَةٍ فيها المُنادى المَطْلوب؟',choices:SEN,a,r:true}],ok:`✔ ${SEN[a]}<div class="say">🎤 الآنَ قُلْ جُمْلَتَكَ: «${start}»</div>`});
+U.drill($('#e5'),[GJ(1,'مُضافاً مَنْصوباً.',0,'يا مُعَلِّمَ … ، …'),GJ(2,'عَلَماً مُفْرَداً.',1,'يا + اسْمُ زَميلِكَ، …'),GJ(3,'نَكِرَةً غَيْرَ مَقْصودَةٍ.',2,'يا … ـاً، …'),GJ(4,'نَكِرَةً مَقْصودَةً.',3,'يا رَجُلُ / يا بِنْتُ، …')],
+ {prog:'#p5',end:'💡 أحْسَنْت! جاءَ المُنادى في جُمَلٍ مُفيدَة.',onEnd:light(5)});
+
+drawBoard();
+U.onGo((i,s)=>{if(s.querySelector('#board'))drawBoard();if(s.querySelector('#badge'))$('#badge').textContent=`⚡ نِقاطُكَ: ${AR(U.score())} — ${lit.size===6?'أضاءَتْ لَوْحَتُكَ كُلُّها 🌟':`أضاءَ ${AR(lit.size)} مِنْ ٦`}`});
+U.init();
+}
+</script></body></html>

@@ -1,0 +1,203 @@
+<!--META {"unit":16,"num":"٢٠٤","title":"فَهْمُ المَسْموعِ","title_plain":"فهم المسموع","kind":"فهم المسموع والتكلّم","desc":"درس فهم المسموع التفاعلي: خبر عن أسعار النفط ونيجيريا بصوت كتاب المعلم، وإكمال العبارات ببطاقة الأرقام، ونشاطا التكلّم — العربية بين يديك ٢، الدرس ٢٠٤"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «بِطاقَةُ الأرْقام» — الخبر مليء بالأرقام: يُسمَع أوّلًا بلا نص، وكل إجابة صحيحة تملأ خانة في بطاقة البلد (السكان، الترتيب، النسبة، البراميل، الديون)، ثم يُكشف النص. */
+.news{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+@media(max-width:860px){.news{grid-template-columns:1fr}.card{position:static!important}}
+.card{position:sticky;top:84px;background:var(--u-smog);border-radius:var(--leaf);padding:10px;color:#fff}
+.card h3{text-align:center;font-size:1.1rem;margin-bottom:6px;color:var(--u-gold)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:#ffffff14;border-radius:var(--leaf-s);padding:6px;text-align:center;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tile svg{width:100%;max-width:120px;height:54px}
+.tile .v{font-family:var(--u-h);font-weight:700;font-size:1.15rem;color:var(--u-gold);line-height:1.3}
+.tile .k{font-size:.85rem;color:#cfd3dd;font-weight:700}
+.tile .q{font-size:2rem;color:#ffffff55;font-weight:700}
+.tile.on{background:#ffffff26;animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.tile.on{animation:none}}
+.rep{font:700 .95rem var(--u-h);border:2px solid var(--u-main);color:var(--u-main-d);background:var(--u-main-s);border-radius:var(--leaf-s);padding:4px 12px;cursor:pointer;margin-top:6px}
+.dots{color:#9aa1b2;letter-spacing:2px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.key{background:#fff;border:2px solid var(--u-line);border-inline-start:6px solid var(--u-alt);border-radius:var(--leaf);padding:12px 14px}
+.key b{font-family:var(--u-r);font-size:1.7rem;display:block;line-height:1.6}
+.key span{color:var(--u-mute);font-size:1.05rem}
+.para{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:16px 18px}
+.para .u-line{display:inline;font-family:var(--u-r);font-size:clamp(1.4rem,2.9vw,1.9rem);line-height:2.1}
+.locked{text-align:center;padding:40px 10px;color:var(--u-mute);font-weight:700;font-size:1.2rem}
+/* بطاقات الأسئلة */
+.deck{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:start}
+@media(max-width:760px){.deck{grid-template-columns:1fr}}
+.qcard{background:#fff;border:3px solid var(--u-main);border-radius:var(--leaf);padding:18px;text-align:center;min-height:250px;position:relative}
+.qcard .turn{display:flex;justify-content:center;gap:10px;margin-bottom:10px}
+.qcard .turn span{font-weight:700;border-radius:99px;padding:2px 14px;background:var(--u-smog-s);color:var(--u-mute)}
+.qcard .turn span.ask{background:var(--u-main);color:#fff}.qcard .turn span.ans{background:var(--u-alt);color:#fff}
+.qcard .qq{font-family:var(--u-r);font-weight:700;font-size:clamp(1.8rem,4.4vw,2.7rem);line-height:1.8;color:var(--u-ink)}
+.qcard .st{font-family:var(--u-r);font-size:1.4rem;color:var(--u-main-d);background:var(--u-main-s);border-radius:var(--leaf-s);display:inline-block;padding:2px 14px;margin-top:6px}
+.qlist{list-style:none;display:flex;flex-direction:column;gap:6px}
+.qlist button{width:100%;text-align:start;font:700 1rem var(--u-h);border:2px solid var(--u-line);background:#fff;border-radius:var(--leaf-s);padding:8px 10px;cursor:pointer;min-height:44px}
+.qlist button[aria-current="true"]{border-color:var(--u-main);background:var(--u-main-s)}
+.qlist button.seen::after{content:" ✓";color:var(--u-leaf)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.chip{font-family:var(--u-r);font-size:1.3rem;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:4px 12px}
+.chip .bb{display:inline-flex;gap:4px;margin-inline-start:8px;vertical-align:middle}
+.chip .bb button{font:700 .9rem var(--u-h);border-radius:8px;padding:2px 8px;cursor:pointer;border:2px solid var(--c);color:var(--c);background:var(--s);min-height:34px}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.team{grid-template-columns:1fr}}
+.col{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:12px;min-height:200px}
+.col h3{color:var(--c);text-align:center;margin-bottom:8px}
+.col ol{padding-inline-start:26px;display:flex;flex-direction:column;gap:6px}
+.col li{font-family:var(--u-r);font-size:1.3rem;background:#fff;border-radius:10px;padding:0 8px}
+.c-good{--c:#1f8a5c;--s:#e2f4ea}.c-bad{--c:#d2452f;--s:#fbe6e2}
+#qm .u-q{display:none}
+.big{font-family:var(--u-r);font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.9;text-align:center;color:var(--u-main-d)}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة السادسة عشرة · الطّاقَة</div>
+  <h1>فَهْمُ المَسْموعِ</h1>
+  <p class="sub">فهم المسموع والتكلّم · الدرس ٢٠٤ · بِطاقَةُ الأرْقام: نِفْطٌ كَثيرٌ وَشَعْبٌ فَقير</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c204"></div></div>
+</section>
+
+<section class="slide" data-t="قبل الاستماع">
+ <h2 class="u-h2">قَبْلَ الاسْتِماع: كَلِماتٌ في الخَبَر</h2>
+ <p class="u-lead">اقْرَأْ هَذِهِ الكَلِماتِ وَمَعانِيَها؛ سَتَسْمَعُها في الخَبَر.</p>
+ <div class="keys">
+  <div class="key"><b>هَدِيَّةٌ مِنَ السَّماء</b><span>خَيْرٌ يَأْتي بِلا تَعَب، كَأنَّهُ نَزَلَ مِنَ السَّماء.</span></div>
+  <div class="key"><b>أثارَتْ غَضَبَ…</b><span>جَعَلَتْهُ يَغْضَب.</span></div>
+  <div class="key"><b>نَسَمَة</b><span>إنْسانٌ واحِد (في عَدَدِ السُّكّان).</span></div>
+  <div class="key"><b>رَحَّبَ بِـ…</b><span>فَرِحَ بِهِ وَقَبِلَه.</span></div>
+  <div class="key"><b>مُنَظَّمَةُ أوبك</b><span>مُنَظَّمَةُ الدُّوَلِ المُصَدِّرَةِ لِلنِّفْط.</span></div>
+  <div class="key"><b>بَرْميل</b><span>وِعاءٌ كَبيرٌ يُقاسُ بِهِ النِّفْط.</span></div>
+  <div class="key"><b>مَوارِد</b><span>ما تَأْخُذُ مِنْهُ الدَّوْلَةُ مالَها.</span></div>
+  <div class="key"><b>الدُّيونُ الخارِجِيَّة</b><span>مالٌ أخَذَتْهُ الدَّوْلَةُ مِنْ دُوَلٍ أُخْرى، وَعَلَيْها أنْ تَرُدَّه.</span></div>
+ </div>
+</section>
+
+<section class="slide" data-t="استمع" data-ex>
+ <h2 class="u-h2">اسْتَمِعْ إلى الخَبَر، ثُمَّ أكْمِلِ العِباراتِ التّالِيَة</h2>
+ <div class="u-audio"><span class="lbl">📻 الخَبَر</span><audio id="aud" controls preload="auto" src="{{AUDIO:204}}"></audio><button type="button" class="u-btn" id="playNews">▶ اسْمَعِ الخَبَر</button></div>
+ <div class="news"><div><div class="u-prog"><i id="p1"></i></div><div id="e1"></div></div>
+  <div class="card" aria-live="polite"><h3>بِطاقَةُ الأرْقام: نَيْجيريا</h3><div class="tiles" id="tiles"></div></div></div>
+</section>
+
+<section class="slide" data-t="النص">
+ <h2 class="u-h2">نَصُّ الخَبَر</h2>
+ <p class="u-lead">اسْمَعْ واقْرَأْ مَعًا. اضْغَطْ أيَّ جُمْلَةٍ لِتَسْمَعَها.</p>
+ <div id="textBox"><div class="para locked">🔒 أكْمِلِ العِباراتِ أوَّلًا، ثُمَّ يَظْهَرُ النَّصّ.<br><button type="button" class="u-btn ghost" id="unlock" style="margin-top:12px">أظْهِرِ النَّصَّ الآن (لِلْمُعَلِّم)</button></div></div>
+</section>
+
+<section class="slide" data-t="تكلّم ١">
+ <h2 class="u-h2">تَكَلَّمْ: التَّدْريب (١) تَبادَلِ الأسْئِلَةَ وَالأجْوِبَةَ مَعَ زَميلِك <span class="u-tag">نَشاطٌ ثُنائِيّ</span></h2>
+ <p class="u-lead">اخْتَرْ بِطاقَة: الطّالِبُ (أ) يَسْأل، وَالطّالِبُ (ب) يُجيب، ثُمَّ تَتَبادَلانِ الدَّوْرَ مَعَ كُلِّ بِطاقَة.</p>
+ <div class="deck"><div class="qcard"><div class="turn" id="turn"></div><div class="qq" id="qq"></div><div id="qst"></div><div id="qm" style="margin-top:10px"></div></div>
+  <ul class="qlist" id="qlist"></ul></div>
+</section>
+
+<section class="slide" data-t="تكلّم ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢): ناقِشْ مَعَ فَريقٍ مِنْ زُمَلائِك <span class="u-tag">نَشاطُ الفَريق</span></h2>
+ <p class="u-lead">قَبْلَ المَوْضوعِ (٢) «كَيْفَ نُحافِظُ عَلى النِّفْطِ؟»: ضَعْ كُلَّ عَمَلٍ في عَمودِه، ثُمَّ زِدْ عَمَلًا مِنْ عِنْدِك.</p>
+ <div class="chips" id="chips"></div>
+ <div class="team"><div class="col c-good"><h3>نُحافِظُ عَلى النِّفْط</h3><ol id="colGood"></ol></div><div class="col c-bad"><h3>نُسْرِفُ في النِّفْط</h3><ol id="colBad"></ol></div></div>
+ <div class="u-fb" id="tfb" role="status" aria-live="polite"></div>
+</section>
+
+<section class="slide" data-t="موضوعات النقاش">
+ <h2 class="u-h2">مَوْضوعاتُ النِّقاش <span class="u-tag">نَشاطُ الفَريق</span></h2>
+ <p class="u-lead">يَتَكَلَّمُ كُلُّ فَريقٍ في مَوْضوع، ثُمَّ يَنْظُرُ في المِثال.</p>
+ <div id="topics"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">ماذا عَرَفْنا مِنَ الخَبَر؟</h2>
+ <div class="u-sum">
+  <div><b>نَيْجيريا وَالنِّفْط</b><p class="u-text">سادِسُ أكْبَرِ مُصَدِّرٍ في أوبك، تُنْتِجُ نَحْوَ مِلْيونَيْ بَرْميلٍ يَوْمِيًّا، وَتَعْتَمِدُ عَلَيْهِ بِنِسْبَةِ ٩٥ في المِئَة.</p></div>
+  <div><b>وَلَكِنْ…</b><p class="u-text">نِصْفُ سُكّانِها (١١٧ مِلْيونَ نَسَمَةٍ) يَعيشُ بِأقَلَّ مِنْ دولارٍ في اليَوْم، وَعَلَيْها نَحْوُ ثَلاثينَ مِلْيارَ دولارٍ ديونًا.</p></div>
+  <div><b>فِكْرَةٌ لِلنِّقاش</b><p class="u-text">لِماذا يَكونُ بَلَدٌ غَنِيٌّ بِالنِّفْطِ فَقيرًا؟</p></div>
+ </div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+const au=$('#aud');const S=U.syncAudio(au,[]);
+const NEWS=[14.4,88.3];
+$('#playNews').onclick=()=>S.seg(...NEWS);
+/* بطاقة الأرقام */
+const K={sun:'#f2b705',red:'#d2452f',oil:'#2e2e35',w:'#ffffff'};
+const sv=b=>`<svg viewBox="0 0 120 54" aria-hidden="true">${b}</svg>`;
+const man=(x,c)=>`<circle cx="${x}" cy="14" r="6" fill="${c}"/><path d="M${x-8} 40 v-12 q0 -8 8 -8 q8 0 8 8 v12z" fill="${c}"/>`;
+const barrel=(x,c=K.sun)=>`<rect x="${x-11}" y="12" width="22" height="34" rx="4" fill="${c}"/><path d="M${x-11} 22 H${x+11} M${x-11} 36 H${x+11}" stroke="#2e2e35" stroke-width="2"/>`;
+const TILES=[
+ {k:'الخَبَرُ عِنْدَهُمْ',v:'هَدِيَّةٌ مِنَ السَّماء',g:sv(`<path d="M18 46 L42 30 L60 36 L96 8" stroke="${K.red}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M96 8 l-12 2 l8 9z" fill="${K.red}"/><rect x="62" y="30" width="26" height="18" rx="2" fill="${K.sun}"/><path d="M75 30 v18 M62 39 h26" stroke="#2e2e35" stroke-width="2"/>`)},
+ {k:'السُّكّان',v:'١١٧ مِلْيونَ نَسَمَة',g:sv([0,1,2,3,4,5].map(i=>man(12+i*19,i<3?K.sun:'#ffffff88')).join(''))},
+ {k:'في أوبك',v:'السّادِسَة',g:sv([0,1,2,3,4,5,6].map(i=>`<rect x="${104-i*15}" y="${8+i*5}" width="11" height="${40-i*5}" rx="2" fill="${i===5?K.sun:'#ffffff55'}"/>`).join(''))},
+ {k:'الاعْتِمادُ عَلى النِّفْط',v:'٩٥ في المِئَة',g:sv(`<circle cx="60" cy="27" r="20" fill="none" stroke="#ffffff33" stroke-width="10"/><circle cx="60" cy="27" r="20" fill="none" stroke="${K.sun}" stroke-width="10" stroke-dasharray="${(2*Math.PI*20*.95).toFixed(1)} 200" transform="rotate(-90 60 27)"/>`)},
+ {k:'الإنْتاجُ في اليَوْم',v:'مِلْيونا بَرْميل',g:sv(barrel(44)+barrel(76))},
+ {k:'الدُّيونُ الخارِجِيَّة',v:'نَحْوُ ٣٠ مِلْيارَ دولار',g:sv(`<rect x="22" y="10" width="76" height="36" rx="5" fill="${K.red}"/><text x="60" y="35" font-size="18" font-weight="700" fill="#fff" text-anchor="middle" font-family="NaskhL">− ٣٠</text>`)}];
+$('#tiles').innerHTML=TILES.map((t,i)=>`<div class="tile" id="t${i}"><div class="q">؟</div><div class="k">${t.k}</div></div>`).join('');
+const fillT=i=>{const t=TILES[i],e=$('#t'+i);e.className='tile on';e.innerHTML=`${t.g}<div class="v">${t.v}</div><div class="k">${t.k}</div>`};
+/* المقاطع: [بداية، نهاية] لكل عبارة */
+const SEG=[[14.4,26.2],[26.2,37.9],[51.0,58.2],[51.0,64.1],[64.1,69.4],[80.0,88.3]];
+const R=i=>`<button type="button" class="rep" data-seg="${i}">🔊 أعِدِ المَقْطَع</button>`;
+const Q=(i,q,a,w)=>({q:`${q.replace('...','<span class="dots">........</span>')}<br>${R(i)}`,steps:[{choices:[a,...w],a:0,r:true}],ok:`✔ ${q.replace('...',`<b class="u-hl">${a}</b>`)}`,after:()=>fillT(i)});
+const T=[Q(0,'١- شَعَرَ أهْلُ نَيْجيريا بِالسُّرورِ عِنْدَما ...','ارْتَفَعَتْ أسْعارُ النِّفْطِ',['انْخَفَضَتْ أسْعارُ النِّفْطِ','زادَتْ ديونُها الخارِجِيَّةُ']),
+ Q(1,'٢- عَدَدُ سُكّانِ نَيْجيريا نَحْوُ ...','١١٧ مِلْيونَ نَسَمَةٍ',['٩٥ مِلْيونَ نَسَمَةٍ','٣٠ مِلْيونَ نَسَمَةٍ']),
+ Q(2,'٣- نَيْجيريا هِيَ الدَّوْلَةُ ... في المُنَظَّمَةِ.','السّادِسَةُ',['الأولى','الثّانِيَةُ']),
+ Q(3,'٤- يَعْتَمِدُ اقْتِصادُ نَيْجيريا عَلى النِّفْطِ، بِنِسْبَةِ ...','٩٥ في المِئَةِ',['٥٠ في المِئَةِ','٦ في المِئَةِ']),
+ Q(4,'٥- تُنْتِجُ نَيْجيريا في اليَوْمِ نَحْوَ ...','مِلْيونَيْ بَرْميلٍ',['١١٧ مِلْيونَ بَرْميلٍ','ثَلاثينَ ألْفَ بَرْميلٍ']),
+ Q(5,'٦- المَبْلَغُ المَطْلوبُ مِنْ نَيْجيريا ...','نَحْوُ ثَلاثينَ مِلْيارَ دولارٍ',['أقَلُّ مِنْ دولارٍ واحِدٍ','نَحْوُ مِلْيونَيْ دولارٍ'])];
+U.drill($('#e1'),T,{prog:'#p1',end:'📻 أحْسَنْت! امْتَلَأَتْ بِطاقَةُ الأرْقام. انْتَقِلْ إلى النَّصّ.',onEnd:showText});
+document.addEventListener('click',e=>{const b=e.target.closest('.rep');if(b){const [s,t]=SEG[+b.dataset.seg];S.seg(s,t)}});
+/* النص المتزامن */
+const TX=[[14.4,26.2,'ينظرُ النّيجيريّونَ إلى أسعارِ النِّفْطِ المرتَفِعَةِ التي أثارتْ غَضَبَ أوروبّا، على أنّها هَدِيَّةٌ مِن السماءِ هَبَطَتْ على نَيْجيريا'],
+ [26.2,37.9,'البلدِ الذي يعيشُ نِصفُ سُكّانِه الذينَ يبلُغُ عددُهُم (١١٧ مليونَ نَسَمَةٍ) بأقلَّ من دولارٍ واحدٍ في اليوم،'],
+ [37.9,41.9,'على الرّغْمِ من ثَروتِه النِّفْطِيةِ الكبيرةِ.'],
+ [41.9,51.0,'وقد رَحّبَ وزيرُ المالِ النّيجيريُّ بأسعارِ النِّفْطِ المرتَفِعةِ قائلاً: إنّها هَدِيّةُ السّماءِ.'],
+ [51.0,64.1,'وتَعْتَمِدُ نَيْجيريا (سادسُ أكبرِ مُصَدِّرٍ للنّفطِ في مُنَظَّمَةِ أوبكَ) بنسبَةِ ٩٥ في المئَةِ من مواردِها على النِّفْطِ'],
+ [64.1,69.4,'الذي يبلُغُ إنتاجُها منهُ نحوَ مِلْيوني بَرْميلٍ يومياً.'],
+ [69.4,80.0,'ولكنّ نَيْجيريا، على الرَّغْمِ من هذِهِ الثَّرواتِ الكبيرةِ منَ النِّفْطِ والغازِ، ما زالت بينَ أفقرِ بُلدانِ النِّفْطِ في العالم،'],
+ [80.0,88.3,'والمَطلوبُ منها من الديونِ الخارِجيّةِ يَبلُغُ نحوَ ثلاثينَ مِلْيارَ دولارٍ.']];
+function showText(){const tb=$('#textBox');if(tb.dataset.on)return;tb.dataset.on=1;
+ tb.innerHTML=`<div class="u-audio"><span class="lbl">🔊</span><audio id="aud2" controls preload="auto" src="${au.src}"></audio><button type="button" class="u-btn" id="pAll2">▶ النَّصُّ كامِلًا</button></div><div class="para">${TX.map(([s,e,t])=>`<span class="u-line" data-s="${s}" data-e="${e}">${t}</span> `).join('')}</div>`;
+ const s2=U.syncAudio($('#aud2'),$$('.para .u-line',tb));$('#pAll2').onclick=()=>s2.seg(...NEWS)}
+$('#unlock').onclick=showText;
+/* تكلّم ١: بطاقات الأسئلة */
+const QS=[['١- هَلْ يُصَدِّرُ بَلَدُكَ النِّفْطَ؟','نَعَمْ، يُصَدِّرُ بَلَدي… / لا، لا يُصَدِّرُ…','نَعَمْ، يُصَدِّرُ بَلَدي النِّفْطَ إلى بِلادٍ كَثيرَةٍ.'],
+ ['٢- هَلْ يَسْتَوْرِدُ بَلَدُكَ النِّفْطَ؟','يَسْتَوْرِدُ بَلَدي… لِأنَّ…','لا، لا يَسْتَوْرِدُ بَلَدي النِّفْطَ؛ لِأنَّ فيهِ نِفْطًا كَثيرًا.'],
+ ['٣- ما سِعْرُ بَرْميلِ النِّفْطِ هَذِهِ الأيّامَ؟','سِعْرُ البَرْميلِ نَحْوُ… دولارًا.','سِعْرُ البَرْميلِ هَذِهِ الأيّامَ نَحْوُ … دولارًا. (ابْحَثْ عَنِ الرَّقْمِ الجَديد)'],
+ ['٤- مَتى تَرْتَفِعُ أسْعارُ النِّفْطِ؟ وَمَتى تَنْخَفِضُ؟','تَرْتَفِعُ عِنْدَما… وَتَنْخَفِضُ عِنْدَما…','تَرْتَفِعُ عِنْدَما يَقِلُّ المَعْروضُ أوْ تَحْدُثُ أزْمَةٌ، وَتَنْخَفِضُ عِنْدَما يَكْثُرُ المَعْروضُ.'],
+ ['٥- هَلْ يُواجِهُ بَلَدُكَ أزْمَةً في النِّفْطِ أحْيانًا؟ لِماذا؟','نَعَمْ، أحْيانًا؛ لِأنَّ… / لا؛ لِأنَّ…','نَعَمْ، أحْيانًا؛ لِأنَّ المَعْروضَ مِنَ الوَقودِ يَقِلُّ في المَحَطّاتِ.'],
+ ['٦- هَلْ يَسْتَهْلِكُ بَلَدُكَ كَثيرًا مِنَ النِّفْطِ؟ لِماذا؟','يَسْتَهْلِكُ بَلَدي… لِأنَّ…','نَعَمْ، يَسْتَهْلِكُ كَثيرًا؛ لِأنَّ فيهِ سَيّاراتٍ وَمَصانِعَ كَثيرَةً.']];
+let cq=0;const seen=new Set();
+function drawQ(){seen.add(cq);const q=QS[cq];const a=cq%2===0;
+ $('#turn').innerHTML=`<span class="${a?'ask':'ans'}">(أ) ${a?'يَسْأل':'يُجيب'}</span><span class="${a?'ans':'ask'}">(ب) ${a?'يُجيب':'يَسْأل'}</span>`;
+ $('#qq').textContent=q[0];$('#qst').innerHTML=`<span class="st">${q[1]}</span>`;
+ U.reveal($('#qm'),[{q:'مِثالٌ لِلْجَواب',a:q[2]}],{btn:'أظْهِرْ مِثالًا (بَعْدَ أنْ تُجيب)'});
+ $('#qlist').innerHTML=QS.map((x,i)=>`<li><button type="button" data-i="${i}" aria-current="${i===cq}" class="${seen.has(i)?'seen':''}">${x[0]}</button></li>`).join('');
+ $$('#qlist button').forEach(b=>b.onclick=()=>{cq=+b.dataset.i;drawQ()})}
+drawQ();
+/* تكلّم ٢: الفرز */
+const CH=[['نَرْكَبُ الحافِلَةَ إلى العَمَلِ',1],['نَمْشي إلى الأماكِنِ القَريبَةِ',1],['نَسْتَعْمِلُ الطّاقَةَ الشَّمْسِيَّةَ',1],['يَرْكَبُ الأصْدِقاءُ سَيّارَةً واحِدَةً',1],
+ ['كُلُّ واحِدٍ يَرْكَبُ سَيّارَتَهُ وَحْدَهُ',0],['نَتْرُكُ مُحَرِّكَ السَّيّارَةِ يَعْمَلُ وَنَحْنُ واقِفونَ',0],['نَرْكَبُ السَّيّارَةَ إلى البَقّالَةِ القَريبَةِ',0]];
+let left=CH.length;
+$('#chips').innerHTML=U.shuffle(CH.map((c,i)=>i)).map(i=>`<span class="chip" data-i="${i}">${CH[i][0]}<span class="bb"><button type="button" class="c-good" data-to="1" aria-label="نُحافِظ">✔ نُحافِظ</button><button type="button" class="c-bad" data-to="0" aria-label="نُسْرِف">✗ نُسْرِف</button></span></span>`).join('');
+$$('#chips .chip').forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{const it=CH[+c.dataset.i],fb=$('#tfb');
+ if(+b.dataset.to!==it[1]){fb.className='u-fb bad';fb.textContent='فَكِّرْ: هَلْ هَذا العَمَلُ يُوَفِّرُ الوَقودَ أمْ يُضَيِّعُه؟';b.disabled=true;return}
+ $(it[1]?'#colGood':'#colBad').insertAdjacentHTML('beforeend',`<li>${it[0]}</li>`);c.remove();U.addScore(2);fb.className='u-fb ok';fb.textContent='✔';
+ if(--left===0){fb.textContent='👏 الآنَ يَقْرَأُ كُلُّ فَريقٍ عَمودَهُ، ويَزيدُ عَمَلًا مِنْ عِنْدِه.';U.markDone($('#chips').closest('.slide'))}}));
+/* موضوعات النقاش */
+U.reveal($('#topics'),[{q:'لِماذا تَحْدُثُ أزْمَةٌ في النِّفْطِ أحْيانًا؟',a:'تَحْدُثُ الأزْمَةُ عِنْدَما يَقِلُّ المَعْروضُ مِنَ النِّفْطِ، أوْ يَحْدُثُ خِلافٌ بَيْنَ الدُّوَلِ الصِّناعِيَّةِ وَالدُّوَلِ المُنْتِجَةِ لِلنِّفْطِ.'},
+ {q:'كَيْفَ نُحافِظُ عَلى النِّفْطِ؟',a:'نَرْكَبُ الحافِلَةَ، وَنَمْشي إلى الأماكِنِ القَريبَةِ، وَلا نُسْرِفُ في اسْتِعْمالِ السَّيّارَةِ.'},
+ {q:'ما الطّاقَةُ الَّتي يُمْكِنُ أنْ تَحُلَّ مَحَلَّ النِّفْطِ؟',a:'الطّاقَةُ الشَّمْسِيَّةُ، وَطاقَةُ الرِّياحِ، وَطاقَةُ الماءِ.'},
+ {q:'ماذا تَفْعَلُ الدُّوَلُ الفَقيرَةُ، عِنْدَما تَرْتَفِعُ أسْعارُ النِّفْطِ؟',a:'تَشْتَري قَليلًا مِنَ النِّفْطِ، وَتَأْخُذُ ديونًا مِنْ دُوَلٍ أُخْرى، وَيَتْعَبُ النّاسُ فيها.'}],{btn:'أظْهِرْ مِثالًا (بَعْدَ النِّقاش)'});
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`⚡ نِقاطُكَ: ${AR(U.score())}`});
+U.init();
+}
+</script></body></html>

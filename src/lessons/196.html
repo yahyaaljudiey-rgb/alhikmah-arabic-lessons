@@ -1,0 +1,218 @@
+<!--META {"unit":16,"num":"١٩٦","title":"فاتورَةُ الكَهْرَباء","title_plain":"فاتورة الكهرباء","kind":"حوار","desc":"درس حوار تفاعلي: فاتورة الكهرباء — بصوت الكتاب، مع عدّاد البيت الذي يرتفع وينخفض، وتدريبات الاستيعاب والمفردات — العربية بين يديك ٢، الدرس ١٩٦"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «عَدّادُ البَيْت» — فاتورة حيّة بجانب الحوار: ترتفع مع التبذير وتنخفض مع الأسلوب الجديد، ثم يُطفئ الطالب بنفسه ما لا حاجة إليه. */
+.dlg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.dlg{grid-template-columns:1fr}.side{position:static!important}}
+.lines{display:flex;flex-direction:column;gap:4px}
+.ln{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:baseline}
+.ln .who{font-weight:700;font-size:1.05rem;text-align:center;border-radius:var(--leaf-s);padding:2px 4px;color:#fff;background:var(--c)}
+.ln .say{font-family:var(--u-r);font-size:clamp(1.35rem,2.7vw,1.8rem);line-height:1.95}
+.w-ab{--c:#2b4c9b}.w-um{--c:#b06a00}
+.scene-tag{text-align:center;font-weight:700;color:var(--u-main-d);background:var(--u-main-s);border-radius:var(--leaf-s);padding:4px;margin:8px 0}
+.side{position:sticky;top:84px}
+.gl{color:var(--u-main-d);border-bottom:2px dotted var(--u-main);cursor:pointer;background:none;border-top:0;border-inline:0;font:inherit;padding:0}
+.gloss{margin-top:10px;min-height:3.2em;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:8px 12px;font-size:1.1rem}
+/* الفاتورة */
+.bill{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:14px 16px 12px;box-shadow:0 6px 18px rgba(29,53,115,.08);position:relative;overflow:hidden}
+.bill::before{content:"";position:absolute;inset-inline:0;top:0;height:8px;background:var(--u-main)}
+.bill .hd{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--u-main-d);margin-top:4px}
+.bill .mo{font-size:.95rem;color:var(--u-mute);background:var(--u-sky);border-radius:99px;padding:1px 12px}
+.bill .amt{font-family:var(--u-h);font-weight:700;font-size:clamp(2.6rem,6vw,3.6rem);line-height:1.2;text-align:center;margin:6px 0 2px;color:var(--amt,#1d3573);transition:color .4s}
+.bill .amt small{font-size:.35em;color:var(--u-mute);font-weight:700}
+.bill .tag{text-align:center;font-weight:700;min-height:1.7em;color:var(--amt,#1d3573)}
+.meter{height:16px;border-radius:99px;background:#eef1f8;overflow:hidden;margin:6px 0 10px}
+.meter i{display:block;height:100%;width:50%;background:var(--amt,#2b4c9b);border-radius:99px;transition:width .8s ease,background .4s}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ic{border-radius:12px;background:#f1f3f8;padding:4px 2px 0;text-align:center;font-size:.78rem;font-weight:700;color:#8a91a3;transition:background .3s,color .3s}
+.ic svg{width:100%;height:42px;display:block;filter:grayscale(1);opacity:.5;transition:filter .3s,opacity .3s}
+.ic.on{background:#fff6d8;color:#7a4b00;box-shadow:0 0 0 2px #f2b705 inset}
+.ic.on svg{filter:none;opacity:1}
+.bill.hi{--amt:#c0392b}.bill.lo{--amt:#1f8a5c}
+.gift{font-size:2rem;text-align:center;min-height:0}
+/* لعبة الإطفاء */
+.house{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.house{grid-template-columns:1fr}}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.chip{background:#fff6d8;border:2.5px solid #f2b705;border-radius:var(--leaf-s);padding:8px;text-align:center;transition:background .3s,border-color .3s,opacity .3s}
+.chip svg{width:86px;height:58px}
+.chip .t{font-family:var(--u-r);font-size:1.2rem;line-height:1.6;min-height:3.2em}
+.chip .bb{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.chip .bb button{font:700 1rem var(--u-h);border-radius:10px;padding:6px 10px;cursor:pointer;border:2px solid var(--c);color:var(--c);background:var(--s);min-height:42px}
+.chip .bb button[disabled]{opacity:.35;cursor:default}
+.c-off{--c:#1d3573;--s:#e3eafb}.c-keep{--c:#b06a00;--s:#fdf0d5}
+.chip.off{background:#eef0f4;border-color:#c8ccd6}.chip.off svg{filter:grayscale(1);opacity:.45}
+.chip.kept{background:#e2f4ea;border-color:#1f8a5c}
+.chip .res{font-weight:700;font-size:1rem;color:var(--u-leaf)}
+/* الترتيب */
+.steps{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;counter-reset:s}
+.slot{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:10px;border:2.5px dashed var(--u-line);border-radius:var(--leaf-s);padding:6px 10px;min-height:58px;background:#fff}
+.slot b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--u-sky);color:var(--u-main-d);font-size:1.15rem}
+.slot.full{border-style:solid;border-color:var(--u-leaf);background:var(--u-leaf-s)}
+.slot.full b{background:var(--u-leaf);color:#fff}
+.slot span{font-family:var(--u-r);font-size:clamp(1.2rem,2.5vw,1.5rem);line-height:1.7}
+.pool .u-opt{text-align:start}
+.ico{display:block;width:150px;height:100px;margin:0 auto 6px}
+.end2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.end2 .art{border-radius:var(--leaf);overflow:hidden;border:2px solid var(--u-line)}
+.end2 .art svg{display:block;width:100%;height:auto}
+.end2 p{text-align:center;font-weight:700;margin-top:4px}
+.say-it{font-family:var(--u-r);font-size:clamp(1.5rem,3.4vw,2.2rem);text-align:center;line-height:1.9;color:var(--u-main-d);margin:12px 0}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة السادسة عشرة · الطّاقَة</div>
+  <h1>فاتورَةُ الكَهْرَباء</h1>
+  <p class="sub">حوار · الدرس ١٩٦ · عَدّادُ البَيْت: مَتى تَرْتَفِعُ الفاتورَةُ؟ وَمَتى تَنْخَفِض؟</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c196"></div></div>
+</section>
+
+<section class="slide" data-t="الحوار">
+ <h2 class="u-h2">الحِوار: اسْمَعْ واقْرَأْ، وَراقِبِ الفاتورَة</h2>
+ <div class="u-audio"><span class="lbl">🔊 صَوْتُ الكِتاب</span><audio id="aud" controls preload="auto" src="{{AUDIO:196}}"></audio><button type="button" class="u-btn" id="playAll">▶ الحِوارُ كامِلًا</button></div>
+ <p class="u-lead" style="margin-bottom:8px">اضْغَطْ أيَّ سَطْرٍ لِتَسْمَعَهُ وَحْدَه. والكَلِماتُ المُنَقَّطَةُ: اضْغَطْها لِتَعْرِفَ مَعْناها.</p>
+ <div class="dlg">
+  <div class="lines" id="lines">
+   <div class="ln w-ab u-line" data-s="32.3" data-e="38.9" data-v="up"><span class="who">الأبُ</span><span class="say">يا أُمَّ أحْمَدَ، <button type="button" class="gl" data-g="0">تَضاعَفَتْ</button> فاتورَةُ الكَهْرَباءِ هَذا الشَّهْرَ!</span></div>
+   <div class="ln w-um u-line" data-s="38.9" data-e="53.8" data-v="list"><span class="who">الأمُّ</span><span class="say">لا عَجَبَ في ذلِكَ، فَقَدْ أصْبَحْنا <button type="button" class="gl" data-g="1">نَسْتَهْلِكُ</button> الكَهْرَباءَ كَثيراً: في الإضاءَةِ، وَالحاسوبِ، وَالمِذْياعِ، وَالخَلاطِ، وَالفُرْنِ الكَهْرَبائِيِّ، وَالغَسّالَةِ، وَالمِكْنَسَةِ الكَهْرَبائِيَّةِ، وَغَيرِ ذلِكَ.</span></div>
+   <div class="ln w-ab u-line" data-s="53.8" data-e="64.0" data-v="waste"><span class="who">الأبُ</span><span class="say">ألاحِظُ أنَّ الأوْلادَ، يَتْرُكونَ الأجْهِزَةَ الكَهْرَبائِيَّةَ، تَعْمَلُ طولَ اليَومِ، وَكَذلِكَ الإضاءَةَ، وَهَذا <button type="button" class="gl" data-g="2">تَبْذيرٌ</button>.</span></div>
+   <div class="ln w-um u-line" data-s="64.0" data-e="76.3" data-v="budget"><span class="who">الأمُّ</span><span class="say">تَكَلَّمْنا مَعَ الأوْلادِ كَثيراً، وقُلْنا لَهُمْ، نَحْنُ نَسْتَهْلِكُ الكَهْرَباءَ كَثيراً جِدًّا، وَهَذا يُؤَثِّرُ في <button type="button" class="gl" data-g="3">ميزانِيَّةِ</button> البَيْتِ، وَلَكِنْ لا <button type="button" class="gl" data-g="4">مُسْتَجيبَ</button> لِما نَقولُ.</span></div>
+   <div class="ln w-ab u-line" data-s="76.3" data-e="87.0" data-v="idea"><span class="who">الأبُ</span><span class="say">لَدَيَّ فِكْرَةٌ، نَقولُ لِلأوْلادِ، إذا <button type="button" class="gl" data-g="5">انْخَفَضَ</button> اسْتِهْلاكُ الكَهْرَباءِ؛ فَسَوْفَ نُعْطي كُلَّ واحِدٍ <button type="button" class="gl" data-g="6">مُكافَأَةً</button>.</span></div>
+   <div class="ln w-um u-line" data-s="87.0" data-e="89.3" data-v="idea"><span class="who">الأمُّ</span><span class="say">هَيّا نُجَرِّبْ هَذا <button type="button" class="gl" data-g="7">الأُسْلوبَ</button>.</span></div>
+   <div class="scene-tag">[ في الشَّهْرِ التّالي ]</div>
+   <div class="ln w-ab u-line" data-s="89.3" data-e="98.9" data-v="down"><span class="who">الأبُ</span><span class="say">ما شاءَ اللهُ، انْخَفَضَتْ فاتورَةُ الكَهْرَباءِ كَثيراً هَذا الشَّهْرَ. أعْتَقِدُ أنَّ أُسْلوبَنا نَجَحَ.</span></div>
+   <div class="ln w-um u-line" data-s="98.9" data-e="101.6" data-v="gift"><span class="who">الأمُّ</span><span class="say">وَأيْنَ مُكافَأَةُ الأوْلادِ؟</span></div>
+   <div class="ln w-ab u-line" data-s="101.6" data-e="104.6" data-v="gift"><span class="who">الأبُ</span><span class="say">سَأُحْضِرُها مَعي، إنْ شاءَ اللهُ.</span></div>
+  </div>
+  <div class="side"><div class="bill" id="bill"></div><div class="gloss" id="gloss">💡 اضْغَطْ كَلِمَةً مُنَقَّطَة.</div></div>
+ </div>
+</section>
+
+<section class="slide" data-t="أطفئ ما لا تحتاجه" data-ex>
+ <h2 class="u-h2">أنْتَ أحَدُ الأوْلاد: أطْفِئْ ما لا تَحْتاجُهُ!</h2>
+ <p class="u-lead">اقْرَأْ ما يَحْدُثُ في البَيْت: هَلْ نُطْفِئُ الجِهازَ أمْ نَحْتاجُهُ الآنَ؟ راقِبِ الفاتورَةَ وَهِيَ تَنْخَفِض.</p>
+ <div class="house"><div class="rooms" id="rooms"></div>
+  <div class="side"><div class="bill" id="bill2"></div><div class="u-fb" id="hfb" role="status" aria-live="polite"></div></div></div>
+</section>
+
+<section class="slide" data-t="استيعاب ١" data-ex>
+ <h2 class="u-h2">التَّدْريب (١): ضَعْ (✓) أوْ (✗)، ثُمَّ صَحِّحِ الخَطَأ</h2>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="استيعاب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢): رَتِّبِ الجُمَلَ التّالِيَةَ، كَما وَرَدَتْ في الحِوارِ</h2>
+ <p class="u-lead">اضْغَطِ الجُمْلَةَ الّتي تَأْتي أوَّلًا، ثُمَّ الّتي بَعْدَها… حَتّى تَمْتَلِئَ الخُطُوات.</p>
+ <div class="steps" id="slots"></div>
+ <div class="u-opts pool" id="opool"></div>
+ <div class="u-fb" id="ofb" role="status" aria-live="polite"></div>
+</section>
+
+<section class="slide" data-t="مفردات ١" data-ex>
+ <h2 class="u-h2">مُفْرَدات (١): اكْتُبْ أسْماءَ الأجْهِزَة</h2>
+ <p class="u-lead">اقْرَأِ الوَصْفَ، وَاخْتَرِ اسْمَ الجِهاز، ثُمَّ اكْتُبْهُ في دَفْتَرِك.</p>
+ <div class="u-prog"><i id="p3"></i></div><div id="e3"></div>
+</section>
+
+<section class="slide" data-t="مفردات ٢" data-ex>
+ <h2 class="u-h2">مُفْرَدات (٢): هاتِ مِنَ النَّصِّ كَلِماتٍ بِمَعْنى ما يَلي</h2>
+ <div class="u-prog"><i id="p4"></i></div><div id="e4"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">أُسْلوبُنا نَجَح!</h2>
+ <div class="end2"><div><div class="art" data-art="billUp"></div><p style="color:#c0392b">الشَّهْرُ الأوَّل: تَضاعَفَتِ الفاتورَة</p></div>
+  <div><div class="art" data-art="billDown"></div><p style="color:#1f8a5c">الشَّهْرُ التّالي: انْخَفَضَتِ الفاتورَة</p></div></div>
+ <p class="say-it">تَكَلَّمْ: ماذا تَفْعَلُ أنْتَ في بَيْتِكَ لِيَنْخَفِضَ اسْتِهْلاكُ الكَهْرَباءِ؟</p>
+ <p class="u-lead" style="text-align:center">ثُمَّ مَثِّلِ الحِوارَ مَعَ زَميلِك: أحَدُكُما الأبُ، والآخَرُ الأمُّ.</p>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* أيقونات الأجهزة (رسم أصلي) */
+const B='#2b4c9b',D='#1d3573',G='#f2b705',L='#c8ccd6';
+const sv=(b)=>`<svg viewBox="0 0 100 70" aria-hidden="true">${b}</svg>`;
+const IC={
+ lamp:['الإضاءَة',sv(`<circle cx="50" cy="28" r="18" fill="${G}"/><rect x="42" y="44" width="16" height="12" rx="3" fill="${L}"/><path d="M44 50h12M44 54h12" stroke="#8a91a3" stroke-width="2"/>${[0,1,2,3,4].map(i=>`<path d="M50 28 l${Math.cos((i*45+200)*Math.PI/180)*30} ${Math.sin((i*45+200)*Math.PI/180)*30}" stroke="${G}" stroke-width="3" stroke-dasharray="3 9" />`).join('')}`)],
+ pc:['الحاسوب',sv(`<rect x="22" y="8" width="56" height="38" rx="4" fill="${D}"/><rect x="27" y="13" width="46" height="28" fill="#8fb1f0"/><rect x="45" y="46" width="10" height="8" fill="${L}"/><rect x="30" y="54" width="40" height="5" rx="2" fill="${L}"/>`)],
+ radio:['المِذْياع',sv(`<rect x="18" y="22" width="64" height="38" rx="8" fill="#b06a00"/><circle cx="38" cy="41" r="11" fill="#fdf0d5"/><circle cx="38" cy="41" r="5" fill="#b06a00"/><rect x="56" y="32" width="18" height="6" rx="2" fill="#fdf0d5"/><circle cx="65" cy="49" r="4" fill="#fdf0d5"/><path d="M30 22 L62 6" stroke="#545d70" stroke-width="3"/>`)],
+ blender:['الخَلّاط',sv(`<path d="M36 6 h28 l-5 38 h-18z" fill="#cfe3f7" stroke="${B}" stroke-width="3"/><path d="M40 30 h20 l-2 14 h-16z" fill="#f08a5d"/><rect x="34" y="44" width="32" height="18" rx="4" fill="${D}"/><circle cx="50" cy="53" r="4" fill="${G}"/>`)],
+ oven:['الفُرْن',sv(`<rect x="16" y="8" width="68" height="54" rx="6" fill="${L}"/><rect x="24" y="22" width="40" height="32" rx="3" fill="#3a3a42"/><rect x="28" y="26" width="32" height="24" fill="#f08a5d" opacity=".8"/>${[0,1,2].map(i=>`<circle cx="74" cy="${24+i*12}" r="4" fill="${D}"/>`).join('')}<rect x="24" y="12" width="52" height="5" rx="2" fill="#9aa1b3"/>`)],
+ washer:['الغَسّالَة',sv(`<rect x="22" y="6" width="56" height="60" rx="6" fill="#eef1f8" stroke="${L}" stroke-width="3"/><circle cx="50" cy="40" r="17" fill="${B}"/><circle cx="50" cy="40" r="11" fill="#8fb1f0"/><rect x="28" y="11" width="18" height="5" rx="2" fill="${L}"/><circle cx="68" cy="14" r="3" fill="${G}"/>`)],
+ vacuum:['المِكْنَسَة',sv(`<path d="M60 6 L44 50" stroke="#545d70" stroke-width="5" stroke-linecap="round"/><rect x="24" y="48" width="40" height="12" rx="5" fill="${D}"/><ellipse cx="72" cy="50" rx="14" ry="11" fill="#b06a00"/><path d="M58 50 h4" stroke="${D}" stroke-width="4"/><circle cx="66" cy="60" r="4" fill="#3a3a42"/><circle cx="80" cy="60" r="4" fill="#3a3a42"/>`)],
+ tv:['التِّلْفاز',sv(`<rect x="12" y="8" width="76" height="46" rx="5" fill="${D}"/><rect x="17" y="13" width="66" height="36" fill="#8fb1f0"/><path d="M17 40 l18 -14 l14 10 l12 -8 l22 12 v9 h-66z" fill="#5fa8d3"/><rect x="40" y="56" width="20" height="5" rx="2" fill="${L}"/>`)]};
+const KEYS=['lamp','pc','radio','blender','oven','washer','vacuum','tv'];
+/* حالات الفاتورة في الحوار */
+const ST={start:{a:240,m:'الشَّهْرُ الماضي',c:'',tag:'',on:[]},
+ up:{a:480,m:'هَذا الشَّهْر',c:'hi',tag:'⬆ تَضاعَفَتْ: مَرَّتَيْن!',on:['lamp','pc','radio','tv']},
+ list:{a:480,m:'هَذا الشَّهْر',c:'hi',tag:'كُلُّ هَذِهِ الأجْهِزَةِ تَسْتَهْلِك',on:[]},
+ waste:{a:480,m:'هَذا الشَّهْر',c:'hi',tag:'تَعْمَلُ طولَ اليَوْمِ = تَبْذير',on:KEYS},
+ budget:{a:480,m:'هَذا الشَّهْر',c:'hi',tag:'ميزانِيَّةُ البَيْتِ تَتَأثَّر',on:KEYS},
+ idea:{a:480,m:'هَذا الشَّهْر',c:'hi',tag:'💡 الفِكْرَة: مُكافَأَةٌ إذا انْخَفَضَ الاسْتِهْلاك',on:['lamp','pc','tv']},
+ down:{a:240,m:'الشَّهْرُ التّالي',c:'lo',tag:'⬇ انْخَفَضَتْ كَثيرًا — الأُسْلوبُ نَجَح',on:['oven']},
+ gift:{a:240,m:'الشَّهْرُ التّالي',c:'lo',tag:'🎁 مُكافَأَةٌ لِكُلِّ واحِد',on:['oven']}};
+const LIST_T=[[44.2,'lamp'],[45.4,'pc'],[46.5,'radio'],[47.4,'blender'],[48.3,'oven'],[50.4,'washer'],[51.6,'vacuum']];
+function billHTML(el){el.innerHTML=`<div class="hd"><span>⚡ فاتورَةُ الكَهْرَباء</span><span class="mo" data-mo></span></div><div class="amt"><span data-n>٠</span> <small>رِيال</small></div><div class="tag" data-tag></div><div class="meter"><i data-m></i></div><div class="icons">${KEYS.map(k=>`<div class="ic" data-k="${k}">${IC[k][1]}${IC[k][0]}</div>`).join('')}</div>`;el._n=0}
+function count(el,to){const n=$('[data-n]',el);const from=el._n;el._n=to;const t0=performance.now();
+ (function f(t){const p=Math.min(1,(t-t0)/700);n.textContent=AR(Math.round(from+(to-from)*p));if(p<1)requestAnimationFrame(f)})(t0);$('[data-m]',el).style.width=Math.min(100,to/5)+'%'}
+function setBill(el,{a,m,c,tag,on}){el.className='bill '+(c||'');$('[data-mo]',el).textContent=m;$('[data-tag]',el).textContent=tag;count(el,a);$$('.ic',el).forEach(i=>i.classList.toggle('on',on.includes(i.dataset.k)))}
+const bill=$('#bill');billHTML(bill);setBill(bill,ST.start);
+const lines=$$('#lines .u-line');const au=$('#aud');const sync=U.syncAudio(au,lines);let curV='';
+function view(v){curV=v;setBill(bill,ST[v])}
+au.addEventListener('timeupdate',()=>{const l=lines.find(x=>x.classList.contains('now'));if(l&&l.dataset.v!==curV)view(l.dataset.v);
+ if(curV==='list'){const t=au.currentTime;$$('.ic',bill).forEach(i=>{const e=LIST_T.find(x=>x[1]===i.dataset.k);i.classList.toggle('on',!!e&&t>=e[0])})}});
+$('#playAll').onclick=()=>{view('start');sync.playAll()};
+lines.forEach(l=>l.addEventListener('click',()=>{view(l.dataset.v);if(l.dataset.v==='list')setBill(bill,{...ST.list,on:KEYS.slice(0,7)})}));
+const GL=[['تَضاعَفَتْ','زادَتْ حَتّى صارَتْ مَرَّتَيْنِ (ضِعْفَيْن).'],['نَسْتَهْلِكُ','نَسْتَعْمِلُ وَنُنْفِقُ.'],['تَبْذير','إنْفاقُ الشَّيْءِ في غَيْرِ حاجَة.'],['ميزانِيَّة','المالُ الَّذي تُنْفِقُهُ الأُسْرَةُ في الشَّهْر.'],['لا مُسْتَجيبَ','لا أحَدَ يَسْمَعُ وَيَعْمَلُ بِما نَقول.'],['انْخَفَضَ','نَقَصَ وَقَلَّ.'],['مُكافَأَة','جائِزَةٌ عَلى عَمَلٍ جَيِّد.'],['الأُسْلوب','الطَّريقَة.']];
+$$('.gl').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const g=GL[+b.dataset.g];$('#gloss').innerHTML=`<b style="color:var(--u-main-d)">${g[0]}</b>: ${g[1]}`}));
+/* لعبة الإطفاء */
+const H=[['lamp','المِصْباحُ مُضاءٌ في غُرْفَةٍ فارِغَة.',1],['pc','الحاسوبُ يَعْمَلُ، وَلا أحَدَ أمامَهُ.',1],['radio','المِذْياعُ يَعْمَلُ، وَالأوْلادُ نائِمون.',1],['tv','التِّلْفازُ يَعْمَلُ طولَ اليَوْمِ، وَلا أحَدَ يُشاهِدُهُ.',1],['vacuum','المِكْنَسَةُ تَعْمَلُ، وَأخي يَتَكَلَّمُ في الهاتِف.',1],
+ ['blender','أُمّي تَصْنَعُ العَصيرَ بِالخَلّاطِ الآن.',0],['oven','الطَّعامُ في الفُرْنِ، وَلَمْ يَنْضَجْ بَعْد.',0],['washer','الغَسّالَةُ تَغْسِلُ المَلابِسَ الآن.',0]];
+const bill2=$('#bill2');billHTML(bill2);let amt=480,left=H.length;
+const b2=()=>setBill(bill2,{a:amt,m:left?'هَذا الشَّهْر':'الشَّهْرُ التّالي',c:left?'hi':'lo',tag:left?'أطْفِئْ ما يَعْمَلُ بِلا حاجَة':'⬇ انْخَفَضَتِ الفاتورَة!',on:H.filter((h,i)=>!$(`#rooms .chip[data-i="${i}"]`)?.classList.contains('off')).map(h=>h[0])});
+$('#rooms').innerHTML=U.shuffle(H.map((h,i)=>i)).map(i=>`<div class="chip" data-i="${i}">${IC[H[i][0]][1]}<div class="t">${H[i][1]}</div><div class="bb"><button type="button" class="c-off" data-to="1">🔌 أطْفِئْهُ</button><button type="button" class="c-keep" data-to="0">✋ نَحْتاجُهُ</button></div></div>`).join('');
+b2();
+$$('#rooms .chip').forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{const h=H[+c.dataset.i],fb=$('#hfb');
+ if(+b.dataset.to!==h[2]){b.disabled=true;fb.className='u-fb bad';fb.textContent=h[2]?'هَلْ يَسْتَفيدُ مِنْهُ أحَدٌ الآنَ؟ تَرْكُهُ تَبْذير.':'انْتَبِهْ: نَحْنُ نَسْتَعْمِلُهُ الآنَ، فَلا نُطْفِئُه.';return}
+ $('.bb',c).outerHTML=`<div class="res">${h[2]?'✔ أُطْفِئَ':'✔ يَعْمَلُ لِحاجَة'}</div>`;c.classList.add(h[2]?'off':'kept');if(h[2])amt-=48;left--;U.addScore(2);
+ fb.className='u-fb ok';fb.textContent=left?'✔ أحْسَنْت':'🎁 انْخَفَضَتِ الفاتورَةُ إلى النِّصْف! أُسْلوبُكُمْ نَجَحَ، وَهَذِهِ مُكافَأَتُك.';b2();
+ if(!left)U.markDone(c.closest('.slide'))}));
+/* استيعاب ١ */
+const TF=(q,ok,fix,wrong)=>{const steps=[{ask:'صَوابٌ (✓) أمْ خَطَأٌ (✗)؟',choices:['✓ صَواب','✗ خَطَأ'],a:ok?0:1,keep:true}];
+ if(!ok)steps.push({ask:'الصَّواب:',choices:[fix,...wrong],a:0,r:true});return {q,steps,ok:ok?'✔ صَواب، كَما في الحِوار.':`✔ الصَّواب: <span class="u-hl">${fix}</span>`}};
+U.drill($('#e1'),[TF('تَضاعَفَتْ فاتورَةُ الماءِ هَذا الشَّهْرَ.',false,'تَضاعَفَتْ فاتورَةُ الكَهْرَباءِ.',['تَضاعَفَتْ فاتورَةُ الهاتِفِ.','انْخَفَضَتْ فاتورَةُ الماءِ.']),
+ TF('تَسْتَهْلِكُ الأُسْرَةُ الكَهْرَباءَ كَثيراً.',true),
+ TF('لا تَعْمَلُ الأجْهِزَةُ الكَهْرَبائِيَّةُ طولَ الوَقْتِ.',false,'تَعْمَلُ الأجْهِزَةُ الكَهْرَبائِيَّةُ طولَ اليَوْمِ.',['لا تَعْمَلُ الأجْهِزَةُ أبَدًا.','تَعْمَلُ الأجْهِزَةُ في اللَّيْلِ فَقَطْ.']),
+ TF('أخَذَ الأوْلادُ مُكافَأَةً مِنَ الأُمِّ.',false,'المُكافَأَةُ مِنَ الأبِ: «سَأُحْضِرُها مَعي».',['المُكافَأَةُ مِنَ المُعَلِّمِ.','لَمْ تَكُنْ هُناكَ مُكافَأَة.']),
+ TF('نَجَحَ أُسْلوبُ الأُمِّ وَالأبِ مَعَ الأوْلادِ.',true)],{prog:'#p1',end:'⚡ أحْسَنْت! فَهِمْتَ الحِوار.'});
+/* استيعاب ٢ — الترتيب */
+const OS=['قالَ الأبُ: لِكُلِّ واحِدٍ مُكافأَةٌ إذا انْخَفَضَتِ الفاتورَةُ.','أعْطَى الأبُ لِكُلِّ واحِدٍ مُكافأَةً.','تَسْتَهْلِكُ الأُسْرَةُ كَثيراً مِنَ الكَهْرَباءِ.','نَجَحَ هَذا الأُسْلوبُ مَعَ الأوْلادِ.','لِأنَّ الأوْلادَ يَتْرُكونَ الأجْهِزَةَ تَعْمَلُ كَثيراً.'];
+const ORD=[2,4,0,3,1];
+function drawOrder(){let k=0,miss=0;const fb=$('#ofb');fb.textContent='';
+ $('#slots').innerHTML=ORD.map((_,i)=>`<div class="slot" data-s="${i}"><b>${AR(i+1)}</b><span></span></div>`).join('');
+ $('#opool').innerHTML=U.shuffle(OS.map((s,i)=>i)).map(i=>`<button type="button" class="u-opt r" data-i="${i}">(${AR(i+1)}) ${OS[i]}</button>`).join('');
+ $$('#opool .u-opt').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;
+  if(i!==ORD[k]){miss++;b.classList.add('no');setTimeout(()=>b.classList.remove('no'),400);fb.className='u-fb bad';fb.textContent=k?'لَيْسَتْ هَذِهِ الّتي بَعْدَها. فَكِّرْ: ماذا حَدَثَ بَعْدَ ذَلِك؟':'فَكِّرْ: بِماذا بَدَأتِ المُشْكِلَة؟';return}
+  const s=$(`#slots [data-s="${k}"]`);s.classList.add('full');$('span',s).textContent=OS[i];b.remove();k++;U.addScore(miss?1:2);miss=0;fb.className='u-fb ok';fb.textContent='✔';
+  if(k===ORD.length){fb.innerHTML=`🎉 أحْسَنْت! التَّرْتيبُ: ${ORD.map(x=>AR(x+1)).join(' ← ')}`;$('#opool').innerHTML='<button type="button" class="u-btn ghost" id="oagain">أعِدِ التَّدْريب</button>';$('#oagain').onclick=drawOrder;U.markDone($('#slots').closest('.slide'))}})}
+drawOrder();
+/* مفردات ١ */
+const NM=['المِكْنَسَةُ الكَهْرَبائِيَّةُ','المِذْياعُ','الخَلّاطُ','الغَسّالَةُ','الفُرْنُ الكَهْرَبائِيُّ','التِّلْفازُ','الحاسوبُ'];
+const V1=[['vacuum','الشَّيءُ الّذي نُنَظِّفُ بِهِ البَيتَ',0],['radio','الشَّيءُ الّذي نَسْمَعُ بِهِ الأخْبارَ',1],['blender','الشَّيءُ الّذي نَصْنَعُ بِهِ عَصيرَ الفاكِهَةِ',2],['washer','الشَّيءُ الّذي نَغْسِلُ بِهِ المَلابِسَ',3],['oven','الشَّيءُ الّذي نَطْبُخُ بِهِ الطَّعامَ',4],['tv','الشَّيءُ الّذي نُشاهِدُ بِهِ الأخْبارَ',5]];
+U.drill($('#e3'),V1.map(([k,q,a])=>{const w=U.shuffle(NM.filter((_,j)=>j!==a)).slice(0,3);
+ return {q:`<span class="ico">${IC[k][1]}</span>${q}`,steps:[{choices:[NM[a],...w],a:0,r:true,hint:'انْظُرْ إلى الصّورَة 👀'}],ok:`✔ ${NM[a]} — اكْتُبْها عَلى السَّطْر.`}}),{prog:'#p3',end:'⚡ أحْسَنْت! عَرَفْتَ أسْماءَ الأجْهِزَة.'});
+/* مفردات ٢ */
+const V2=[['الحاسِبُ الآلِيّ','الحاسوبُ',['المِذْياعُ','الخَلاطُ'],'في الإضاءَةِ، وَ<b>الحاسوبِ</b>، وَالمِذْياعِ'],['زادَ','تَضاعَفَتْ',['انْخَفَضَتْ','نَجَحَ'],'<b>تَضاعَفَتْ</b> فاتورَةُ الكَهْرَباءِ هَذا الشَّهْرَ'],['رَأْي','فِكْرَةٌ',['مُكافَأَةٌ','ميزانِيَّةٌ'],'لَدَيَّ <b>فِكْرَةٌ</b>'],
+ ['كُلّ','طولَ',['كَثيراً','غَيرِ'],'تَعْمَلُ <b>طولَ</b> اليَومِ (= كُلَّ اليَوْمِ)'],['جائِزَة','مُكافَأَةٌ',['فاتورَةٌ','فِكْرَةٌ'],'نُعْطي كُلَّ واحِدٍ <b>مُكافَأَةً</b>'],['نَقَصَ','انْخَفَضَ',['تَضاعَفَ','نَسْتَهْلِكُ'],'إذا <b>انْخَفَضَ</b> اسْتِهْلاكُ الكَهْرَباءِ']];
+U.drill($('#e4'),V2.map(([m,a,w,ctx])=>({q:`كَلِمَةٌ بِمَعْنى: «<span class="u-hl">${m}</span>»`,steps:[{choices:[a,...w],a:0,r:true}],ok:`✔ ${a} — في الحِوار: <span style="font-family:var(--u-r)">${ctx}</span>`})),{prog:'#p4',shuffle:true});
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`⚡ نِقاطُكَ: ${AR(U.score())} — شُكْرًا لَكَ؛ أنْتَ تَحْفَظُ الطّاقَةَ في بَيْتِك.`});
+U.init();
+}
+</script></body></html>
