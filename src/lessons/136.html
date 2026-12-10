@@ -1,0 +1,231 @@
+<!--META {"unit":11,"num":"١٣٦","title":"جَمْعُ التَّكْسيرِ","title_plain":"جمع التكسير","kind":"ملاحظة نحوية","desc":"درس قواعد تفاعلي: جمع التكسير بناءٌ يتغيّر شكله — حجارة المفرد تُعاد في وزن جديد، وورشة الأوزان، وتدريبات الكتاب الستة مع آيات القرآن — العربية بين يديك ٢، الدرس ١٣٦"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «بِناءٌ يَتَغَيَّرُ شَكْلُه» — حروف المفرد حجارة؛ في جمع التكسير تبقى الحجارة نفسها، لكن البناء يُعاد بوزن جديد:
+   حجر ذهبي يُضاف، وحجر يسقط. وورشة الأوزان: كل كلمة تُوضع في بنائها (أَفْعال، فُعُل، مَفاعِل…). */
+.rule{border:3px solid var(--u-main);background:#fff;border-radius:var(--leaf);padding:16px 20px;text-align:center}
+.rule p{font-family:var(--u-r);font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.9}
+.rule p+p{color:var(--u-main-d);font-size:clamp(1.3rem,2.7vw,1.75rem)}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+@media(max-width:760px){.vs{grid-template-columns:1fr}}
+.vs>div{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:12px 14px;text-align:center}
+.vs h3{font-size:1.2rem;color:var(--c);margin-bottom:4px}
+.vs .ww{font-family:var(--u-r);font-weight:700;font-size:clamp(1.7rem,3.6vw,2.3rem);line-height:1.7}
+.vs .nt{color:var(--u-mute);font-weight:700}
+.add{color:var(--u-alt)}
+/* الحجارة */
+.bricks{display:flex;gap:5px;justify-content:center;flex-wrap:nowrap;direction:rtl;margin:6px 0}
+.br{width:clamp(38px,7vw,58px);height:clamp(42px,7.6vw,62px);display:grid;place-items:center;font:700 clamp(1.35rem,3vw,2rem)/1 var(--u-r);border-radius:6px;background:#e9dcc6;border:2px solid #cdb894;color:var(--u-ink);box-shadow:inset 0 -5px 0 #0000000f}
+.br.n{background:#f3dd97;border-color:var(--u-alt);color:#5c430b}
+.br.x{background:#f2eee8;border:2px dashed #c4b9ae;color:#b3a89e}
+.bricks.anim .br{animation:drop .45s both}
+@keyframes drop{from{opacity:0;transform:translateY(-26px) rotate(-6deg)}}
+.lab{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px}
+@media(max-width:780px){.lab{grid-template-columns:1fr}}
+.sing{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-content:start}
+@media(max-width:780px){.sing{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sing button{font:700 1.3rem var(--u-r);border:2px solid var(--u-line);background:#fff;border-radius:var(--leaf-s);padding:4px;cursor:pointer;min-height:46px}
+.sing button[aria-pressed="true"]{background:var(--u-main);border-color:var(--u-main);color:#fff}
+.sing button.seen:not([aria-pressed="true"]){border-color:var(--u-leaf)}
+.site{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:14px;text-align:center}
+.site .row{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:8px}
+.site .row+.row{margin-top:6px}
+.site .tag{font-weight:700;color:var(--u-mute)}
+.site .big{font-family:var(--u-r);font-weight:700;font-size:clamp(2rem,5vw,3rem);line-height:1.5}
+.site .arr{color:var(--u-alt);font-size:1.6rem;line-height:1}
+.wz{display:inline-block;margin-top:8px;font:700 1.3rem var(--u-r);background:var(--u-main-s);color:var(--u-main-d);border-radius:var(--leaf-s);padding:2px 14px}
+.legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-weight:700;color:var(--u-mute);font-size:.95rem}
+.legend i{display:inline-block;width:18px;height:18px;border-radius:4px;vertical-align:-3px;margin-inline-end:4px}
+/* ورشة الأوزان */
+.now{text-align:center;margin-bottom:10px}
+.now .cw{display:inline-block;font:700 clamp(2.1rem,5vw,3rem)/1.5 var(--u-r);background:#f3dd97;border:3px solid var(--u-alt);border-radius:var(--leaf-s);padding:2px 26px;min-width:180px}
+.bins{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+@media(max-width:900px){.bins{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.bins{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.bin .roof{font-size:1.05rem;padding-top:10px}.bin .w1,.bin .w2{font-size:1.15rem;margin:0 3px}.now{position:sticky;top:80px;z-index:2}.now .cw{font-size:1.9rem;min-width:140px}}
+.bin.u-opt{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:0;min-width:0;overflow:hidden;font-family:var(--u-h)}
+.bin .roof{background:var(--u-main);color:#fff;font:700 1.25rem/1.7 var(--u-r);clip-path:polygon(0 100%,50% 0,100% 100%);padding-top:14px}
+.bin .w1,.bin .w2{font:700 1.4rem/1.6 var(--u-r);margin:0 6px;border-radius:6px}
+.bin .w1{background:#e9dcc6}
+.bin .w2{background:#f7f4ee;color:#b9ada0;min-height:1.6em}
+.bin .w2.in{background:#f3dd97;color:#5c430b;animation:drop .45s}
+.bin .base{height:8px;background:var(--u-alt);margin-top:4px}
+.bin.u-opt.yes{background:#fff;color:inherit}
+.bin.full{border-color:var(--u-leaf)}
+.bin.full .roof{background:var(--u-leaf)}
+/* الآيات */
+.ayah{font-family:var(--u-r);font-size:clamp(1.8rem,4.2vw,2.7rem);line-height:2.2;text-align:center}
+.ayah .u-opt.r{min-width:0;padding:0 10px;min-height:0;font-size:inherit;line-height:1.7;border-width:2px;margin:3px 1px}
+.ayah .u-opt.r:not(.yes):not(.no){border-color:transparent;background:transparent}.ayah .u-opt.r:not([disabled]):hover{border-color:var(--u-main)}
+.ayah .orn{color:var(--u-alt)}
+.ref{text-align:center;color:var(--u-mute);font-weight:700}
+.found{text-align:center;min-height:2em;font-weight:700;font-size:1.15rem;color:var(--u-leaf)}
+.vprog{display:flex;gap:6px;justify-content:center;margin-bottom:8px}
+.vprog i{width:26px;height:10px;border-radius:99px;background:var(--u-line)}
+.vprog i.on{background:var(--u-leaf)}
+.ex{background:var(--u-main-s);border-radius:var(--leaf-s);padding:8px 14px;font-family:var(--u-r);font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.8;margin-bottom:12px}
+.ex b{color:var(--u-main-d)}
+.pats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.pats>div{background:#fff;border:2px solid var(--u-line);border-top:8px solid var(--u-main);border-radius:var(--leaf);padding:8px 10px;text-align:center}
+.pats b{font:700 1.6rem/1.6 var(--u-r);color:var(--u-main-d);display:block}
+.pats span{font-family:var(--u-r);font-size:1.25rem;color:var(--u-mute)}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة الحادية عشرة · الإسْلام</div>
+  <h1>جَمْعُ التَّكْسيرِ</h1>
+  <p class="sub">ملاحظة نحوية · الدرس ١٣٦ · بِناءٌ يَتَغَيَّرُ شَكْلُه</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c136"></div></div>
+</section>
+
+<section class="slide" data-t="القاعدة">
+ <h2 class="u-h2">ما جَمْعُ التَّكْسير؟</h2>
+ <div class="rule"><p>ما دَلَّ عَلى أَكْثَرَ مِن اثْنَيْنِ أَو اثْنَتَيْنِ مَعَ تَغْييرِ صورَةِ مُفْرَدِهِ.</p>
+  <p>وَهُوَ جَمْعٌ لِلْعاقِلِ وَلِغَيْرِ العاقِلِ مُذَكَّرًا أَوْ مُؤَنَّثًا.</p></div>
+ <div class="vs">
+  <div style="--c:var(--u-leaf)"><h3>الجَمْعُ السّالِم: البِناءُ يَبْقى</h3><div class="bricks" id="bS"></div><div class="ww">مُسْلِم ← مُسْلِم<span class="add">ونَ</span></div><div class="nt">نَزيدُ في آخِرِهِ فَقَط، وَالمُفْرَدُ سالِم.</div></div>
+  <div style="--c:var(--u-main)"><h3>جَمْعُ التَّكْسير: البِناءُ يَتَغَيَّر</h3><div class="bricks" id="bT"></div><div class="ww">كِتاب ← كُتُب</div><div class="nt">صورَةُ المُفْرَدِ تَتَغَيَّرُ «تَتَكَسَّر».</div></div>
+ </div>
+</section>
+
+<section class="slide" data-t="ادرس ولاحظ">
+ <h2 class="u-h2">اُدْرُسْ وَلاحِظْ: الحِجارَةُ نَفْسُها، وَالبِناءُ جَديد</h2>
+ <p class="u-lead">اخْتَرْ مُفْرَدًا، وانْظُرْ كَيْفَ يُبْنى جَمْعُه.</p>
+ <div class="lab"><div class="sing" id="sing"></div>
+  <div class="site" id="site">
+   <div class="row"><span class="tag">المُفْرَد</span><div><div class="big" id="sw"></div><div class="bricks" id="sb"></div></div></div>
+   <div class="arr" aria-hidden="true">⬇</div>
+   <div class="row"><span class="tag">الجَمْع</span><div><div class="big" id="pw"></div><div class="bricks" id="pb"></div></div></div>
+   <span class="wz" id="wz"></span>
+   <div class="legend"><span><i style="background:#e9dcc6;border:2px solid #cdb894"></i>حَجَرٌ باقٍ</span><span><i style="background:#f3dd97;border:2px solid var(--u-alt)"></i>حَجَرٌ يُزاد</span><span><i style="background:#f2eee8;border:2px dashed #c4b9ae"></i>حَجَرٌ يَسْقُط</span></div>
+  </div></div>
+</section>
+
+<section class="slide" data-t="التدريب ١" data-ex>
+ <h2 class="u-h2">التَّدْريب (١) صِلْ بَيْنَ الكَلِمَتَيْنِ المُتَّفِقَتَيْنِ في الوَزْن</h2>
+ <p class="u-lead">وَرْشَةُ الأوْزان: ضَعْ كُلَّ كَلِمَةٍ في البِناءِ الَّذي يُشْبِهُها.</p>
+ <div class="now" id="now"></div>
+ <div class="bins" id="bins"></div>
+ <div class="u-fb" id="fb1" role="status" aria-live="polite" style="text-align:center"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢) هاتِ جَمْعَ التَّكْسيرِ لِما يَأْتي</h2>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٣" data-ex>
+ <h2 class="u-h2">التَّدْريب (٣) هاتِ مُفْرَدَ الكَلِماتِ التّالِيَة</h2>
+ <div class="u-prog"><i id="p3"></i></div><div id="e3"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٤" data-ex>
+ <h2 class="u-h2">التَّدْريب (٤) صِلْ عِباراتِ (أ) بِما يُناسِبُها مِنْ جَمْعِ التَّكْسيرِ في (ب)</h2>
+ <div class="ex">المِثال: توجَدُ في المَكْتَبَةِ.. ← <b>كُتُبٌ مُفيدَةٌ.</b></div>
+ <div class="u-prog"><i id="p4"></i></div><div id="e4"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٥" data-ex>
+ <h2 class="u-h2">التَّدْريب (٥) أَجِبْ مُسْتَخْدِمًا جَمْعَ التَّكْسيرِ لِما بَيْنَ القَوْسَيْن</h2>
+ <div class="ex">المِثال: مَنْ تَحَدَّثَ عَنِ العَوْلَمَةِ؟ (الضَّيْف) ← <b>تَحَدَّثَ الضُّيوفُ عَنِ العَوْلَمَةِ.</b></div>
+ <div class="u-prog"><i id="p5"></i></div><div id="e5"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٦" data-ex>
+ <h2 class="u-h2">التَّدْريب (٦) اقْرَأِ الآيَةَ، ثُمَّ اضْغَطْ جَمْعَ التَّكْسيرِ فيها</h2>
+ <div class="vprog" id="vprog"></div>
+ <div class="u-card"><div class="ayah" id="ayah"></div><div class="ref" id="ref"></div><div class="found" id="found" role="status" aria-live="polite"></div><div id="vnext" style="text-align:center"></div></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة: أبْنِيَةُ الدَّرْس</h2>
+ <p class="u-lead">جَمْعُ التَّكْسيرِ يُغَيِّرُ صورَةَ المُفْرَد، وَلَهُ أوْزانٌ كَثيرَة، مِنْها:</p>
+ <div class="pats" id="pats"></div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* الحجارة: «ط ف ل» — اللاحقة + حجر جديد، و- حجر يسقط */
+const bricks=(s,anim)=>{return s.split(' ').map((t,i)=>{const n=t.endsWith('+'),x=t.endsWith('-');const L=t.replace(/[+-]$/,'');
+ return `<span class="br${n?' n':''}${x?' x':''}" style="animation-delay:${anim?i*.08:0}s">${L}</span>`}).join('')};
+$('#bS').innerHTML=bricks('م س ل م و+ ن+');$('#bT').innerHTML=bricks('ك ت ا- ب');
+/* اُدْرُسْ ولاحِظْ — أمثلة الكتاب */
+const EX=[['طِفْلٌ','أَطْفالٌ','ط ف ل','أ+ ط ف ا+ ل','أَفْعال'],['طَبَقٌ','أَطْباقٌ','ط ب ق','أ+ ط ب ا+ ق','أَفْعال'],['مَدْرَسَةٌ','مَدارِسُ','م د ر س ة-','م د ا+ ر س','مَفاعِل'],
+ ['شَهْرٌ','أَشْهُرٌ','ش ه ر','أ+ ش ه ر','أَفْعُل'],['دَواءٌ','أَدْوِيَةٌ','د و ا- ء-','أ+ د و ي+ ة+','أَفْعِلَة'],['طَبيبٌ','أَطِبّاءُ','ط ب ي- ب','أ+ ط بّ ا+ ء+','أَفْعِلاء'],
+ ['مَسْجِدٌ','مَساجِدُ','م س ج د','م س ا+ ج د','مَفاعِل'],['بَيْتٌ','بُيوتٌ','ب ي ت','ب ي و+ ت','فُعول'],['بَلَدٌ','بُلْدانٌ','ب ل د','ب ل د ا+ ن+','فُعْلان'],
+ ['طالِبٌ','طُلّابٌ','ط ا- ل ب','ط لّ ا+ ب','فُعّال'],['فائِدَةٌ','فَوائِدُ','ف ا ئ د ة-','ف و+ ا ئ د','فَواعِل'],['نافِذَةٌ','نَوافِذُ','ن ا ف ذ ة-','ن و+ ا ف ذ','فَواعِل']];
+let cur=0;const seen=new Set();
+function show(i){cur=i;seen.add(i);const e=EX[i];
+ $('#sing').innerHTML=EX.map((x,k)=>`<button type="button" data-i="${k}" aria-pressed="${k===i}" class="${seen.has(k)?'seen':''}">${x[0]}</button>`).join('');
+ $$('#sing button').forEach(b=>b.onclick=()=>show(+b.dataset.i));
+ $('#sw').textContent=e[0];$('#pw').textContent=e[1];$('#sb').innerHTML=bricks(e[2]);
+ const pb=$('#pb');pb.classList.remove('anim');pb.innerHTML=bricks(e[3],true);void pb.offsetWidth;pb.classList.add('anim');
+ $('#wz').textContent='الوَزْن: '+e[4]}
+show(0);
+/* التدريب ١ — ورشة الأوزان */
+const BINS=[['أَفْعال','أَطْباق','أَسْواق'],['فُعُل','سُفُن','صُحُف'],['مَفاعِل','مَساجِد','مَتاحِف'],['فُعول','بُيوت','خُطوط'],['فُعَلاء','عُلَماء','زُمَلاء'],['فِعال','رِقاب','جِبال'],['فُعَل','فُرَص','غُرَف']];
+const Q1=U.shuffle(BINS.map((_,i)=>i));let q1=0,miss1=0;
+$('#bins').innerHTML=BINS.map((b,i)=>`<button type="button" class="u-opt bin" data-i="${i}"><span class="roof">${b[0]}</span><span class="w1">${b[1]}</span><span class="w2" id="w2-${i}">…</span><span class="base"></span></button>`).join('');
+function draw1(){if(q1>=Q1.length){$('#now').innerHTML='<span class="cw" style="background:var(--u-leaf-s);border-color:var(--u-leaf)">🏛️ اكْتَمَلَتِ الأبْنِيَة!</span>';
+  $('#fb1').className='u-fb ok';$('#fb1').textContent='كُلُّ كَلِمَتَيْنِ في بِناءٍ واحِدٍ مُتَّفِقَتانِ في الوَزْن.';$$('#bins .bin').forEach(b=>b.disabled=true);U.markDone($('#bins').closest('.slide'));return}
+ $('#now').innerHTML=`<span class="cw">${BINS[Q1[q1]][2]}</span>`;$$('#bins .bin').forEach(b=>{if(!b.classList.contains('full')){b.disabled=false;b.classList.remove('no')}})}
+$$('#bins .bin').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,want=Q1[q1],fb=$('#fb1');
+ if(i!==want){b.classList.add('no');b.disabled=true;miss1++;fb.className='u-fb bad';fb.textContent='لَيْسَ هَذا بِناءَها؛ قارِنْ حَرَكاتِ الكَلِمَتَيْنِ وَحُروفَهُما 🌱';return}
+ const w=$('#w2-'+i);w.textContent=BINS[i][2];w.classList.add('in');b.classList.add('full','yes');b.disabled=true;U.addScore(miss1?1:2);miss1=0;
+ fb.className='u-fb ok';fb.textContent=`✔ ${BINS[i][1]} وَ${BINS[i][2]} عَلى وَزْنِ ${BINS[i][0]}`;q1++;draw1()});
+draw1();
+/* التدريب ٢: الجمع */
+const PL=(s,p,w,note)=>({q:`<span class="u-kind" style="font-size:1.6rem">${s}</span>`,steps:[{ask:'ما جَمْعُ التَّكْسيرِ؟',choices:[p,...w],a:0,r:true}],ok:`✔ ${s} ← <b>${p}</b>${note?` <span style="color:var(--u-mute)">${note}</span>`:''}`});
+U.drill($('#e2'),[PL('رَجُل','رِجال',['رُجول','أَرْجال']),PL('عالِم','عُلَماء',['عُلوم','أَعْلُم'],'(وَعُلوم جَمْعُ عِلْم)'),PL('دَرْس','دُروس',['أَدْراس','دِراس']),
+ PL('حَقيبَة','حَقائِب',['حُقوب','أَحْقِبَة']),PL('رَسول','رُسُل',['رَسائِل','أَرْسال'],'(وَرَسائِل جَمْعُ رِسالَة)'),PL('سوق','أَسْواق',['سُوُق','أَسْوِقَة']),
+ PL('صَديق','أَصْدِقاء',['صُدوق','صُدَقاء']),PL('خَيْمَة','خِيام',['خُيوم','أَخْيام'],'(وَيُقالُ أيْضًا: خِيَم)'),PL('حِصَّة','حِصَص',['أَحْصاص','حُصوص']),PL('نَشاط','أَنْشِطَة',['نُشُط','نَشائِط'])],{prog:'#p2',end:'🏛️ أحْسَنْت! بَنَيْتَ عَشَرَةَ جُموع.'});
+/* التدريب ٣: المفرد */
+const SG=(p,s,w,note)=>({q:`<span class="u-kind" style="font-size:1.6rem">${p}</span>`,steps:[{ask:'ما مُفْرَدُها؟',choices:[s,...w],a:0,r:true}],ok:`✔ ${p} ← <b>${s}</b>${note?` <span style="color:var(--u-mute)">${note}</span>`:''}`});
+U.drill($('#e3'),[SG('أَنْبِياء','نَبِيّ',['نُبُوَّة','نَبَأ'],'(وَنَبَأ جَمْعُهُ أَنْباء)'),SG('مَتاحِف','مَتْحَف',['تُحْفَة','مَتْحوف']),SG('أَقْلام','قَلَم',['قَلْمَة','مِقْلَم']),
+ SG('طَوابِع','طابَع',['طَبْع','طابوع']),SG('مَصاحِف','مُصْحَف',['صَحيفَة','مِصْحاف'],'(وَصَحيفَة جَمْعُها صُحُف)'),SG('مَراحِل','مَرْحَلَة',['رِحْلَة','مِرْحال']),
+ SG('عُلوم','عِلْم',['عالِم','عَلامَة']),SG('وَسائِل','وَسيلَة',['سُؤال','واسِل']),SG('زُمَلاء','زَميل',['زامِل','زُمْلَة']),SG('أَسْماء','اسْم',['سَماء','أَسْمى'])],{prog:'#p3',end:'🏛️ أحْسَنْت! عَرَفْتَ الحِجارَةَ الأولى لِكُلِّ بِناء.'});
+/* التدريب ٤ */
+const B=['أ- الأَطْباقُ.','ب- الحَقائِقِ العِلْمِيَّةِ.','د- الرُّسُلِ.','هـ- الأَكْوابِ.','و- الأَوْساخِ.','ز- أَمْوالًا كَثيرَةً.'];
+const M4=(q,a,pl)=>({q,steps:[{ask:'اخْتَرْ مِنَ (ب):',choices:B,a,keep:true}],ok:`✔ ${q} <b>${B[a].slice(3)}</b> — جَمْعُ التَّكْسير: <span class="add">${pl}</span>`});
+U.drill($('#e4'),[M4('٢- لا تَشْرَبِ الماءَ بِهَذِهِ..',3,'أَكْواب (مُفْرَدُها كوب)'),M4('٣- نَظِّفْ مَلابِسَكَ مِنَ..',4,'أَوْساخ (مُفْرَدُها وَسَخ)'),M4('٤- كانَتِ المائِدَةُ مُتَّسِخَةً وَكَذَلِكَ..',0,'أَطْباق (مُفْرَدُها طَبَق)'),
+ M4('٥- تُنْفِقُ الدُّوَلُ عَلى النَّظافَةِ..',5,'أَمْوال (مُفْرَدُها مال)'),M4('٦- المُسْلِمُ يُؤْمِنُ بِجَميعِ..',2,'رُسُل (مُفْرَدُها رَسول)'),M4('٧- ذَكَرَ القُرْآنُ الكَريمُ كَثيرًا مِنَ..',1,'حَقائِق (مُفْرَدُها حَقيقَة)')],{prog:'#p4'});
+/* التدريب ٥ */
+const A5=(q,w,p,wr,ans)=>({q:`${q} <span class="u-kind">(${w})</span>`,steps:[{ask:'ما جَمْعُ الكَلِمَة؟',choices:[p,...wr],a:0,r:true}],ok:`✔ مِثالُ الجَواب: <b>${ans}</b>`});
+U.drill($('#e5'),[A5('١- مَنْ يَعْمَلُ في المُسْتَشْفى؟','الطَّبيب','الأَطِبّاء',['الطَّبيبون','الأَطْباب'],'يَعْمَلُ الأَطِبّاءُ في المُسْتَشْفى.'),
+ A5('٢- مَنْ كَتَبَ عَنِ الإسْلامِ؟','كاتِب','كُتّاب',['كُتُب','كَتائِب'],'كَتَبَ كُتّابٌ كَثيرونَ عَنِ الإسْلامِ.'),
+ A5('٣- هَلِ المُسْلِمونَ كُلُّهُمْ عَرَبٌ؟','شَعْب','شُعوب',['أَشْعاب','شِعاب'],'لا، المُسْلِمونَ شُعوبٌ مُخْتَلِفَةٌ.'),
+ A5('٤- مَنْ يَحْضُرُ مُبَكِّرًا دائِمًا؟','العامِل','العُمّال',['العَوامِل','الأَعْمال'],'العُمّالُ يَحْضُرونَ مُبَكِّرينَ دائِمًا.'),
+ A5('٥- إلى أَيْنَ تَذْهَبونَ في العُطْلَةِ؟','الحَديقَة','الحَدائِق',['الحُدوق','الأَحْداق'],'نَذْهَبُ إلى الحَدائِقِ.')],{prog:'#p5',end:'🏛️ أحْسَنْت! الآنَ قُلِ الأجْوِبَةَ بِصَوْتٍ عالٍ.'});
+/* التدريب ٦ — الآيات (برسم إملائي مشكول): [الكلمات، الجموع المطلوبة، جموع إضافية مقبولة، المرجع] */
+const V=[[['تِلْكَ','ٱلرُّسُلُ','فَضَّلْنَا','بَعْضَهُمْ','عَلَىٰ','بَعْضٍ'],[1],[],'البقرة: ٢٥٣','الرُّسُل ← مُفْرَدُها رَسول'],
+ [['يَخْرُجُ','مِنۢ','بُطُونِهَا','شَرَابٌ','مُّخْتَلِفٌ','أَلْوَٰنُهُۥ'],[2,5],[],'النحل: ٦٩','بُطون ← بَطْن، وَأَلْوان ← لَوْن'],
+ [['وَجَعَلْنَٰكُمْ','شُعُوبًا','وَقَبَآئِلَ','لِتَعَارَفُوٓا۟'],[1,2],[],'الحجرات: ١٣','شُعوب ← شَعْب، وَقَبائِل ← قَبيلَة'],
+ [['وَحَدَآئِقَ','غُلْبًا'],[0],[1],'عبس: ٣٠','حَدائِق ← حَديقَة'],
+ [['وَأَنَّ','ٱلْمَسَٰجِدَ','لِلَّهِ','فَلَا','تَدْعُوا۟','مَعَ','ٱللَّهِ','أَحَدًا'],[1],[],'الجن: ١٨','المَساجِد ← مَسْجِد'],
+ [['يَحْسَبُهُمُ','ٱلْجَاهِلُ','أَغْنِيَآءَ','مِنَ','ٱلتَّعَفُّفِ'],[2],[],'البقرة: ٢٧٣','أَغْنِياء ← غَنِيّ']];
+let vi=0;
+function drawV(){$('#vprog').innerHTML=V.map((_,k)=>`<i class="${k<vi?'on':''}"></i>`).join('');$('#vnext').innerHTML='';
+ if(vi>=V.length){$('#ayah').innerHTML='<div class="u-done"><div class="big">🏛️ أحْسَنْت! وَجَدْتَ جُموعَ التَّكْسيرِ في الآياتِ السِّتّ.</div></div>';$('#ref').textContent='';$('#found').textContent='';U.markDone($('#ayah').closest('.slide'));return}
+ const [w,need,extra,ref,expl]=V[vi];let got=new Set(),miss=0;
+ $('#ayah').innerHTML=`<span class="orn">﴿</span>${w.map((x,k)=>`<button type="button" class="u-opt r" data-k="${k}">${x}</button>`).join(' ')}<span class="orn">﴾</span>`;$('#ref').textContent='['+ref+']';
+ $('#found').className='found';$('#found').textContent=`في الآيَةِ ${need.length===1?'جَمْعُ تَكْسيرٍ واحِد':AR(need.length)+' جُموعِ تَكْسير'}`;
+ $$('#ayah .u-opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;b.disabled=true;
+  if(extra.includes(k)){b.classList.add('yes');$('#found').textContent='✔ وَهَذِهِ أيْضًا جَمْعُ تَكْسير: غُلْب (مُفْرَدُها أَغْلَب وَغَلْباء)، أيْ: عَظيمَةُ الأشْجار.';return}
+  if(!need.includes(k)){b.classList.add('no');miss++;$('#found').className='found u-fb bad';$('#found').textContent='هَذِهِ لَيْسَتْ جَمْعَ تَكْسير 🌱';return}
+  b.classList.add('yes');got.add(k);$('#found').className='found';$('#found').textContent='✔ '+w[k];
+  if(got.size===need.length){U.addScore(miss?1:2);$$('#ayah .u-opt').forEach(o=>o.disabled=true);$('#found').textContent='✔ '+expl;
+   const n=document.createElement('button');n.type='button';n.className='u-btn u-next';n.textContent='الآيَةُ التّالِيَة';n.onclick=()=>{vi++;drawV()};$('#vnext').appendChild(n);n.focus()}})}
+drawV();
+/* الخلاصة */
+const PT=[['أَفْعال','أَطْفال · أَسْواق'],['فُعول','بُيوت · دُروس'],['فُعُل','رُسُل · كُتُب'],['مَفاعِل','مَساجِد · مَدارِس'],['فَواعِل','فَوائِد · نَوافِذ'],['فُعَلاء','عُلَماء · زُمَلاء'],['أَفْعِلاء','أَطِبّاء · أَصْدِقاء'],['فِعال','رِجال · جِبال'],['فَعائِل','حَقائِب · حَدائِق']];
+$('#pats').innerHTML=PT.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`✨ نِقاطُكَ: ${AR(U.score())} — حِجارَةٌ قَليلَةٌ، وَأبْنِيَةٌ كَثيرَة 🏛️`});
+U.init();
+}
+</script></body></html>
