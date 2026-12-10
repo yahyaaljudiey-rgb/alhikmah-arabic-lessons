@@ -1,0 +1,190 @@
+<!--META {"unit":9,"num":"١١٦","title":"تَعْبيرٌ مُوَجَّهٌ","title_plain":"تعبير موجّه","kind":"تعبير موجّه","desc":"درس التعبير الموجّه التفاعلي: موضوع عن وسائل النقل القديمة والحديثة، وموضوع عن وسائل الاتصال، وفقرة عن الفرق بين دول الشمال ودول الجنوب، وتحويل حوار «ندوة عن العولمة» إلى نص سردي — كل نص رسالة لا تُرسَل عبر الشبكة حتى تكتمل — العربية بين يديك ٢، الدرس ١١٦"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «رِسالَةٌ عَبْرَ الشَّبَكَة» — كل موضوع رسالة في نافذة بريد. تحتها شبكة من عُقَد (مقدمة، أفكار، خاتمة)؛
+   كل عقدة تضيء حين يكتب الطالب جزأها، ولا يُفتح زرّ «أرسِل» حتى تكتمل الشبكة؛ ثم تسري الرسالة إلى الكرة الأرضية وتُحفظ في «الصادر». */
+.ws{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;align-items:start}
+@media(max-width:860px){.ws{grid-template-columns:1fr}}
+.plan{display:flex;flex-direction:column;gap:10px}
+.grp{background:#fff;border:2px solid var(--u-line);border-inline-start:6px solid var(--c,var(--u-main));border-radius:var(--leaf-s);padding:10px 12px}
+.grp h4{color:var(--c,var(--u-main-d));font-size:1.1rem;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--u-r);font-size:1.15rem;line-height:1.6;border:2px solid var(--u-line);background:#fff;border-radius:12px;padding:3px 10px;cursor:pointer;text-align:start}
+.chip[aria-pressed="true"]{border-color:var(--c,var(--u-leaf));background:var(--u-leaf-s)}
+.c0{--c:#5b3aa6}.c1{--c:#b85f0e}.c2{--c:#1f8a6a}.c3{--c:#9a4a8a}.c4{--c:#2f6fb0}
+/* نافذة البريد */
+.mail{position:sticky;top:84px;background:#fff;border:2px solid var(--u-main);border-radius:var(--leaf);overflow:hidden}
+@media(max-width:860px){.mail{position:static}}
+.mhead{background:var(--u-main-s);padding:8px 14px;font-weight:700;color:var(--u-main-d);display:flex;flex-direction:column;gap:2px;font-size:1rem}
+.mhead span b{color:var(--u-ink)}
+.mbody{padding:10px 14px}
+textarea.draft{width:100%;min-height:9em;font-family:var(--u-r);font-size:1.35rem;line-height:2;border:2px dashed var(--u-line);border-radius:var(--leaf-s);padding:8px 12px;resize:vertical;background:#fff}
+.story{font-family:var(--u-r);font-size:clamp(1.25rem,2.4vw,1.5rem);line-height:2;min-height:10em;max-height:22em;overflow:auto;border:2px dashed var(--u-line);border-radius:var(--leaf-s);padding:8px 12px}
+.story span{animation:u-in .5s}.story .first{color:var(--u-main-d)}
+.meter{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-weight:700;color:var(--u-mute);flex-wrap:wrap}
+/* الشبكة */
+.net{position:relative;display:flex;justify-content:space-between;align-items:flex-start;margin:12px 4px 4px;padding-top:2px}
+.net::before{content:"";position:absolute;top:21px;inset-inline:22px;border-top:3px dashed var(--u-line)}
+.nd{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;flex:1 1 0;text-align:center;font-weight:700;font-size:.88rem;color:var(--u-mute);line-height:1.3}
+.nd i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid var(--u-line);font-size:1.05rem;transition:all .35s}
+.nd.on{color:var(--c,var(--u-leaf))}
+.nd.on i{background:var(--c,var(--u-leaf));border-color:var(--c,var(--u-leaf));color:#fff;box-shadow:0 0 0 5px #fff,0 0 0 7px var(--c,var(--u-leaf))}
+.nd.globe i{background:var(--u-sky);font-size:1.3rem}
+.pk{position:absolute;z-index:2;top:9px;inset-inline-start:12px;width:24px;height:24px;border-radius:50%;background:var(--u-gold);box-shadow:0 0 12px var(--u-gold);opacity:0;pointer-events:none}
+.pk.go{opacity:1;inset-inline-start:calc(100% - 34px);transition:inset-inline-start 1.6s cubic-bezier(.5,0,.4,1),opacity .2s}
+@media(prefers-reduced-motion:reduce){.pk{display:none}}
+.sendrow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:8px}
+.sendrow .why{font-weight:700;color:var(--u-mute);font-size:.98rem}
+.sent{display:none;margin-top:8px;text-align:center;font-weight:700;color:var(--u-leaf);font-size:1.2rem;border:2px solid var(--u-leaf);background:var(--u-leaf-s);border-radius:var(--leaf-s);padding:6px}
+.mail.done .sent{display:block}
+.mail.done .mhead{background:var(--u-leaf-s);color:var(--u-leaf)}
+.dl{background:var(--u-alt-s);border-radius:var(--leaf-s);padding:8px 12px;font-family:var(--u-r);font-size:1.45rem;line-height:1.8;text-align:start}
+.dl b{font-family:var(--u-h);color:var(--u-alt);font-size:1rem;margin-inline-end:6px}
+.mail [data-model] .u-card{padding:10px 12px;border-style:dashed}
+.mail [data-model] .u-q{font:700 1.05rem var(--u-h)}
+.mail [data-model] .u-text{font-size:clamp(1.2rem,2.3vw,1.4rem);line-height:2}
+.outbox{display:flex;flex-direction:column;gap:8px}
+.outbox .it{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:8px 12px;font-weight:700}
+.outbox .it.ok{border-color:var(--u-leaf);color:var(--u-leaf)}
+.outbox .it span{margin-inline-start:auto;color:var(--u-mute);font-size:.9rem}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة التاسعة · العالَمُ قَرْيَةٌ صَغيرَة</div>
+  <h1>تَعْبيرٌ مُوَجَّهٌ</h1>
+  <p class="sub">الدرس ١١٦ · رِسالَةٌ عَبْرَ الشَّبَكَة 📨: أَرْبَعُ رَسائِلَ لا تُرْسَلُ حَتّى تَكْتَمِل</p>
+  <button type="button" class="u-btn go" data-go="1">افْتَحِ البَريد</button></div>
+  <div class="art" data-art="c116"></div></div>
+</section>
+
+<section class="slide" data-t="التدريب ١">
+ <h2 class="u-h2">التَّدْريب (١): اكْتُبْ مَوْضوعًا بِعُنْوانِ: وَسائِلُ النَّقْلِ القَديمَةِ وَالحَديثَةِ</h2>
+ <p class="u-lead">مُسْتَعينًا بِنَصِّ القِراءَة (الدَّرْس ١٠٩). اضْغَطِ الأفْكارَ لِتَدْخُلَ الرِّسالَة، ثُمَّ عَدِّلْها بِأُسْلوبِك. كُلُّ عُقْدَةٍ في الشَّبَكَةِ تُضيءُ حينَ تَكْتُبُ جُزْأَها.</p>
+ <div class="ws"><div class="plan" id="plan1"></div><div id="m1"></div></div>
+</section>
+
+<section class="slide" data-t="التدريب ٢">
+ <h2 class="u-h2">التَّدْريب (٢): اكْتُبْ مَوْضوعًا بِعُنْوانِ: وَسائِلُ الاتِّصالِ القَديمَةِ وَالحَديثَةِ</h2>
+ <p class="u-lead">مُسْتَعينًا بِنَصِّ القِراءَة (الدَّرْس ١٠٩) وَحِوارِ «الشَّبَكَةُ الدَّوْلِيَّة» (الدَّرْس ١٠٥).</p>
+ <div class="ws"><div class="plan" id="plan2"></div><div id="m2"></div></div>
+</section>
+
+<section class="slide" data-t="التدريب ٣">
+ <h2 class="u-h2">التَّدْريب (٣): تَحَدَّثْ في فِقْرَةٍ عَنِ الفَرْقِ بَيْنَ دُوَلِ الشَّمالِ وَدُوَلِ الجَنوبِ</h2>
+ <p class="u-lead">مُسْتَعينًا بِنَصِّ «دُوَلُ الشَّمالِ وَدُوَلُ الجَنوب» (الدَّرْس ١١٤). قُلْها بِصَوْتٍ عالٍ أَوَّلًا، ثُمَّ اكْتُبْها.</p>
+ <div class="ws"><div class="plan" id="plan3"></div><div id="m3"></div></div>
+</section>
+
+<section class="slide" data-t="التدريب ٤" data-ex>
+ <h2 class="u-h2">التَّدْريب (٤): حَوِّلِ الحِوارَ الثّانِيَ في الوَحْدَةِ إلى نَصٍّ سَرْدِيّ</h2>
+ <p class="u-lead">الحِوارُ «نَدْوَةٌ عَنِ العَوْلَمَة» (الدَّرْس ١١١). لِكُلِّ سَطْرٍ اخْتَرِ الجُمْلَةَ الَّتي تَحْكيه: نَتَكَلَّمُ <b>عَنْهُما</b> لا بِلِسانِهِما.</p>
+ <div class="ws"><div><div class="u-prog"><i id="p4"></i></div><div id="e4"></div></div><div id="m4"></div></div>
+</section>
+
+<section class="slide" data-t="الصادر">
+ <h2 class="u-h2">📤 صُنْدوقُ الصّادِر</h2>
+ <p class="u-lead">هَذِهِ رَسائِلُكَ. ما لَمْ يُرْسَلْ بَعْدُ، ارْجِعْ إلَيْهِ وَأَكْمِلْ شَبَكَتَه.</p>
+ <div class="outbox" id="out"></div>
+ <div class="u-sum" style="margin-top:14px">
+  <div><b>الرِّسالَةُ الجَيِّدَة</b><p class="u-text">مُقَدِّمَة ← أَفْكارٌ مُرَتَّبَة ← خاتِمَة</p></div>
+  <div><b>الرَّوابِط</b><p class="u-text">قَديمًا… أَمّا اليَوْمَ… ثُمَّ… وَأَخيرًا</p></div>
+  <div><b>مِنَ الحِوارِ إلى السَّرْد</b><p class="u-text">قالَتْ، سَأَلَتْ، أَخْبَرَتْ، بَيَّنَتْ، أَكَّدَتْ</p></div>
+ </div>
+ <p class="u-lead" style="text-align:center;margin-top:12px">انْقُلْ رَسائِلَكَ إلى دَفْتَرِكَ بِخَطٍّ واضِح ✍️</p>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+const norm=s=>s.replace(/[ً-ْٰـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي');
+const wc=s=>s.trim()?s.trim().split(/\s+/).length:0;
+const OUT='hk116-out';const outGet=()=>{try{return JSON.parse(localStorage.getItem(OUT)||'{}')}catch(e){return {}}};
+const outSet=(k)=>{try{const o=outGet();o[k]=Date.now();localStorage.setItem(OUT,JSON.stringify(o))}catch(e){}};
+/* نافذة البريد + الشبكة */
+function mailbox(box,{key,subj,nodes,body,after=''}){
+ box.innerHTML=`<div class="mail"><div class="mhead"><span>إلى: <b>صَفّي 🌐</b></span><span>المَوْضوع: <b>${subj}</b></span></div><div class="mbody">${body}
+  <div class="net"><span class="pk"></span>${nodes.map((n,i)=>`<div class="nd c${i}" data-n="${i}"><i>${AR(i+1)}</i>${n}</div>`).join('')}<div class="nd globe"><i>🌐</i>الصَّفّ</div></div>
+  <div class="sendrow"><span class="why"></span><button type="button" class="u-btn" data-send disabled>📨 أَرْسِلْ</button></div>
+  <div class="sent" role="status">✔ وَصَلَتْ رِسالَتُكَ إلى الصَّفّ</div>${after}</div></div>`;
+ const m=$('.mail',box),btn=$('[data-send]',box),why=$('.why',box),pk=$('.pk',box);
+ const api={set(lit,ready,msg){$$('.nd[data-n]',box).forEach((e,i)=>e.classList.toggle('on',!!lit[i]));btn.disabled=!ready||m.classList.contains('done');why.textContent=msg||''},
+  sent:()=>m.classList.contains('done')};
+ btn.onclick=()=>{btn.disabled=true;pk.classList.remove('go');void pk.offsetWidth;pk.classList.add('go');
+  setTimeout(()=>{m.classList.add('done');pk.classList.remove('go');outSet(key);U.addScore(5);U.markDone(box.closest('.slide'));why.textContent=''},matchMedia('(prefers-reduced-motion:reduce)').matches?0:1700)};
+ if(outGet()[key]){m.classList.add('done')}
+ return api}
+/* المُخَطِّط + المُسَوَّدَة */
+function composer(n,{key,subj,groups,nodes,min,model}){
+ const planEl=$('#plan'+n),mb=$('#m'+n);
+ const mail=mailbox(mb,{key,subj,nodes:nodes.map(x=>x[0]),body:`<textarea class="draft" aria-label="نص الرسالة: ${subj}" placeholder="اكْتُبْ رِسالَتَكَ هُنا…"></textarea>
+  <div class="meter"><span data-wc>٠ كَلِمَة</span><button type="button" class="u-btn ghost" data-clr>امْسَح</button></div>`,after:`<div data-model style="margin-top:10px"></div>`});
+ const draft=$('textarea',mb),wcEl=$('[data-wc]',mb);
+ const save=()=>{try{localStorage.setItem(key,draft.value)}catch(e){}};
+ try{draft.value=localStorage.getItem(key)||''}catch(e){}
+ const check=()=>{const v=norm(draft.value),w=wc(draft.value);wcEl.textContent=`${AR(w)} كَلِمَة (عَلى الأَقَلِّ ${AR(min)})`;
+  const lit=nodes.map(([,f])=>f(v,w));const miss=nodes.filter((x,i)=>!lit[i]).map(x=>x[0]);
+  mail.set(lit,!miss.length&&w>=min,mail.sent()?'':miss.length?`تَنْقُصُ: ${miss.join('، ')}`:w<min?`اكْتُبْ ${AR(min-w)} كَلِمَةً أُخْرى`:'الشَّبَكَةُ جاهِزَة ✔')};
+ planEl.innerHTML=groups.map((g,gi)=>`<div class="grp c${g.c}"><h4>${g.h}</h4><div class="chips">${g.s.map((s,si)=>`<button type="button" class="chip" data-g="${gi}" data-s="${si}" aria-pressed="false">${s}</button>`).join('')}</div></div>`).join('');
+ $$('.chip',planEl).forEach(b=>b.onclick=()=>{if(b.getAttribute('aria-pressed')==='true')return;const g=groups[+b.dataset.g];
+  b.setAttribute('aria-pressed','true');draft.value=(draft.value.trim()?draft.value.trim()+(g.nl&&+b.dataset.s===0?'\n':' '):'')+g.s[+b.dataset.s];save();check();U.addScore(1)});
+ draft.addEventListener('input',()=>{save();check()});
+ $('[data-clr]',mb).onclick=()=>{draft.value='';save();check();$$('.chip',planEl).forEach(b=>b.setAttribute('aria-pressed','false'))};
+ U.reveal($('[data-model]',mb),[{q:'نَموذَجٌ لِلْمُقارَنَة',a:model}],{btn:'أَظْهِرْ نَموذَجًا (بَعْدَ أَنْ تَكْتُب)'});check()}
+const rx=r=>v=>r.test(v);const intro=(v,w)=>w>=8;
+/* ١) النقل */
+composer(1,{key:'hk116-d1',subj:'وَسائِلُ النَّقْلِ القَديمَةُ وَالحَديثَة',min:40,
+ nodes:[['مُقَدِّمَة',intro],['قَديمًا',rx(/المشي|الاقدام|الجمال|البغال|الحمير|الحيوانات|العربات|المراكب|الشراعي/)],['حَديثًا',rx(/السيار|القطار|السفن|الطائر|المحرك/)],['خاتِمَة',rx(/اخيرا|ختاما|وهكذا|في النهاية|في الختام/)]],
+ groups:[{h:'١) المُقَدِّمَة',c:0,s:['يَتَكَوَّنُ العالَمُ مِنْ سِتِّ قارّاتٍ، وَلَكِنَّهُ أَصْبَحَ قَرْيَةً صَغيرَةً بِسَبَبِ وَسائِلِ النَّقْلِ الحَديثَةِ.','يَحْتاجُ الإنْسانُ إلى الانْتِقالِ مِنْ مَكانٍ إلى مَكانٍ، وَإلى نَقْلِ حاجاتِهِ.']},
+  {h:'٢) قَديمًا',c:1,nl:true,s:['كانَتْ وَسائِلُ النَّقْلِ في العُصورِ القَديمَةِ بَطيئَةً جِدًّا.','كانَ النّاسُ يُسافِرونَ مَشْيًا عَلى الأَقْدامِ، وَيَحْمِلونَ حاجاتِهِمْ عَلى ظُهورِهِمْ أَوْ رُؤوسِهِمْ.','ثُمَّ اسْتَعْمَلوا الحَيَواناتِ؛ كَالجِمالِ وَالبِغالِ وَالحَميرِ.','وَبَعْدَ مُدَّةٍ صَنَعَ الإنْسانُ عَرَباتٍ صَغيرَةً، ثُمَّ المَراكِبَ الشِّراعِيَّةَ الَّتي تَسيرُ عَلى الماءِ.']},
+  {h:'٣) حَديثًا',c:2,nl:true,s:['أَمّا في العَصْرِ الحَديثِ فَقَدْ صَنَعَ الإنْسانُ مَرْكَباتٍ تَعْمَلُ بِالمُحَرِّكاتِ.','مِثْلُ: السَّيّاراتِ، وَالقِطاراتِ، وَالسُّفُنِ، وَالطّائِراتِ.','فَالإنْسانُ يَنْتَقِلُ في ساعاتٍ مِنْ بَلَدٍ إلى بَلَدٍ، وَمِنْ قارَّةٍ إلى قارَّةٍ.']},
+  {h:'٤) الخاتِمَة',c:3,nl:true,s:['وَأَخيرًا، بَعْدَ أَنْ كانَ السَّفَرُ يَحْتاجُ إلى أَيّامٍ وَشُهورٍ، صارَ يَحْتاجُ إلى ساعاتٍ، فَأَصْبَحَ العالَمُ قَرْيَةً صَغيرَةً.','نَحْمَدُ اللهَ عَلى هَذِهِ النِّعَمِ، وَنَسْتَعْمِلُها في الخَيْرِ.']}],
+ model:'يَتَكَوَّنُ العالَمُ مِنْ سِتِّ قارّاتٍ، وَلَكِنَّهُ أَصْبَحَ قَرْيَةً صَغيرَةً، فَكَيْفَ حَدَثَ ذَلِكَ؟ كانَتْ وَسائِلُ النَّقْلِ قَديمًا بَطيئَةً جِدًّا؛ فَقَدْ كانَ النّاسُ يُسافِرونَ مَشْيًا عَلى الأَقْدامِ، ثُمَّ اسْتَعْمَلوا الجِمالَ وَالبِغالَ وَالحَميرَ، ثُمَّ صَنَعوا عَرَباتٍ صَغيرَةً وَمَراكِبَ شِراعِيَّةً. أَمّا في العَصْرِ الحَديثِ فَقَدْ ظَهَرَتْ مَرْكَباتٌ تَعْمَلُ بِالمُحَرِّكاتِ؛ مِثْلُ السَّيّاراتِ وَالقِطاراتِ وَالسُّفُنِ وَالطّائِراتِ، فَصارَ الإنْسانُ يَنْتَقِلُ في ساعاتٍ مِنْ قارَّةٍ إلى قارَّةٍ. وَأَخيرًا، بَعْدَ أَنْ كانَتِ الرِّحْلَةُ تَحْتاجُ إلى أَيّامٍ وَشُهورٍ، صارَتْ تَحْتاجُ إلى ساعاتٍ، فَأَصْبَحَ العالَمُ قَرْيَةً صَغيرَةً.'});
+/* ٢) الاتصال */
+composer(2,{key:'hk116-d2',subj:'وَسائِلُ الاتِّصالِ القَديمَةُ وَالحَديثَة',min:40,
+ nodes:[['مُقَدِّمَة',intro],['قَديمًا',rx(/الحمام|الزاجل|العدائين|العداءين|العداؤون|صوته|بصوت/)],['حَديثًا',rx(/الصحف|الهاتف|الاذاع|التلفاز|الحاسوب|الشبكه|الشبكة|الجوال/)],['خاتِمَة',rx(/اخيرا|ختاما|وهكذا|في النهاية|في الختام/)]],
+ groups:[{h:'١) المُقَدِّمَة',c:0,s:['صارَ الإنْسانُ يَعْرِفُ أَوَّلًا بِأَوَّلٍ ما يَحْدُثُ في جَميعِ بِلادِ العالَمِ، فَكَيْفَ حَدَثَ ذَلِكَ؟','وَسائِلُ الاتِّصالِ تَنْقُلُ الأَخْبارَ وَالمَعْلوماتِ بَيْنَ النّاسِ.']},
+  {h:'٢) قَديمًا',c:1,nl:true,s:['كانَتْ وَسائِلُ الاتِّصالِ في العُصورِ القَديمَةِ بَطيئَةً جِدًّا.','كانَ الإنْسانُ يُرْسِلُ الأَخْبارَ عَنْ طَريقِ صَوْتِهِ، أَوْ عَنْ طَريقِ العَدّائينَ، أَوْ عَنْ طَريقِ الحَمامِ الزّاجِلِ.','وَكانَتِ الأَخْبارُ تَصِلُ بَعْدَ مُدَّةٍ طَويلَةٍ، وَقَدْ لا تَصِلُ.']},
+  {h:'٣) حَديثًا',c:2,nl:true,s:['أَمّا اليَوْمَ فَعِنْدَنا وَسائِلُ اتِّصالٍ حَديثَةٌ؛ مِثْلُ: الصُّحُفِ، وَالهاتِفِ، وَالإذاعَةِ، وَالتِّلْفازِ.','وَالحاسوبُ وَالشَّبَكَةُ الدَّوْلِيَّةُ تَنْقُلُ الرِّسالَةَ في ثَوانٍ إلى أَيِّ مَكانٍ في العالَمِ.']},
+  {h:'٤) الخاتِمَة',c:3,nl:true,s:['وَأَخيرًا، جَعَلَتْ وَسائِلُ الاتِّصالِ الحَديثَةُ العالَمَ قَرْيَةً صَغيرَةً.','فَعَلَيْنا أَنْ نَسْتَعْمِلَها في الخَيْرِ وَالعِلْمِ.']}],
+ model:'صارَ الإنْسانُ اليَوْمَ يَعْرِفُ أَوَّلًا بِأَوَّلٍ ما يَحْدُثُ في العالَمِ كُلِّهِ. وَلَمْ يَكُنْ ذَلِكَ مُمْكِنًا قَديمًا؛ فَقَدْ كانَتْ وَسائِلُ الاتِّصالِ بَطيئَةً جِدًّا: كانَ الإنْسانُ يُرْسِلُ الأَخْبارَ بِصَوْتِهِ، أَوْ مَعَ العَدّائينَ، أَوْ مَعَ الحَمامِ الزّاجِلِ، فَتَصِلُ بَعْدَ مُدَّةٍ طَويلَةٍ، وَقَدْ لا تَصِلُ. أَمّا اليَوْمَ فَعِنْدَنا الصُّحُفُ وَالهاتِفُ وَالإذاعَةُ وَالتِّلْفازُ، وَالحاسوبُ وَالشَّبَكَةُ الدَّوْلِيَّةُ الَّتي تَنْقُلُ الرِّسالَةَ في ثَوانٍ. وَأَخيرًا، جَعَلَتْ هَذِهِ الوَسائِلُ العالَمَ قَرْيَةً صَغيرَةً، فَعَلَيْنا أَنْ نَسْتَعْمِلَها في الخَيْرِ.'});
+/* ٣) الشمال والجنوب */
+composer(3,{key:'hk116-d3',subj:'الفَرْقُ بَيْنَ دُوَلِ الشَّمالِ وَدُوَلِ الجَنوب',min:30,
+ nodes:[['دُوَلُ الشَّمال',rx(/الشمال/)],['دُوَلُ الجَنوب',rx(/الجنوب/)],['المُوازَنَة',v=>/غني|اغنياء/.test(v)&&/فقير|فقراء/.test(v)],['رَأْيي',rx(/اري|اتمني|اعتقد|ارجو|يجب|نسال|علي الدول/)]],
+ groups:[{h:'١) دُوَلُ الشَّمال',c:0,s:['دُوَلُ الشَّمالِ دُوَلٌ غَنِيَّةٌ، تَمْلِكُ القُوَّةَ وَالعِلْمَ وَالمالَ.','النّاسُ فيها أَغْنِياءُ أَصِحّاءُ، يَعيشونَ في بُيوتٍ جَميلَةٍ، في أَمْنٍ وَرَخاءٍ.','تَكْثُرُ فيها المَدارِسُ وَالجامِعاتُ وَالمُسْتَشْفَياتُ وَالمَصانِعُ.']},
+  {h:'٢) دُوَلُ الجَنوب',c:1,s:['أَمّا دُوَلُ الجَنوبِ فَدُوَلٌ فَقيرَةٌ، لا تَمْلِكُ القُوَّةَ وَلا العِلْمَ وَلا المالَ.','النّاسُ فيها فُقَراءُ، يَلْبَسونَ ثِيابًا بَسيطَةً، وَمُعْظَمُهُمْ مَرْضى.','تَقِلُّ فيها المَدارِسُ وَالمُسْتَشْفَياتُ، وَيَنْتَشِرُ الفَقْرُ وَالمَرَضُ وَالجَهْلُ.']},
+  {h:'٣) رَأْيي',c:3,s:['وَأَرى أَنَّ عَلى الدُّوَلِ الغَنِيَّةِ أَنْ تُساعِدَ الدُّوَلَ الفَقيرَةَ.','أَتَمَنّى أَنْ يَعيشَ جَميعُ سُكّانِ القَرْيَةِ الصَّغيرَةِ في أَمْنٍ وَرَخاءٍ.']}],
+ model:'يَعيشُ نِصْفُ سُكّانِ قَرْيَتِنا الصَّغيرَةِ في رَخاءٍ، وَيَعيشُ النِّصْفُ الآخَرُ في فَقْرٍ. فَدُوَلُ الشَّمالِ غَنِيَّةٌ، تَمْلِكُ القُوَّةَ وَالعِلْمَ وَالمالَ، وَالنّاسُ فيها أَصِحّاءُ يَعيشونَ في بُيوتٍ جَميلَةٍ، وَتَكْثُرُ فيها المَدارِسُ وَالمُسْتَشْفَياتُ. أَمّا دُوَلُ الجَنوبِ فَفَقيرَةٌ، النّاسُ فيها فُقَراءُ وَمُعْظَمُهُمْ مَرْضى، وَتَقِلُّ فيها المَدارِسُ وَالمُسْتَشْفَياتُ، وَيَنْتَشِرُ فيها الجَهْلُ. وَأَرى أَنَّ عَلى الدُّوَلِ الغَنِيَّةِ أَنْ تُساعِدَ الدُّوَلَ الفَقيرَةَ، حَتّى يَعيشَ الجَميعُ في أَمْنٍ وَرَخاءٍ.'});
+/* ٤) الحوار إلى سرد: [المتكلمة، الحوار، السرد الصحيح، خطآن] */
+const DL=[['زَيْنَب','كانَتْ نَدْوَةً مُفيدَةً. لِماذا لَمْ تَحْضُري؟','وَفي اليَوْمِ التّالي قالَتْ لَها زَيْنَبُ إنَّ النَّدْوَةَ كانَتْ مُفيدَةً.',['فَقالَتْ زَيْنَبُ: كانَتْ نَدْوَتي مُفيدَةً.','وَقالَتْ زَيْنَبُ إنَّ النَّدْوَةَ لَمْ تَكُنْ مُفيدَةً.']],
+ ['فاطِمَة','ماذا حَدَثَ في النَّدْوَةِ؟','فَسَأَلَتْها فاطِمَةُ عَمّا حَدَثَ في النَّدْوَةِ.',['فَسَأَلْتُها: ماذا حَدَثَ في نَدْوَتِكِ؟','فَسَأَلَتْها فاطِمَةُ عَنْ مَوْعِدِ النَّدْوَةِ.']],
+ ['زَيْنَب','كانَتِ المُتَحَدِّثاتُ فَريقَيْنِ: فَريقًا يَدْعو إلى العَوْلَمَةِ، وَفَريقًا يَرْفُضُ العَوْلَمَةَ.','فَأَخْبَرَتْها زَيْنَبُ أَنَّ المُتَحَدِّثاتِ كُنَّ فَريقَيْنِ: فَريقًا يَدْعو إلى العَوْلَمَةِ، وَفَريقًا يَرْفُضُها.',['فَأَخْبَرَتْها زَيْنَبُ أَنَّ المُتَحَدِّثاتِ كُنَّ فَريقًا واحِدًا يَدْعو إلى العَوْلَمَةِ.','فَقُلْتُ: كانَتِ المُتَحَدِّثاتُ فَريقَيْنِ.']],
+ ['فاطِمَة','وَما حُجَّةُ كُلِّ فَريقٍ؟','فَسَأَلَتْها فاطِمَةُ عَنْ حُجَّةِ كُلِّ فَريقٍ.',['فَسَأَلَتْها فاطِمَةُ عَنْ عَدَدِ الحُضورِ.','فَقالَتْ: ما حُجَّتي؟']],
+ ['زَيْنَب','يَقولُ الفَريقُ الأَوَّلُ: سَتُؤَدّي العَوْلَمَةُ إلى تَنْمِيَةِ جَميعِ الدُّوَلِ، خاصَّةً الدُّوَلَ الفَقيرَةَ.','فَبَيَّنَتْ زَيْنَبُ أَنَّ الفَريقَ الأَوَّلَ يَرى أَنَّ العَوْلَمَةَ سَتُؤَدّي إلى تَنْمِيَةِ جَميعِ الدُّوَلِ، خاصَّةً الدُّوَلَ الفَقيرَةَ.',['فَبَيَّنَتْ زَيْنَبُ أَنَّ الفَريقَ الأَوَّلَ يَرى أَنَّ العَوْلَمَةَ سَتُؤَدّي إلى هَيْمَنَةِ الدُّوَلِ الغَنِيَّةِ.','فَقالَتْ زَيْنَبُ: أَنا أَدْعو إلى العَوْلَمَةِ.']],
+ ['فاطِمَة','وَماذا يَقولُ الفَريقُ الثّاني؟','ثُمَّ سَأَلَتْها عَنْ رَأْيِ الفَريقِ الثّاني.',['ثُمَّ سَأَلَتْها: ماذا أَقولُ لِلْفَريقِ الثّاني؟','ثُمَّ سَأَلَتْها عَنِ الفَريقِ الفائِزِ.']],
+ ['زَيْنَب','يَقولُ: إنَّ العَوْلَمَةَ سَتُؤَدّي إلى هَيْمَنَةِ الدُّوَلِ الغَنِيَّةِ عَلى الدُّوَلِ الفَقيرَةِ.','فَأَجابَتْ بِأَنَّهُ يَرى أَنَّ العَوْلَمَةَ سَتُؤَدّي إلى هَيْمَنَةِ الدُّوَلِ الغَنِيَّةِ عَلى الدُّوَلِ الفَقيرَةِ.',['فَأَجابَتْ بِأَنَّهُ يَرى أَنَّ العَوْلَمَةَ سَتُؤَدّي إلى تَنْمِيَةِ الدُّوَلِ الفَقيرَةِ.','فَأَجَبْتُها: العَوْلَمَةُ سَتُفيدُنا.']],
+ ['فاطِمَة','وَكَيْفَ انْتَهَتِ النَّدْوَةُ؟','فَسَأَلَتْها فاطِمَةُ عَنْ نِهايَةِ النَّدْوَةِ.',['فَسَأَلَتْها فاطِمَةُ عَنْ بِدايَةِ النَّدْوَةِ.','فَقالَتْ: كَيْفَ انْتَهَتْ نَدْوَتي؟']],
+ ['زَيْنَب','دارَ نِقاشٌ ساخِنٌ بَعْدَ النَّدْوَةِ، وَرَفَضَ مُعْظَمُ الحُضورِ العَوْلَمَةَ.','فَذَكَرَتْ زَيْنَبُ أَنَّ نِقاشًا ساخِنًا دارَ بَعْدَ النَّدْوَةِ، وَأَنَّ مُعْظَمَ الحُضورِ رَفَضوا العَوْلَمَةَ.',['فَذَكَرَتْ زَيْنَبُ أَنَّ مُعْظَمَ الحُضورِ دَعَوْا إلى العَوْلَمَةِ.','فَذَكَرَتْ زَيْنَبُ أَنَّ الحُضورَ لَمْ يَتَكَلَّموا بَعْدَ النَّدْوَةِ.']],
+ ['فاطِمَة','لِماذا؟','فَسَأَلَتْها فاطِمَةُ عَنِ السَّبَبِ.',['فَقالَتْ فاطِمَةُ: لِماذا أَنا؟','فَسَأَلَتْها فاطِمَةُ عَنْ مَكانِ النَّدْوَةِ.']],
+ ['زَيْنَب','لِأَنَّ الدُّوَلَ الغَنِيَّةَ سَتَفْرِضُ لُغاتِها وَثَقافاتِها عَلى الدُّوَلِ الفَقيرَةِ.','فَبَيَّنَتْ لَها أَنَّ الدُّوَلَ الغَنِيَّةَ سَتَفْرِضُ لُغاتِها وَثَقافاتِها عَلى الدُّوَلِ الفَقيرَةِ.',['فَبَيَّنَتْ لَها أَنَّ الدُّوَلَ الفَقيرَةَ سَتَفْرِضُ لُغاتِها عَلى الدُّوَلِ الغَنِيَّةِ.','فَقالَتْ: سَأَفْرِضُ لُغَتي عَلى الدُّوَلِ.']],
+ ['فاطِمَة','أَنا أَتَّفِقُ مَعَ هَذا الرَّأْيِ، أَنا أَرْفُضُ العَوْلَمَةَ.','فَقالَتْ فاطِمَةُ إنَّها تَتَّفِقُ مَعَ هَذا الرَّأْيِ، وَتَرْفُضُ العَوْلَمَةَ.',['فَقالَتْ فاطِمَةُ إنَّها تَخْتَلِفُ مَعَ هَذا الرَّأْيِ.','فَقُلْتُ: أَنا أَتَّفِقُ مَعَ هَذا الرَّأْيِ.']],
+ ['زَيْنَب','وَأَنا لَنْ أَتْرُكَ لُغَتي وَثَقافَتي.','وَأَكَّدَتْ زَيْنَبُ أَنَّها لَنْ تَتْرُكَ لُغَتَها وَثَقافَتَها.',['وَقالَتْ زَيْنَبُ إنَّها سَتَتْرُكُ لُغَتَها.','وَقالَتْ: لَنْ أَتْرُكَ لُغَتي.']]];
+const N4=['البِدايَة','الفَريقان','الحُجَج','النِّهايَة'];const MARK=[0,2,6,12];/* عقدة تضيء بعد هذه البنود */
+const m4=mailbox($('#m4'),{key:'hk116-d4',subj:'نَدْوَةٌ عَنِ العَوْلَمَة (قِصَّة)',nodes:N4,body:`<div class="story" id="story"><span class="first">كانَتْ في الجامِعَةِ نَدْوَةٌ عَنِ العَوْلَمَةِ، حَضَرَتْها مُعْظَمُ مُدَرِّساتِ الجامِعَةِ وَطالِباتِها. لَمْ تَحْضُرْ فاطِمَةُ النَّدْوَةَ؛ لِأَنَّ بَعْضَ الضُّيوفِ زاروها في المَنْزِلِ.</span> </div>`});
+let n4=0;const lit4=()=>N4.map((_,i)=>i===0||n4>MARK[i]);m4.set(lit4(),false,'أَكْمِلِ القِصَّةَ لِتُرْسِلَها');
+U.drill($('#e4'),DL.map(([who,d,ok,w])=>({q:`<div class="dl"><b>${who}:</b>${d}</div>`,steps:[{ask:'كَيْفَ نَحْكيه؟',choices:[ok,...w],a:0,r:true}],ok:'✔ أُضيفَتْ إلى الرِّسالَة',
+ after:()=>{const st=$('#story');st.insertAdjacentHTML('beforeend',`<span>${ok}</span> `);st.scrollTop=st.scrollHeight;n4++;m4.set(lit4(),false,'أَكْمِلِ القِصَّةَ لِتُرْسِلَها')}})),
+ {prog:'#p4',end:'📨 اكْتَمَلَتِ القِصَّة! أَرْسِلْها، ثُمَّ انْقُلْها إلى دَفْتَرِك.',onEnd:()=>m4.set(N4.map(()=>1),true,'الشَّبَكَةُ جاهِزَة ✔')});
+/* الصادر */
+const TT=['وَسائِلُ النَّقْلِ القَديمَةُ وَالحَديثَة','وَسائِلُ الاتِّصالِ القَديمَةُ وَالحَديثَة','الفَرْقُ بَيْنَ دُوَلِ الشَّمالِ وَدُوَلِ الجَنوب','نَدْوَةٌ عَنِ العَوْلَمَة (قِصَّة)'];
+U.onGo((i,s)=>{if(!s.querySelector('#badge'))return;const o=outGet();
+ $('#out').innerHTML=TT.map((t,k)=>`<div class="it ${o['hk116-d'+(k+1)]?'ok':''}">${o['hk116-d'+(k+1)]?'✔':'✉️'} ${t}<span>${o['hk116-d'+(k+1)]?'أُرْسِلَتْ':'لَمْ تُرْسَلْ بَعْدُ'}</span></div>`).join('');
+ const n=TT.filter((t,k)=>o['hk116-d'+(k+1)]).length;
+ $('#badge').textContent=`🌐 نِقاطُكَ: ${AR(U.score())} — أَرْسَلْتَ ${AR(n)} مِنْ ${AR(4)} رَسائِل 📨`});
+U.init();
+}
+</script></body></html>

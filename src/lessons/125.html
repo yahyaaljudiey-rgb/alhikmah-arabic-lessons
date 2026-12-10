@@ -1,0 +1,153 @@
+<!--META {"unit":10,"num":"١٢٥","title":"أَدَواتُ الاسْتِفْهامِ","title_plain":"أدوات الاستفهام","kind":"ملاحظة نحوية","desc":"درس قواعد تفاعلي: أدوات الاستفهام الإحدى عشرة مفاتيحَ تفتح أبواب الإجابات، مع تدريب الكتاب (هات أسئلة مناسبة للإجابات) — العربية بين يديك ٢، الدرس ١٢٥"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «مَفاتيحُ الأَبْواب» — كل أداة استفهام مفتاح، وكل إجابة باب مقفل. اختر المفتاح المناسب فيُفتح الباب
+   ويظهر السؤال الكامل خلفه. لكل مفتاح لون ثابت في الدرس كله. */
+.ring{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.key{position:relative;display:flex;align-items:center;gap:0;background:none;border:0;cursor:pointer;padding:4px;border-radius:var(--leaf-s);font-family:var(--u-r);min-height:64px}
+.key svg{width:100%;height:auto;display:block}
+.key .kw{position:absolute;right:calc(4px + 3%);top:50%;transform:translateY(-50%);width:36%;text-align:center;font-weight:700;font-size:clamp(1.3rem,2.6vw,1.6rem);color:#fff;line-height:1}
+.key[aria-pressed="true"]{background:var(--u-main-s)}
+.key.seen::after{content:"✓";position:absolute;top:0;inset-inline-start:6px;font:700 1rem var(--u-h);color:var(--u-leaf)}
+.stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:800px){.stage{grid-template-columns:1fr}.ring{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.key{min-height:44px}.key .kw{font-size:1.15rem}#door1{max-width:230px}}
+/* الباب */
+.door{position:relative;max-width:420px;margin:0 auto;aspect-ratio:3/3.4;border-radius:22px 22px 8px 8px;background:#fff;border:8px solid #b98a4e;box-shadow:inset 0 0 0 3px #8d6436;perspective:900px}
+.door .behind{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;background:linear-gradient(#fffbe9,#fff3c4);border-radius:14px 14px 2px 2px}
+.door .behind .tool{font-family:var(--u-r);font-weight:700;font-size:clamp(2.6rem,7vw,3.6rem);color:var(--c,var(--u-main-d));line-height:1.3}
+.door .behind .use{font-weight:700;font-size:1.25rem;color:var(--u-mute)}
+.door .behind .ex{font-family:var(--u-r);font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.8;margin-top:8px}
+.door .leaf{position:absolute;inset:0;transform-origin:right center;transition:transform .8s cubic-bezier(.4,.1,.3,1);background:repeating-linear-gradient(90deg,#c99a5b 0 34px,#bf8f50 34px 36px);border-radius:14px 14px 2px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;backface-visibility:hidden}
+.door .leaf::before{content:"";position:absolute;inset:14px;border:3px solid #a9783e;border-radius:10px}
+.door .knob{position:absolute;inset-inline-end:auto;left:18px;top:52%;width:18px;height:18px;border-radius:50%;background:#f2b134;box-shadow:0 0 0 3px #8d6436}
+.door .lock{font-size:2rem;position:relative}
+.door .plate{position:relative;background:#fff;border-radius:14px;padding:8px 14px;font-family:var(--u-r);font-size:clamp(1.4rem,3.4vw,1.95rem);line-height:1.7;text-align:center;box-shadow:0 2px 0 #8d6436}
+.door.open .leaf{transform:rotateY(-100deg)}
+.door.unlocked .lock{animation:pop .5s}
+@keyframes pop{50%{transform:scale(1.4) rotate(-15deg)}}
+@media(prefers-reduced-motion:reduce){.door .leaf{transition:none}.door.open .leaf{opacity:0}}
+.tip{font-weight:700;color:var(--u-mute);text-align:center;margin-top:8px}
+/* الأدوات كأزرار في التدريب */
+.u-opt.kopt{font-family:var(--u-r);font-size:1.6rem;min-width:90px;border-radius:999px 14px 14px 999px}
+.ex-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;font-family:var(--u-r);font-size:clamp(1.3rem,2.8vw,1.7rem);background:#fff;border:2px dashed var(--u-main);border-radius:var(--leaf);padding:6px 14px;margin-bottom:12px}
+.ex-row .lbl{font-family:var(--u-h);font-weight:700;font-size:1rem;color:var(--u-main-d)}
+.dq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;align-items:center}
+@media(max-width:760px){.dq{grid-template-columns:1fr}.dq .door{max-width:170px!important}}
+.dq .door{max-width:300px;width:100%;aspect-ratio:3/3.2}
+.blank{display:inline-block;min-width:2.4em;border-bottom:4px solid var(--u-ink);color:var(--u-leaf)}
+.ans{display:block;font-size:.8em;color:var(--u-mute)}
+/* الخلاصة */
+.tbl{width:100%;border-collapse:separate;border-spacing:0 6px}
+.tbl td{background:#fff;padding:6px 10px;border-block:2px solid var(--u-line)}
+.tbl td:first-child{border-inline-start:6px solid var(--c);border-radius:0 14px 14px 0;font-family:var(--u-r);font-weight:700;font-size:1.6rem;color:var(--c);width:5.5em;text-align:center}
+.tbl td:last-child{border-inline-end:2px solid var(--u-line);border-radius:14px 0 0 14px;font-family:var(--u-r);font-size:1.4rem}
+.tbl td:nth-child(2){font-weight:700;color:var(--u-mute)}
+@media(max-width:640px){.tbl td{display:block;border-radius:0!important;border-inline:2px solid var(--u-line)!important}.tbl td:first-child{width:auto;text-align:start;border-inline-start:6px solid var(--c)!important}.tbl tr{display:block;margin-bottom:8px}}
+.note{font-size:1rem;color:var(--u-mute);margin-top:6px}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة العاشرة · النَّظافَة</div>
+  <h1>أَدَواتُ الاسْتِفْهامِ</h1>
+  <p class="sub">ملاحظة نحوية · الدرس ١٢٥ · مَفاتيحُ تَفْتَحُ أبْوابَ الإجابات</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c125"></div></div>
+</section>
+
+<section class="slide" data-t="المفاتيح">
+ <h2 class="u-h2">إحْدى عَشْرَةَ أداةً = إحْدى عَشَرَ مِفْتاحًا</h2>
+ <p class="u-lead">لِكُلِّ سُؤالٍ مِفْتاحٌ خاصّ. اضْغَطْ كُلَّ مِفْتاحٍ لِتَفْتَحَ بابَهُ، وَتَعْرِفَ مَتى نَسْتَعْمِلُه.</p>
+ <div class="stage"><div class="ring" id="ring"></div>
+  <div><div class="door" id="door1"><div class="behind" id="beh1"></div><div class="leaf"><span class="knob"></span><span class="lock">🔒</span><div class="plate">اخْتَرْ مِفْتاحًا</div></div></div><p class="tip" id="cnt"></p></div></div>
+</section>
+
+<section class="slide" data-t="أي مفتاح؟" data-ex>
+ <h2 class="u-h2">أيُّ مِفْتاحٍ يَفْتَحُ هَذا السُّؤال؟</h2>
+ <p class="u-lead">اقْرَأِ الإجابَة، ثُمَّ اخْتَرِ الأداةَ الَّتي تُكْمِلُ السُّؤال.</p>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="التدريب" data-ex>
+ <h2 class="u-h2">التَّدْريب: هاتِ أسْئِلَةً مُناسِبَةً لِلإجاباتِ التّالِيَةِ، كَما في المِثال</h2>
+ <div class="ex-row"><span class="lbl">المِثال:</span><span>السُّؤال: <b>مَنْ فَحَصَكَ؟</b></span><span>←</span><span>الإجابَة: فَحَصَني الطَّبيبُ.</span></div>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="اسأل زميلك" data-ex>
+ <h2 class="u-h2">اسْأَلْ زَميلَكَ عَنِ النَّظافَة</h2>
+ <p class="u-lead">رَتِّبِ الكَلِماتِ لِتَبْنِيَ سُؤالًا، ثُمَّ اسْأَلْ بِهِ زَميلَكَ، وَيُجيبُكَ بِجُمْلَةٍ كامِلَة.</p>
+ <div class="u-prog"><i id="p3"></i></div><div id="e3"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">أدَواتُ الاسْتِفْهام</h2>
+ <table class="tbl" id="tbl"></table>
+ <p class="note">في الكِتابِ: «هَلْ» وَ«أ» كِلْتاهُما «لِلْجُمْلَةِ المُثْبَتَةِ، وَجَوابُها نَعَمْ / لا».</p>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* [الأداة، الاستعمال، مثال الكتاب، اللون] */
+const T=[['مَنْ','لِلْعاقِلِ','مَنْ عِنْدَكَ زَيْدٌ أمْ عَمْرٌو؟','#0a7398'],['ما','لِغَيْرِ العاقِلِ','ما سَبَبُ ذَلِكَ؟','#b8376a'],['ماذا','لِغَيْرِ العاقِلِ','ماذا تُريدُ؟','#9a3f8f'],
+ ['أيْنَ','لِلْمَكانِ','أيْنَ الجامِعَةُ؟','#2f8f46'],['مَتى','لِلزَّمانِ','مَتى سَتُسافِرُ؟','#c95a0c'],['لِماذا','لِلسَّبَبِ','لِماذا حَضَرْتَ هُنا؟','#6a4fb3'],
+ ['كَيْفَ','لِلْحالِ','كَيْفَ حالُكَ؟','#0d7a6f'],['كَمْ','لِلْعَدَدِ','كَمْ طِفْلًا لَكَ؟','#a2682a'],['أيّ','بِحَسَبِ ما تُضافُ إلَيْهِ','أيَّ كِتابٍ تُريدُ؟','#3d6fb5'],
+ ['هَلْ','لِلْجُمْلَةِ المُثْبَتَةِ، وَجَوابُها نَعَمْ / لا','هَلْ تُحِبُّ الشّايَ؟','#55626e'],['أ','لِلْجُمْلَةِ المُثْبَتَةِ، وَجَوابُها نَعَمْ / لا','أتُحِبُّ الشّايَ؟','#7b5b3a']];
+const COL=Object.fromEntries(T.map(t=>[t[0],t[3]]));
+const keySVG=c=>`<svg viewBox="0 0 160 60" aria-hidden="true"><path d="M8 26 h72 v8 h-10 v10 h-8 v-10 h-8 v8 h-8 v-8 H8z" fill="${c}" opacity=".85"/><circle cx="118" cy="30" r="28" fill="${c}"/><circle cx="118" cy="30" r="20" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/></svg>`;
+/* شريحة المفاتيح */
+const seen=new Set();
+$('#ring').innerHTML=T.map((t,i)=>`<button type="button" class="key" data-i="${i}" aria-pressed="false" aria-label="${t[0]}">${keySVG(t[3])}<span class="kw">${t[0]}</span></button>`).join('');
+const cnt=()=>$('#cnt').textContent=`فَتَحْتَ ${AR(seen.size)} مِنْ ${AR(T.length)} أبْواب`;cnt();
+$$('#ring .key').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,t=T[i],d=$('#door1');
+ $$('#ring .key').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));b.classList.add('seen');seen.add(i);cnt();
+ d.classList.remove('open');d.style.setProperty('--c',t[3]);
+ setTimeout(()=>{$('#beh1').innerHTML=`<div class="tool">${t[0]}</div><div class="use">${t[1]}</div><div class="ex">${t[2]}</div>`;d.classList.add('open')},d.dataset.o?380:10);d.dataset.o=1;
+ if(innerWidth<800)d.scrollIntoView({block:'nearest',behavior:'smooth'});
+ if(seen.size===T.length){$('#cnt').textContent='🗝️ فَتَحْتَ كُلَّ الأبْواب!';U.markDone(b.closest('.slide'))}});
+/* اختيار الأداة: التي تأتي معًا لا تُعرض بديلًا (هل/أ، ما/ماذا) */
+const TW={'هَلْ':['أ'],'أ':['هَلْ'],'ما':['ماذا'],'ماذا':['ما'],'أيّ':[],'أيَّ':[]};
+const keys=a=>{const pool=T.map(t=>t[0]).filter(k=>k!==a&&!(TW[a]||[]).includes(k));return [a,...U.shuffle(pool).slice(0,3)]};
+/* أي مفتاح؟ */
+const B=(q,ans,k)=>({q:`${q.replace('……','<span class="blank">……</span>')}<span class="ans">— ${ans}</span>`,steps:[{ask:'اخْتَرِ المِفْتاح:',a:0,r:true,choices:keys(k==='أيَّ'?'أيّ':k).map((x,j)=>j===0?k:x),then:box=>{$('.blank',box).textContent=k}}],ok:`✔ ${q.replace('……',`<b style="color:${COL[k==='أيَّ'?'أيّ':k]}">${k}</b>`)}`});
+const I1=[B('…… نَظَّفَ الفَصْلَ؟','نَظَّفَهُ الطُّلّابُ.','مَنْ'),B('…… تَغْسِلُ يَدَيْكَ؟','قَبْلَ الطَّعامِ وَبَعْدَهُ.','مَتى'),B('…… تَضَعُ النُّفاياتِ؟','في الحاوِيَةِ.','أيْنَ'),
+ B('…… تَغْتَسِلُ كَثيرًا؟','لِأنّي أُحِبُّ النَّظافَةَ.','لِماذا'),B('…… حالُ المَريضِ؟','هُوَ بِخَيْرٍ، وَالحَمْدُ للهِ.','كَيْفَ'),B('…… كوبًا شَرِبْتَ؟','شَرِبْتُ كوبَيْنِ.','كَمْ'),
+ B('…… تَأْكُلُ في العَشاءِ؟','آكُلُ أرُزًّا وَسَلَطَةً.','ماذا'),B('…… عِطْرٍ تُحِبُّ؟','أُحِبُّ عِطْرَ الوَرْدِ.','أيَّ'),B('…… المَطْعَمُ نَظيفٌ؟','لا، المَطْعَمُ غَيْرُ نَظيفٍ.','هَلْ'),B('…… اسْمُ هَذا الطَّعامِ؟','هَذا أرُزٌّ.','ما')];
+U.drill($('#e1'),I1,{prog:'#p1',shuffle:true,end:'🗝️ أحْسَنْت! عَرَفْتَ مِفْتاحَ كُلِّ سُؤال.'});
+/* التدريب: الأبواب */
+const door=(ans)=>`<div class="door"><div class="behind"></div><div class="leaf"><span class="knob"></span><span class="lock">🔒</span><div class="plate">${ans}</div></div></div>`;
+const D=(ans,k,q,wq)=>{const kk=k==='أيَّ'?'أيّ':k;return {q:`<div class="dq">${door(ans)}<div><div class="u-step">الإجابَة: <span style="font-family:var(--u-r);font-size:1.5rem">${ans}</span></div><div class="u-step">ما السُّؤال؟</div></div></div>`,
+ steps:[{ask:'١) اخْتَرِ المِفْتاح (أداةَ الاسْتِفْهام):',choices:keys(kk).map((x,j)=>j===0?k:x),a:0,r:true,then:box=>{const d=$('.door',box);d.classList.add('unlocked');$('.lock',d).textContent='🔓';$('.behind',d).innerHTML=`<div class="tool" style="color:${COL[kk]}">${k}</div>`}},
+  {ask:'٢) اخْتَرِ السُّؤالَ المُناسِب:',choices:[q,...wq],a:0,r:true}],
+ ok:`✔ السُّؤال: <b>${q}</b> ← ${ans}`,after:box=>{const d=$('.door',box);$('.behind',d).innerHTML=`<div class="tool" style="color:${COL[kk]};font-size:2.2rem">${q}</div>`;d.classList.add('open')}}};
+const I2=[D('سَأُسافِرُ إلى مَكَّةَ.','أيْنَ','إلى أيْنَ سَتُسافِرُ؟',['أيْنَ تَسْكُنُ؟','إلى أيْنَ سافَرْتَ أمْسِ؟']),
+ D('السّاعَةُ الخامِسَةُ تَمامًا.','كَمْ','كَمِ السّاعَةُ؟',['كَمْ طِفْلًا لَكَ؟','كَمْ ساعَةً نِمْتَ؟']),
+ D('اسْتَيْقَظْتُ مُبَكِّرًا.','مَتى','مَتى اسْتَيْقَظْتَ؟',['مَتى سَتُسافِرُ؟','مَتى تَنامُ؟']),
+ D('جاءَ أخي سَعيدٌ.','مَنْ','مَنْ جاءَ؟',['مَنْ سَيُسافِرُ؟','مَنْ فَحَصَكَ؟']),
+ D('مَعي حَقيبَتي.','ماذا','ماذا مَعَكَ؟',['ماذا تُريدُ أنْ تَشْتَرِيَ؟','ماذا مَعَها؟']),
+ D('بِخَيْرٍ، وَالحَمْدُ للهِ.','كَيْفَ','كَيْفَ حالُكَ؟',['كَيْفَ سافَرْتَ؟','كَيْفَ الطَّعامُ؟']),
+ D('أُريدُ سِتارَةً مِنْ فَضْلِكَ.','ماذا','ماذا تُريدُ؟',['ماذا مَعَكَ؟','ماذا اشْتَرَيْتَ أمْسِ؟']),
+ D('لا، سَأُقابِلُ صَديقي.','هَلْ','هَلْ سَتَبْقى في البَيْتِ؟',['هَلْ تُحِبُّ الشّايَ؟','هَلْ قابَلْتَهُ أمْسِ؟']),
+ D('سافَرْتُ بِالطّائِرَةِ.','كَيْفَ','كَيْفَ سافَرْتَ؟',['كَيْفَ حالُكَ؟','كَيْفَ سَتُسافِرُ غَدًا؟']),
+ D('أُريدُ الكِتابَ الأصْفَرَ.','أيَّ','أيَّ كِتابٍ تُريدُ؟',['أيَّ لَوْنٍ تُحِبُّ؟','أيُّ كِتابٍ هَذا؟']),
+ D('لا، لا أُريدُ هَذا.','أ','أتُريدُ هَذا؟',['أتُحِبُّ الشّايَ؟','أسافَرْتَ بِالطّائِرَةِ؟'])];
+U.drill($('#e2'),I2,{prog:'#p2',end:'🚪 أحْسَنْت! فَتَحْتَ الأبْوابَ كُلَّها. (وَأسْئِلَةٌ أُخْرى مُناسِبَةٌ صَحيحَةٌ أيْضًا.)'});
+/* اسأل زميلك */
+U.order($('#e3'),[
+ {w:'كَيْفَ',tiles:['كَيْفَ','تُنَظِّفُ','أسْنانَكَ؟'],ok:[[0,1,2]]},
+ {w:'مَتى',tiles:['مَتى','تَغْسِلُ','يَدَيْكَ؟'],ok:[[0,1,2]]},
+ {w:'لِماذا',tiles:['لِماذا','نَغْسِلُ','الفاكِهَةَ','قَبْلَ','الأكْلِ؟'],ok:[[0,1,2,3,4]]},
+ {w:'كَمْ',tiles:['كَمْ','مَرَّةً','تَتَوَضَّأُ','في','اليَوْمِ؟'],ok:[[0,1,2,3,4]]},
+ {w:'أيْنَ',tiles:['أيْنَ','تَضَعُ','نُفاياتِ','البَيْتِ؟'],ok:[[0,1,2,3]]},
+ {w:'هَلْ',tiles:['هَلْ','غُرْفَتُكَ','نَظيفَةٌ؟'],ok:[[0,1,2]]}],{prog:'#p3',end:'🗣️ أحْسَنْت! والآنَ اسْأَلْ زَميلَكَ بِهَذِهِ الأسْئِلَة، ثُمَّ يَسْأَلُكَ هُوَ بِأسْئِلَةٍ مِنْ عِنْدِه.'});
+/* الخلاصة */
+$('#tbl').innerHTML=T.map(t=>`<tr style="--c:${t[3]}"><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td></tr>`).join('');
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🫧 نِقاطُكَ: ${AR(U.score())} — مَعَكَ الآنَ مَفاتيحُ كُلِّ الأسْئِلَة.`});
+U.init();
+}
+</script></body></html>

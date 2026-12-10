@@ -1,0 +1,162 @@
+<!--META {"unit":9,"num":"١٠٧","title":"بِناءُ فِعْلِ الأَمْرِ","title_plain":"بناء فعل الأمر","kind":"ملاحظة نحوية","desc":"درس قواعد تفاعلي: بناء فعل الأمر على السكون أو الفتح أو حذف حرف العلة أو حذف النون — «فقاعة الأمر» تُبنى من المضارع المجزوم أمام المخاطَبين، مع جدول الكتاب وتدريبه — العربية بين يديك ٢، الدرس ١٠٧"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «فُقاعَةُ الأمْر» — الأمر ابنُ المضارع المجزوم: «لَمْ تَرْكَبوا» ← نحذف «تَـ» ← «اِرْكَبوا».
+   اختر المخاطَبين فتتكوّن الفقاعة أمامهم خطوة خطوة، وآخرها يأخذ علامة مجزومه نفسها (السكون أو حذف النون…). */
+.b-s{--c:#5b3aa6;--s:#ece6f8}.b-n{--c:#a8326a;--s:#f8e3ee}.b-i{--c:#b85f0e;--s:#fbecdc}.b-f{--c:#1f8a6a;--s:#e1f3ec}
+.rule{border:4px solid #1f8a6a;border-radius:var(--leaf);background:#fff;padding:14px 18px;text-align:center;font-family:var(--u-r);font-weight:700;font-size:clamp(1.5rem,3.3vw,2.1rem);line-height:1.9;color:#b3261e}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:820px){.four{grid-template-columns:1fr 1fr}}
+.four>div{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:10px;text-align:center}
+.four h3{color:var(--c);font-size:1.25rem}
+.four p{font-family:var(--u-r);font-size:1.6rem;line-height:1.8}
+.four small{display:block;color:var(--u-mute);font-weight:700}
+/* الجدول + المصنع */
+.lab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.lab{grid-template-columns:1fr}}
+table.tb{width:100%;border-collapse:separate;border-spacing:4px;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:4px}
+.tb th{font-size:clamp(.9rem,1.8vw,1.05rem);color:var(--u-main-d);text-align:start;padding:4px 6px;font-weight:700}
+.tb thead th{text-align:center;background:var(--u-main-s);border-radius:10px}
+.tb td button{width:100%;font:700 clamp(1.25rem,2.6vw,1.6rem) var(--u-r);border:2.5px solid var(--u-line);background:#fff;border-radius:var(--leaf-s);padding:2px 4px;cursor:pointer;min-height:48px}
+.tb td button.seen{background:var(--s);border-color:var(--c)}
+.tb td button[aria-pressed="true"]{outline:3px solid var(--u-gold)}
+.fac{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:10px 12px}
+.fac svg{width:100%;height:auto;display:block}
+.chain{list-style:none;display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.chain li{display:grid;grid-template-columns:30px 1fr;gap:6px;align-items:center;opacity:0;transform:translateY(6px);transition:.35s}
+.chain li.on{opacity:1;transform:none}
+.chain .n{width:28px;height:28px;border-radius:50%;background:var(--u-main);color:#fff;font:700 .9rem/28px var(--u-h);text-align:center}
+.chain .t{font-weight:700;color:var(--u-mute)}
+.chain .t b{font-family:var(--u-r);font-size:1.55rem;color:var(--u-ink)}
+.chain .t del{color:#b3261e;text-decoration-thickness:3px}
+.bn{font-weight:700;color:var(--c);text-align:center;font-size:1.2rem;min-height:1.8em}
+@media(prefers-reduced-motion:reduce){.chain li{transition:none}}
+/* التدريب */
+.ex0{background:#fff;border:2px dashed var(--u-line);border-radius:var(--leaf-s);padding:8px 12px;text-align:center;font-family:var(--u-r);font-size:1.5rem;margin-bottom:10px}
+.ex0 u{text-decoration:none;border-bottom:3px solid var(--u-ink)}
+.ex0 .fx,.fx{color:#b3261e;font-weight:700}
+.wbad{text-decoration:line-through 3px #b3261e;color:var(--u-mute)}
+.qbub{max-width:420px;margin:0 auto}
+.sumt{width:100%;border-collapse:separate;border-spacing:4px}
+.sumt td,.sumt th{background:#fff;border-radius:12px;padding:6px 10px;text-align:center}
+.sumt th{background:var(--u-main-s);color:var(--u-main-d)}
+.sumt td.r{font-family:var(--u-r);font-size:1.5rem}
+.sumt td.k{color:var(--c);font-weight:700;background:var(--s)}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة التاسعة · العالَمُ قَرْيَةٌ صَغيرَة</div>
+  <h1>بِناءُ فِعْلِ الأَمْرِ</h1>
+  <p class="sub">ملاحظة نحوية · الدرس ١٠٧ · فُقاعَةُ الأمْر: مِنْ «لَمْ تَرْكَبوا» إلى «اِرْكَبوا»</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c107"></div></div>
+</section>
+
+<section class="slide" data-t="القاعدة">
+ <h2 class="u-h2">مُلاحَظَةٌ نَحْوِيَّةٌ</h2>
+ <div class="rule">فِعْلُ الأَمْرِ مَبْنِيٌّ دائماً، وَيُبْنى عَلى السُّكونِ أَوِ الفَتْحِ أَوْ عَلى حَذْفِ حَرْفِ العِلَّةِ أَوْ حَذْفِ النّونِ.</div>
+ <p class="u-lead" style="margin-top:12px">🔑 السِّرّ: الأمْرُ يُبْنى عَلى ما يُجْزَمُ بِهِ مُضارِعُه: <b>لَمْ تَرْكَبْ ← اِرْكَبْ</b> · <b>لَمْ تَرْكَبوا ← اِرْكَبوا</b> · <b>لَمْ تَدْعُ ← اُدْعُ</b></p>
+ <div class="four">
+  <div class="b-s"><h3>السُّكون</h3><p>اِرْكَبْ · اُنْظُرْ<br>اِرْكَبْنَ</p></div>
+  <div class="b-n"><h3>حَذْفُ النّون</h3><p>اِرْكَبي · اِرْكَبا<br>اِرْكَبوا</p></div>
+  <div class="b-i"><h3>حَذْفُ حَرْفِ العِلَّة</h3><p>اُدْعُ · اِرْمِ<br>اِسْعَ</p><small>(الفِعْلُ المُعْتَلُّ الآخِر)</small></div>
+  <div class="b-f"><h3>الفَتْح</h3><p>اُنْظُرَنَّ</p><small>(إذا اتَّصَلَتْ بِهِ نونُ التَّوْكيد)</small></div>
+ </div>
+</section>
+
+<section class="slide" data-t="ادرس ولاحظ" data-ex>
+ <h2 class="u-h2">اُدْرُسْ وَلاحِظْ</h2>
+ <p class="u-lead">اضْغَطْ أيَّ فِعْلٍ في الجَدْوَل: تَتَكَوَّنُ فُقاعَةُ الأمْرِ أمامَ المُخاطَبينَ خُطْوَةً خُطْوَة. (جَرِّبْ خَمْسَةً عَلى الأقَلّ)</p>
+ <div class="lab">
+  <table class="tb" id="tb"><thead><tr><th>فِعْلُ الأَمْرِ لِـ…</th><th colspan="3">الأَمْثِلَة</th></tr></thead><tbody></tbody></table>
+  <div class="fac" id="fac"><div id="bub"></div><ol class="chain" id="chain"></ol><div class="bn" id="bn"></div></div>
+ </div>
+</section>
+
+<section class="slide" data-t="ابْنِ الأمر" data-ex>
+ <h2 class="u-h2">ابْنِ الأمْرَ بِنَفْسِك</h2>
+ <p class="u-lead">انْظُرْ إلى المُخاطَبينَ وَالمُضارِعِ المَجْزوم، ثُمَّ اخْتَرِ الأمْرَ، ثُمَّ عَلامَةَ بِنائِه.</p>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="التدريب" data-ex>
+ <h2 class="u-h2">التَّدْريب: ضَعْ خَطّاً تَحْتَ الخَطأِ، ثُمَّ صَحِّحْهُ، كَما في المِثالِ</h2>
+ <div class="ex0">المِثال – يا مُسْلِمونَ <u>حافِظا</u> عَلى الصَّلاةِ. ← التَّصْحيح: <span class="fx">حافِظوا</span></div>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة: الأمْرُ ابْنُ المَجْزوم</h2>
+ <table class="sumt"><thead><tr><th>المُخاطَب</th><th>المَجْزوم</th><th>الأمْر</th><th>مَبْنِيٌّ عَلى</th></tr></thead><tbody id="sumb"></tbody></table>
+ <p class="u-lead" style="margin-top:10px;text-align:center">قُلْ ثَلاثَةَ أوامِرَ لِزُمَلائِكَ في الفَصْل: لِواحِدٍ، وَلِاثْنَيْنِ، وَلِلْجَميع.</p>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+const BN={s:'السُّكون',n:'حَذْفِ النّون',i:'حَذْفِ حَرْفِ العِلَّة',f:'الفَتْح'};
+const WHO=['المُفْرَدُ المُذَكَّرُ:','المُفْرَدَةُ المُؤَنَّثَةُ:','المُثَنّى المُذَكَّرُ والمُؤَنَّثُ:','جَماعَةُ الذُّكورِ:','جَماعَةُ الإناثِ:'];
+const PR=['أنْتَ','أنْتِ','أنْتُما','أنْتُمْ','أنْتُنَّ'];const WB=['s','n','n','n','s'];
+/* المخاطَبون والمتكلّم وفقاعة الأمر */
+const people=w=>{const P=ART.person,M='#5b3aa6',F='#b85f0e';
+ const g=[[[90,'m']],[[90,'f']],[[70,'m'],[118,'f']],[[50,'m'],[94,'m'],[138,'m']],[[50,'f'],[94,'f'],[138,'f']]][w];
+ return g.map(([x,s])=>P(x,206,s==='m'?M:F,s==='m'?{cap:'#fff',s:.95}:{scarf:F,s:.95})).join('')};
+function bubble(w,text,c){return ART.svg('0 0 400 220',`<rect width="400" height="220" rx="16" fill="#eef0fb"/><path d="M0 206 H400" stroke="#d9d4ec" stroke-width="3"/>
+ ${people(w)}${ART.person(350,206,'#42287d',{cap:'#fff',arm:'point',s:1})}
+ <g><path d="M120 20 h200 a14 14 0 0 1 14 14 v52 a14 14 0 0 1 -14 14 h-40 l24 26 l-50 -26 h-134 a14 14 0 0 1 -14 -14 v-52 a14 14 0 0 1 14 -14z" fill="#fff" stroke="${c||'#c8cbd8'}" stroke-width="4"/>
+ <text x="220" y="76" font-family="AmiriL,serif" font-weight="700" font-size="${text&&text.length>8?40:46}" fill="${c||'#c8cbd8'}" text-anchor="middle">${text||'…'}</text></g>
+ <text x="94" y="122" font-family="NaskhL,serif" font-weight="700" font-size="20" fill="#575a6e" text-anchor="middle">${PR[w]}</text>`,`أمر موجّه إلى ${PR[w]}`)}
+const col=k=>getComputedStyle(document.querySelector('.b-'+k)).getPropertyValue('--c').trim();
+/* ---------- الجدول + المصنع ---------- */
+const V=[{m:['تَرْكَبُ','تَرْكَبينَ','تَرْكَبانِ','تَرْكَبونَ','تَرْكَبْنَ'],j:['تَرْكَبْ','تَرْكَبي','تَرْكَبا','تَرْكَبوا','تَرْكَبْنَ'],a:['اِرْكَبْ','اِرْكَبي','اِرْكَبا','اِرْكَبوا','اِرْكَبْنَ'],cut:'تَـ',h:'لا نَبْدَأُ بِساكِن: نَزيدُ هَمْزَةَ وَصْلٍ مَكْسورَة ← اِ'},
+ {m:['تَنْظُرُ','تَنْظُرينَ','تَنْظُرانِ','تَنْظُرونَ','تَنْظُرْنَ'],j:['تَنْظُرْ','تَنْظُري','تَنْظُرا','تَنْظُروا','تَنْظُرْنَ'],a:['اُنْظُرْ','اُنْظُري','اُنْظُرا','اُنْظُروا','اُنْظُرْنَ'],cut:'تَـ',h:'لا نَبْدَأُ بِساكِن: هَمْزَةُ وَصْلٍ مَضْمومَة ← اُ (لِأنَّ الظّاءَ مَضْمومَة)'},
+ {m:['تَتَفَضَّلُ','تَتَفَضَّلينَ','تَتَفَضَّلانِ','تَتَفَضَّلونَ','تَتَفَضَّلْنَ'],j:['تَتَفَضَّلْ','تَتَفَضَّلي','تَتَفَضَّلا','تَتَفَضَّلوا','تَتَفَضَّلْنَ'],a:['تَفَضَّلْ','تَفَضَّلي','تَفَضَّلا','تَفَضَّلوا','تَفَضَّلْنَ'],cut:'تَـ',h:'بَعْدَ الحَذْفِ يَبْدَأُ بِمُتَحَرِّك (تَـ): لا نَزيدُ شَيْئًا'}];
+$('#tb tbody').innerHTML=WHO.map((w,r)=>`<tr><th>${w}</th>${V.map((v,c)=>`<td><button type="button" class="b-${WB[r]}" data-r="${r}" data-c="${c}">${v.a[r]}</button></td>`).join('')}</tr>`).join('');
+const seen=new Set();let tm=[];
+function make(r,c){tm.forEach(clearTimeout);tm=[];const v=V[c],k=WB[r],cc=col(k);
+ $$('#tb button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.r==r&&b.dataset.c==c)));
+ $('#bub').innerHTML=bubble(r,'',cc);$('#bn').textContent='';$('#bn').className='bn b-'+k;
+ const noHamza=c===2;const st=[`المُضارِعُ لِـ(${PR[r]}): <b>${v.m[r]}</b>`,`نَجْزِمُهُ بِـ«لَمْ»: <b>لَمْ ${v.j[r]}</b>${k==='n'?' (حُذِفَتِ النّون)':''}`,
+  `نَحْذِفُ حَرْفَ المُضارَعَةِ <del>${v.cut}</del>: <b>${v.j[r].slice(2)}</b>`,`${v.h}: <b>${v.a[r]}</b>`];
+ $('#chain').innerHTML=st.map((t,i)=>`<li><span class="n">${AR(i+1)}</span><span class="t">${t}</span></li>`).join('');
+ const lis=$$('#chain li'),D=matchMedia('(prefers-reduced-motion: reduce)').matches?0:520;
+ lis.forEach((l,i)=>tm.push(setTimeout(()=>l.classList.add('on'),D*i)));
+ tm.push(setTimeout(()=>{$('#bub').innerHTML=bubble(r,v.a[r],cc);$('#bn').textContent=`«${v.a[r]}» مَبْنِيٌّ عَلى ${BN[k]} — كَمَجْزومِه «لَمْ ${v.j[r]}»`},D*4));
+ seen.add(r+'-'+c);$(`#tb button[data-r="${r}"][data-c="${c}"]`).classList.add('seen');if(seen.size>=5)U.markDone($('#tb').closest('.slide'))}
+$$('#tb button').forEach(b=>b.onclick=()=>{make(+b.dataset.r,+b.dataset.c);if(innerWidth<860)$('#fac').scrollIntoView({behavior:'smooth',block:'start'})});
+$('#bub').innerHTML=bubble(3,'',null);
+/* ---------- ابن الأمر ---------- */
+const KK=['s','n','i','f'];
+const B=(w,j,a,x,k)=>({q:`<div class="qbub">${bubble(w,'؟','#42287d')}</div><div style="font-size:.8em">(${PR[w]}) — لَمْ ${j}</div>`,
+ steps:[{ask:'١) ما الأمْر؟',choices:[a,...x],a:0,r:true,then:b=>{$('.qbub',b).innerHTML=bubble(w,a,col(k))}},{ask:'٢) مَبْنِيٌّ عَلى…',choices:KK.map(x=>BN[x]),a:KK.indexOf(k),keep:true}],
+ ok:`<span class="b-${k}" style="color:var(--c)">✔ لَمْ ${j} ← <b style="font-family:var(--u-r);font-size:1.3em">${a}</b>: مَبْنِيٌّ عَلى ${BN[k]}</span>`});
+U.drill($('#e1'),[B(1,'تَجْلِسي','اِجْلِسي',['اِجْلِسينَ','اِجْلِسْ'],'n'),B(3,'تَشْرَبوا','اِشْرَبوا',['اِشْرَبونَ','اِشْرَبْ'],'n'),B(0,'تَدْرُسْ','اُدْرُسْ',['اُدْرُسُ','اُدْرُسي'],'s'),
+ B(4,'تَسْمَعْنَ','اِسْمَعْنَ',['اِسْمَعوا','اِسْمَعي'],'s'),B(2,'تَحْضُرا','اُحْضُرا',['اُحْضُرانِ','اُحْضُروا'],'n'),B(0,'تَدْعُ','اُدْعُ',['اُدْعوا','اُدْعي'],'i'),
+ B(0,'تَرْمِ','اِرْمِ',['اِرْموا','اِرْمِيا'],'i'),B(0,'تُشارِكْ','شارِكْ',['اِشارِكْ','شارِكوا'],'s')],{prog:'#p1'});
+/* ---------- تدريب الكتاب ---------- */
+const E=(s,bad,fix,x,why)=>{const w=s.split(' ');const ix=w.findIndex(t=>t.replace(/[.،]/g,'')===bad);
+ return {q:`<span data-s>${w.map((t,i)=>`<span data-i="${i}">${t}</span>`).join(' ')}</span>`,
+  steps:[{ask:'١) أيْنَ الخَطَأ؟ (اضْغَطِ الكَلِمَة)',choices:w.map(t=>t.replace(/[.،]/g,'')),a:ix,keep:true,r:true,hint:'انْظُرْ إلى المُنادى: مَنِ المُخاطَب؟ واحِدٌ أمْ اثْنانِ أمْ جَماعَة؟ مُذَكَّرٌ أمْ مُؤَنَّث؟',then:b=>{$(`[data-s] [data-i="${ix}"]`,b).innerHTML=`<u>${bad}</u>`}},
+   {ask:'٢) التَّصْحيح:',choices:[fix,...x],a:0,r:true,then:b=>{$(`[data-s] [data-i="${ix}"]`,b).innerHTML=`<span class="wbad">${bad}</span> <span class="fx">${fix}</span>`}}],
+  ok:`✔ ${why}`}};
+U.drill($('#e2'),[E('ادرُسُ يا بُنَيَّ قَبْلَ الاخْتِبارِ تَنْجَحْ.','ادرُسُ','اُدْرُسْ',['اُدْرُسي','اُدْرُسوا'],'المُخاطَبُ مُفْرَدٌ مُذَكَّر: الأمْرُ مَبْنِيٌّ عَلى السُّكونِ لا عَلى الضَّمّ.'),
+ E('يا طالِباتُ اسْمَعوا النَّصيحَةَ.','اسْمَعوا','اسْمَعْنَ',['اسْمَعي','اسْمَعا'],'جَماعَةُ الإناث: اسْمَعْنَ (مَبْنِيٌّ عَلى السُّكون).'),
+ E('اشْرَبِ الدَّواءَ يا فاطِمَةُ.','اشْرَبِ','اشْرَبي',['اشْرَبوا','اشْرَبْنَ'],'المُفْرَدَةُ المُؤَنَّثَة: اشْرَبي (مَبْنِيٌّ عَلى حَذْفِ النّون).'),
+ E('أَيُّها الطالِبانِ اسْتَيْقِظْ مُبَكِّراً.','اسْتَيْقِظْ','اسْتَيْقِظا',['اسْتَيْقِظوا','اسْتَيْقِظي'],'المُثَنّى: اسْتَيْقِظا (مَبْنِيٌّ عَلى حَذْفِ النّون).'),
+ E('اِصْنَعَ الطائِراتِ يا مُهَنْدِسونَ.','اِصْنَعَ','اِصْنَعوا',['اِصْنَعْ','اِصْنَعا'],'جَماعَةُ الذُّكور: اِصْنَعوا (مَبْنِيٌّ عَلى حَذْفِ النّون).'),
+ E('يا عائِشَةُ خُذِ الكِتابَ.','خُذِ','خُذي',['خُذوا','خُذْنَ'],'المُفْرَدَةُ المُؤَنَّثَة: خُذي (مَبْنِيٌّ عَلى حَذْفِ النّون).'),
+ E('يا طُلّابُ أَحْضِرْنَ الكُتُبَ.','أَحْضِرْنَ','أَحْضِروا',['أَحْضِرا','أَحْضِري'],'جَماعَةُ الذُّكور: أَحْضِروا (مَبْنِيٌّ عَلى حَذْفِ النّون).'),
+ E('يا أَحْمَدُ اجْلِسي هُنا.','اجْلِسي','اجْلِسْ',['اجْلِسوا','اجْلِسْنَ'],'المُفْرَدُ المُذَكَّر: اجْلِسْ (مَبْنِيٌّ عَلى السُّكون).'),
+ E('يا عَلِيُّ وَيا سَعيدُ شارِكوا في الحَفْلِ.','شارِكوا','شارِكا',['شارِكْ','شارِكي'],'المُثَنّى (عَلِيٌّ وَسَعيدٌ): شارِكا (مَبْنِيٌّ عَلى حَذْفِ النّون).')],{prog:'#p2'});
+/* ---------- الخلاصة ---------- */
+$('#sumb').innerHTML=PR.map((p,r)=>`<tr class="b-${WB[r]}"><td>${WHO[r].replace(':','')} (${p})</td><td class="r">لَمْ ${V[0].j[r]}</td><td class="r">${V[0].a[r]}</td><td class="k">${BN[WB[r]]}</td></tr>`).join('')+
+ `<tr class="b-i"><td>المُعْتَلُّ الآخِر (أنْتَ)</td><td class="r">لَمْ تَدْعُ</td><td class="r">اُدْعُ</td><td class="k">${BN.i}</td></tr>`;
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🌐 نِقاطُكَ: ${AR(U.score())} — أوامِرُكَ مَبْنِيَّةٌ بِإتْقان 💬`});
+U.init();
+}
+</script></body></html>

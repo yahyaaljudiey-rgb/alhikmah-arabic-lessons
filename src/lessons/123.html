@@ -1,0 +1,229 @@
+<!--META {"unit":10,"num":"١٢٣","title":"المُثَنَّى","title_plain":"المثنى","kind":"ملاحظة نحوية","desc":"درس قواعد تفاعلي: المثنى يُرفع بالألف ويُنصب ويُجرّ بالياء — «زَوْجانِ مُتَشابِهان»: شيئان يتغيّر آخرهما بتغيّر الإعراب، مع أمثلة الكتاب وتدريباته الأربعة — العربية بين يديك ٢، الدرس ١٢٣"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «زَوْجانِ مُتَشابِهان» — كل مثنًّى يُرسم شيئين متشابهين (ثوبين، صابونتين، إبريقين، طالبين)،
+   وتحتهما «ذيل» الكلمة يتبدّل بحسب موقعها: انِ في الرفع، يْنِ في النصب والجر. لونان ثابتان في الدرس كله. */
+.k-r{--c:#0a7398;--s:#def2f8}.k-y{--c:#b8376a;--s:#fbe4ee}
+.mk{color:var(--c);font-weight:700}
+.rulebox{border:3px solid var(--u-main);background:#fff;border-radius:var(--leaf);padding:16px 20px}
+.rulebox p{font-family:var(--u-r);font-size:clamp(1.45rem,3vw,1.95rem);line-height:2}
+.rulebox p+p{border-top:2px dashed var(--u-line);margin-top:6px;padding-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+.two>div{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:12px;text-align:center}
+.two b{display:block;color:var(--c);font-size:1.3rem}
+.two .w{font-family:var(--u-r);font-size:clamp(2rem,5vw,2.8rem);font-weight:700;line-height:1.6}
+/* صانع الزوجين */
+.maker{display:grid;grid-template-columns:220px 1fr;gap:16px}
+@media(max-width:760px){.maker{grid-template-columns:1fr}}
+.objs{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-content:start}
+@media(max-width:760px){.objs{grid-template-columns:repeat(4,1fr)}}
+.objs button{border:2px solid var(--u-line);background:#fff;border-radius:var(--leaf);padding:6px 4px;cursor:pointer;font:700 1.05rem var(--u-h);min-height:46px}
+.objs button svg{width:56px;height:56px;display:block;margin:auto}
+.objs button[aria-pressed="true"]{border-color:var(--u-main);background:var(--u-main-s)}
+.stage{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:14px;text-align:center}
+.pairart{display:flex;justify-content:center;align-items:flex-end;gap:4px;min-height:130px}
+.pairart svg{width:120px;height:120px;transition:transform .35s}
+.pairart.pop svg:last-child{animation:pop .45s}
+@keyframes pop{from{transform:translateX(-40px) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.pairart.pop svg:last-child{animation:none}}
+.word{font-family:var(--u-r);font-weight:700;font-size:clamp(2.6rem,7vw,4rem);line-height:1.5}
+.word .tail{color:var(--c);background:var(--s);border-radius:14px;padding:0 6px}
+.cases{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.cases button{font:700 1.1rem var(--u-h);border:3px solid var(--c);color:var(--c);background:#fff;border-radius:var(--leaf-s);padding:6px 16px;cursor:pointer;min-height:46px}
+.cases button[aria-pressed="true"]{background:var(--c);color:#fff}
+.sen{font-family:var(--u-r);font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.9}
+.why{font-weight:700;color:var(--c);font-size:1.15rem}
+/* ادرس ولاحظ */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.col{border:3px solid var(--u-line);border-radius:var(--leaf);background:#fff;padding:10px 12px;transition:border-color .3s,background .3s}
+.col.k-r.on,.col.k-y.on{border-color:var(--c);background:var(--s)}
+.col h3{text-align:center;font-size:1.4rem;color:var(--u-main-d)}
+.col ol{list-style:none;display:flex;flex-direction:column;gap:2px}
+.col li{font-family:var(--u-r);font-size:clamp(1.25rem,2.4vw,1.55rem);line-height:1.8}
+.col li .d{border-bottom:3px solid var(--u-line);transition:color .3s,border-color .3s}
+.col.on li .d{color:var(--c);border-color:var(--c);font-weight:700}
+.col .ask{display:block;width:100%;margin-top:8px}
+.col .ans{margin-top:8px;font-weight:700;color:var(--c);text-align:center;font-size:1.15rem}
+.ex{background:var(--u-main-s);border-radius:var(--leaf-s);padding:6px 16px;display:inline-block;font-family:var(--u-r);font-size:1.5rem}
+/* الجسم: أعضاء زوجية */
+.bodyw{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:16px;align-items:start}
+@media(max-width:760px){.bodyw{grid-template-columns:1fr}.fig{max-width:200px;margin:auto}}
+.fig svg{width:100%;height:auto;display:block}
+.fig .pt{transition:fill .4s}
+.fig .pt.lit{fill:var(--u-alt)}
+.verse{font-family:var(--u-r);font-size:clamp(1.6rem,3.6vw,2.2rem);line-height:2}
+.verse small{font-family:var(--u-h);font-size:1rem;color:var(--u-mute)}
+.sumg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.sumg{grid-template-columns:1fr}}
+.sumg>div{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:12px;text-align:center}
+.sumg h3{color:var(--c)}.sumg p{font-family:var(--u-r);font-size:1.7rem;line-height:1.8}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.links a{font-weight:700;color:var(--u-main-d);background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:8px 16px;text-decoration:none}
+.links a:hover{border-color:var(--u-main)}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة العاشرة · النَّظافَة</div>
+  <h1>المُثَنَّى</h1>
+  <p class="sub">ملاحظة نحوية · الدرس ١٢٣ · زَوْجانِ مُتَشابِهان: شَيْئانِ، وآخِرُهُما يَتَغَيَّر</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c123"></div></div>
+</section>
+
+<section class="slide" data-t="القاعدة">
+ <h2 class="u-h2">مُلاحَظَةٌ نَحْوِيَّة</h2>
+ <div class="rulebox">
+  <p><b>المُثَنّى:</b> ما دَلَّ عَلى اثْنَيْنِ أَوِ اثْنَتَيْنِ بِزِيادَةِ أَلِفٍ وَنونٍ أَوْ ياءٍ وَنونٍ عَلى مُفْرَدِه.</p>
+  <p>يُرْفَعُ المُثَنّى بِالأَلِفِ، وَيُنْصَبُ وَيُجَرُّ بِالياءِ.</p>
+ </div>
+ <div class="two">
+  <div class="k-r"><b>الرَّفْع</b><div class="w">ثَوْب<span class="mk">انِ</span></div><span>أَلِفٌ وَنون</span></div>
+  <div class="k-y"><b>النَّصْبُ وَالجَرّ</b><div class="w">ثَوْبَ<span class="mk">يْنِ</span></div><span>ياءٌ وَنون</span></div>
+ </div>
+</section>
+
+<section class="slide" data-t="زوجان">
+ <h2 class="u-h2">صانِعُ الزَّوْجَيْن</h2>
+ <p class="u-lead">اخْتَرْ شَيْئًا فَيَصيرَ اثْنَيْن، ثُمَّ غَيِّرْ مَوْقِعَهُ في الجُمْلَةِ وَانْظُرْ إلى آخِرِه.</p>
+ <div class="maker"><div class="objs" id="objs"></div>
+  <div class="stage" id="stage"><div class="pairart" id="pa"></div><div class="word" id="wd"></div>
+   <div class="cases" id="cases"></div><div class="sen" id="sen"></div><div class="why" id="why"></div></div></div>
+</section>
+
+<section class="slide" data-t="ادرس ولاحظ" data-ex>
+ <h2 class="u-h2">ادْرُسْ وَلاحِظْ</h2>
+ <p class="u-lead">اقْرَأْ كُلَّ عَمود، وَانْظُرْ إلى الكَلِماتِ المَخْطوطِ تَحْتَها، ثُمَّ اخْتَرْ حُكْمَها.</p>
+ <div class="cols" id="cols"></div>
+ <div class="u-fb" id="cfb" role="status" aria-live="polite"></div>
+</section>
+
+<section class="slide" data-t="التدريب ١" data-ex>
+ <h2 class="u-h2">التَّدْريب (١): حَوِّلِ المُفْرَدَ إلى المُثَنّى وَغَيِّرْ ما يَلْزَم</h2>
+ <p class="u-lead">المِثال: <span class="ex">الثَّوْبُ جَديدٌ. ← الثَّوْبانِ جَديدانِ.</span></p>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢): اخْتَرِ المُثَنّى المُناسِبَ مِمّا بَيْنَ القَوْسَيْن</h2>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٣" data-ex>
+ <h2 class="u-h2">التَّدْريب (٣): امْلَأِ الفَراغَ بِكَلِماتٍ مِنْ جِسْمِ الإنْسان</h2>
+ <p class="u-lead">المِثال: <span class="ex">جَعَلَ اللهُ لي شَفَتَيْنِ.</span></p>
+ <div class="bodyw"><div><div class="u-prog"><i id="p3"></i></div><div id="e3"></div></div><div class="fig" id="fig"></div></div>
+</section>
+
+<section class="slide" data-t="التدريب ٤" data-ex>
+ <h2 class="u-h2">التَّدْريب (٤): اقْرَأِ الآياتِ، وَعَيِّنِ المُثَنّى وَإعْرابَه</h2>
+ <p class="u-lead">المِثال: <span class="ex">﴿أَلَمْ نَجْعَلْ لَهُ عَيْنَيْنِ﴾ <small style="font-size:.9rem">[البلد: ٨]</small> ← عَيْنَيْنِ: مَنْصوب</span></p>
+ <div class="u-prog"><i id="p4"></i></div><div id="e4"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة</h2>
+ <div class="sumg">
+  <div class="k-r"><h3>مَرْفوع ← انِ</h3><p>النَّظافَةُ نَوْع<span class="mk">انِ</span>.</p></div>
+  <div class="k-y"><h3>مَنْصوب ← يْنِ</h3><p>فَحَصَ الطَّبيبُ العَيْنَ<span class="mk">يْنِ</span>.</p></div>
+  <div class="k-y"><h3>مَجْرور ← يْنِ</h3><p>كَتَبْتُ بِالقَلَمَ<span class="mk">يْنِ</span>.</p></div>
+ </div>
+ <p class="u-lead" style="text-align:center;margin-top:12px">المُثَنّى مِنَ الكَلِماتِ الَّتي تُعْرَبُ بِالحُروفِ لا بِالحَرَكات. راجِعْ:</p>
+ <div class="links"><a href="188.html">💡 عَلاماتُ الرَّفْع (الدَّرْسُ ١٨٨)</a><a href="190.html">💡 عَلاماتُ النَّصْب (الدَّرْسُ ١٩٠)</a></div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* رسوم الأشياء (أصلية) */
+const B='#0a7398',P='#b8376a';
+const OBJ={
+ thawb:`<path d="M38 14 L50 22 L62 14 L84 26 L76 44 L68 40 L68 106 L32 106 L32 40 L24 44 L16 26Z" fill="#fff" stroke="${B}" stroke-width="4" stroke-linejoin="round"/><path d="M50 22 V60" stroke="${B}" stroke-width="3"/>`,
+ soap:`<rect x="14" y="44" width="72" height="44" rx="16" fill="${P}" opacity=".85"/><rect x="24" y="54" width="52" height="10" rx="5" fill="#fff" opacity=".5"/><circle cx="30" cy="30" r="9" fill="none" stroke="${B}" stroke-width="3"/><circle cx="52" cy="22" r="6" fill="none" stroke="${B}" stroke-width="3"/><circle cx="70" cy="32" r="5" fill="none" stroke="${B}" stroke-width="3"/>`,
+ ibriq:`<path d="M34 40 Q30 92 50 102 Q70 92 66 40Z" fill="${B}"/><rect x="38" y="28" width="24" height="12" rx="4" fill="${B}"/><path d="M66 52 Q86 46 90 30" stroke="${B}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M34 50 Q16 56 24 76" stroke="${B}" stroke-width="5" fill="none"/><path d="M92 34 q3 10 0 16" stroke="#9fd6e8" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+ talib:`<circle cx="50" cy="26" r="14" fill="${P}" opacity=".85"/><rect x="30" y="42" width="40" height="58" rx="14" fill="${P}" opacity=".85"/><rect x="38" y="62" width="24" height="18" rx="3" fill="#fff"/>`};
+const ob=(k,s=100)=>ART.svg('0 0 100 110',OBJ[k],'');
+/* [المفرد، الجذع، ذيل الرفع، ذيل النصب/الجر، جمل الحالات] */
+const M=[
+ {k:'thawb',w:'ثَوْب',S:{r:['هَذانِ ','ثَوْب','انِ',' نَظيفانِ.'],n:['غَسَلْتُ ','الثَّوْبَ','يْنِ','.'],j:['صَلَّيْتُ في ','ثَوْبَ','يْنِ',' نَظيفَيْنِ.']}},
+ {k:'soap',w:'صابونَة',S:{r:['في الحَمّامِ ','صابونَت','انِ','.'],n:['اشْتَرَيْتُ ','صابونَتَ','يْنِ','.'],j:['جاءَ أَبي بِـ','صابونَتَ','يْنِ',' جَديدَتَيْنِ.']}},
+ {k:'ibriq',w:'إبْريق',S:{r:['','الإبْريق','انِ',' مَمْلوءانِ ماءً.'],n:['مَلَأْتُ ','الإبْريقَ','يْنِ',' ماءً.'],j:['تَوَضَّأْتُ مِنَ ','الإبْريقَ','يْنِ','.']}},
+ {k:'talib',w:'طالِب',S:{r:['','الطّالِب','انِ',' نَظيفانِ.'],n:['رَأَيْتُ ','الطّالِبَ','يْنِ','.'],j:['سَلَّمْتُ عَلى ','الطّالِبَ','يْنِ','.']}}];
+const CN={r:['مَرْفوع','k-r','يُرْفَعُ المُثَنّى بِالأَلِف'],n:['مَنْصوب','k-y','يُنْصَبُ المُثَنّى بِالياء'],j:['مَجْرور','k-y','يُجَرُّ المُثَنّى بِالياء']};
+let cm=0,cc='r';
+$('#objs').innerHTML=M.map((m,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${ob(m.k)}${m.w}</button>`).join('');
+$('#cases').innerHTML=Object.keys(CN).map(c=>`<button type="button" class="${CN[c][1]}" data-c="${c}" aria-pressed="${c==='r'}">${CN[c][0]}</button>`).join('');
+let seen=new Set();
+function drawM(pop){const m=M[cm],s=m.S[cc],c=CN[cc];const st=$('#stage');st.className='stage '+c[1];
+ $('#pa').innerHTML=ob(m.k)+ob(m.k);$('#pa').classList.toggle('pop',!!pop);
+ $('#wd').innerHTML=`${s[1]}<span class="tail">${s[2]}</span>`;
+ $('#sen').innerHTML=`${s[0]}<span class="mk">${s[1]}${s[2]}</span>${s[3]}`;
+ $('#why').textContent=`${c[0]}: ${c[2]}`;
+ $$('#objs button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===cm)));
+ $$('#cases button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===cc)));
+ seen.add(cm+cc)}
+$$('#objs button').forEach(b=>b.onclick=()=>{cm=+b.dataset.i;drawM(true)});
+$$('#cases button').forEach(b=>b.onclick=()=>{cc=b.dataset.c;drawM(false)});
+drawM(false);
+/* ادرس ولاحظ — نصوص الكتاب بأعمدتها، والمثنى مُعلَّم بـ{} */
+const COLS=[{h:'(أ)',k:'r',a:0,L:['النَّظافَةُ {نَوْعانِ}.','صَلّى {المُهَنْدِسانِ}.','{الطّالِبانِ} حَضَرا.','لي {طِفْلانِ}.','دَرَسَ {الطّالِبانِ}.','أَسْرَعَتِ {السَّيّارَتانِ}.','هَذانِ {سَعيدانِ}.','{المُسْلِمانِ} {نَظيفانِ}.']},
+ {h:'(ب)',k:'y',a:1,L:['كانَتِ المُتَحَدِّثاتُ {فَريقَيْنِ}.','فَحَصَ الطَّبيبُ {المَريضَيْنِ}.','أَكَلْتُ {سَمَكَتَيْنِ}.','فَحَصَ الطَّبيبُ {العَيْنَيْنِ}.','قابَلْتُ {الصَّديقَيْنِ}.','رَأَيْتُ {السَّيّارَتَيْنِ}.','خُذْ {دَجاجَتَيْنِ}.','أُحِبُّ {الطِّفْلَيْنِ}.']},
+ {h:'(ج)',k:'y',a:2,L:['حَصَلْتُ عَلى {جائِزَتَيْنِ}.','اشْتَرَيْتُهُ بِـ{دينارَيْنِ}.','هَذانِ كِتابا {المُدَرِّسَيْنِ}.','قابِلْني بَعْدَ {شَهْرَيْنِ}.','أَسْتَمِعُ بِـ{الأُذُنَيْنِ}.','كَتَبْتُ بِـ{القَلَمَيْنِ}.','مَرَرْتُ بِـ{المُدَرِّسَيْنِ}.','مَنْ يَشْتَري هَذا بِـ{دينارَيْنِ}؟']}];
+const ANS=['مَرْفوعٌ بِالأَلِف','مَنْصوبٌ بِالياء','مَجْرورٌ بِالياء'];
+$('#cols').innerHTML=COLS.map((c,i)=>`<div class="col k-${c.k}" data-i="${i}"><h3>${c.h}</h3><ol>${c.L.map((l,j)=>`<li>${AR(j+1)}- ${l.replace(/\{([^}]+)\}/g,'<span class="d">$1</span>')}</li>`).join('')}</ol>
+ <div class="u-opts" style="margin-top:8px">${ANS.map((a,k)=>`<button type="button" class="u-opt" data-k="${k}" style="font-size:1.05rem;padding:6px 10px">${a}</button>`).join('')}</div><div class="ans"></div></div>`).join('');
+let colsOk=0;
+$$('#cols .col').forEach(col=>{const c=COLS[+col.dataset.i];$$('.u-opt',col).forEach(b=>b.onclick=()=>{const fb=$('#cfb');
+ if(+b.dataset.k!==c.a){b.classList.add('no');b.disabled=true;fb.className='u-fb bad';fb.textContent='انْظُرْ إلى آخِرِ الكَلِماتِ المَخْطوطِ تَحْتَها، وَإلى ما قَبْلَها 👀';return}
+ b.classList.add('yes');$$('.u-opt',col).forEach(o=>o.disabled=true);col.classList.add('on');U.addScore(2);
+ $('.ans',col).textContent=['فاعِلٌ أَوْ مُبْتَدَأٌ أَوْ خَبَر ← انِ','مَفْعولٌ بِهِ أَوْ خَبَرُ «كانَ»… ← يْنِ','بَعْدَ حَرْفِ جَرٍّ أَوْ مُضافٌ إلَيْه ← يْنِ'][c.a];
+ fb.className='u-fb ok';fb.textContent='✔ '+ANS[c.a];if(++colsOk===3){fb.textContent='👏 أَحْسَنْت: الأَلِفُ لِلرَّفْع، وَالياءُ لِلنَّصْبِ وَالجَرّ.';U.markDone(col.closest('.slide'))}})});
+/* التدريب ١ */
+const T1=[['أُحِبُّ الحَديقَةَ نَظيفَةً.','أُحِبُّ الحَديقَتَيْنِ نَظيفَتَيْنِ.',['أُحِبُّ الحَديقَتانِ نَظيفَتانِ.','أُحِبُّ الحَديقَتَيْنِ نَظيفَةً.']],
+ ['زُرْتُ البَيْتَ القَريبَ.','زُرْتُ البَيْتَيْنِ القَريبَيْنِ.',['زُرْتُ البَيْتانِ القَريبانِ.','زُرْتُ البَيْتَيْنِ القَريبَ.']],
+ ['الشَّقَّةُ بَعيدَةٌ.','الشَّقَّتانِ بَعيدَتانِ.',['الشَّقَّتَيْنِ بَعيدَتَيْنِ.','الشَّقَّتانِ بَعيدَةٌ.']],
+ ['الخَيْمَةُ جَديدَةٌ.','الخَيْمَتانِ جَديدَتانِ.',['الخَيْمَتَيْنِ جَديدَتانِ.','الخَيْمَتانِ جَديدَتَيْنِ.']],
+ ['اشْتَرَيْتُهُ بِريالٍ.','اشْتَرَيْتُهُ بِريالَيْنِ.',['اشْتَرَيْتُهُ بِريالانِ.','اشْتَرَيْتُهُما بِريالٍ.']],
+ ['القِصَّةُ قَصيرَةٌ.','القِصَّتانِ قَصيرَتانِ.',['القِصَّتَيْنِ قَصيرَتَيْنِ.','القِصَّتانِ قَصيرَةٌ.']],
+ ['جاءَ الطِّفْلُ.','جاءَ الطِّفْلانِ.',['جاءَ الطِّفْلَيْنِ.','جاءَتِ الطِّفْلَتَيْنِ.']],
+ ['الثَّوْبُ طَويلٌ.','الثَّوْبانِ طَويلانِ.',['الثَّوْبَيْنِ طَويلَيْنِ.','الثَّوْبانِ طَويلٌ.']]];
+U.drill($('#e1'),T1.map(([q,a,w])=>({q:`${q} <span style="color:var(--u-mute)">← ؟</span>`,steps:[{choices:[a,...w],a:0,r:true}],ok:`✔ ${a}`})),{prog:'#p1',end:'👏 صارَ كُلُّ مُفْرَدٍ زَوْجَيْن!'});
+/* التدريب ٢ */
+const T2=[['في الإسْلامِ {}.',['العيدانِ','عيدانِ','عيدَيْنِ'],1,'«عيدانِ» مُبْتَدَأٌ مُؤَخَّرٌ مَرْفوعٌ بِالأَلِف، وَهُوَ نَكِرَة.'],
+ ['انْقَسَمَ المُتَحَدِّثونَ إلى {}.',['الفَريقانِ','فَريقانِ','فَريقَيْنِ'],2,'بَعْدَ حَرْفِ الجَرِّ «إلى» ← مَجْرورٌ بِالياء.'],
+ ['شَكَرَ المُديرُ {} النَّشيطَيْنِ.',['العامِلانِ','عامِلانِ','العامِلَيْنِ'],2,'مَفْعولٌ بِهِ مَنْصوبٌ بِالياء، وَصِفَتُهُ «النَّشيطَيْنِ» مَعْرِفَةٌ مِثْلُه.'],
+ ['مَكَّةُ وَالمَدينَةُ {} مَحْبوبَتانِ.',['مَدينَتَيْنِ','مَدينَتانِ','المَدينَتَيْنِ'],1,'خَبَرٌ مَرْفوعٌ بِالأَلِف.'],
+ ['فَحَصَ الطَّبيبُ {}.',['المَريضانِ','مَريضانِ','المَريضَيْنِ'],2,'مَفْعولٌ بِهِ مَنْصوبٌ بِالياء.'],
+ ['سَلَّمْتُ عَلى {} الجَديدَيْنِ.',['المُعَلِّمانِ','مُعَلِّمانِ','المُعَلِّمَيْنِ'],2,'بَعْدَ حَرْفِ الجَرِّ «عَلى» ← مَجْرورٌ بِالياء.']];
+U.drill($('#e2'),T2.map(([s,ch,a,why])=>({q:s.replace('{}','<span style="color:var(--u-mute)">………</span>')+`<br><small style="font-size:1rem;color:var(--u-mute)">(${ch.join(' / ')})</small>`,steps:[{choices:ch,a,keep:true,r:true}],ok:`✔ ${s.replace('{}',`<b>${ch[a]}</b>`)} — ${why}`})),{prog:'#p2'});
+/* التدريب ٣ — شكل الإنسان تُضاء فيه الأعضاء */
+const FIG=ART.svg('0 0 200 300',`<rect width="200" height="300" rx="24" fill="${'#e6f6fb'}"/>
+ <circle cx="100" cy="62" r="38" fill="#f2d7bf"/>
+ <ellipse class="pt" data-p="ayn" cx="86" cy="58" rx="6" ry="5" fill="#122531"/><ellipse class="pt" data-p="ayn" cx="114" cy="58" rx="6" ry="5" fill="#122531"/>
+ <ellipse class="pt" data-p="udhun" cx="61" cy="64" rx="6" ry="11" fill="#e3bf9f"/><ellipse class="pt" data-p="udhun" cx="139" cy="64" rx="6" ry="11" fill="#e3bf9f"/>
+ <path class="pt" data-p="shafa" d="M90 80 Q100 88 110 80 Q100 84 90 80Z" fill="#c9786b"/>
+ <rect x="70" y="104" width="60" height="100" rx="20" fill="#0a7398"/>
+ <rect class="pt" data-p="yad" x="44" y="110" width="18" height="78" rx="9" fill="#f2d7bf"/><rect class="pt" data-p="yad" x="138" y="110" width="18" height="78" rx="9" fill="#f2d7bf"/>
+ <rect class="pt" data-p="rijl" x="76" y="204" width="20" height="78" rx="9" fill="#f2d7bf"/><rect class="pt" data-p="rijl" x="104" y="204" width="20" height="78" rx="9" fill="#f2d7bf"/>`,'جسم الإنسان: أعضاء زوجية');
+$('#fig').innerHTML=FIG;const lit=p=>$$(`#fig .pt[data-p="${p}"]`).forEach(e=>e.classList.add('lit'));lit('shafa');
+const BANK=['عَيْنَيْنِ','أُذُنَيْنِ','رِجْلَيْنِ','يَدَيْنِ'];
+const T3=[['خَلَقَ اللهُ لي {} أَرى بِهِما.',0,'ayn'],['خَلَقَ اللهُ لي {} أَسْمَعُ بِهِما.',1,'udhun'],['خَلَقَ اللهُ لي {} أَمْشي بِهِما.',2,'rijl'],['خَلَقَ اللهُ لي {} أُمْسِكُ بِهِما.',3,'yad']];
+U.drill($('#e3'),T3.map(([s,a,p])=>({q:s.replace('{}','<span style="color:var(--u-mute)">………</span>'),steps:[{choices:BANK,a,keep:true,r:true}],ok:`✔ ${s.replace('{}',`<b>${BANK[a]}</b>`)}${p==='rijl'?' (وَيَصِحُّ: قَدَمَيْنِ)':''}`,after:()=>lit(p)})),{prog:'#p3',end:'🤲 سُبْحانَ الَّذي خَلَقَ لَنا هَذِهِ النِّعَم!'});
+/* التدريب ٤ — الآيات */
+const CASE=['مَرْفوع','مَنْصوب','مَجْرور'];
+const T4=[{v:'﴿وَهَدَيْنَاهُ النَّجْدَيْنِ﴾ <small>[البلد: ١٠]</small>',w:['هَدَيْنَاهُ','النَّجْدَيْنِ'],a:1,c:1,ok:'«النَّجْدَيْنِ» مَفْعولٌ بِهِ ثانٍ مَنْصوبٌ بِالياء.'},
+ {v:'﴿فِيهِمَا عَيْنَانِ تَجْرِيَانِ﴾ <small>[الرحمن: ٥٠]</small>',w:['فِيهِمَا','عَيْنَانِ','تَجْرِيَانِ'],a:1,c:0,ok:'«عَيْنَانِ» مُبْتَدَأٌ مُؤَخَّرٌ مَرْفوعٌ بِالأَلِف. أَمّا «تَجْرِيَانِ» فَفِعْلٌ مُضارِعٌ فيهِ أَلِفُ الاثْنَيْنِ، لَيْسَ مُثَنًّى.'},
+ {v:'﴿قُلْ آلذَّكَرَيْنِ حَرَّمَ أَمِ الْأُنْثَيَيْنِ﴾ <small>[الأنعام: ١٤٣]</small>',w:['قُلْ','آلذَّكَرَيْنِ','حَرَّمَ'],a:1,c:1,ok:'«الذَّكَرَيْنِ» مَفْعولٌ بِهِ مُقَدَّمٌ مَنْصوبٌ بِالياء، وَ«الْأُنْثَيَيْنِ» مَعْطوفٌ عَلَيْهِ مَنْصوبٌ مِثْلُه.'},
+ {v:'﴿رَبَّنَا وَاجْعَلْنَا مُسْلِمَيْنِ لَكَ﴾ <small>[البقرة: ١٢٨]</small>',w:['رَبَّنَا','وَاجْعَلْنَا','مُسْلِمَيْنِ'],a:2,c:1,ok:'«مُسْلِمَيْنِ» مَفْعولٌ بِهِ ثانٍ مَنْصوبٌ بِالياء.'},
+ {v:'﴿وَلِمَنْ خَافَ مَقَامَ رَبِّهِ جَنَّتَانِ﴾ <small>[الرحمن: ٤٦]</small>',w:['مَقَامَ','رَبِّهِ','جَنَّتَانِ'],a:2,c:0,ok:'«جَنَّتَانِ» مُبْتَدَأٌ مُؤَخَّرٌ مَرْفوعٌ بِالأَلِف.'}];
+U.drill($('#e4'),T4.map(t=>({q:`<div class="verse">${t.v}</div>`,steps:[{ask:'١) أَيْنَ المُثَنّى؟',choices:t.w,a:t.a,keep:true,r:true,hint:'المُثَنّى اسْمٌ آخِرُهُ «انِ» أَوْ «يْنِ» 👀'},{ask:'٢) ما إعْرابُه؟',choices:CASE,a:t.c,keep:true}],ok:`✔ ${t.ok}`})),{prog:'#p4',end:'📖 أَحْسَنْت! عَرَفْتَ المُثَنّى في كِتابِ الله.'});
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🫧 نِقاطُكَ: ${AR(U.score())}`});
+U.init();
+}
+</script></body></html>

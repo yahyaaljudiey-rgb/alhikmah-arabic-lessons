@@ -1,0 +1,130 @@
+<!--META {"unit":9,"num":"١١٣","title":"فَهْمُ المَسْموعِ","title_plain":"فهم المسموع","kind":"فهم المسموع والتكلّم","desc":"درس فهم المسموع التفاعلي: ندوة عن الكتاب الورقي والإلكتروني بصوت الكتاب، يُسمع أولًا ثم يُكشف النص متزامنًا، مع محضر الندوة ونشاطي التكلّم — العربية بين يديك ٢، الدرس ١١٣"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «مَحْضَرُ النَّدْوَة» — اسمع أولًا بلا نص؛ كل إجابة صحيحة تكتب سطرًا في محضر الندوة، ثم يُكشف النص متزامنًا مع الصوت. */
+.lis{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.lis{grid-template-columns:1fr}.minutes{position:static!important}}
+.rep{font:700 .95rem var(--u-h);border:2px solid var(--u-main);color:var(--u-main-d);background:var(--u-main-s);border-radius:var(--leaf-s);padding:4px 12px;cursor:pointer;margin-top:6px}
+.minutes{position:sticky;top:90px;background:#fffdf7;border:2px solid #e7dfd0;border-radius:var(--leaf);padding:12px 14px;box-shadow:0 4px 0 #efe7d6}
+.minutes h3{text-align:center;color:var(--u-main-d);font-size:1.2rem;border-bottom:2px dashed #e7dfd0;padding-bottom:4px;margin-bottom:6px}
+.minutes ol{padding-inline-start:26px;list-style:arabic-indic;display:flex;flex-direction:column;gap:6px}
+.minutes li{font-family:var(--u-r);font-size:1.2rem;line-height:1.7;min-height:1.8em;border-bottom:1px dotted #e0d8c4}
+.minutes li.w{animation:pop .5s ease-out}
+@keyframes pop{from{opacity:0;transform:translateX(-10px)}}
+.books{display:flex;justify-content:center;gap:10px;margin-top:8px}
+.books svg{width:120px;height:auto}
+.para{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:16px 18px}
+.para .u-line{display:inline;font-family:var(--u-r);font-size:clamp(1.45rem,3vw,1.95rem);line-height:2.1}
+.locked{text-align:center;padding:40px 10px;color:var(--u-mute);font-weight:700;font-size:1.2rem}
+.qcard{background:#fff;border:3px solid var(--u-main);border-radius:var(--leaf);padding:18px;text-align:center;min-height:150px;display:flex;flex-direction:column;justify-content:center}
+.qcard .u-text{color:var(--u-main-d)}
+.qnav{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.starters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.starters span{font-family:var(--u-r);font-size:1.3rem;background:var(--u-alt-s);color:var(--u-alt);border-radius:var(--leaf-s);padding:2px 12px}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.topic{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:12px;text-align:center}
+.topic .u-text{font-size:1.5rem;line-height:1.8}
+.vote{display:flex;gap:8px;justify-content:center;margin-top:6px}
+.vote button{font:700 1rem var(--u-h);border-radius:10px;padding:6px 14px;cursor:pointer;border:2px solid var(--c);color:var(--c);background:#fff}
+.vote button[aria-pressed="true"]{background:var(--c);color:#fff}
+.c-yes{--c:#1f8a6a}.c-no{--c:#b85f0e}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة التاسعة · العالَمُ قَرْيَةٌ صَغيرَة</div>
+  <h1>فَهْمُ المَسموعِ</h1>
+  <p class="sub">فهم المسموع والتكلّم · الدرس ١١٣ · مَحْضَرُ نَدْوَةٍ: الكِتابُ الوَرَقِيُّ أمِ الإلِكْتْرونِيّ؟</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c113"></div></div>
+</section>
+
+<section class="slide" data-t="استمع" data-ex>
+ <h2 class="u-h2">اسْتَمِعْ، ثُمَّ اخْتَرِ الجَوابَ الصَّحيح</h2>
+ <div class="u-audio"><span class="lbl">🎙 النَّدْوَة</span><audio id="aud" controls preload="auto" src="{{AUDIO:113}}"></audio><button type="button" class="u-btn" id="playAll">▶ اسْمَعِ النَّصَّ كامِلًا</button></div>
+ <div class="lis"><div><div class="u-prog"><i id="p1"></i></div><div id="e1"></div></div>
+  <div class="minutes" aria-live="polite"><h3>📝 مَحْضَرُ النَّدْوَة</h3><ol id="min"><li></li><li></li><li></li><li></li><li></li></ol>
+   <div class="books" aria-hidden="true" id="books"></div></div></div>
+</section>
+
+<section class="slide" data-t="النص">
+ <h2 class="u-h2">نَصُّ النَّدْوَة</h2>
+ <p class="u-lead">اسْمَعْ واقْرَأْ مَعًا. اضْغَطْ أيَّ جُمْلَةٍ لِتَسْمَعَها.</p>
+ <div id="textBox"><div class="para locked">🔒 أجِبْ عَنِ الأسْئِلَةِ أوَّلًا، ثُمَّ يَظْهَرُ النَّصّ.<br><button type="button" class="u-btn ghost" id="unlock" style="margin-top:12px">أظْهِرِ النَّصَّ الآن (لِلْمُعَلِّم)</button></div></div>
+</section>
+
+<section class="slide" data-t="تكلّم ١">
+ <h2 class="u-h2">تَكَلَّمْ: التَّدْريب (١) تَبادَلِ الأسْئِلَةَ وَالأجْوِبَةَ مَعَ زَميلِك <span class="u-tag">نَشاطٌ ثُنائِيّ</span></h2>
+ <p class="u-lead">يَسْألُ أحَدُكُما، ويُجيبُ الآخَرُ بِجُمْلَةٍ كامِلَة، ثُمَّ تَتَبادَلانِ الدَّوْر.</p>
+ <div class="qcard"><div class="u-num" id="qn"></div><p class="u-text" id="qt"></p></div>
+ <div class="qnav"><button type="button" class="u-btn ghost" id="qp">→ السُّؤالُ السّابِق</button><button type="button" class="u-btn" id="qx">السُّؤالُ التّالي ←</button></div>
+ <div class="starters"><span>يَقَعُ بَلَدي في قارَّةِ…</span><span>أغْنى الدُّوَلِ… لِأنَّ…</span><span>أنا أُوافِقُ عَلى… لِأنَّ…</span><span>لا أُوافِقُ عَلى… لِأنَّ…</span></div>
+</section>
+
+<section class="slide" data-t="تكلّم ٢">
+ <h2 class="u-h2">التَّدْريب (٢): ناقِشْ مَعَ زُمَلائِكَ في شَكْلِ نَدْوَة <span class="u-tag">نَشاطُ الفَريق</span></h2>
+ <p class="u-lead">لِكُلِّ مَوْضوعٍ: صَوِّتْ، ثُمَّ يَقِفُ مُتَحَدِّثٌ مِنْ كُلِّ فَريقٍ ويَذْكُرُ حُجَّتَه.</p>
+ <div class="topics" id="topics"></div>
+ <div class="starters"><span>أنا أتَّفِقُ مَعَ هَذا الرَّأْي؛ لِأنَّ…</span><span>أنا أرْفُضُ هَذا الرَّأْي؛ لِأنَّ…</span><span>حُجَّتي أنَّ…</span></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">ماذا قالوا في النَّدْوَة؟</h2>
+ <div class="u-sum">
+  <div><b>المُدَرِّسونَ مِنَ الجامِعَة</b><p class="u-text">الكِتابُ العادِيُّ سَيَنْتَهي قَريبًا.</p></div>
+  <div><b>بَعْضُ الضُّيوف</b><p class="u-text">الكِتابُ العادِيُّ سَيَبْقى وَقْتًا طَويلًا.</p></div>
+  <div><b>الدُّوَلُ الفَقيرَةُ وَالغَنِيَّة</b><p class="u-text">الفَقيرَةُ تَسْتَعْمِلُ العادِيَّ، وَالغَنِيَّةُ الإلِكْتْرونِيَّ.</p></div>
+ </div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+const au=$('#aud');const S=U.syncAudio(au,[]);
+/* النص المتزامن [بداية، نهاية، نص] */
+const TX=[[13.6,19.9,'كانَتْ هُناكَ نَدْوَةٌ مُفيدَةٌ في كُلِّيَّةِ الآدابِ أمْسِ.'],
+ [19.9,27.0,'تَكَلَّمَ فيها مُدَرِّسونَ مِنَ الجامِعَةِ، وَضُيوفٌ مِنْ خارِجِ الجامِعَةِ.'],
+ [27.0,30.4,'تَكَلَّمَ الجَميعُ عَنْ فائِدَةِ الكِتابِ.'],
+ [30.4,41.0,'قالَ المُدَرِّسونَ مِنَ الجامِعَةِ: إنَّ الكِتابَ العادِيَّ سَيَنْتَهي قَريبًا، وَيَتْرُكُ مَكانَهُ لِلْكِتابِ الإلِكْتْرونِيِّ.'],
+ [41.0,50.9,'رَفَضَ بَعْضُ الضُّيوفِ هَذا الكَلامَ وَقالوا: إنَّ الكِتابَ العادِيَّ سَيَبْقى مُهَيْمِنًا في هَذا المَجالِ وَقْتًا طَويلًا،'],
+ [50.9,60.8,'وَسَتَظَلُّ كُلُّ الدُّوَلِ الفَقيرَةِ تَسْتَعْمِلُ الكِتابَ العادِيَّ، وَسَتَسْتَعْمِلُ الدُّوَلُ الغَنِيَّةُ الكِتابَ الإلِكْتْرونِيَّ.']];
+const FROM=TX[0][0],TO=TX[TX.length-1][1];
+$('#playAll').onclick=()=>S.seg(FROM,TO);
+/* الكتابان */
+const bookP=`<svg viewBox="0 0 120 90"><path d="M60 20 Q35 8 10 14 V78 Q35 72 60 84 Q85 72 110 78 V14 Q85 8 60 20Z" fill="#fff" stroke="#b85f0e" stroke-width="4"/><path d="M60 20 V84" stroke="#b85f0e" stroke-width="3"/>${[30,42,54].map(y=>`<path d="M20 ${y} q18 -4 32 2 M68 ${y+2} q14 -6 32 -2" stroke="#d8b892" stroke-width="3" fill="none"/>`).join('')}<text x="60" y="8" font-family="NaskhL,serif" font-size="11" font-weight="700" text-anchor="middle" fill="#b85f0e">وَرَقِيّ</text></svg>`;
+const bookE=`<svg viewBox="0 0 120 90"><rect x="30" y="12" width="60" height="76" rx="8" fill="#42287d"/><rect x="36" y="20" width="48" height="56" rx="3" fill="#ece6f8"/>${[30,40,50,60].map(y=>`<path d="M42 ${y} H78" stroke="#b9a7e6" stroke-width="3"/>`).join('')}<circle cx="60" cy="82" r="3" fill="#b9a7e6"/><text x="60" y="8" font-family="NaskhL,serif" font-size="11" font-weight="700" text-anchor="middle" fill="#42287d">إلِكْتْرونِيّ</text></svg>`;
+$('#books').innerHTML=bookP+bookE;
+/* الأسئلة: كل سؤال ومقطعه وسطر المحضر */
+const SEG=[[13.6,19.9],[19.9,27.0],[30.4,41.0],[50.9,60.8],[41.0,50.9]];
+const QA=[[60.8,75.0],[75.0,91.4],[91.4,110.6],[110.6,126.5],[127.0,144.2]];
+const segT=i=>SEG[i];
+const R=i=>`<button type="button" class="rep" data-q="${i}">🔊 اسْمَعِ السُّؤال</button> <button type="button" class="rep" data-seg="${i}">🔊 أعِدْ مَقْطَعَ الجَواب</button>`;
+const MIN=['المَكان: كُلِّيَّةُ الآداب.','المُتَكَلِّمونَ: مِنْ داخِلِ الجامِعَةِ وَخارِجِها.','المُدَرِّسونَ: الكِتابُ العادِيُّ سَيَنْتَهي قَريبًا.','الدُّوَلُ الفَقيرَةُ سَتَظَلُّ تَسْتَعْمِلُ الكِتابَ العادِيّ.','بَعْضُ الضُّيوفِ: الكِتابُ لَنْ يَنْتَهِيَ قَريبًا.'];
+const Q=(i,q,ch,a)=>({q:`${q}<br>${R(i)}`,steps:[{choices:ch,a,r:true,keep:true}],ok:`✔ ${ch[a]}`,after:()=>{const li=$$('#min li')[i];li.textContent=MIN[i];li.className='w'}});
+const T=[Q(0,'١- كانَتْ نَدْوَةُ الكِتابِ في كُلِّيَّةِ ……',['أ- الآداب.','ب- الشَّريعَةِ.','ج- العُلومِ.'],0),
+ Q(1,'٢- كانَ المُتَكَلِّمونَ مِنْ ……',['أ- الجامِعَةِ.','ب- خارِجِ الجامِعَةِ.','ج- داخِلِ الجامِعَةِ وَخارِجِها.'],2),
+ Q(2,'٣- مَنْ قالَ إنَّ الكِتابَ سَيَنْتَهي قَريبًا؟',['أ- الضُّيوفُ.','ب- المُدَرِّسونَ مِنْ خارِجِ الجامِعَةِ.','ج- المُدَرِّسونَ مِنَ الجامِعَةِ.'],2),
+ Q(3,'٤- مَنْ سَيَسْتَعْمِلُ الكِتابَ العادِيَّ وَقْتًا طَويلًا؟',['أ- الفُقَراءُ.','ب- الأغْنِياءُ.','ج- الطُّلّابُ.'],0),
+ Q(4,'٥- مَنْ قالَ إنَّ الكِتابَ لَنْ يَنْتَهِيَ قَريبًا؟',['أ- الضُّيوفُ.','ب- بَعْضُ الضُّيوفِ.','ج- المُدَرِّسونَ.'],1)];
+U.drill($('#e1'),T,{prog:'#p1',end:'📝 أحْسَنْت! كَتَبْتَ مَحْضَرَ النَّدْوَةِ كُلَّه. انْتَقِلْ إلى النَّصّ.',onEnd:showText});
+document.addEventListener('click',e=>{const b=e.target.closest('.rep');if(b){const [s,t]=b.dataset.q!==undefined?QA[+b.dataset.q]:segT(+b.dataset.seg);S.seg(s,t)}});
+function showText(){const tb=$('#textBox');if(tb.dataset.on)return;tb.dataset.on=1;
+ tb.innerHTML=`<div class="u-audio"><span class="lbl">🔊</span><audio id="aud2" controls preload="auto" src="${au.src}"></audio><button type="button" class="u-btn" id="pAll2">▶ النَّصُّ كامِلًا</button></div><div class="para">${TX.map(([s,e,t])=>`<span class="u-line" data-s="${s}" data-e="${e}">${t}</span> `).join('')}</div>`;
+ const s2=U.syncAudio($('#aud2'),$$('.para .u-line',tb));$('#pAll2').onclick=()=>s2.seg(FROM,TO)}
+$('#unlock').onclick=showText;
+/* تكلم ١ */
+const QS=['في أيِّ قارَّةٍ يَقَعُ بَلَدُكَ؟','ما أغْنى الدُّوَلِ في العالَمِ؟','ما أفْقَرُ الدُّوَلِ في العالَمِ؟','لِماذا هُناكَ دُوَلٌ فَقيرَةٌ، وَأُخْرى غَنِيَّةٌ؟','هَلْ تُوافِقُ عَلى أنْ تَكونَ هُناكَ ثَقافَةٌ وَلُغَةٌ واحِدَةٌ لِكُلِّ العالَمِ؟ لِماذا؟','هَلْ تُوافِقُ عَلى أنْ تَكونَ هُناكَ دَوْلَةٌ واحِدَةٌ، تَتْبَعُها جَميعُ الدُّوَلِ في السِّياسَةِ وَالاقْتِصادِ وَالثَّقافَةِ؟ لِماذا؟','هَلْ تُوافِقُ عَلى تَرْكِ لُغَتِكَ وَثَقافَتِكَ؟ لِماذا؟'];
+let qi=0;const qd=()=>{$('#qn').textContent=`السُّؤال ${AR(qi+1)} / ${AR(QS.length)}`;$('#qt').textContent=QS[qi];$('#qp').disabled=qi===0;$('#qx').disabled=qi===QS.length-1};
+$('#qp').onclick=()=>{qi--;qd()};$('#qx').onclick=()=>{qi++;qd()};qd();
+/* تكلم ٢ */
+const TP=['يَجِبُ أنْ تَكونَ لِلْعالَمِ لُغَةٌ واحِدَةٌ.','يَجِبُ أنْ تَكونَ لِلْعالَمِ ثَقافَةٌ واحِدَةٌ.','يَجِبُ أنْ يَكونَ لِلْعالَمِ اقْتِصادٌ واحِدٌ.','يَجِبُ أنْ تَكونَ لِلْعالَمِ سِياسَةٌ واحِدَةٌ.'];
+$('#topics').innerHTML=TP.map((t,k)=>`<div class="topic"><div class="u-num">${AR(k+1)}</div><p class="u-text">${t}</p><div class="vote"><button type="button" class="c-yes" aria-pressed="false">✅ أتَّفِق</button><button type="button" class="c-no" aria-pressed="false">✋ أرْفُض</button></div></div>`).join('');
+$$('.vote').forEach(v=>$$('button',v).forEach(b=>b.onclick=()=>$$('button',v).forEach(x=>x.setAttribute('aria-pressed',String(x===b)))));
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🌐 نِقاطُكَ: ${AR(U.score())}`});
+U.init();
+}
+</script></body></html>

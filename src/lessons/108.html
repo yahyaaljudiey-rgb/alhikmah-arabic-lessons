@@ -1,0 +1,210 @@
+<!--META {"unit":9,"num":"١٠٨","title":"فَهْمُ المَسْموعِ","title_plain":"فهم المسموع","kind":"فهم المسموع والتكلّم","desc":"درس فهم المسموع التفاعلي: حوار آمنة وزينب عن تغيّر العالم بصوت الكتاب، يُسمع أولًا بلا نص ثم يُقرأ متزامنًا، ومقارنة أمس واليوم، ونشاطا التكلّم عن التلفاز والحاسوب — العربية بين يديك ٢، الدرس ١٠٨"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «جَلْسَةُ شاي» — حوار جارتين حول فنجاني شاي يُسمع أولًا بلا نص؛ كل إجابة صحيحة تملأ فنجانًا، ثم «أمس واليوم» على كفّتين، ثم النص المتزامن والمتكلّمة تُضاء في المشهد. */
+.tea{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:16px;align-items:start}
+@media(max-width:760px){.tea{grid-template-columns:1fr}.cups{display:none!important}}
+.cups{position:sticky;top:90px;display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:10px;text-align:center}
+.cups svg{width:100%;height:auto;display:block}
+.cups small{grid-column:1/-1;font-weight:700;color:var(--u-mute)}
+.rep{font:700 .95rem var(--u-h);border:2px solid var(--u-main);color:var(--u-main-d);background:var(--u-main-s);border-radius:var(--leaf-s);padding:4px 12px;cursor:pointer;margin-top:6px}
+.u-q .dots{color:var(--u-smog);letter-spacing:2px}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.key{background:#fff;border:2px solid var(--u-line);border-inline-start:6px solid var(--u-alt);border-radius:var(--leaf);padding:12px 14px}
+.key b{font-family:var(--u-r);font-size:1.7rem;display:block;line-height:1.6}
+.key span{color:var(--u-mute);font-size:1.05rem}
+/* أمس واليوم */
+.pans{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.pans{grid-template-columns:1fr}}
+.pan{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:10px;min-height:200px}
+.pan h3{color:var(--c);text-align:center}
+.pan ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.pan li{font-family:var(--u-r);font-size:1.4rem;background:#fff;border-radius:10px;padding:0 10px;animation:u-in .3s}
+.p-old{--c:#b85f0e;--s:#fbecdc}.p-new{--c:#5b3aa6;--s:#ece6f8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.chip{font-family:var(--u-r);font-size:1.35rem;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:4px 12px}
+.chip .bb{display:inline-flex;gap:4px;margin-inline-start:8px;vertical-align:middle}
+.chip .bb button{font:700 .95rem var(--u-h);border-radius:8px;padding:2px 10px;cursor:pointer;border:2px solid var(--c);color:var(--c);background:var(--s);min-height:34px}
+/* النص المتزامن */
+.dlg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.dlg{grid-template-columns:1fr}.scene{position:static!important;max-width:420px;margin:0 auto}}
+.lines{display:flex;flex-direction:column;gap:4px}
+.ln{display:grid;grid-template-columns:76px 1fr;gap:8px;align-items:baseline}
+.ln .who{font-weight:700;font-size:1.05rem;text-align:center;border-radius:var(--leaf-s);padding:2px 4px;color:#fff;background:var(--c)}
+.ln .say{font-family:var(--u-r);font-size:clamp(1.4rem,2.8vw,1.85rem);line-height:1.95}
+.w-am{--c:#0f6f8f}.w-zy{--c:#b85f0e}
+.scene{position:sticky;top:84px}
+.scene .box{border-radius:var(--leaf);overflow:hidden;border:2px solid var(--u-line);background:#fff}
+.scene svg{width:100%;height:auto;display:block}
+.scene .cap{text-align:center;font-weight:700;color:var(--u-mute);margin-top:6px;min-height:1.6em}
+.locked{text-align:center;padding:40px 10px;color:var(--u-mute);font-weight:700;font-size:1.2rem;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf)}
+/* تكلّم */
+.qcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.qc{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:10px 14px;text-align:start;cursor:pointer;font:inherit}
+.qc .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50% 50% 50% 4px;background:var(--u-main);color:#fff;font-weight:700;margin-inline-end:6px}
+.qc .q{font-family:var(--u-r);font-size:1.45rem;line-height:1.8}
+.qc .st{display:block;color:var(--u-main-d);font-family:var(--u-r);font-size:1.25rem;margin-top:4px;border-top:2px dashed var(--u-line);padding-top:4px}
+.qc[aria-expanded="true"]{border-color:var(--u-main);background:var(--u-main-s)}
+.qc.asked .n{background:var(--u-leaf)}
+.topics{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+.topics button{font:700 1.1rem var(--u-h);border:2px solid var(--u-line);background:#fff;border-radius:var(--leaf-s);padding:6px 14px;cursor:pointer;min-height:46px}
+.topics button[aria-pressed="true"]{background:var(--u-main);border-color:var(--u-main);color:#fff}
+.topics button.ok::after{content:" ✓";color:var(--u-leaf)}
+.topics button[aria-pressed="true"].ok::after{color:#fff}
+.tq{font-family:var(--u-r);font-size:clamp(1.5rem,3.2vw,2rem);text-align:center;margin-bottom:6px}
+.p-good{--c:#1f8a6a;--s:#e1f3ec}.p-bad{--c:#b33a5a;--s:#f8e3ea}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة التاسعة · العالَمُ قَرْيَةٌ صَغيرَة</div>
+  <h1>فَهْمُ المَسْموعِ</h1>
+  <p class="sub">فهم المسموع والتكلّم · الدرس ١٠٨ · جَلْسَةُ شاي: أمْسِ وَاليَوْم</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" id="coverArt"></div></div>
+</section>
+
+<section class="slide" data-t="قبل الاستماع">
+ <h2 class="u-h2">قَبْلَ الاسْتِماع: جارَتانِ تَشْرَبانِ الشّاي</h2>
+ <p class="u-lead">سَتَسْمَعُ حِوارًا بَيْنَ <b>آمِنَة</b> (أُمِّ نادِر) وَ<b>زَيْنَب</b> (أُمِّ بَدْر). اقْرَأْ هَذِهِ الكَلِماتِ أوَّلًا:</p>
+ <div class="keys">
+  <div class="key"><b>أَتَناوَلُ الشّايَ</b><span>أشْرَبُ الشّاي.</span></div>
+  <div class="key"><b>مَشْغولَةٌ عَلى أوْلادِنا</b><span>أُفَكِّرُ فيهِمْ كَثيرًا، وَأهْتَمُّ بِأمْرِهِم.</span></div>
+  <div class="key"><b>بَطيئَة ↔ سَريعَة</b><span>بَطيئَة: تَمْشي قَليلًا قَليلًا. سَريعَة: عَكْسُها.</span></div>
+  <div class="key"><b>أَمْنٌ وَسَلام</b><span>لا خَوْفَ وَلا حَرْب.</span></div>
+  <div class="key"><b>خائِفَة</b><span>فيها خَوْفٌ وَقَلَق.</span></div>
+  <div class="key"><b>كانَ اللهُ في عَوْنِهِم</b><span>دُعاء: أعانَهُمُ اللهُ وَساعَدَهُم.</span></div>
+ </div>
+</section>
+
+<section class="slide" data-t="استمع" data-ex>
+ <h2 class="u-h2">اِسْتَمِعْ إلى الحِوارِ، ثُمَّ أَجِبْ عن الأَسْئِلَةِ</h2>
+ <div class="u-audio"><span class="lbl">🎧 الحِوار</span><audio id="aud" controls preload="auto" src="{{AUDIO:108}}"></audio><button type="button" class="u-btn" id="playAll">▶ اسْمَعِ الحِوار</button></div>
+ <div class="tea"><div><div class="u-prog"><i id="p1"></i></div><div id="e1"></div></div>
+ <div class="cups" aria-hidden="true" id="cups"></div></div>
+</section>
+
+<section class="slide" data-t="أمس واليوم" data-ex>
+ <h2 class="u-h2">كُنّا… وَاليَوْم: ماذا قالَتِ الجارَتان؟</h2>
+ <p class="u-lead">ضَعْ كُلَّ عِبارَةٍ في كَفَّتِها: حَياتُنا في <b>الماضي</b>، أمْ حَياةُ أوْلادِنا <b>اليَوْم</b>؟</p>
+ <div class="chips" id="chips"></div>
+ <div class="pans"><div class="pan p-old"><h3>🕰 في الماضي</h3><ul id="colOld"></ul></div><div class="pan p-new"><h3>🌐 اليَوْم</h3><ul id="colNew"></ul></div></div>
+ <div class="u-fb" id="pfb" role="status" aria-live="polite"></div>
+</section>
+
+<section class="slide" data-t="النص">
+ <h2 class="u-h2">نَصُّ الحِوار</h2>
+ <p class="u-lead">اسْمَعْ وَاقْرَأْ مَعًا. اضْغَطْ أيَّ سَطْرٍ لِتَسْمَعَه.</p>
+ <div id="textBox"><div class="locked">🔒 أجِبْ عَنِ الأسْئِلَةِ أوَّلًا، ثُمَّ يَظْهَرُ النَّصّ.<br><button type="button" class="u-btn ghost" id="unlock" style="margin-top:12px">أظْهِرِ النَّصَّ الآن (لِلْمُعَلِّم)</button></div></div>
+</section>
+
+<section class="slide" data-t="تكلّم ١" data-ex>
+ <h2 class="u-h2">تَكَلَّمْ: التَّدْريب (١) تَبادَلِ الأَسْئِلَةَ وَالأَجْوِبَةَ مَعَ زَميلِكَ. <span class="u-tag">نَشاطٌ ثُنائِيّ</span></h2>
+ <p class="u-lead">اضْغَطِ السُّؤالَ، فَيَسْألُهُ أحَدُكُما، وَيُجيبُ الآخَرُ بِجُمْلَةٍ كامِلَة. يَظْهَرُ تَحْتَهُ مِفْتاحٌ لِلْجَواب.</p>
+ <div class="qcards" id="qcards"></div>
+ <div class="u-fb" id="qfb" role="status" aria-live="polite"></div>
+</section>
+
+<section class="slide" data-t="تكلّم ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢) ناقِشِ المَوْضوعاتِ التّالِيَةَ مَعَ زُمَلائِكَ. <span class="u-tag">نَشاطُ الفَريقِ</span></h2>
+ <p class="u-lead">اخْتَرْ مَوْضوعًا، وَضَعْ كُلَّ عِبارَةٍ في عَمودِها، ثُمَّ يَزيدُ الفَريقُ عِبارَةً مِنْ عِنْدِه.</p>
+ <div class="topics" id="topics"></div>
+ <div id="topicBox"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">ماذا قالَتِ الجارَتان؟</h2>
+ <div class="u-sum">
+  <div><b>في الماضي</b><p class="u-text">حَياةٌ بَطيئَةٌ وَسَهْلَةٌ، في أَمْنٍ وَسَلامٍ.</p></div>
+  <div><b>اليَوْم</b><p class="u-text">حَياةٌ سَريعَةٌ وَصَعْبَةٌ، وَنَعْرِفُ كُلَّ ما يَحْدُثُ في العالَمِ.</p></div>
+  <div><b>الأمان</b><p class="u-text">يَحْفَظُهُمُ اللهُ إذا حَفِظوا دينَهُم.</p></div>
+ </div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* ---------- المشهد: جارتان وفنجانا شاي ---------- */
+const AM='#0f6f8f',ZY='#b85f0e';
+function scene(talk){const P=ART.person;
+ const bub=(x,on)=>on?`<g transform="translate(${x} 58)"><path d="M-34 -22 h68 q10 0 10 10 v22 q0 10 -10 10 h-26 l-8 12 l-4 -12 h-30 q-10 0 -10 -10 v-22 q0 -10 10 -10z" fill="#fff" stroke="${x<200?AM:ZY}" stroke-width="3"/><circle cx="-14" cy="0" r="4" fill="${x<200?AM:ZY}"/><circle cx="0" cy="0" r="4" fill="${x<200?AM:ZY}"/><circle cx="14" cy="0" r="4" fill="${x<200?AM:ZY}"/></g>`:'';
+ return ART.svg('0 0 400 300',`<rect width="400" height="300" fill="#f5f1ea"/><rect x="40" y="36" width="90" height="70" rx="6" fill="#dfe9f3" stroke="#c9bfae" stroke-width="5"/><path d="M85 36 v70 M40 71 h90" stroke="#c9bfae" stroke-width="4"/>
+ <rect y="236" width="400" height="64" fill="#e7dfd0"/>
+ ${P(105,250,AM,{scarf:'#7cc0d6',s:1.5,arm:talk==='am'?'point':'down'})}${P(295,250,ZY,{scarf:'#f0b27a',s:1.5,arm:talk==='zy'?'point':'down'})}
+ <rect x="150" y="196" width="100" height="10" rx="4" fill="#9a7650"/><rect x="190" y="206" width="20" height="44" fill="#9a7650"/>
+ ${[175,225].map(x=>`<g transform="translate(${x} 196)"><path d="M-10 -16 h20 l-3 16 h-14z" fill="#fff" stroke="#c9bfae" stroke-width="2"/><path d="M10 -12 q8 0 6 6 q-2 4 -8 3" stroke="#c9bfae" stroke-width="2" fill="none"/><path d="M-3 -22 q4 -6 0 -12 M4 -22 q4 -6 0 -12" stroke="#b9b2a6" stroke-width="2" fill="none"/></g>`).join('')}
+ ${bub(105,talk==='am')}${bub(295,talk==='zy')}`,'جارتان تتحدثان حول فنجاني شاي')}
+$('#coverArt').innerHTML=scene('am');
+/* فناجين تمتلئ */
+let full=0;const cup=f=>ART.svg('0 0 80 70',`<path d="M12 18 h46 l-6 40 h-34z" fill="#fff" stroke="#c9bfae" stroke-width="3"/><path d="M58 24 q14 0 12 12 q-2 8 -14 7" stroke="#c9bfae" stroke-width="3" fill="none"/>${f?`<path d="M15 24 h40 l-4 30 h-32z" fill="#a0522d"/><path d="M28 12 q5 -7 0 -12 M40 12 q5 -7 0 -12" stroke="#b9b2a6" stroke-width="2.5" fill="none"/>`:''}<ellipse cx="35" cy="62" rx="30" ry="4" fill="#e7dfd0"/>`,'فنجان');
+const drawCups=()=>{$('#cups').innerHTML=[0,1,2,3].map(i=>cup(i<full)).join('')+`<small>${full<4?'كُلُّ إجابَةٍ تَمْلَأُ فِنْجانًا ☕':'☕ الشّايُ جاهِز!'}</small>`};drawCups();
+/* ---------- الصوت والأسئلة ---------- */
+const au=$('#aud');const S=U.syncAudio(au,[]);
+$('#playAll').onclick=()=>S.seg(10.4,71.4);
+const SEG=[[10.4,26.7],[33.4,40.3],[10.4,16.3],[56,71.4]];
+const R=i=>`<br><button type="button" class="rep" data-seg="${i}">🔊 أعِدِ المَقْطَع</button>`;
+const Q=(i,q,ch,a,why)=>({q:`${q} <span class="dots">………</span>${R(i)}`,steps:[{choices:ch,a,keep:true}],ok:`✔ ${why}`,after:()=>{full=Math.max(full,i+1);drawCups()}});
+U.drill($('#e1'),[Q(0,'١- هذا الحِوارُ في',['أ- مَدْرَسَةٍ.','ب- بَيْتٍ.','ج- جامِعَةٍ.'],1,'في بَيْتٍ: آمِنَةُ جاءَتْ تَزورُ زَيْنَبَ وَتَشْرَبُ مَعَها الشّايَ.'),
+ Q(1,'٢- الحياةُ اليَوْمَ',['أ- بَطيئَةٌ وَصَعْبَةٌ.','ب- سَريعَةٌ وَسَهْلَةٌ.','ج- صَعْبَةٌ وَسَريعَةٌ.'],2,'«وَأَصْبَحَتْ حَياةُ أَوْلادِنا سَريعَةً وَصَعْبَةً».'),
+ Q(2,'٣- زارَتْ آمِنَةُ زَيْنَبَ لِـ',['أ- شُرْبِ الشّايِ.','ب- تَناوُلِ الغَداءِ.','ج- لِكَلامٍ عَنْ مُشْكِلاتِ الأَوْلادِ.'],0,'«حَضَرْتُ لِأَتَناوَلَ مَعَكِ الشّايَ».'),
+ Q(3,'٤- تَشْعُرُ آمِنَةُ وَزَيْنَبُ بِـ',['أ- السَّعادَةِ.','ب- الحُزْنِ.','ج- القَلَقِ.'],2,'«أَنا خائِفَةٌ عَلى أَوْلادِنا مِنْ هَذا العَصْرِ وَمُشْكِلاتِهِ».')],
+ {prog:'#p1',end:'☕ أحْسَنْت! فَهِمْتَ الحِوار. انْتَقِلْ إلى «أمس واليوم».',onEnd:showText});
+document.addEventListener('click',e=>{const b=e.target.closest('.rep');if(b){const [s,t]=SEG[+b.dataset.seg];S.seg(s,t)}});
+/* ---------- أمس واليوم ---------- */
+const CH=[['حَياةٌ بَطيئَةٌ وَسَهْلَةٌ',0],['نَعيشُ في أَمْنٍ وَسَلامٍ',0],['لا نَعْرِفُ ما يَحْدُثُ في مَدينَتِنا',0],['حَياةٌ سَريعَةٌ وَصَعْبَةٌ',1],['الحُروبُ في كُلِّ مَكانٍ',1],['نَعْرِفُ كُلَّ ما يَحْدُثُ في العالَمِ',1]];
+let left=CH.length;
+$('#chips').innerHTML=U.shuffle(CH.map((c,i)=>i)).map(i=>`<span class="chip" data-i="${i}">${CH[i][0]}<span class="bb"><button type="button" class="p-old" data-to="0">الماضي</button><button type="button" class="p-new" data-to="1">اليَوْم</button></span></span>`).join('');
+$$('#chips .chip').forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{const it=CH[+c.dataset.i],fb=$('#pfb');
+ if(+b.dataset.to!==it[1]){fb.className='u-fb bad';fb.textContent='اسْمَعْ مَرَّةً أُخْرى 🎧';b.disabled=true;return}
+ $(it[1]?'#colNew':'#colOld').insertAdjacentHTML('beforeend',`<li>${it[0]}</li>`);c.remove();U.addScore(2);fb.className='u-fb ok';fb.textContent='✔';
+ if(--left===0){fb.textContent='👏 هَذِهِ هِيَ «القَرْيَةُ الصَّغيرَةُ»: نَعْرِفُ اليَوْمَ كُلَّ ما يَحْدُثُ في العالَم.';U.markDone($('#chips').closest('.slide'))}}));
+/* ---------- النص المتزامن (يطابق الصوت) ---------- */
+const TX=[[10.4,16.3,'حَضَرْتُ لِأَتَناوَلَ مَعَكِ الشّايَ، وَنَتَحَدَّثَ قَليلاً.','am'],
+ [16.3,22.0,'أَهْلاً وَسَهْلاً. أَنا سَعيدَةٌ بِزِيارَتِكِ يا أُمَّ نادِرٍ.','zy'],
+ [22.0,25.0,'أَنا مَشْغولَةٌ جِدّاً عَلى أَوْلادِنا.','am'],
+ [25.0,26.7,'وَأَنا كَذَلِكَ.','zy'],
+ [26.7,33.4,'لَقَدْ تَغَيَّرَ العالَمُ اليَوْمَ كَثيراً، وَاخْتَلَفَتْ حَياةُ أَوْلادِنا عَنْ حَياتِنا.','am'],
+ [33.4,40.2,'كانَتْ حَياتُنا بَطيئَةً وَسَهْلَةً، وَأَصْبَحَتْ حَياةُ أَوْلادِنا سَريعَةً وَصَعْبَةً.','zy'],
+ [40.2,48.0,'هَذا صَحيحٌ، يا أُمَّ بَدْرٍ. كُنّا نَعيشُ في أَمْنٍ وَسَلامٍ، أَمّا اليَوْمَ فَالحُروبُ في كُلِّ مَكانٍ.','am'],
+ [48.0,55.8,'وَكُنّا في الماضي لا نَعْرِفُ ما يَحْدُثُ في مَدينَتِنا، وَاليَوْمَ نَعْرِفُ كُلَّ ما يَحْدُثُ في العالَمِ.','zy'],
+ [55.8,61.1,'هَذِهِ هِيَ القَرْيَةُ الصَّغيرَةُ. لَقَدْ أَصْبَحْنا جُزْءاً مِنْها.','am'],
+ [61.1,66.0,'أَنا خائِفَةٌ عَلى أَوْلادِنا مِنْ هَذا العَصْرِ وَمُشْكِلاتِهِ.','zy'],
+ [66.0,71.4,'كانَ اللهُ في عَوْنِهِمْ، وَسَيَحْفَظُهُمْ، إذا حَفِظوا دينَهُمْ.','am']];
+const WHO={am:'آمِنَةُ',zy:'زَيْنَبُ'};
+function showText(){const tb=$('#textBox');if(tb.dataset.on)return;tb.dataset.on=1;
+ tb.innerHTML=`<div class="u-audio"><span class="lbl">🔊</span><audio id="aud2" controls preload="auto" src="${au.src}"></audio><button type="button" class="u-btn" id="pAll2">▶ الحِوارُ كامِلًا</button></div>
+ <div class="dlg"><div class="lines">${TX.map(([s,e,t,w])=>`<div class="ln w-${w} u-line" data-s="${s}" data-e="${e}" data-w="${w}"><span class="who">${WHO[w]}</span><span class="say">${t}</span></div>`).join('')}</div>
+ <div class="scene"><div class="box" id="sc">${scene('')}</div><div class="cap" id="scap">🎧 اضْغَطْ «الحِوارُ كامِلًا»</div></div></div>`;
+ const a2=$('#aud2');const s2=U.syncAudio(a2,$$('.lines .u-line',tb));$('#pAll2').onclick=()=>s2.seg(10.4,71.4);
+ let last='-';a2.addEventListener('timeupdate',()=>{const l=$('.lines .u-line.now',tb);const w=l?l.dataset.w:'';if(w!==last){last=w;$('#sc').innerHTML=scene(w);$('#scap').textContent=w?`تَتَكَلَّمُ الآنَ: ${WHO[w]}`:'—'}})}
+$('#unlock').onclick=showText;
+/* ---------- تكلّم ١ ---------- */
+const QS=[['هَلْ لَدَيْكَ تِلْفازٌ؟','نَعَمْ، لَدَيَّ تِلْفازٌ… / لا، لَيْسَ لَدَيَّ تِلْفازٌ.'],['كَمْ ساعَةً تَجْلِسُ أمامَ التِّلْفازِ في اليَوْمِ؟','أَجْلِسُ أمامَ التِّلْفازِ ساعَةً / ساعَتَيْنِ في اليَوْمِ.'],['ماذا تُشاهِدُ في التِّلْفازِ؟','أُشاهِدُ الأَخْبارَ / البَرامِجَ العِلْمِيَّةَ…'],['هَلْ لَدَيْكَ حاسوبٌ؟','نَعَمْ، لَدَيَّ حاسوبٌ… / لا، لَيْسَ لَدَيَّ…'],['كَمْ ساعَةً تَجْلِسُ أمامَ الحاسوبِ؟','أَجْلِسُ أمامَ الحاسوبِ … ساعاتٍ.'],['لماذا تَسْتَخْدِمُ الحاسوبَ؟','أَسْتَخْدِمُ الحاسوبَ لِلدِّراسَةِ / لِلْبَحْثِ / لِلْكِتابَةِ…'],['أَيُّهُما أَفْضَلُ في رَأْيِكَ: التِّلْفازُ أَمِ الحاسوبُ؟ وَلِماذا؟','في رَأْيي … أَفْضَلُ؛ لِأَنَّهُ …']];
+const asked=new Set();
+$('#qcards').innerHTML=QS.map(([q,a],i)=>`<button type="button" class="qc" data-i="${i}" aria-expanded="false"><span class="n">${AR(i+1)}</span><span class="q">${q}</span><span class="st" hidden>💬 ${a}</span></button>`).join('');
+$$('#qcards .qc').forEach(b=>b.onclick=()=>{const st=$('.st',b);st.hidden=!st.hidden;b.setAttribute('aria-expanded',String(!st.hidden));b.classList.add('asked');asked.add(b.dataset.i);
+ const fb=$('#qfb');if(asked.size===QS.length){fb.className='u-fb ok';fb.textContent='👏 تَبادَلْتُما الأسْئِلَةَ كُلَّها. الآنَ بَدِّلا الأدْوار!';U.markDone(b.closest('.slide'))}else{fb.className='u-fb';fb.textContent=`${AR(asked.size)} / ${AR(QS.length)}`}});
+/* ---------- تكلّم ٢ ---------- */
+const TP=[{t:'فَوائِدَ التِّلْفازِ وَأَضْرارَهُ.',two:1,items:[['نَعْرِفُ الأخْبارَ',0],['نَتَعَلَّمُ مِنَ البَرامِجِ العِلْمِيَّةِ',0],['يُضَيِّعُ الوَقْتَ',1],['يَضُرُّ العَيْنَيْنِ إذا جَلَسْنا أمامَهُ طَويلًا',1]]},
+ {t:'فَوائِدَ الحاسوبِ.',two:0,items:[['نَكْتُبُ بِهِ الدُّروسَ',0],['نَحْفَظُ فيهِ المَعْلوماتِ',0],['نَبْحَثُ بِهِ عَنِ الكُتُبِ',0]]},
+ {t:'فَوائِدَ البَريدِ الإلِكْترونيِّ.',two:0,items:[['نُرْسِلُ الرَّسائِلَ في ثَوانٍ',0],['نُرْسِلُ الصُّوَرَ وَالمِلَفّاتِ',0],['لا نَدْفَعُ ثَمَنَ الطّابَعِ',0]]},
+ {t:'فَوائِدَ الشَّبَكَةِ الدَّوْلِيّةِ وَأَضْرارَها.',two:1,items:[['نَعْرِفُ ما يَحْدُثُ في العالَمِ',0],['نَتَعَلَّمُ عَنْ بُعْدٍ',0],['فيها مَواقِعُ ضارَّةٌ',1],['تُضَيِّعُ الوَقْتَ إذا أَسْرَفْنا فيها',1]]}];
+const tdone=new Set();let ct=-1;
+$('#topics').innerHTML=TP.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${AR(i+1)}- ${p.t}</button>`).join('');
+function drawT(i){ct=i;$$('#topics button').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));const p=TP[i];let left=p.items.length;
+ $('#topicBox').innerHTML=`<div class="tq">${AR(i+1)}- ${p.t}</div><div class="chips" id="tch">${U.shuffle(p.items.map((x,k)=>k)).map(k=>`<span class="chip" data-k="${k}">${p.items[k][0]}<span class="bb"><button type="button" class="p-good" data-to="0">فائِدَة</button>${p.two?'<button type="button" class="p-bad" data-to="1">ضَرَر</button>':''}</span></span>`).join('')}</div>
+ <div class="pans"${p.two?'':' style="grid-template-columns:1fr"'}><div class="pan p-good"><h3>👍 فَوائِد</h3><ul id="tg"></ul></div>${p.two?'<div class="pan p-bad"><h3>⚠ أَضْرار</h3><ul id="tb"></ul></div>':''}</div><div class="u-fb" id="tfb" role="status" aria-live="polite"></div>`;
+ $$('#tch .chip').forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{const it=p.items[+c.dataset.k],fb=$('#tfb');
+  if(+b.dataset.to!==it[1]){fb.className='u-fb bad';fb.textContent='فَكِّرْ مَرَّةً أُخْرى';b.disabled=true;return}
+  $(it[1]?'#tb':'#tg').insertAdjacentHTML('beforeend',`<li>${it[0]}</li>`);c.remove();U.addScore(1);fb.className='u-fb ok';fb.textContent='✔';
+  if(--left===0){fb.textContent='👏 الآنَ يَزيدُ فَريقُكُمْ عِبارَةً مِنْ عِنْدِه، ثُمَّ اخْتَرْ مَوْضوعًا آخَر.';tdone.add(i);$$('#topics button')[i].classList.add('ok');
+   if(tdone.size===TP.length)U.markDone($('#topics').closest('.slide'))}}))}
+$$('#topics button').forEach(b=>b.onclick=()=>drawT(+b.dataset.i));drawT(0);
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🌐 نِقاطُكَ: ${AR(U.score())} — كانَ اللهُ في عَوْنِ أوْلادِنا ☕`});
+U.init();
+}
+</script></body></html>

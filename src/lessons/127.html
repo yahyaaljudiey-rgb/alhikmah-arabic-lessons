@@ -1,0 +1,193 @@
+<!--META {"unit":10,"num":"١٢٧","title":"نَظافَةُ البيئَةِ","title_plain":"نظافة البيئة","kind":"قراءة","desc":"درس قراءة تفاعلي: نظافة البيئة بصوت الكتاب والنص المظلَّل، وشارعٌ يصير أنظف مع كل جملة، وتدريبات الاستيعاب والمفردات — العربية بين يديك ٢، الدرس ١٢٧"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «الشّارِعُ يَنْظُف» — بجانب النص شارعٌ متّسخ: نفايات وذباب ودخان. مع كل جملة تُقرأ يزول شيء من القذارة
+   أو يظهر ما يخدم النظافة (حاوية، عامل، سيارة النفايات، مواطن يضع كيسه، شجرة)، حتى يصير الشارع نظيفًا
+   عند حديث «إماطة الأذى عن الطريق صدقة». مقياس النظافة يرتفع مع القراءة. */
+.read{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.read{grid-template-columns:1fr}.street{order:-1;position:sticky!important;top:62px;z-index:3;background:var(--u-paper);padding:8px 0 4px}.street .pic{max-width:300px;margin:0 auto}}
+.pp{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:12px 16px;margin-bottom:10px;position:relative}
+.pp .n{position:absolute;inset-inline-start:-12px;top:-12px;width:30px;height:30px;border-radius:50%;background:var(--u-main);color:#fff;font-weight:700;display:grid;place-items:center}
+.pp .u-line{display:inline;font-family:var(--u-r);font-size:clamp(1.4rem,2.9vw,1.85rem);line-height:2.1}
+.hd{background:var(--u-leaf-s);border-radius:10px;padding:0 4px}
+.street{position:sticky;top:86px}
+.pic{border-radius:var(--leaf);overflow:hidden;border:2px solid var(--u-line);background:#fff}
+.pic svg{display:block;width:100%;height:auto}
+.meter{display:flex;align-items:center;gap:8px;margin-top:6px;font-weight:700;color:var(--u-main-d)}
+.meter .bar{flex:1;height:12px;background:#e4ece9;border-radius:99px;overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c95a0c,#f2b134,#2f8f46);transition:width .6s}
+.scap{text-align:center;font-weight:700;color:var(--u-mute);min-height:1.6em;margin-top:4px}
+/* عناصر الشارع */
+.st .dirty{transition:opacity .7s}.st .dirty.gone{opacity:0}
+.st .clean{opacity:0;transition:opacity .7s}.st .clean.on{opacity:1}
+.st .fly{animation:buzz 1.4s ease-in-out infinite alternate}
+@keyframes buzz{to{transform:translate(5px,-4px)}}
+@media(prefers-reduced-motion:reduce){.st .fly{animation:none}}
+.warm{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.sumc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.sumc{grid-template-columns:1fr}}
+.sumc>div{background:#fff;border:2px solid var(--u-line);border-top:6px solid var(--c);border-radius:var(--leaf);padding:12px;text-align:center}
+.sumc b{display:block;color:var(--c);font-size:1.3rem}
+.sumc p{font-family:var(--u-r);font-size:1.4rem;line-height:1.8}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة العاشرة · النَّظافَة</div>
+  <h1>نَظافَةُ البيئَةِ</h1>
+  <p class="sub">قراءة · الدرس ١٢٧ · الشّارِعُ يَنْظُفُ جُمْلَةً بَعْدَ جُمْلَة</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c127"></div></div>
+</section>
+
+<section class="slide" data-t="تهيئة">
+ <h2 class="u-h2">تَهْيِئَة: فَكِّرْ في الإجابَةِ عَنِ الأسْئِلَةِ التّالِيَة</h2>
+ <p class="u-lead">تَكَلَّمْ مَعَ زَميلِكَ، ثُمَّ انْظُرْ إلى المِثال.</p>
+ <div id="warm"></div>
+</section>
+
+<section class="slide" data-t="النص">
+ <h2 class="u-h2">النَّصّ: اسْمَعْ وَاقْرَأْ</h2>
+ <div class="u-audio"><span class="lbl">🔊 صَوْتُ الكِتاب</span><audio id="aud" controls preload="auto" src="{{AUDIO:127}}"></audio><button type="button" class="u-btn" id="playAll">▶ النَّصُّ كامِلًا</button></div>
+ <p class="u-lead" style="margin-bottom:8px">اضْغَطْ أيَّ جُمْلَةٍ لِتَسْمَعَها، وَانْظُرْ: كَيْفَ يَتَغَيَّرُ الشّارِع؟</p>
+ <div class="read"><div id="txt">
+  <div class="pp"><span class="n">١</span>
+   <span class="u-line" data-s="10.4" data-e="15.9" data-k="1">النَّظافَةُ نَوْعانِ؛ نَظافَةٌ خاصَّةٌ، وَنَظافَةٌ عامَّةٌ.</span>
+   <span class="u-line" data-s="15.9" data-e="22.2" data-k="2">فَالنَّظافَةُ الخاصَّةُ نَظافَةُ جِسْمِ الإنْسانِ وَثَوْبِهِ وَطَعامِهِ وَبَيْتِهِ.</span>
+   <span class="u-line" data-s="22.2" data-e="29.2" data-k="3">أمّا النَّظافَةُ العامَّةُ، فَنَظافَةُ الأماكِنِ العامَّةِ، كَالشَّوارِعِ وَالحَدائِقِ.</span>
+   <span class="u-line" data-s="29.2" data-e="33.6" data-k="4">وَتَقَعُ مَسْؤوليَّةُ النَّظافَةِ الخاصَّةِ عَلى الأفْرادِ.</span>
+   <span class="u-line" data-s="33.6" data-e="39.8" data-k="5">أمّا مَسْؤوليَّةُ النَّظافَةِ العامَّةِ، فَتَقَعُ عَلى الأفْرادِ وَالحُكوماتِ.</span></div>
+  <div class="pp"><span class="n">٢</span>
+   <span class="u-line" data-s="39.8" data-e="43.3" data-k="6">يُقاسُ تَقَدُّمُ الدُّوَلِ -اليَوْمَ- بِالنَّظافَةِ،</span>
+   <span class="u-line" data-s="43.3" data-e="50.1" data-k="7">فَإذا كانَتِ الدَّوْلَةُ وَسُكّانُها يَهْتَمّونَ بِالنَّظافَةِ، فَهِيَ دَوْلَةٌ مُتَحَضِّرَةٌ،</span>
+   <span class="u-line" data-s="50.1" data-e="57.2" data-k="8">وَإذا كانَتِ الدَّوْلَةُ وَسُكّانُها لا يَهْتَمّونَ بِالنَّظافَةِ، فَهِيَ دَوْلَةٌ مُتَخَلِّفَةٌ.</span>
+   <span class="u-line" data-s="57.2" data-e="65.9" data-k="9">وَهُناكَ دُوَلٌ مَشْهورَةٌ في العالَمِ بِالنَّظافَةِ، وَهِيَ قَليلَةٌ مِثْلُ ماليزيا وَسَنْغافورَةَ.</span>
+   <span class="u-line" data-s="65.9" data-e="71.3" data-k="10">وَهُناكَ دُوَلٌ أُخْرى مَشْهورَةٌ بِالقَذارَةِ، وَهِيَ كَثيرَةٌ.</span></div>
+  <div class="pp"><span class="n">٣</span>
+   <span class="u-line" data-s="71.3" data-e="75.9" data-k="11">تُنْفِقُ بَعْضُ الدُّوَلِ أمْوالًا كَثيرَةً عَلى النَّظافَةِ،</span>
+   <span class="u-line" data-s="75.9" data-e="82.2" data-k="12">وَنُشاهِدُ -الآنَ- في كُلِّ مَدينَةٍ عُمّالَ النَّظافَةِ، يَجوبونَ الشَّوارِعَ،</span>
+   <span class="u-line" data-s="82.2" data-e="90.6" data-k="13">يَحْمِلونَ حاوِياتِ النَّظافَةِ، وَيَضَعونَها في سَيّاراتٍ خاصَّةٍ، تَحْمِلُها خارِجَ المَدينَةِ؛ لِتُحْرَقَ.</span>
+   <span class="u-line" data-s="90.6" data-e="101.8" data-k="14">وَيُشارِكُ المُواطِنُ الدَّوْلَةَ في الاهْتِمامِ بِالنَّظافَةِ، حَيْثُ يَضَعُ النُّفاياتِ الخاصَّةَ بِبَيْتِهِ، وَالَّتي يَجِدُها في الشَّوارِعِ وَالحَدائِقِ في الحاوِياتِ،</span>
+   <span class="u-line" data-s="101.8" data-e="110.6" data-k="15">وَهَذا ما دَعا إلَيْهِ الرَّسولُ ﷺ في قَوْلِهِ: <span class="hd">«إماطَةُ الأذى عَنِ الطَّريقِ صَدَقَةٌ»</span>.</span></div>
+ </div>
+ <div class="street"><div class="pic st" id="pic"></div>
+  <div class="meter"><span>🧹</span><div class="bar"><i id="mbar"></i></div><span id="mpct">٠٪</span></div><div class="scap" id="scap">شارِعٌ مُتَّسِخ… اسْمَعِ النَّصَّ لِيَنْظُف.</div></div>
+ </div>
+</section>
+
+<section class="slide" data-t="استيعاب ١" data-ex>
+ <h2 class="u-h2">التَّدْريب (١): ضَعْ عَلامَةَ ( ✓ ) أمامَ العِبارَةِ المُناسِبَةِ لِلدُّوَلِ المُتَحَضِّرَةِ، أوِ المُتَخَلِّفَة</h2>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="استيعاب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢): ضَعْ عَلامَةَ ( ✓ ) بِجانِبِ الفِكْرَةِ الرَّئيسَةِ في كُلِّ فِقْرَة</h2>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="مفردات ١" data-ex>
+ <h2 class="u-h2">مُفْرَدات (١): صِلْ بَيْنَ الكَلِمَتَيْنِ المُتَضادَّتَيْن</h2>
+ <p class="u-lead">اخْتَرْ ضِدَّ الكَلِمَة.</p>
+ <div class="u-prog"><i id="p3"></i></div><div id="e3"></div>
+</section>
+
+<section class="slide" data-t="مفردات ٢" data-ex>
+ <h2 class="u-h2">مُفْرَدات (٢): هاتِ جَمْعَ الكَلِماتِ التّالِيَةِ مِنَ النَّصِّ، وَاسْتَعْمِلْها في جُمَلٍ مُفيدَة</h2>
+ <p class="u-lead">اخْتَرِ الجَمْعَ كَما جاءَ في النَّصّ.</p>
+ <div class="u-prog"><i id="p4"></i></div><div id="e4"></div>
+</section>
+
+<section class="slide" data-t="مفردات ٢: جمل" data-ex>
+ <h2 class="u-h2">مُفْرَدات (٢): اسْتَعْمِلِ الجَمْعَ في جُمْلَةٍ مُفيدَة</h2>
+ <p class="u-lead">رَتِّبِ الكَلِماتِ لِتَبْنِيَ جُمْلَةً، ثُمَّ قُلْ جُمْلَةً مِنْ إنْشائِكَ بِالكَلِمَةِ نَفْسِها.</p>
+ <div class="u-prog"><i id="p5"></i></div><div id="e5"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">نَظافَةُ البيئَة</h2>
+ <div class="sumc">
+  <div style="--c:var(--u-main)"><b>🧼 نَظافَةٌ خاصَّة</b><p>جِسْمُ الإنْسانِ وَثَوْبُهُ وَطَعامُهُ وَبَيْتُهُ — عَلى الأفْراد.</p></div>
+  <div style="--c:var(--u-alt)"><b>🏙️ نَظافَةٌ عامَّة</b><p>الشَّوارِعُ وَالحَدائِقُ — عَلى الأفْرادِ وَالحُكومات.</p></div>
+  <div style="--c:var(--u-leaf)"><b>🤲 صَدَقَة</b><p>«إماطَةُ الأذى عَنِ الطَّريقِ صَدَقَةٌ».</p></div>
+ </div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+U.reveal($('#warm'),[{q:'ما الأماكِنُ العامَّةُ؟',a:'الشَّوارِعُ، وَالحَدائِقُ، وَالأسْواقُ، وَالمَساجِدُ، وَالمَدارِسُ.'},
+ {q:'عَلى مَنْ تَقَعُ مَسْؤوليَّةُ النَّظافَةِ العامَّةِ؟',a:'تَقَعُ عَلى النّاسِ كُلِّهِمْ، وَعَلى الحُكومَةِ أيْضًا.'},
+ {q:'ما رَأْيُكَ في الدَّوْلَةِ الَّتي تَهْتَمُّ بِالنَّظافَةِ؟',a:'هِيَ دَوْلَةٌ جَميلَةٌ مُتَقَدِّمَةٌ، وَأُحِبُّ أنْ أزورَها.'},
+ {q:'ما رَأْيُكَ في البَلَدِ الَّذي لا يَهْتَمُّ أهْلُهُ بِالنَّظافَةِ؟',a:'هُوَ بَلَدٌ غَيْرُ جَميلٍ، وَتَكْثُرُ فيهِ الأمْراضُ.'}],{btn:'أظْهِرْ مِثالًا'});
+/* ---------- الشارع ---------- */
+const K={sky:'#e6f6fb',smog:'#9aa3a8'};
+const bag=(x,y,c='#4a5560')=>`<g transform="translate(${x} ${y})"><path d="M-14 0 q-4 -22 6 -28 l4 -6 l4 6 q10 6 6 28z" fill="${c}"/></g>`;
+const can=(x,y,r=0)=>`<rect x="${x}" y="${y}" width="9" height="14" rx="2" fill="#c95a0c" transform="rotate(${r} ${x} ${y})"/>`;
+const paper=(x,y)=>`<path d="M${x} ${y} l14 -3 l3 9 l-14 4z" fill="#fff" stroke="#b9c2c7"/>`;
+const fly=(x,y,d=0)=>`<g class="fly" style="animation-delay:${d}s"><ellipse cx="${x}" cy="${y}" rx="3.5" ry="2.6" fill="#2b2b2b"/><ellipse cx="${x-3}" cy="${y-3}" rx="3" ry="2" fill="#cfd8dc"/><ellipse cx="${x+3}" cy="${y-3}" rx="3" ry="2" fill="#cfd8dc"/></g>`;
+const bin=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-14" y="-34" width="28" height="34" rx="4" fill="#2f8f46"/><rect x="-17" y="-40" width="34" height="8" rx="3" fill="#256f37"/><path d="M-5 -24 v16 M5 -24 v16" stroke="#fff" stroke-opacity=".5" stroke-width="2"/></g>`;
+/* d = يزول عند الجملة رقم k ، c = يظهر عند الجملة رقم k */
+const d=(k,s)=>`<g class="dirty" data-k="${k}">${s}</g>`,c=(k,s)=>`<g class="clean" data-k="${k}">${s}</g>`;
+$('#pic').innerHTML=ART.svg('0 0 400 320',`<rect width="400" height="320" fill="${K.sky}"/>
+ ${d(6,`<rect width="400" height="200" fill="${K.smog}" opacity=".35"/>`)}
+ <rect x="20" y="70" width="90" height="130" fill="#e9dcc3"/><rect x="120" y="40" width="80" height="160" fill="#d9e3e8"/><rect x="290" y="60" width="95" height="140" fill="#efe3d0"/>
+ ${[[34,86],[70,86],[34,126],[70,126],[134,56],[166,56],[134,96],[166,96],[134,136],[166,136],[304,78],[344,78],[304,118],[344,118]].map(([x,y])=>`<rect x="${x}" y="${y}" width="22" height="26" rx="3" fill="#9fd6e8"/>`).join('')}
+ ${d(2,`<rect x="34" y="86" width="22" height="26" fill="#6b7a85"/><path d="M20 160 q20 -8 40 4 q20 10 50 -2" stroke="#8a7b65" stroke-width="6" fill="none" opacity=".6"/>`)}
+ ${d(7,`<path d="M120 90 q20 10 40 0 M296 150 q20 8 40 -4" stroke="#7a6a50" stroke-width="8" fill="none" opacity=".45"/>`)}
+ ${d(8,`<path d="M130 40 v30 M188 40 v50 M300 60 v24" stroke="#6b5a40" stroke-width="5" opacity=".4"/>`)}
+ <rect x="0" y="200" width="400" height="22" fill="#c8d3d9"/><rect x="0" y="222" width="400" height="98" fill="#8f9aa1"/>
+ ${[40,120,200,280,360].map(x=>`<rect x="${x-18}" y="268" width="36" height="6" rx="3" fill="#f4f1ea" opacity=".8"/>`).join('')}
+ ${c(3,`${ART.tree(230,204,.9)}`)}${d(3,`<g transform="translate(230 204)"><rect x="-3" y="-26" width="6" height="26" fill="#8a5a35"/><path d="M-12 -26 l12 -14 l12 14" stroke="#8a5a35" stroke-width="3" fill="none"/></g>`)}
+ ${d(1,`${fly(60,180)}${fly(250,170,.3)}`)}
+ ${d(4,`${paper(150,212)}${paper(30,214)}`)}
+ ${d(5,`${can(330,236,30)}${can(100,250,-20)}`)}
+ ${d(9,`${paper(270,240)}${fly(280,226,.6)}`)}
+ ${d(10,`${can(180,290,70)}${paper(350,286)}`)}
+ ${d(12,`${bag(60,250)}${bag(84,254,'#3a434b')}`)}
+ ${d(13,`${bag(300,252)}${bag(322,256,'#3a434b')}${bag(312,242,'#55626e')}${fly(312,228,.2)}`)}
+ ${d(14,`${paper(200,250)}${can(240,262,15)}${paper(120,296)}`)}
+ ${d(15,`<g transform="translate(200 300)"><path d="M-22 6 q-4 -16 10 -20 q12 -6 24 2 q12 8 8 18z" fill="#7d7468"/></g>`)}
+ ${c(5,bin(370,222))}${c(11,bin(16,222))}${c(11,bin(250,222))}
+ ${c(12,ART.person(140,232,'#f08a24',{cap:'#f2b134',arm:'point',s:.8})+'<path d="M112 196 l-10 38" stroke="#8d6436" stroke-width="4"/><path d="M94 232 h18 l-2 6 h-14z" fill="#8d6436"/>')}
+ ${c(13,`<g transform="translate(300 218)"><rect x="-60" y="-44" width="84" height="44" rx="6" fill="#2f8f46"/><path d="M24 -32 h22 l14 18 v14 h-36z" fill="#256f37"/><rect x="30" y="-28" width="14" height="12" rx="2" fill="#bfe3f0"/><circle cx="-36" cy="2" r="9" fill="#33414a"/><circle cx="38" cy="2" r="9" fill="#33414a"/><path d="M-50 -30 h60" stroke="#fff" stroke-opacity=".5" stroke-width="3"/></g>`)}
+ ${c(14,ART.person(205,244,'#0a7398',{cap:'#fff',arm:'point',s:.8})+bin(176,244))}
+ ${c(15,`<g fill="#f2b134">${[[60,40],[200,24],[350,36],[110,190],[290,190]].map(([x,y])=>`<path transform="translate(${x} ${y})" d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4Z"/>`).join('')}</g>`)}
+ `,'شارع يصير نظيفًا مع القراءة');
+const CAP=['','نَوْعانِ مِنَ النَّظافَة: خاصَّةٌ وَعامَّة','البَيْتُ وَالثَّوْبُ نَظيفان','الشّارِعُ وَالحَديقَة: نَظافَةٌ عامَّة','الأفْرادُ يَبْدَؤونَ بِأنْفُسِهِم','الحُكومَةُ تَضَعُ الحاوِيات','الهَواءُ صَفا','دَوْلَةٌ مُتَحَضِّرَة','لا نُريدُ أنْ نَكونَ مُتَخَلِّفين','مِثْلُ ماليزيا وَسَنْغافورَة','نَتْرُكُ القَذارَة',
+ 'أمْوالٌ لِلنَّظافَة: حاوِياتٌ جَديدَة','عامِلُ النَّظافَةِ يَجوبُ الشّارِع','سَيّارَةُ النُّفاياتِ تَحْمِلُها خارِجَ المَدينَة','المُواطِنُ يَضَعُ النُّفاياتِ في الحاوِيَة','«إماطَةُ الأذى عَنِ الطَّريقِ صَدَقَةٌ» ✨'];
+const N=15;let lv=0;
+function level(k){lv=Math.max(lv,k);$$('#pic .dirty').forEach(g=>g.classList.toggle('gone',+g.dataset.k<=lv));$$('#pic .clean').forEach(g=>g.classList.toggle('on',+g.dataset.k<=lv));
+ const p=Math.round(lv/N*100);$('#mbar').style.width=p+'%';$('#mpct').textContent=AR(p)+'٪';$('#scap').textContent=CAP[k]||'';
+ if(lv===N)$('#scap').textContent=CAP[N]+' — الشّارِعُ نَظيف!'}
+const lines=$$('#txt .u-line');const au=$('#aud');const sync=U.syncAudio(au,lines);
+au.addEventListener('timeupdate',()=>{const l=lines.find(x=>x.classList.contains('now'));if(l&&+l.dataset.k!==au._k){au._k=+l.dataset.k;level(+l.dataset.k)}});
+$('#playAll').onclick=()=>sync.playAll();
+lines.forEach(l=>l.addEventListener('click',()=>level(+l.dataset.k)));
+/* ---------- استيعاب ١ ---------- */
+const CD=(q,a)=>({q,steps:[{choices:['✓ دُوَلٌ مُتَحَضِّرَةٌ','✓ دُوَلٌ مُتَخَلِّفَةٌ'],a,keep:true,r:true}],ok:a?'✔ دُوَلٌ مُتَخَلِّفَة':'✔ دُوَلٌ مُتَحَضِّرَة'});
+U.drill($('#e1'),[CD('١- يَهْتَمُّ النّاسُ بِالنَّظافَةِ.',0),CD('٢- لا يَهْتَمُّ النّاسُ بِالنَّظافَةِ.',1),CD('٣- تُنْفِقُ الدَّوْلَةُ أمْوالًا كَثيرَةً عَلى النَّظافَةِ.',0),
+ CD('٤- الدُّوَلُ المَشْهورَةُ بِالنَّظافَةِ.',0),CD('٥- الدُّوَلُ المَشْهورَةُ بِالقَذارَةِ.',1),CD('٦- الدُّوَلُ مِثْلُ ماليزيا.',0)],{prog:'#p1'});
+/* ---------- استيعاب ٢ ---------- */
+const MI=(q,ch,a)=>({q,steps:[{choices:ch,a,keep:true,r:true}],ok:`✔ ${ch[a]}`});
+U.drill($('#e2'),[MI('١- الفِكْرَةُ الرَّئيسَةُ في الفِقْرَةِ الأولى……',['أ- النَّظافَةُ العامَّةُ وَالخاصَّةُ.','ب- نَظافَةُ جِسْمِ الإنْسانِ.','ج- نَظافَةُ الشَّوارِعِ.'],0),
+ MI('٢- الفِكْرَةُ الرَّئيسَةُ في الفِقْرَةِ الثّانِيَةِ……',['أ- الدُّوَلُ المُتَحَضِّرَةُ.','ب- اهْتِمامُ الدُّوَلِ المُتَقَدِّمَةِ بِنَظافَتِها.','ج- الدُّوَلُ المُتَخَلِّفَةُ.'],1),
+ MI('٣- الفِكْرَةُ الرَّئيسَةُ في الفِقْرَةِ الثّالِثَةِ……',['أ- عُمّالُ النَّظافَةِ يَجوبونَ الشَّوارِعَ.','ب- المُواطِنونَ يُنَظِّفونَ بُيوتَهُمْ.','ج- تَهْتَمُّ الدَّوْلَةُ وَالمُواطِنُ بِالنَّظافَةِ.'],2)],{prog:'#p2'});
+/* ---------- مفردات ١: الأضداد ---------- */
+const OPP=[['مُتَحَضِّر','مُتَخَلِّف'],['نَظافَة','قَذارَة'],['خارِج','داخِل'],['عامّ','خاصّ'],['يَقْبَلُ','يَرْفُضُ'],['يَضَعُ','يَحْمِلُ']];
+const all=OPP.map(o=>o[1]);
+U.drill($('#e3'),OPP.map(([w,a])=>({q:`ضِدُّ <b>${w}</b>`,steps:[{choices:[a,...U.shuffle(all.filter(x=>x!==a)).slice(0,3)],a:0,r:true}],ok:`✔ ${w} ✕ <span class="u-hl">${a}</span>`})),{prog:'#p3',end:'🧹 أحْسَنْت! وَصَلْتَ كُلَّ كَلِمَةٍ بِضِدِّها.'});
+/* ---------- مفردات ٢: الجمع ثم الجملة ---------- */
+const PL=(w,pl,wr,tiles)=>({w,pl,wr,tiles});
+const P2=[PL('مالٌ','أمْوال',['مالات','أمْيال'],['تُنْفِقُ','الدَّوْلَةُ','أمْوالًا','كَثيرَةً']),PL('شارِعٌ','شَوارِع',['شارِعات','شُرَع'],['شَوارِعُ','مَدينَتِنا','نَظيفَةٌ']),
+ PL('عامِلٌ','عُمّال',['عَوامِل','عامِلون'],['يَجوبُ','عُمّالُ','النَّظافَةِ','الشَّوارِعَ']),PL('حَديقَةٌ','حَدائِق',['حَديقات','حُدوق'],['لَعِبَ','الأطْفالُ','في','الحَدائِقِ']),
+ PL('فَرْدٌ','أفْراد',['فُرود','فَرْدات'],['يَهْتَمُّ','أفْرادُ','الأُسْرَةِ','بِالنَّظافَةِ']),PL('ساكِنٌ','سُكّان',['ساكِنات','سَواكِن'],['سُكّانُ','الحَيِّ','يُنَظِّفونَ','الشّارِعَ'])];
+U.drill($('#e4'),P2.map(p=>({q:`ما جَمْعُ <b>${p.w}</b>؟`,steps:[{choices:[p.pl,...p.wr],a:0,r:true}],ok:`✔ ${p.w} ← <span class="u-hl">${p.pl}</span>`})),{prog:'#p4'});
+U.order($('#e5'),P2.map(p=>({w:p.pl,tiles:p.tiles})),{prog:'#p5',end:'🧹 أحْسَنْت! والآنَ قُلْ جُمْلَةً مِنْ عِنْدِكَ بِكُلِّ جَمْع.'});
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🫧 نِقاطُكَ: ${AR(U.score())} — أنْتَ شَريكٌ في نَظافَةِ بيئَتِك.`});
+U.init();
+}
+</script></body></html>

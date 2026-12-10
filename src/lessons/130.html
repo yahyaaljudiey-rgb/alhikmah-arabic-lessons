@@ -1,0 +1,178 @@
+<!--META {"unit":10,"num":"١٣٠","title":"الخَطُّ وَالإمْلاءُ: حَذْفُ تاءِ التَّأْنيثِ المَرْبوطَةِ، وَقَلْبُها تاءً مَفْتوحَةً","title_plain":"الخط والإملاء: حذف تاء التأنيث المربوطة وقلبها تاء مفتوحة","kind":"الخطّ والإملاء","ruqaa":true,"desc":"درس الخط والإملاء التفاعلي: تتبّع آية بخط الرقعة، وحذف تاء التأنيث المربوطة قبل ألف الجمع وقلبها تاء مفتوحة قبل الضمير وألف المثنى أو يائه — «التّاءُ الّتي تَنْفَتِح» — العربية بين يديك ٢، الدرس ١٣٠"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «التّاءُ الَّتي تَنْفَتِح» — التاء المربوطة عقدةٌ مغلقة في آخر الكلمة: إذا جاءها ضمير أو ألف المثنى أو ياؤه انفتحت (ت)،
+   وإذا جاءت ألف الجمع خرجت من الكلمة. معادلة «كلمة + لاحقة = ؟» يتنبأ بها الطالب قبل أن يراها.
+   والخط: حروف الرقعة تُضيء مواضعها في الآية، ثم لوح يُتتبّع عليه الخط كلمةً كلمة. */
+.rq{font-family:"ArefRuqaa",var(--u-r)}
+.k-o{--c:#0a7398;--s:#def2f8}.k-x{--c:#b8376a;--s:#fbe4ee}
+.ta{color:#c95a0c;font-weight:700}
+.lets{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:6px 0 10px}
+.lets button{font-family:"ArefRuqaa",var(--u-r);font-size:clamp(2.4rem,6vw,3.6rem);line-height:1.5;min-width:92px;border:2px solid var(--u-line);background:#fff;border-radius:22px;padding:0 14px;cursor:pointer;color:var(--u-ink)}
+.lets button[aria-pressed="true"]{border-color:var(--u-main);background:var(--u-main-s)}
+.lets button.seen{border-color:var(--u-main)}
+.rqverse{font-size:clamp(1.9rem,4.6vw,3rem);text-align:center;line-height:1.8;background:#fffdf7;border:2px solid #e0d8c4;border-radius:var(--leaf);padding:6px 12px}
+.rqverse span{border-radius:12px;padding:0 4px;transition:background .3s}
+.rqverse span.lit{background:#ffe7a3}
+.rqverse small{font-family:var(--u-h);font-size:.38em;color:var(--u-mute)}
+.mus{text-align:center;font-family:var(--u-r);font-size:clamp(1.3rem,2.8vw,1.7rem);color:var(--u-mute);margin-top:8px}
+.ltip{text-align:center;font-weight:700;font-size:1.15rem;color:var(--u-main-d);min-height:2.2em;margin-top:10px}
+.boardwrap{position:relative;background:#fffdf7;border:2px solid #e0d8c4;border-radius:var(--leaf);overflow:hidden;touch-action:none}
+.boardwrap .guide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 16px;font-size:clamp(2.2rem,6vw,4.6rem);color:#15212b;opacity:.16;pointer-events:none;text-align:center;line-height:1.4;user-select:none}
+.boardwrap canvas{display:block;width:100%;height:clamp(200px,34vh,300px);cursor:crosshair}
+.boardwrap .base{position:absolute;inset-inline:16px;bottom:34%;border-bottom:2px dashed #e0d8c4;pointer-events:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.tools .rq{font-size:1.4rem}
+.rule{background:#fff;border:3px solid var(--u-alt);border-radius:var(--leaf);padding:10px 16px;text-align:center;font-weight:700;font-size:clamp(1.15rem,2.4vw,1.4rem);color:var(--u-alt);line-height:1.9;margin-bottom:12px}
+.rule .f{font-family:var(--u-r);font-size:1.25em;display:inline-block;margin:0 14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+.cols>div{border:3px solid var(--c);border-radius:var(--leaf);background:#fff;padding:8px 10px}
+.cols h3{text-align:center;color:var(--c);font-size:1.15rem;margin-bottom:4px}
+.eq{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;font:inherit;background:none;border:0;border-bottom:1px dashed var(--u-line);padding:4px 8px;cursor:pointer}
+.eq .w{font-family:var(--u-r);font-weight:700;font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.6}
+.eq .res{visibility:hidden}
+.eq[aria-pressed="true"] .res{visibility:visible;animation:u-in .5s}
+.eq .op{color:var(--u-mute);font-size:1.3rem}
+.eq .t{color:#c95a0c}
+.eq .nt{color:var(--c)}
+/* معادلة المختبر */
+.lab{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-family:var(--u-r);font-weight:700;font-size:clamp(2rem,5.6vw,3.2rem);line-height:1.6}
+.lab .nn{background:#fff;border:2px solid var(--u-line);border-radius:20px;padding:0 14px}
+.lab .sf{background:var(--u-alt-s);color:var(--u-alt);border-radius:20px;padding:0 14px}
+.lab .lbl{display:block;font-family:var(--u-h);font-size:.85rem;color:var(--u-mute);text-align:center;line-height:1.2}
+.lab .pl,.lab .is{color:var(--u-mute)}
+.lab .out{min-width:3em;border-bottom:4px dashed var(--u-line);text-align:center}
+.lab .out.done{border-color:var(--u-leaf);color:var(--u-leaf)}
+.dict{text-align:center}
+.dict .big{font-family:var(--u-r);font-size:clamp(2rem,5vw,3.2rem);min-height:1.7em;line-height:1.7}
+.dict .hide{filter:blur(14px);user-select:none}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة العاشرة · النَّظافَة</div>
+  <h1>الخَطُّ وَالإمْلاءُ</h1>
+  <p class="sub">الدرس ١٣٠ · خَطُّ الرُّقْعَة · حَذْفُ تاءِ التَّأْنيثِ المَرْبوطَةِ، وَقَلْبُها تاءً مَفْتوحَةً — التّاءُ الَّتي تَنْفَتِح</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c130"></div></div>
+</section>
+
+<section class="slide" data-t="الخطّ: لاحظ">
+ <h2 class="u-h2">الخَطّ: لاحِظْ</h2>
+ <p class="u-lead">هَذِهِ حُروفٌ بِخَطِّ الرُّقْعَة. اضْغَطْ كُلَّ حَرْفٍ لِتَرى أيْنَ يَأْتي في الآيَة.</p>
+ <div class="lets" id="lets"></div>
+ <div class="rqverse rq" id="rqv"></div>
+ <div class="ltip" id="ltip"></div>
+ <p class="mus">﴿قُلْ إِن كُنتُمْ تُحِبُّونَ ٱللَّهَ فَٱتَّبِعُونِى يُحْبِبْكُمُ ٱللَّهُ﴾ <small style="font-family:var(--u-h);font-size:.65em">[آل عمران: ٣١]</small></p>
+</section>
+
+<section class="slide" data-t="الخطّ: اكتب">
+ <h2 class="u-h2">❊ اكْتُبْ بِخَطِّ الرُّقْعَة</h2>
+ <p class="u-lead">تَتَبَّعِ الآيَةَ بِإصْبَعِكَ أوْ بِالفَأْرَة: ابْدَأْ كَلِمَةً كَلِمَة، ثُمَّ الآيَةَ كامِلَة، ثُمَّ اكْتُبْها في دَفْتَرِكَ ثَلاثَ مَرّات.</p>
+ <div class="boardwrap"><div class="guide rq" id="guide">قل</div><div class="base"></div><canvas id="cv" aria-label="لوح الكتابة"></canvas></div>
+ <div class="tools" id="gw"></div>
+ <div class="tools"><button type="button" class="u-btn ghost" id="tg">أخْفِ الدَّليل</button><button type="button" class="u-btn alt" id="clr">امْسَحِ اللَّوْح</button></div>
+</section>
+
+<section class="slide" data-t="الإملاء: القاعدة">
+ <h2 class="u-h2">الإمْلاء: حَذْفُ تاءِ التَّأْنيثِ المَرْبوطَةِ، وَقَلْبُها تاءً مَفْتوحَةً</h2>
+ <div class="rule">تاءُ التَّأْنيثِ المَرْبوطَةُ تُقْلَبُ تاءً مَفْتوحَةً، قَبْلَ الضَّميرِ وَأَلِفِ المُثَنّى أَوْ يائِهِ،<br>وَتُحْذَفُ قَبْلَ أَلِفِ الجَمْعِ.<br><span class="f">ـة = ت، قَبْلَ الضَّميرِ.</span><span class="f">ـة = تُحْذَفُ قَبْلَ أَلِفِ الجَمْعِ.</span></div>
+ <p class="u-lead">ادْرُسْ وَلاحِظْ: اضْغَطْ كُلَّ كَلِمَةٍ لِتَرى ماذا يَحْدُثُ لِتائِها.</p>
+ <div class="cols"><div class="k-o"><h3>تَنْفَتِحُ: ـة ← ت</h3><div id="c1"></div></div><div class="k-x"><h3>تُحْذَفُ قَبْلَ «ات»</h3><div id="c2"></div></div></div>
+</section>
+
+<section class="slide" data-t="مختبر التاء" data-ex>
+ <h2 class="u-h2">مُخْتَبَرُ التّاء 🧪</h2>
+ <p class="u-lead">كَلِمَةٌ + لاحِقَة = ؟ تَوَقَّعْ ماذا يَحْدُثُ لِلتّاءِ المَرْبوطَة، ثُمَّ اخْتَرِ الكِتابَةَ الصَّحيحَة.</p>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="صحّح الخطأ" data-ex>
+ <h2 class="u-h2">صَحِّحِ الخَطَأ ✏️</h2>
+ <p class="u-lead">في كُلِّ جُمْلَةٍ كَلِمَةٌ واحِدَةٌ أخْطَأَ كاتِبُها في التّاء. اضْغَطْها، ثُمَّ اخْتَرْ صَوابَها.</p>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="تدريب: الإملاء">
+ <h2 class="u-h2">تَدْريب: اكْتُبْ ما يُمْلى عَلَيْك</h2>
+ <p class="u-lead">المُعَلِّمُ يَقْرَأُ الجُمْلَة، وَأنْتَ تَكْتُبُها في دَفْتَرِك، ثُمَّ اكْشِفْها لِتُصَحِّحَ بِنَفْسِك. (جُمَلٌ مُقْتَرَحَةٌ لِلتَّدْريب)</p>
+ <div class="u-card dict"><div class="u-num" id="dn"></div><div class="big hide" id="dw"></div>
+  <div class="tools"><button type="button" class="u-btn" id="show">👁️ اكْشِفِ الجُمْلَة</button><button type="button" class="u-btn ghost" id="dnext">الجُمْلَةُ التّالِيَة</button></div></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة</h2>
+ <div class="u-sum">
+  <div><b>ـة ← ت قَبْلَ الضَّمير</b><p class="u-text">حَقيبَة ← حَقيبَتي · طَبيبَة ← طَبيبَتُنا · حَديقَة ← حَديقَتُهُ</p></div>
+  <div><b>ـة ← ت قَبْلَ ألِفِ المُثَنّى أوْ يائِه</b><p class="u-text">سَيّارَة ← سَيّارَتانِ · سَيّارَتَيْنِ</p></div>
+  <div><b>ـة تُحْذَفُ قَبْلَ ألِفِ الجَمْع</b><p class="u-text">فاطِمَة ← فاطِمات · طَبيبَة ← طَبيبات · جَميلَة ← جَميلات</p></div>
+  <div><b>خَطُّ الرُّقْعَة</b><p class="u-text rq">قل إن كنتم تحبُّونَ اللَّه فاتبعوني يحببكم اللَّه</p></div>
+ </div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* الخط: الحروف كما في الكتاب (من اليمين) — الحرف الأخير في سطر الكتاب غير واضح فلم يُنقل */
+const VW=['قل','إن','كنتم','تحبُّونَ','اللَّه','فاتبعوني','يحببكم','اللَّه'];
+const LT=[['ـل',[0],'اللّامُ في آخِرِ الكَلِمَة: قائِمَةٌ، ثُمَّ قَوْسٌ واسِعٌ يَنْزِلُ تَحْتَ السَّطْر: «قل».'],
+ ['ل',[0,4,7],'اللّامُ قائِمَةٌ طَويلَة، وَتَتَكَرَّرُ في «اللَّه».'],
+ ['تحـ',[3],'في الرُّقْعَةِ تُكْتَبُ نُقْطَتا التّاءِ شَرْطَةً صَغيرَة، وَالحاءُ بَعْدَها: «تحبُّونَ».'],
+ ['ـم',[2,6],'الميمُ في آخِرِ الكَلِمَةِ لَها ذَيْلٌ نازِلٌ مُسْتَقيم: «كنتم»، «يحببكم».'],
+ ['ـه',[4,7],'الهاءُ في آخِرِ «اللَّه» مُغْلَقَةٌ صَغيرَة.']];
+$('#lets').innerHTML=LT.map((l,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${l[0]}</button>`).join('');
+$('#rqv').innerHTML=VW.map((w,i)=>`<span data-w="${i}">${w}</span>`).join(' ')+' <small>«قُرْآنٌ كَريم»</small>';
+const lseen=new Set();
+$$('#lets button').forEach(b=>b.onclick=()=>{const l=LT[+b.dataset.i];$$('#lets button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));b.classList.add('seen');lseen.add(b.dataset.i);
+ $$('#rqv span').forEach(s=>s.classList.toggle('lit',l[1].includes(+s.dataset.w)));$('#ltip').textContent=l[2];if(lseen.size===LT.length)U.markDone(b.closest('.slide'))});
+/* لوح الكتابة */
+const cv=$('#cv'),ctx=cv.getContext('2d');let drawing=false,last=null;
+function fit(){const r=cv.getBoundingClientRect();if(!r.width)return;const d=window.devicePixelRatio||1;
+ cv.width=r.width*d;cv.height=r.height*d;ctx.scale(d,d);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#0a7398';ctx.lineWidth=5}
+const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.beginPath();ctx.moveTo(...last);ctx.lineTo(...p);ctx.stroke();last=p});
+['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,()=>{drawing=false}));
+$('#clr').onclick=()=>{ctx.clearRect(0,0,cv.width,cv.height)};
+const GW=[...VW,'قل إن كنتم تحبُّونَ اللَّه','فاتبعوني يحببكم اللَّه'];
+$('#gw').innerHTML=GW.map((w,i)=>`<button type="button" class="u-btn ghost rq" data-g="${i}">${i<VW.length?w:(i===VW.length?'الشَّطْرُ ١':'الشَّطْرُ ٢')}</button>`).join('');
+$$('[data-g]').forEach(b=>b.onclick=()=>{$('#guide').textContent=GW[+b.dataset.g];$('#clr').click()});
+$('#tg').onclick=()=>{const g=$('#guide');const h=g.style.visibility==='hidden';g.style.visibility=h?'visible':'hidden';$('#tg').textContent=h?'أخْفِ الدَّليل':'أظْهِرِ الدَّليل'};
+U.onGo((i,s)=>{if(s.contains(cv))requestAnimationFrame(fit)});window.addEventListener('resize',fit);
+/* ادرس ولاحظ — جدول الكتاب: [الأصل بلا تاء، اللاحقة/الناتج] */
+const C1=[['حَقيبَ','تي'],['طَبيبَ','تُنا'],['سَمَكَ','تُها'],['دَجاجَ','تُها'],['سَيّارَ','تانِ'],['سَيّارَ','تَينِ'],['حَديقَ','تُهُ']];
+const C2=[['فاطِمَ','ةُ','فاطِم','اتٌ'],['طَبيبَ','ةٌ','طَبيب','اتٌ'],['سَمَكَ','ةٌ','سَمَك','اتٌ'],['دَجاجَ','ةٌ','دَجاج','اتٌ'],['سَيّارَ','ةٌ','سَيّار','اتٌ'],['جَميلَ','ةٌ','جَميل','اتٌ'],['كَبيرَ','ةٌ','كَبير','اتٌ']];
+$('#c1').innerHTML=C1.map(([b,s])=>`<button type="button" class="eq" aria-pressed="false"><span class="w">${b}<span class="t">ة</span></span><span class="op">=</span><span class="w res">${b}<span class="nt">${s[0]}</span>${s.slice(1)}</span></button>`).join('');
+$('#c2').innerHTML=C2.map(([b,e,b2,s])=>`<button type="button" class="eq" aria-pressed="false"><span class="w">${b}<span class="t">${e}</span></span><span class="op">=</span><span class="w res">${b2}<span class="nt">${s}</span></span></button>`).join('');
+const eseen=new Set();
+$$('.eq').forEach((b,i)=>b.onclick=()=>{b.setAttribute('aria-pressed','true');eseen.add(i);if(eseen.size>=6)U.markDone(b.closest('.slide'))});
+/* مختبر التاء: [الكلمة، اللاحقة، اسم اللاحقة، الناتج، قلب أم حذف، خطآن] */
+const LB=[['حَقيبَة','ي','ضَمير','حَقيبَتي','o',['حَقيبَةي','حَقيبي']],['مَدْرَسَة','نا','ضَمير','مَدْرَسَتُنا','o',['مَدْرَسَةُنا','مَدْرَسُنا']],
+ ['مُعَلِّمَة','ات','ألِفُ الجَمْع','مُعَلِّمات','x',['مُعَلِّمَةات','مُعَلِّمَتات']],['غُرْفَة','هُ','ضَمير','غُرْفَتُهُ','o',['غُرْفَةُهُ','غُرْفُهُ']],
+ ['مِكْنَسَة','انِ','ألِفُ المُثَنّى','مِكْنَسَتانِ','o',['مِكْنَسَةانِ','مِكْنَسانِ']],['نَظيفَة','ات','ألِفُ الجَمْع','نَظيفات','x',['نَظيفَةات','نَظيفَتات']],
+ ['صابونَة','يْنِ','ياءُ المُثَنّى','صابونَتَيْنِ','o',['صابونَةَيْنِ','صابونَيْنِ']],['مائِدَة','ها','ضَمير','مائِدَتُها','o',['مائِدَةُها','مائِدُها']],
+ ['مُمَرِّضَة','ات','ألِفُ الجَمْع','مُمَرِّضات','x',['مُمَرِّضَةات','مُمَرِّضَتات']],['سَيّارَة','كَ','ضَمير','سَيّارَتُكَ','o',['سَيّارَةُكَ','سَيّارُكَ']]];
+const HAP=['تُقْلَبُ تاءً مَفْتوحَة (ت)','تُحْذَف'];
+U.drill($('#e1'),LB.map(([w,s,sn,out,k,bad])=>({q:`<div class="lab"><span><span class="nn">${w.slice(0,-1)}<span class="ta">ة</span></span><span class="lbl">الكَلِمَة</span></span><span class="pl">+</span><span><span class="sf">${s}</span><span class="lbl">${sn}</span></span><span class="is">=</span><span><span class="out" data-out>؟</span><span class="lbl">&nbsp;</span></span></div>`,
+ steps:[{ask:'١) ماذا يَحْدُثُ لِلتّاءِ المَرْبوطَة؟',choices:HAP,a:k==='o'?0:1,keep:true,hint:k==='o'?'هَلْ «'+s+'» ألِفُ جَمْع؟ لا؛ إذَنْ…':'«ات» ألِفُ الجَمْع 👀'},
+  {ask:'٢) اخْتَرِ الكِتابَةَ الصَّحيحَة:',choices:[out,...bad],a:0,r:true,then:box=>{const o=$('[data-out]',box);o.textContent=out;o.classList.add('done')}}],
+ ok:`<span class="${k==='o'?'k-o':'k-x'}" style="color:var(--c)">✔ ${k==='o'?`قَبْلَ ${sn}: ـة ← ت`:'قَبْلَ ألِفِ الجَمْعِ تُحْذَفُ التّاء'}</span>`})),{prog:'#p1',shuffle:true,end:'🧪 أحْسَنْت! صِرْتَ تَعْرِفُ مَتى تَنْفَتِحُ التّاءُ وَمَتى تُحْذَف.'});
+/* صحّح الخطأ: [الجملة، فهرس الكلمة الخطأ، الصواب، خطأ آخر] */
+const ER=[['نَظَّفَتْ فاطِمَةُ غُرْفَةَها.',2,'غُرْفَتَها.','غُرْفَها.'],['هَذِهِ سَيّارَةُنا الجَديدَةُ.',1,'سَيّارَتُنا','سَيّارُنا'],['في المُسْتَشْفى طَبيبَةاتٌ ماهِراتٌ.',2,'طَبيباتٌ','طَبيبَتاتٌ'],
+ ['اشْتَرَتْ أُمّي دَجاجَةَيْنِ.',2,'دَجاجَتَيْنِ.','دَجاجَيْنِ.'],['حَديقَةُهُ كَبيرَةٌ وَنَظيفَةٌ.',0,'حَديقَتُهُ','حَديقُهُ'],['الطّالِباتُ مُجْتَهِدَةاتٌ.',1,'مُجْتَهِداتٌ.','مُجْتَهِدَتاتٌ.'],
+ ['في المَطْعَمِ مائِدَةانِ نَظيفَتانِ.',2,'مائِدَتانِ','مائِدانِ'],['غَسَلَتْ هِنْدٌ يَدَيْها وَمِلْعَقَةَها.',3,'وَمِلْعَقَتَها.','وَمِلْعَقَها.']];
+U.drill($('#e2'),ER.map(([s,ix,ok,bad])=>{const w=s.split(' ');return {q:s,steps:[{ask:'١) أيْنَ الخَطَأ؟',choices:w,a:ix,keep:true,r:true,hint:'ابْحَثْ عَنْ «ة» قَبْلَ ضَميرٍ أوْ قَبْلَ «انِ / يْنِ / ات»'},
+ {ask:'٢) ما الصَّواب؟',choices:[ok,w[ix],bad],a:0,r:true}],ok:`✔ ${w.map((x,i)=>i===ix?`<b class="ta">${ok}</b>`:x).join(' ')}`}}),{prog:'#p2',shuffle:true});
+/* الإملاء */
+const DT=['نَظَّفَتْ فاطِمَةُ غُرْفَتَها وَحَقيبَتَها.','هَذِهِ مَدْرَسَتُنا، وَهِيَ نَظيفَةٌ جَميلَةٌ.','في الحَديقَةِ شَجَرَتانِ كَبيرَتانِ.','الطَّبيباتُ يَعْمَلْنَ في المُسْتَشْفى.','رَأَيْتُ سَيّارَتَيْنِ أَمامَ المَدْرَسَةِ.','المُسْلِماتُ يَهْتَمِمْنَ بِنَظافَةِ بُيوتِهِنَّ.'];
+let di=0;const dshow=()=>{$('#dn').textContent=`${AR(di+1)} / ${AR(DT.length)}`;$('#dw').textContent=DT[di];$('#dw').classList.add('hide')};
+$('#show').onclick=()=>{$('#dw').classList.remove('hide')};$('#dnext').onclick=()=>{di=(di+1)%DT.length;dshow()};dshow();
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🫧 نِقاطُكَ: ${AR(U.score())} — أتْمَمْتَ الوَحْدَةَ العاشِرَةَ: النَّظافَة ✨`});
+U.init();
+}
+</script></body></html>

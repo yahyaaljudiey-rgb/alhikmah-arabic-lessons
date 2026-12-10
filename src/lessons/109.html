@@ -1,0 +1,206 @@
+<!--META {"unit":9,"num":"١٠٩","title":"وَسائِلُ النَّقْلِ وَالاتِّصالِ قَديماً وَحَديثاً","title_plain":"وسائل النقل والاتصال قديمًا وحديثًا","kind":"القراءة","desc":"درس قراءة تفاعلي: وسائل النقل والاتصال قديمًا وحديثًا بصوت الكتاب والنص المظلَّل، ولوحة «أمس واليوم» تنقلب فيها بطاقة كل وسيلة حين تُقرأ، وتدريبات الاستيعاب والمفردات — العربية بين يديك ٢، الدرس ١٠٩"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «لَوْحَةُ أمْسِ وَاليَوْم» — بطاقات مقلوبة لوسائل النقل والاتصال، تنقلب كل بطاقة لحظة يُقرأ اسمها في النص، فتمتلئ اللوحة من القديم إلى الحديث. */
+.read{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:18px;align-items:start}
+@media(max-width:900px){.read{grid-template-columns:1fr}.board{position:static!important}}
+.pp{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:12px 16px;margin-bottom:10px;position:relative}
+.pp .n{position:absolute;inset-inline-start:-12px;top:-12px;width:30px;height:30px;border-radius:50% 50% 50% 4px;background:var(--u-main);color:#fff;font-weight:700;display:grid;place-items:center}
+.pp .u-line{display:inline;font-family:var(--u-r);font-size:clamp(1.4rem,2.8vw,1.85rem);line-height:2.1}
+.kw{font-weight:700;color:var(--u-main-d);cursor:pointer;border-bottom:2px dotted var(--u-main)}
+.kw.o{color:var(--u-alt);border-color:var(--u-alt)}
+.board{position:sticky;top:84px;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:10px}
+.board h3{font-size:1.1rem;color:var(--u-main-d);text-align:center;margin:2px 0 6px}
+.row{display:grid;grid-template-columns:1fr 14px 1fr;gap:2px;align-items:stretch;margin-bottom:8px}
+.row .ar{display:grid;place-items:center;color:var(--u-smog);font-weight:700}
+.half{border-radius:14px;padding:4px 2px;display:flex;flex-wrap:wrap;gap:3px;justify-content:center;align-content:flex-start}
+.half.old{background:#fbf3e6}.half.new{background:#efeafa}
+.half .lbl{width:100%;text-align:center;font-weight:700;font-size:.85rem;color:var(--u-mute)}
+.card{width:56px;height:64px;flex:none;perspective:400px;border:0;background:none;padding:0;cursor:pointer;font:inherit}
+.card .in{display:block;position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.card.on .in{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.card .f{background:#e9e7f1;border:2px dashed #c8c4da;color:#a3a0b8;font-size:1.6rem;font-weight:700}
+.card .b{transform:rotateY(180deg);background:#fff;border:2px solid var(--c);}
+.card .b svg{width:40px;height:32px}
+.card .b span{font-size:.66rem;font-weight:700;color:var(--c);line-height:1.2;text-align:center}
+.card.old{--c:#b85f0e}.card.new{--c:#5b3aa6}
+.card.flash .b{box-shadow:0 0 0 4px var(--u-gold)}
+.toast{display:none}
+@media(max-width:900px){.toast{display:flex;position:fixed;bottom:84px;inset-inline-start:12px;z-index:9;align-items:center;gap:6px;background:#fff;border:2px solid var(--c,var(--u-main));border-radius:var(--leaf-s);padding:4px 10px;font-weight:700;color:var(--c);box-shadow:0 4px 14px #0002;opacity:0;transition:opacity .3s;pointer-events:none}.toast.show{opacity:1}.toast svg{width:40px;height:32px}}
+.cnt{text-align:center;font-weight:700;color:var(--u-leaf);font-size:.95rem}
+.warm{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.warm .u-card{text-align:center;padding:12px}
+.warm .u-card .u-text{font-size:1.5rem}
+.warm .pic{border-radius:14px;overflow:hidden;background:var(--u-sky);margin-bottom:6px}
+.warm .pic svg{width:100%;height:auto;display:block}
+.u-q .sen{font-family:var(--u-r);font-size:clamp(1.5rem,3.3vw,2rem);line-height:1.9}
+.u-q .blank{display:inline-block;min-width:4em;border-bottom:3px dashed var(--u-main)}
+.boxes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:640px){.boxes{grid-template-columns:1fr}}
+.boxes>div{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:8px 12px;min-height:84px}
+.boxes h3{color:var(--c);font-size:1.1rem}
+.boxes p{font-family:var(--u-r);font-size:1.35rem;line-height:1.8}
+.bx-cn{--c:#5b3aa6;--s:#ece6f8}.bx-tn{--c:#0f6f8f;--s:#dcf0f6}.bx-co{--c:#b85f0e;--s:#fbecdc}.bx-to{--c:#8a6a1f;--s:#f6efd9}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة التاسعة · العالَمُ قَرْيَةٌ صَغيرَة</div>
+  <h1>وَسائِلُ النَّقْلِ وَالاتِّصالِ قَديماً وَحَديثاً</h1>
+  <p class="sub">القراءة · الدرس ١٠٩ · لَوْحَةُ أمْسِ وَاليَوْم: بِطاقاتٌ تَنْقَلِبُ وَأنْتَ تَقْرَأ</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c109"></div></div>
+</section>
+
+<section class="slide" data-t="تهيئة">
+ <h2 class="u-h2">تَهْيِئَةٌ: فَكِّرْ في الإجابَةِ عَنِ الأَسْئِلَةِ التّالِيَةِ</h2>
+ <p class="u-lead">انْظُرْ إلى الصّوَر، وَتَكَلَّمْ مَعَ زَميلِكَ دَقيقَةً لِكُلِّ سُؤال.</p>
+ <div class="warm" id="warm"></div>
+</section>
+
+<section class="slide" data-t="النص">
+ <h2 class="u-h2">النَّصّ: اسْمَعْ وَاقْرَأْ</h2>
+ <div class="u-audio"><span class="lbl">🔊 صَوْتُ الكِتاب</span><audio id="aud" controls preload="auto" src="{{AUDIO:109}}"></audio><button type="button" class="u-btn" id="playAll">▶ النَّصُّ كامِلًا</button></div>
+ <div class="read"><div id="txt">
+  <div class="pp"><span class="n">١</span>
+   <span class="u-line" data-s="11.5" data-e="21.1">يَتَكَوَّنُ العالَمُ مِنْ سِتِّ قارّاتٍ، وَيَبْلُغُ عَدَدُ سُكّانِهِ أَكْثَرَ مِنْ سِتَّةِ مِلْياراتِ إنْسانٍ.</span>
+   <span class="u-line" data-s="21.1" data-e="28.5">هَذا العالَمُ الواسِعُ، أَصْبَحَ قَرْيَةً صَغيرَةً. كَيْفَ صارَ ذَلِكَ؟!</span>
+   <span class="u-line" data-s="28.5" data-e="37.5">هُناكَ سَبَبانِ، أَوَّلُهما: وَسائِلُ النَّقْلِ الحَديثَةُ، وثانيهما، وَسائِلُ الاتِّصالِ الحَديثَةُ.</span></div>
+  <div class="pp"><span class="n">٢</span>
+   <span class="u-line" data-s="37.5" data-e="42.0">كانَتْ وَسائِلُ النَّقْلِ في العُصورِ القَديمَةِ بَطيئَةً جِدًّا،</span>
+   <span class="u-line" data-s="42.0" data-e="50.6">وَكانَ النّاسُ يُسافِرونَ <b class="kw o" data-m="feet">مَشْياً عَلى الأَقْدامِ</b>، وَيَحْمِلونَ حاجاتِهِمْ عَلى ظُهورِهِم، أَوْ رُؤوسِهِم.</span>
+   <span class="u-line" data-s="50.6" data-e="58.9">ثُمَّ أَخَذَ النّاسُ يَسْتَعْمِلونَ الحَيَواناتِ؛ كَ<b class="kw o" data-m="camel">الجِمالِ</b> وَ<b class="kw o" data-m="mule">البِغالِ</b> وَ<b class="kw o" data-m="donkey">الحَميرِ</b> في نَقْلِ حاجاتِهِم.</span>
+   <span class="u-line" data-s="58.9" data-e="67.5">بَعْدَ مُدَّةٍ، صَنَعَ الإنْسانُ <b class="kw o" data-m="cart">عَرَباتٍ صَغيرَةً</b>، لَها أَرْبَعُ عَجَلاتٍ، تَسيرُ دونَ مُحَرِّكٍ،</span>
+   <span class="u-line" data-s="67.5" data-e="73.7">ثُمَّ صُنِعَتْ بَعْدَ ذَلِكَ <b class="kw o" data-m="sail">المَراكِبُ الشِّراعِيَّةُ</b>، الّتي تَسيرُ عَلى الماءِ.</span></div>
+  <div class="pp"><span class="n">٣</span>
+   <span class="u-line" data-s="73.7" data-e="79.9">صَنَعَ الإنْسانُ في العَصْرِ الحَديثِ مَرْكَباتٍ، تَعْمَلُ بالمحرِّكاتِ،</span>
+   <span class="u-line" data-s="79.9" data-e="88.8">فَظَهَرَ كَثيرٌ مِنْ وَسائِلِ النَّقْلِ الحَديثَةِ؛ مِثْلُ: <b class="kw" data-m="car">السَّيّاراتِ</b>، وَ<b class="kw" data-m="train">القِطاراتِ</b>، وَ<b class="kw" data-m="ship">السُّفُنِ</b>، وَ<b class="kw" data-m="plane">الطّائِراتِ</b>.</span>
+   <span class="u-line" data-s="88.8" data-e="101.1">جَعَلَتْ هَذِهِ الوَسائِلُ العالَمَ قَرْيَةً صَغيرَةً؛ فَالإنْسانُ يَنْتَقِلُ في ساعاتٍ، مِنْ بَلَدٍ إلى بَلَدٍ، وَمِنْ قارَّةٍ إلى قارَّةٍ.</span>
+   <span class="u-line" data-s="101.1" data-e="112.0">وَهَذا يَخْتَلِفُ عَمّا كانَ في الماضي، حَيْثُ كانَ الإنْسانُ يَحْتاجُ إلى أَيّامٍ وَشُهورٍ، لِيَنْتَقِلَ مِنْ مَدينَةٍ إلى مَدينَةٍ.</span></div>
+  <div class="pp"><span class="n">٤</span>
+   <span class="u-line" data-s="112.0" data-e="120.0">أَمّا السَّبَبُ الثّاني، الّذي جَعَلَ العالَمَ قَرْيَةً صَغيرَةً، فَهُوَ وَسائِلُ الاتِّصالِ الحَديثَةُ</span>
+   <span class="u-line" data-s="120.0" data-e="128.8">مِثْلُ: <b class="kw" data-m="paper">الصُّحُفِ</b>، وَ<b class="kw" data-m="phone">الهاتِفِ</b>، وَ<b class="kw" data-m="radio">الإذاعَةِ</b>، وَ<b class="kw" data-m="tv">التِّلْفازِ</b>، وَ<b class="kw" data-m="pc">الحاسوبِ</b>، وَ<b class="kw" data-m="net">الشَّبَكَةِ الدَّوْلِيَّةِ</b></span>
+   <span class="u-line" data-s="128.8" data-e="135.3">الّتي جَعَلَتِ الإنْسانَ يَعْرِفُ أَوّلاً بِأَوَّلٍ، ما يَحْدُثُ في جَميعِ بِلادِ العالَمِ.</span>
+   <span class="u-line" data-s="135.3" data-e="140.5">كانَتْ وَسائِلُ الاتِّصالِ في العُصورِ القَديمَةِ بَطيئَةً جِدًّا؛</span>
+   <span class="u-line" data-s="140.5" data-e="150.4">فَالإنْسانُ يُرْسِلُ الأَخْبارَ والمَعْلوماتِ، عَنْ طَريقِ <b class="kw o" data-m="voice">صَوْتِهِ</b>، أَوْ عَنْ طَريقِ <b class="kw o" data-m="runner">العَدّائينَ</b>، أَوْ عَنْ طَريقِ <b class="kw o" data-m="pigeon">الحَمامِ الزّاجِلِ</b>.</span>
+   <span class="u-line" data-s="150.4" data-e="158.2">وَكانَتِ الأَخْبارُ تَصِلُ بَعْدَ مُدَّةٍ طَويلَةٍ، وَقَدْ لا تَصِلُ في كَثيرٍ مِنَ الأَحْيانِ.</span></div>
+ </div>
+ <div class="board" id="board" aria-label="لوحة أمس واليوم"></div></div>
+ <div class="toast" id="toast" aria-hidden="true"></div>
+</section>
+
+<section class="slide" data-t="استيعاب ١" data-ex>
+ <h2 class="u-h2">التَّدْريب (١) ضَعْ عَلامَةَ ( ✓ ) أَوْ عَلامَةَ ( ✗ )، ثُمَّ صَحِّحِ الخَطأَ.</h2>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="استيعاب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢) أَجِبْ باخْتِصارٍ عَمّا يَلي:</h2>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="مفردات ١" data-ex>
+ <h2 class="u-h2">مُفْرَدات: التَّدْريب (١) اكْتُبْ ثَلاثَ وَسائِلَ بَعْدَ كُلِّ عُنوانٍ.</h2>
+ <p class="u-lead">ضَعْ كُلَّ وَسيلَةٍ تَحْتَ عُنْوانِها؛ يَمْتَلِئُ كُلُّ عُنْوانٍ بِثَلاثِ وَسائِل.</p>
+ <div class="u-prog"><i id="p3"></i></div><div id="e3"></div>
+ <div class="boxes"><div class="bx-cn"><h3>وَسائِلُ الاتِّصالِ الحَديثَةُ</h3><p id="b0"></p></div><div class="bx-tn"><h3>وَسائِلُ النَّقْلِ الحَديثَةُ</h3><p id="b1"></p></div><div class="bx-co"><h3>وَسائِلُ الاتِّصالِ القَديمَةُ</h3><p id="b2"></p></div><div class="bx-to"><h3>وَسائِلُ النقلِ القَديمَةُ</h3><p id="b3"></p></div></div>
+</section>
+
+<section class="slide" data-t="مفردات ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢) املأِ الفَراغَ بكَلِمَةٍ مُناسِبَةٍ مِنْ عندِكَ.</h2>
+ <p class="u-lead">قُلْ كَلِمَتَكَ أوَّلًا، ثُمَّ اخْتَرْ كَلِمَةً مُناسِبَة.</p>
+ <div class="u-prog"><i id="p4"></i></div><div id="e4"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">كَيْفَ صارَ العالَمُ قَرْيَةً صَغيرَة؟</h2>
+ <div class="u-sum">
+  <div><b>السَّبَبُ الأوَّل</b><p class="u-text">وَسائِلُ النَّقْلِ الحَديثَةُ: نَنْتَقِلُ في ساعاتٍ مِنْ قارَّةٍ إلى قارَّة.</p></div>
+  <div><b>السَّبَبُ الثّاني</b><p class="u-text">وَسائِلُ الاتِّصالِ الحَديثَةُ: نَعْرِفُ أَوّلاً بِأَوَّلٍ ما يَحْدُثُ في العالَم.</p></div>
+  <div><b>قَديمًا</b><p class="u-text">بَطيئَةٌ جِدًّا: أيّامٌ وَشُهورٌ، وَأخْبارٌ قَدْ لا تَصِل.</p></div>
+ </div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* ---------- أيقونات الوسائل (رسوم أصلية) ---------- */
+const I=(b)=>ART.svg('0 0 60 50',b,'');
+const ink='#3a3550',o='#b85f0e',p='#5b3aa6',w='#fff';
+const IC={
+ feet:I(`<path d="M18 40 q-6 -2 -5 -12 q1 -9 7 -8 q5 1 4 10 q-1 8 -6 10z" fill="${o}"/><path d="M38 34 q-6 -2 -5 -12 q1 -9 7 -8 q5 1 4 10 q-1 8 -6 10z" fill="${o}" opacity=".7"/>`),
+ camel:I(`<path d="M10 30 q2 -12 10 -10 q4 -8 8 0 q4 -6 8 0 q4 -2 4 4 l6 -10 l4 2 l-6 14 q-2 4 -6 4 h-24 q-4 0 -4 -4z" fill="#b98a4e"/><path d="M14 34 v10 M20 34 v10 M34 34 v10 M40 34 v10" stroke="#8d6436" stroke-width="3"/>`),
+ mule:I(`<path d="M10 22 h28 q4 0 6 -4 l4 -8 l3 1 l-2 6 l4 2 l-2 4 l-5 -1 q-2 6 -6 6 h-28z" fill="#8a7a6a"/><path d="M14 28 v14 M20 28 v14 M34 28 v14 M40 28 v14" stroke="#6a5a4a" stroke-width="3"/><rect x="18" y="16" width="16" height="8" rx="2" fill="${o}"/>`),
+ donkey:I(`<path d="M12 24 h24 q4 0 6 -4 l3 -10 l3 0 l0 6 l4 -6 l2 1 l-2 8 l3 4 l-3 3 l-5 -1 q-2 5 -6 5 h-24z" fill="#9b9bab"/><path d="M15 30 v12 M21 30 v12 M33 30 v12 M39 30 v12" stroke="#77778a" stroke-width="3"/>`),
+ cart:I(`<rect x="10" y="16" width="38" height="14" rx="2" fill="#c08a4a"/><circle cx="16" cy="36" r="6" fill="none" stroke="${ink}" stroke-width="3"/><circle cx="42" cy="36" r="6" fill="none" stroke="${ink}" stroke-width="3"/><path d="M48 22 h8" stroke="${ink}" stroke-width="3"/>`),
+ sail:I(`<path d="M8 36 h44 l-6 8 h-32z" fill="#9a6a3a"/><path d="M30 6 v30" stroke="${ink}" stroke-width="2"/><path d="M31 8 q14 12 2 26 z" fill="${w}" stroke="#aaa" stroke-width="1.5"/><path d="M29 12 q-10 10 -2 22 z" fill="#f3e3c3" stroke="#aaa" stroke-width="1.5"/><path d="M4 46 q8 -3 16 0 t16 0 t16 0" stroke="#7fb3d9" stroke-width="2" fill="none"/>`),
+ car:I(`<path d="M6 32 v-6 q0 -4 4 -5 l8 -2 l6 -8 h14 l8 8 h6 q4 0 4 4 v9z" fill="${p}"/><path d="M26 13 h10 l5 6 h-19z" fill="#cfe3f3"/><circle cx="17" cy="34" r="5" fill="${ink}"/><circle cx="45" cy="34" r="5" fill="${ink}"/>`),
+ train:I(`<rect x="8" y="10" width="44" height="26" rx="8" fill="${p}"/><rect x="13" y="14" width="14" height="9" rx="2" fill="#cfe3f3"/><rect x="33" y="14" width="14" height="9" rx="2" fill="#cfe3f3"/><circle cx="18" cy="40" r="4" fill="${ink}"/><circle cx="42" cy="40" r="4" fill="${ink}"/><path d="M4 46 h52" stroke="${ink}" stroke-width="2"/>`),
+ ship:I(`<path d="M4 30 h52 l-8 12 h-36z" fill="${p}"/><rect x="16" y="18" width="26" height="12" fill="${w}" stroke="${p}" stroke-width="2"/><rect x="24" y="8" width="8" height="10" fill="#e08a2b"/><path d="M2 46 q8 -3 16 0 t16 0 t16 0" stroke="#7fb3d9" stroke-width="2" fill="none"/>`),
+ plane:I(`<path d="M6 26 q0 -4 6 -4 h34 q8 0 10 4 q-2 4 -10 4 h-34 q-6 0 -6 -4z" fill="${p}"/><path d="M28 22 l-10 -16 h6 l14 16z M28 30 l-8 14 h6 l12 -14z M10 22 l-4 -8 h4 l6 8z" fill="#8f74d1"/>`),
+ paper:I(`<rect x="10" y="8" width="40" height="36" rx="2" fill="${w}" stroke="${p}" stroke-width="2.5"/><rect x="15" y="13" width="14" height="10" fill="${p}" opacity=".5"/><path d="M33 14 h12 M33 20 h12 M15 28 h30 M15 33 h30 M15 38 h22" stroke="${ink}" stroke-width="2"/>`),
+ phone:I(`<rect x="20" y="4" width="22" height="42" rx="5" fill="${p}"/><rect x="23" y="9" width="16" height="28" rx="2" fill="#cfe3f3"/><circle cx="31" cy="41" r="2" fill="${w}"/>`),
+ radio:I(`<rect x="8" y="16" width="44" height="28" rx="5" fill="${p}"/><circle cx="22" cy="30" r="8" fill="#b9a7e6"/><path d="M34 24 h12 M34 30 h12 M34 36 h12" stroke="#b9a7e6" stroke-width="3"/><path d="M40 16 l8 -12" stroke="${ink}" stroke-width="2"/>`),
+ tv:I(`<rect x="8" y="8" width="44" height="30" rx="4" fill="${p}"/><rect x="12" y="12" width="36" height="22" rx="2" fill="#cfe3f3"/><path d="M24 44 h12 M30 38 v6" stroke="${ink}" stroke-width="3"/>`),
+ pc:I(`<rect x="12" y="8" width="36" height="24" rx="3" fill="${p}"/><rect x="15" y="11" width="30" height="18" fill="#cfe3f3"/><path d="M6 38 h48 l-4 6 h-40z" fill="${ink}"/>`),
+ net:I(`<circle cx="30" cy="26" r="17" fill="#7fb3d9"/><path d="M20 18 q6 -4 10 0 q2 6 -4 8z M34 30 q6 -2 8 4 q-4 4 -8 0z" fill="#9fcf8e"/><path d="M8 10 L30 26 L52 12 M30 26 L10 44 M30 26 L50 42" stroke="#e08a2b" stroke-width="2"/><g fill="#e08a2b"><circle cx="8" cy="10" r="3"/><circle cx="52" cy="12" r="3"/><circle cx="10" cy="44" r="3"/><circle cx="50" cy="42" r="3"/></g>`),
+ voice:I(`<circle cx="22" cy="24" r="11" fill="#e8c39e"/><path d="M28 28 q4 -2 0 -4" stroke="${ink}" stroke-width="2" fill="none"/><path d="M38 16 q6 8 0 16 M44 12 q9 12 0 24" stroke="${o}" stroke-width="3" fill="none" stroke-linecap="round"/>`),
+ runner:I(`<circle cx="34" cy="9" r="5" fill="#e8c39e"/><path d="M32 15 l-6 14 l-8 10 M26 29 l10 4 l-2 10 M30 18 l10 4 l4 -6 M30 18 l-10 2" stroke="${o}" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="40" y="22" width="10" height="7" rx="1" fill="${w}" stroke="${ink}" stroke-width="1.5"/>`),
+ pigeon:I(`<path d="M10 30 q8 -16 24 -12 q6 -6 12 -2 l6 0 l-5 4 q2 10 -10 14 q-10 4 -24 2z" fill="${w}" stroke="#9a9cb0" stroke-width="2"/><path d="M24 22 q6 -14 18 -14 q-4 10 -12 16z" fill="#e6e7ee" stroke="#9a9cb0" stroke-width="1.5"/><circle cx="44" cy="17" r="1.5" fill="${ink}"/><rect x="22" y="34" width="8" height="6" fill="${o}"/>`)};
+const NM={feet:'المَشْيُ',camel:'الجِمال',mule:'البِغال',donkey:'الحَمير',cart:'العَرَبات',sail:'المَراكِبُ الشِّراعِيَّة',car:'السَّيّارات',train:'القِطارات',ship:'السُّفُن',plane:'الطّائِرات',
+ paper:'الصُّحُف',phone:'الهاتِف',radio:'الإذاعَة',tv:'التِّلْفاز',pc:'الحاسوب',net:'الشَّبَكَةُ الدَّوْلِيَّة',voice:'الصَّوْت',runner:'العَدّاؤون',pigeon:'الحَمامُ الزّاجِل'};
+const ROWS=[['النَّقْل',['feet','camel','mule','donkey','cart','sail'],['car','train','ship','plane']],['الاتِّصال',['voice','runner','pigeon'],['paper','phone','radio','tv','pc','net']]];
+const cardH=(k,c)=>`<button type="button" class="card ${c}" data-m="${k}" aria-label="${NM[k]}"><span class="in"><span class="f">؟</span><span class="b">${IC[k]}<span>${NM[k]}</span></span></span></button>`;
+$('#board').innerHTML=`<h3>🕰 قَديمًا ← حَديثًا 🌐</h3>${ROWS.map(([t,o2,n])=>`<h3>${t}</h3><div class="row"><div class="half old"><span class="lbl">قَديمًا</span>${o2.map(k=>cardH(k,'old')).join('')}</div><div class="ar">←</div><div class="half new"><span class="lbl">حَديثًا</span>${n.map(k=>cardH(k,'new')).join('')}</div></div>`).join('')}<div class="cnt" id="cnt"></div>`;
+const TOTAL=$$('#board .card').length;
+const flip=(k,flash)=>{const c=$(`#board .card[data-m="${k}"]`);if(!c)return;c.classList.add('on');if(flash){c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),900);const ts=$('#toast');ts.className='toast show';ts.style.setProperty('--c',c.classList.contains('old')?'#b85f0e':'#5b3aa6');ts.innerHTML=IC[k]+NM[k];clearTimeout(ts._t);ts._t=setTimeout(()=>ts.classList.remove('show'),1800)}
+ const n=$$('#board .card.on').length;$('#cnt').textContent=n===TOTAL?'🌐 انْقَلَبَتِ البِطاقاتُ كُلُّها!':`${AR(n)} / ${AR(TOTAL)}`};
+flip('__');
+/* ---------- الصوت: كل كلمة مفتاحية تقلب بطاقتها لحظة قراءتها (موضعها في السطر) ---------- */
+const lines=$$('#txt .u-line');const au=$('#aud');const sync=U.syncAudio(au,lines);$('#playAll').onclick=()=>sync.playAll();
+const KT=[];lines.forEach(l=>{const full=l.textContent.length,s=+l.dataset.s,e=+l.dataset.e;let pos=0;
+ l.childNodes.forEach(nd=>{if(nd.nodeType===1&&nd.classList.contains('kw'))KT.push([s+(e-s)*(pos/full),nd.dataset.m]);pos+=nd.textContent.length})});
+au.addEventListener('timeupdate',()=>{const t=au.currentTime;KT.forEach(([tt,m])=>{if(t>=tt-.2){const c=$(`#board .card[data-m="${m}"]`);if(!c.classList.contains('on'))flip(m,true)}})});
+$$('.kw').forEach(b=>b.addEventListener('click',()=>flip(b.dataset.m,true)));
+$$('#board .card').forEach(c=>c.onclick=()=>{const kw=$(`.kw[data-m="${c.dataset.m}"]`);flip(c.dataset.m,true);kw.closest('.u-line').click()});
+/* ---------- تهيئة ---------- */
+const WQ=[['ما وَسائِلُ النَّقْلِ في الماضي؟','camel'],['ما وَسائِلُ النَّقْلِ الحَديثَةِ؟','plane'],['ما وَسائِلُ الاتِّصالِ في الماضي؟','pigeon'],['ما وَسائِلُ الاتِّصالِ الحَديثَةِ؟','net']];
+$('#warm').innerHTML=WQ.map(([q,k],i)=>`<div class="u-card"><div class="pic">${IC[k].replace('viewBox="0 0 60 50"','viewBox="-10 -4 80 58"')}</div><p class="u-text">${AR(i+1)}- ${q}</p></div>`).join('');
+/* ---------- استيعاب ١ ---------- */
+const TF=(s,ok,fix,wr)=>({q:`<span class="sen">${s}</span>`,steps:ok?[{choices:['✓ صَحيح','✗ خَطَأ'],a:0,keep:true}]:[{choices:['✓ صَحيح','✗ خَطَأ'],a:1,keep:true},{ask:'صَحِّحِ الخَطَأ:',choices:[fix,...wr],a:0,r:true}],
+ ok:ok?'✔ صَحيح، كَما في النَّصّ.':`✔ الصَّواب: ${fix}`});
+U.drill($('#e1'),[TF('١- عَدَدُ سُكّانِ العالَمِ أَرْبَعَةُ مِلْياراتٍ.',0,'عَدَدُ سُكّانِ العالَمِ أَكْثَرُ مِنْ سِتَّةِ مِلْياراتٍ.',['عَدَدُ سُكّانِ العالَمِ سِتُّ قارّاتٍ.','عَدَدُ سُكّانِ العالَمِ مِلْيارانِ.']),
+ TF('٢- أصبَحَ العالَمُ قَرْيَةً صَغيرَةً بِسَبَبِ وَسائِلِ النَّقْلِ وَالاتِّصالِ.',1),
+ TF('٣- العَرَباتُ الصَّغيرَةُ مِنْ وَسائِلِ النَّقْلِ الحَديثَةِ.',0,'العَرَباتُ الصَّغيرَةُ مِنْ وَسائِلِ النَّقْلِ القَديمَةِ.',['العَرَباتُ الصَّغيرَةُ مِنْ وَسائِلِ الاتِّصالِ الحَديثَةِ.']),
+ TF('٤- صُنِعَتِ المَراكِبُ الشِّراعِيَّةُ قَبْلَ العَرَباتِ الصَّغيرَةِ.',0,'صُنِعَتِ المَراكِبُ الشِّراعِيَّةُ بَعْدَ العَرَباتِ الصَّغيرَةِ.',['صُنِعَتِ المَراكِبُ الشِّراعِيَّةُ مَعَ الطّائِراتِ.']),
+ TF('٥- المَرْكَباتُ التي تَعمَلُ بالمُحَرِّكاتِ مِنْ وَسائِلِ النَّقْلِ الحَديثَةِ.',1)],{prog:'#p1',end:'🌐 أحْسَنْت! صَحَّحْتَ الأخْطاءَ كُلَّها.'});
+/* ---------- استيعاب ٢ ---------- */
+const A=(q,a,wr)=>({q:`<span class="sen">${q}</span>`,steps:[{choices:[a,...wr],a:0,r:true}],ok:`✔ ${a}`});
+U.drill($('#e2'),[A('١- كَمْ قارَّةً في العالَمِ؟','سِتُّ قارّاتٍ.',['أَرْبَعُ قارّاتٍ.','سِتَّةُ مِلْياراتٍ.']),
+ A('٢- كَيْفَ أَصْبَحَ العالَمُ قَرْيَةً صَغيرَةً؟','بِسَبَبِ وَسائِلِ النَّقْلِ الحَديثَةِ وَوَسائِلِ الاتِّصالِ الحَديثَةِ.',['بِسَبَبِ كَثْرَةِ السُّكّانِ.','بِسَبَبِ الحَيَواناتِ وَالعَرَباتِ.']),
+ A('٣- ما الحَيَواناتُ الّتي اسْتَعْمَلَها الإنْسانُ قَديماً لِلنَّقْلِ؟','الجِمالُ وَالبِغالُ وَالحَميرُ.',['الحَمامُ الزّاجِلُ.','الخُيولُ وَالأَبْقارُ.']),
+ A('٤- ما وَسائِلُ الاتِّصالِ الحَديثَةُ؟','الصُّحُفُ وَالهاتِفُ وَالإذاعَةُ وَالتِّلْفازُ وَالحاسوبُ وَالشَّبَكَةُ الدَّوْلِيَّةُ.',['السَّيّاراتُ وَالقِطاراتُ وَالسُّفُنُ وَالطّائِراتُ.','الصَّوْتُ وَالعَدّاؤونَ وَالحَمامُ الزّاجِلُ.']),
+ A('٥- كَيْفَ كانَ الإنْسانُ يُرْسِلُ المَعْلوماتِ وَالأخبارَ في الماضي؟','عَنْ طَريقِ صَوْتِهِ، أَوْ عَنْ طَريقِ العَدّائينَ، أَوْ عَنْ طَريقِ الحَمامِ الزّاجِلِ.',['عَنْ طَريقِ الهاتِفِ وَالحاسوبِ.','عَنْ طَريقِ الصُّحُفِ وَالإذاعَةِ.'])],{prog:'#p2'});
+/* ---------- مفردات ١: الفرز في أربعة عناوين ---------- */
+const HD=['وَسائِلُ الاتِّصالِ الحَديثَةُ','وَسائِلُ النَّقْلِ الحَديثَةُ','وَسائِلُ الاتِّصالِ القَديمَةُ','وَسائِلُ النقلِ القَديمَةُ'];
+const pick=(arr,n)=>U.shuffle(arr).slice(0,n);
+const POOL=[...pick(['الهاتِفُ','التِّلْفازُ','الحاسوبُ','الصُّحُفُ','الإذاعَةُ','الشَّبَكَةُ الدَّوْلِيَّةُ'],3).map(w=>[w,0]),...pick(['السَّيّاراتُ','القِطاراتُ','الطّائِراتُ','السُّفُنُ'],3).map(w=>[w,1]),
+ ...['الصَّوْتُ','العَدّاؤونَ','الحَمامُ الزّاجِلُ'].map(w=>[w,2]),...pick(['الجِمالُ','البِغالُ','الحَميرُ','العَرَباتُ الصَّغيرَةُ','المَراكِبُ الشِّراعِيَّةُ'],3).map(w=>[w,3])];
+U.drill($('#e3'),POOL.map(([w,k])=>({q:`<span class="sen">${w}</span>`,steps:[{choices:HD,a:k,keep:true}],ok:`✔ ${w} ← ${HD[k]}`,after:()=>{const b=$('#b'+k);b.textContent=(b.textContent?b.textContent+'، ':'')+w}})),{prog:'#p3',shuffle:true,end:'🌐 امْتَلَأَتِ العَناوينُ الأرْبَعَة!'});
+/* ---------- مفردات ٢ ---------- */
+const B=(a,b,ch,note)=>({q:`<span class="sen">${a}<span class="blank"> </span>${b}</span>`,steps:[{choices:ch,a:0,r:true}],ok:`✔ ${a}<b>${ch[0]}</b>${b}${note?` <small>(${note})</small>`:''}`});
+U.drill($('#e4'),[B('١- بَلَغَ عُمْري ثَلاثاً وَعِشْرينَ ','.',['سَنَةً','ساعَةً','قارَّةً'],'أَوْ: عاماً'),
+ B('٢- حَمَلْتُ الحَقيبَةَ عَلى ','.',['ظَهْري','الماءِ','الهاتِفِ'],'أَوْ: رَأْسي'),
+ B('٣- تَعْمَلُ السَّيّارَةُ بِـ','.',['المُحَرِّكِ','الشِّراعِ','الأَقْدامِ']),
+ B('٤- انْتَقَلَتْ أُسْرَتي مِنْ شَقَّةٍ إلى ','.',['بَيْتٍ','طائِرَةٍ','صَوْتٍ'],'أَوْ: شَقَّةٍ أُخْرى'),
+ B('٥- سافَرْتُ مَشْياً عَلى ','.',['الأَقْدامِ','الطّائِراتِ','الحاسوبِ']),
+ B('٦- وَصَلَ الخَبَرُ إلَيْنا بَعْدَ ','.',['مُدَّةٍ طَويلَةٍ','قارَّةٍ','عَجَلاتٍ'])],{prog:'#p4'});
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🌐 نِقاطُكَ: ${AR(U.score())} — العالَمُ قَرْيَةٌ صَغيرَة`});
+U.init();
+}
+</script></body></html>

@@ -1,0 +1,186 @@
+<!--META {"unit":10,"num":"١٢٩","title":"تَعْبيرٌ مُوَجَّهٌ","title_plain":"تعبير موجّه","kind":"تعبير موجّه","desc":"درس التعبير الموجّه التفاعلي: أربعة موضوعات عن النظافة (نظافة البيت، تحويل حوار الأكلات السريعة إلى قصة، النظافة في الإسلام، المقارنة بين النظافة الخاصة والعامة) — «الصَّفْحَةُ النَّظيفَة»: كل جزء تكتبه يمسح بقعة من الصفحة — العربية بين يديك ٢، الدرس ١٢٩"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «الصَّفْحَةُ النَّظيفَة» — كل موضوع يبدأ على صفحة عليها بقع. لكل بقعة اسمُ جزءٍ لا بد منه في الموضوع
+   (مقدمة، فكرة، دليل، خاتمة…). حين يكتب الطالب ذلك الجزء بكلماته تنغسل البقعة وتطير فقاعاتها،
+   فإذا نظفت الصفحة كلها وبلغ الموضوع حدّه لمعت: «صَفْحَةٌ نَظيفَة». صندوق الكلمات يضع كلمة واحدة، لا جملة جاهزة. */
+.ws{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px;align-items:start}
+@media(max-width:860px){.ws{grid-template-columns:1fr}.ws>div:last-child{order:-1}.guide{display:grid;grid-template-columns:1fr 1fr}.guide .part p{font-size:.85rem}.guide .bank,.guide details{grid-column:1/-1}}
+.guide{display:flex;flex-direction:column;gap:8px}
+.part{background:#fff;border:2px solid var(--u-line);border-inline-start:6px solid #b08a5a;border-radius:18px;padding:8px 12px;transition:border-color .4s,background .4s}
+.part h4{font-size:1.08rem;color:#7a5a32;display:flex;gap:6px;align-items:center}
+.part h4::before{content:"🟤";font-size:.8em}
+.part.ok{border-inline-start-color:var(--u-leaf);background:var(--u-leaf-s)}
+.part.ok h4{color:var(--u-leaf)}.part.ok h4::before{content:"🫧"}
+.part p{color:var(--u-mute);font-size:.98rem;line-height:1.6}
+.bank{background:var(--u-main-s);border-radius:18px;padding:8px 10px}
+.bank b{display:block;color:var(--u-main-d);font-size:1rem;margin-bottom:4px}
+.bank .wbs{display:flex;flex-wrap:wrap;gap:6px}
+.wb{font-family:var(--u-r);font-size:1.12rem;border:2px solid #fff;background:#fff;border-radius:999px;padding:1px 12px;cursor:pointer;min-height:38px}
+.wb:hover{border-color:var(--u-main)}
+.page{position:relative;background:#fffefa;border:2px solid #e6dccb;border-radius:var(--leaf);overflow:hidden;transition:box-shadow .6s,border-color .6s}
+.page.clean{border-color:var(--u-main);box-shadow:0 0 0 6px var(--u-main-s),0 0 30px rgba(10,115,152,.25)}
+.page .head{position:relative;z-index:2;padding:10px 16px 0;font-weight:700;color:var(--u-main-d);font-size:1.12rem}
+.page textarea{position:relative;z-index:2;display:block;width:100%;min-height:17em;font-family:var(--u-r);font-size:clamp(1.2rem,2.4vw,1.4rem);line-height:2.1;border:0;padding:6px 16px 12px;resize:vertical;background:transparent;color:var(--u-ink);
+ background-image:repeating-linear-gradient(transparent 0 calc(2.1em - 1px),#efe6d6 calc(2.1em - 1px) 2.1em);background-attachment:local}
+.page textarea:focus{outline:3px solid var(--u-main-s);outline-offset:-3px}
+.smudge{position:absolute;z-index:1;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:.82rem;color:rgba(110,74,34,.75);
+ background:radial-gradient(circle at 40% 40%,rgba(150,105,55,.34),rgba(150,105,55,.18) 60%,rgba(150,105,55,0) 72%);border-radius:58% 42% 55% 45%/48% 60% 40% 52%;pointer-events:none;
+ transition:transform .9s cubic-bezier(.4,-.4,.6,1),opacity .9s}
+.smudge.gone{transform:scale(.15) rotate(40deg);opacity:0}
+.bub{position:absolute;z-index:3;width:16px;height:16px;border-radius:50%;border:2px solid rgba(10,115,152,.55);background:rgba(222,242,248,.6);pointer-events:none;animation:up 1.3s ease-out forwards}
+@keyframes up{from{transform:translateY(0) scale(.6);opacity:1}to{transform:translateY(-110px) scale(1.2);opacity:0}}
+@media(prefers-reduced-motion:reduce){.smudge{transition:none}.bub{display:none}}
+.meter{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-weight:700;color:var(--u-mute)}
+.meter .left{color:#7a5a32}
+.shine{margin-top:8px;text-align:center;font-weight:700;font-size:1.25rem;color:var(--u-main-d);min-height:1.6em}
+.given{background:var(--u-alt-s);border-radius:14px;padding:4px 10px;font-family:var(--u-r);font-size:1.25rem}
+details.dlg{background:#fff;border:2px solid var(--u-line);border-radius:18px;padding:6px 12px}
+details.dlg summary{cursor:pointer;font-weight:700;color:var(--u-alt)}
+details.dlg p{font-family:var(--u-r);font-size:1.12rem;line-height:1.75}
+details.dlg p b{font-family:var(--u-h);color:var(--u-alt);font-size:.92rem;margin-inline-end:4px}
+.ayah{font-family:var(--u-r)}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة العاشرة · النَّظافَة</div>
+  <h1>تَعْبيرٌ مُوَجَّهٌ</h1>
+  <p class="sub">الدرس ١٢٩ · الصَّفْحَةُ النَّظيفَة 🫧: كُلُّ جُزْءٍ تَكْتُبُهُ يَمْسَحُ بُقْعَة</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c129"></div></div>
+</section>
+
+<section class="slide" data-t="التدريب ١">
+ <h2 class="u-h2">التَّدْريب (١): اكْتُبْ مَوْضوعًا بِعُنْوانِ: كَيْفَ أُحافِظُ عَلى نَظافَةِ مَسْكَني وَبَيْتي</h2>
+ <p class="u-lead">عَلى الصَّفْحَةِ بُقَعٌ. اكْتُبْ كُلَّ جُزْءٍ مِنَ المَوْضوعِ <b>بِكَلِماتِكَ</b>، فَتَنْغَسِلُ بُقْعَتُه. اضْغَطْ كَلِمَةً مِنَ الصُّنْدوقِ لِتَضَعَها حَيْثُ تَكْتُب.</p>
+ <div class="ws" id="w1"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٢">
+ <h2 class="u-h2">التَّدْريب (٢): حَوِّلِ الحِوارَ الثّانِيَ الوارِدَ في هَذِهِ الوَحْدَةِ إلى نَصٍّ سَرْدِيٍّ، مُبْتَدِئًا بِما يَلي:</h2>
+ <p class="u-lead"><span class="given">أَرادَ الأَوْلادُ تِلْكَ اللَّيلَةَ تَناوُلَ العَشاءِ خارِجَ البَيتِ........</span><br>الحِوارُ الثّاني: «الأَكَلاتُ السَّريعَةُ» (الدَّرْس ١٢٤). في السَّرْدِ نَحْكي عَنْهُمْ: <b>قالَ، شَعَرَ، طَلَبَتْ</b> — لا «أنا» وَلا «نَحْنُ».</p>
+ <div class="ws" id="w2"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٣">
+ <h2 class="u-h2">التَّدْريب (٣): اكْتُبْ مَوْضوعًا بِعُنْوانِ: النَّظافَةُ في الإسْلامِ</h2>
+ <p class="u-lead">اسْتَعِنْ بِنَصِّ «الإسْلامُ وَالطَّهارَةُ» (الدَّرْس ١٢٢) وَحِوارِ «المُسْلِمُ يَهْتَمُّ بِالنَّظافَةِ» (الدَّرْس ١١٨).</p>
+ <div class="ws" id="w3"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٤">
+ <h2 class="u-h2">التَّدْريب (٤): قارِنْ في فِقْرَةٍ بَيْنَ النَّظافَةِ الخاصَّةِ وَالنَّظافَةِ العامَّةِ</h2>
+ <p class="u-lead">اسْتَعِنْ بِنَصِّ «نَظافَةُ البيئَةِ» (الدَّرْس ١٢٧). المُقارَنَةُ: ما الفَرْقُ؟ وَعَلى مَنْ تَقَعُ المَسْؤولِيَّة؟</p>
+ <div class="ws" id="w4"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">سِرُّ الصَّفْحَةِ النَّظيفَة</h2>
+ <div class="u-sum">
+  <div><b>قَبْلَ الكِتابَة</b><p class="u-text">اقْرَأِ العُنْوانَ، وَاكْتُبْ أجْزاءَ مَوْضوعِكَ: مُقَدِّمَة ← أفْكار ← خاتِمَة.</p></div>
+  <div><b>في أثْناءِ الكِتابَة</b><p class="u-text">فِكْرَةٌ واحِدَةٌ في كُلِّ جُمْلَة، وَرَوابِط: أوَّلًا، ثانِيًا، كَذَلِكَ، أمّا … فَـ، بَيْنَما، وَأخيرًا.</p></div>
+  <div><b>بَعْدَ الكِتابَة</b><p class="u-text">اقْرَأْ ما كَتَبْتَ، وَصَحِّحِ الأخْطاءَ: صَفْحَتُكَ نَظيفَةٌ كَبَيْتِكَ 🫧</p></div>
+ </div>
+ <p class="u-lead" style="text-align:center;margin-top:14px">انْقُلْ مَوْضوعاتِكَ إلى دَفْتَرِكَ بِخَطٍّ واضِحٍ وَصَفْحَةٍ نَظيفَة ✍️</p>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* تطبيع النص للبحث: بلا تشكيل، والألفات ألف، والتاء المربوطة هاء، والألف المقصورة ياء */
+const norm=t=>t.replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
+const words=t=>t.trim()?t.trim().split(/\s+/).length:0;
+/* أماكن البقع على الصفحة (نسب مئوية: أعلى، يمين، عرض، ارتفاع) */
+const SPOTS=[[14,4,28,20],[40,36,28,20],[14,68,28,20],[66,8,28,20],[40,4,26,20],[66,40,28,20],[14,36,28,20],[40,70,26,20]];
+let total=0;
+function workshop(root,cfg){
+ const key='hk129-'+cfg.id;
+ root.innerHTML=`<div class="guide">${cfg.extra||''}${cfg.parts.map((p,i)=>`<div class="part" data-i="${i}"><h4>${p.n}</h4><p>${p.q}</p></div>`).join('')}
+   <div class="bank"><b>📦 صُنْدوقُ الكَلِمات</b><div class="wbs">${cfg.bank.map(w=>`<button type="button" class="wb">${w}</button>`).join('')}</div></div></div>
+  <div><div class="page" data-page><div class="head">📝 ${cfg.title}</div>
+   ${cfg.parts.map((p,i)=>{const s=SPOTS[i%SPOTS.length];return `<div class="smudge" data-i="${i}" style="top:${s[0]}%;right:${s[1]}%;width:${s[2]}%;height:${s[3]}%">${p.n}</div>`}).join('')}
+   <textarea aria-label="${cfg.title}"></textarea></div>
+   <div class="meter"><span class="wc"></span><span class="left"></span><button type="button" class="u-btn ghost" data-clr>امْسَحِ الصَّفْحَة</button></div>
+   <div class="shine" role="status" aria-live="polite"></div><div class="model" style="margin-top:8px"></div></div>`;
+ const ta=$('textarea',root),page=$('[data-page]',root),sl=root.closest('.slide');let clean=false;const ok=new Set();
+ try{ta.value=localStorage.getItem(key)||cfg.start||''}catch(e){ta.value=cfg.start||''}
+ function bubbles(sm){const r=sm.getBoundingClientRect(),pr=page.getBoundingClientRect();if(!r.width)return;
+  for(let k=0;k<6;k++){const b=document.createElement('span');b.className='bub';b.style.left=(r.left-pr.left+Math.random()*r.width)+'px';b.style.top=(r.top-pr.top+r.height/2+Math.random()*20)+'px';b.style.animationDelay=(k*.08)+'s';page.appendChild(b);setTimeout(()=>b.remove(),1700)}}
+ function check(anim){const v=norm(ta.value),n=words(ta.value);
+  cfg.parts.forEach((p,i)=>{const hit=p.t(v,n);const sm=$(`.smudge[data-i="${i}"]`,root),card=$(`.part[data-i="${i}"]`,root);
+   if(hit&&!ok.has(i)){ok.add(i);if(anim){bubbles(sm);U.addScore(1)}}else if(!hit&&ok.has(i))ok.delete(i);
+   sm.classList.toggle('gone',ok.has(i));card.classList.toggle('ok',ok.has(i))});
+  const left=cfg.parts.length-ok.size;
+  $('.wc',root).textContent=`${AR(n)} كَلِمَة (المَطْلوبُ ${AR(cfg.min)} عَلى الأقَلّ)`;
+  $('.left',root).textContent=left?`🟤 بُقَعٌ باقِيَة: ${AR(left)}`:'🫧 لا بُقَع';
+  const nowClean=!left&&n>=cfg.min;page.classList.toggle('clean',nowClean);
+  $('.shine',root).textContent=nowClean?'✨ صَفْحَةٌ نَظيفَة! اقْرَأْ مَوْضوعَكَ مَرَّةً أُخْرى، ثُمَّ قارِنْهُ بِالنَّموذَج.':(!left&&n<cfg.min?`كُلُّ البُقَعِ ذَهَبَتْ؛ أكْمِلْ إلى ${AR(cfg.min)} كَلِمَة.`:'');
+  if(nowClean&&!clean){clean=true;if(anim)U.addScore(5);U.markDone(sl)}}
+ ta.addEventListener('input',()=>{try{localStorage.setItem(key,ta.value)}catch(e){}check(true)});
+ $$('.wb',root).forEach(b=>b.onclick=()=>{const w=b.textContent;const s=ta.selectionStart??ta.value.length,e=ta.selectionEnd??s;
+  const pre=ta.value.slice(0,s),sp=pre&&!/\s$/.test(pre)?' ':'';ta.setRangeText(sp+w+' ',s,e,'end');ta.focus();ta.dispatchEvent(new Event('input'))});
+ $('[data-clr]',root).onclick=()=>{if(ta.value.trim()&&!confirm('أتَمْسَحُ ما كَتَبْت؟'))return;ta.value=cfg.start||'';clean=false;ta.dispatchEvent(new Event('input'))};
+ U.reveal($('.model',root),[{q:cfg.mq||'نَموذَجٌ لِلْمُقارَنَة',a:cfg.model}],{btn:'أظْهِرْ نَموذَجًا (بَعْدَ أنْ تَكْتُب)'});
+ check(false)}
+const has=(...re)=>v=>re.every(r=>r.test(v));
+const head=(r,k=30)=>v=>r.test(v.split(/\s+/).slice(0,k).join(' '));
+const tail=(r,k=30)=>v=>r.test(v.trim().split(/\s+/).slice(-k).join(' '));
+/* التدريب ١ */
+workshop($('#w1'),{id:'d1',title:'كَيْفَ أُحافِظُ عَلى نَظافَةِ مَسْكَني وَبَيْتي',min:60,
+ parts:[{n:'مُقَدِّمَة',q:'لِماذا نَهْتَمُّ بِنَظافَةِ البَيْت؟',t:head(/نظاف|اسلام|صح/)},
+  {n:'غُرْفَتي',q:'ماذا تَفْعَلُ في غُرْفَتِكَ: الفِراش، المَلابِس، الكُتُب؟',t:has(/غرف|فراش|سرير|ملابس|ثياب|خزان|مكتب/)},
+  {n:'المَطْبَخ',q:'كَيْفَ يَبْقى المَطْبَخُ وَالطَّعامُ نَظيفًا؟',t:has(/مطبخ|طعام|اطباق|اكواب|صحون|اواني|ثلاج/)},
+  {n:'الحَمّام',q:'كَيْفَ تُنَظِّفُ الحَمّام؟',t:has(/حمام|صابون|مغسل|دوره المياه/)},
+  {n:'النُّفايات',q:'أيْنَ تَضَعُ النُّفايات؟',t:has(/نفايات|قمامه|زباله|حاوي|سله|كيس/)},
+  {n:'خاتِمَة',q:'اخْتِمْ بِجُمْلَة: نَصيحَة أوْ تَعاوُنُ الأُسْرَة.',t:(v,n)=>n>=30&&tail(/اخيرا|ختام|هكذا|لذلك|اذن|تعاون|الجميع|نصيح/)(v)}],
+ bank:['أُرَتِّبُ','أُنَظِّفُ','أَغْسِلُ','أَكْنُسُ','الفِراشَ','المَلابِسَ','الأَطْباقَ','الأَكْوابَ','الصّابونِ','النُّفاياتِ','الحاوِيَةِ','النَّوافِذَ','أَوَّلًا','ثانِيًا','كَذَلِكَ','وَأَخيرًا'],
+ model:'الإسْلامُ يَحُثُّ عَلى النَّظافَةِ، وَالبَيْتُ النَّظيفُ يَجْعَلُ الأُسْرَةَ سَعيدَةً وَصِحَّتَها جَيِّدَةً. وَأُحافِظُ عَلى نَظافَةِ بَيْتي بِأُمورٍ كَثيرَةٍ: أَوَّلًا: أُرَتِّبُ فِراشي كُلَّ صَباحٍ، وَأَضَعُ مَلابِسي في مَكانِها. ثانِيًا: أَغْسِلُ الأَطْباقَ وَالأَكْوابَ بَعْدَ الطَّعامِ، وَلا أَتْرُكُ بَقايا الطَّعامِ في المَطْبَخِ. ثالِثًا: أُنَظِّفُ الحَمّامَ بِالماءِ وَالصّابونِ. رابِعًا: أَضَعُ النُّفاياتِ في كيسٍ، ثُمَّ في الحاوِيَةِ خارِجَ البَيْتِ، وَأَفْتَحُ النَّوافِذَ لِيَدْخُلَ الهَواءُ النَّقِيُّ. وَأَخيرًا، أَتَعاوَنُ مَعَ أُسْرَتي؛ فَنَظافَةُ البَيْتِ مَسْؤولِيَّةُ الجَميعِ.'});
+/* التدريب ٢ — الحوار الثاني في الوحدة (الدرس ١٢٤) */
+const DLG=[['هِنْدُ','نُريدُ تَناوُلَ العَشاءِ اللَّيلَةَ خارِجَ البَيْتِ.'],['بَدْرٌ','فِكْرَةٌ مُمْتازَةٌ، أَنا أُحِبُّ الأَكَلاتِ السَّريعَةَ.'],['الأَبُ','وَلَكِنَّ طَعامَ البَيْتِ أَفْضَلُ؛ فَهُوَ لَذيذٌ، وَنَظيفٌ، وَصِحِّيّ.'],
+ ['الأُمُّ','سأُعِدُّ لَكُمُ اللَّيلَةَ عَشاءً لَذيذًا.'],['هِنْدُ','لا يا أُمّي. نَحْنُ نُحِبُّ الأَكَلاتِ السَّريعَةَ.'],['الأَبُ','إذَنْ، هَيّا بِنا نَتَناوَلِ العَشاءَ اللَّيلَةَ في الخارِجِ.'],
+ ['','(الأُسْرَةُ تَعودُ إلى البَيْتِ بَعْدَ تَناوُلِ العَشاءِ).'],['هِنْدُ','أَشْعُرُ بِآلامٍ شَديدَةٍ في بَطْني.'],['بَدْرٌ','وَأَنا أَيْضًا: آهِ! آهِ! آهِ! بَطْني بَطْني.'],['الأَبُ','وَأَنا كَذَلِكَ.'],
+ ['الأُمُّ','سَأَطْلُبُ سَيّارَةَ الإسْعافِ حالًا. رُبَّما كانَ هَذا تَسَمُّمًا.'],['الأَبُ','لاحَظْتُ أَنَّ المَطْعَمَ غَيْرُ نَظيفٍ، وَكَذَلِكَ عُمّالُ المَطْعَمِ.'],
+ ['الأُمُّ','وَكانَتِ المائِدَةُ وَالأَطْباقُ وَالأَكْوابُ مُتَّسِخَةً.'],['هِنْدُ','لَنْ أَتَناوَلَ الطَّعامَ مَرَّةً أُخْرى خارِجَ البَيْتِ.'],['الأُمُّ','ها هِيَ سَيّارَةُ الإسْعافِ قَدْ وَصَلَتْ.']];
+const FIRST=/(^|\s)(انا|نحن|اشعر|ساطلب|ساعد|بطني|امي|لاحظت|اتناول|نريد|نحب)(?=\s|[.،؛!؟]|$)/;
+workshop($('#w2'),{id:'d2',title:'الأَكَلاتُ السَّريعَةُ (قِصَّة)',min:60,start:'أَرادَ الأَوْلادُ تِلْكَ اللَّيلَةَ تَناوُلَ العَشاءِ خارِجَ البَيتِ',
+ extra:`<details class="dlg"><summary>💬 الحِوارُ لِلرُّجوعِ إلَيْه</summary>${DLG.map(([w,t])=>`<p>${w?`<b>${w}:</b>`:''}${t}</p>`).join('')}</details>`,
+ parts:[{n:'رَأْيُ الأَب',q:'ماذا قالَ الأَبُ عَنْ طَعامِ البَيْت؟',t:has(/افضل|طعام البيت/)},
+  {n:'عَرْضُ الأُمّ',q:'ماذا عَرَضَتِ الأُمُّ؟ وَبِمَ أجابَتْ هِنْد؟',t:has(/تعد|لذيذ|رفض/)},
+  {n:'إلى المَطْعَم',q:'أيْنَ ذَهَبَتِ الأُسْرَة؟',t:has(/مطعم|ذهب|خرج/)},
+  {n:'الآلام',q:'مَنْ شَعَرَ بِالألَم؟ وَأيْن؟',t:has(/بطن|بطون|وجع|تالم|مرض|بالام|بالالام|الالام/)},
+  {n:'الإسْعاف',q:'ماذا فَعَلَتِ الأُمّ؟',t:has(/اسعاف/)},
+  {n:'السَّبَب',q:'لِماذا مَرِضوا؟ ماذا لاحَظَ الأَبُ وَالأُمّ؟',t:has(/نظيف|متسخ|وسخ|تسمم|قذر/)},
+  {n:'قَرارُ هِنْد',q:'بِماذا قَرَّرَتْ هِنْدٌ في النِّهايَة؟',t:has(/لن|قرر|مره اخري|بعد اليوم/)},
+  {n:'بِلا «أنا»',q:'السَّرْدُ بِلِسانِ الرّاوي: لا «أنا» وَلا «نَحْنُ» وَلا «بَطْني».',t:(v,n)=>n>=25&&!FIRST.test(v)}],
+ bank:['قالَ','قالَتْ','رَأى','فَـ','ثُمَّ','وَلَكِنَّ','بَعْدَ أَنْ','شَعَرَ','شَعَرَتْ','طَلَبَتْ','لاحَظَ','قَرَّرَتْ','رَفَضَ الأَوْلادُ','المَطْعَمِ','الإسْعافِ','مُتَّسِخَةً'],
+ mq:'نَموذَجٌ مُقْتَرَحٌ (لَيْسَ مِنَ الكِتاب)',
+ model:'أَرادَ الأَوْلادُ تِلْكَ اللَّيلَةَ تَناوُلَ العَشاءِ خارِجَ البَيتِ؛ لِأَنَّهُم يُحِبّونَ الأَكَلاتِ السَّريعَةَ. قالَ الأَبُ: إنَّ طَعامَ البَيْتِ أَفْضَلُ، وَعَرَضَتِ الأُمُّ أَنْ تُعِدَّ عَشاءً لَذيذًا، وَلَكِنَّ الأَوْلادَ رَفَضوا، فَذَهَبَتِ الأُسْرَةُ إلى المَطْعَمِ. وَبَعْدَ أَنْ عادوا إلى البَيْتِ شَعَرَ هِنْدٌ وَبَدْرٌ وَالأَبُ بِآلامٍ شَديدَةٍ في بُطونِهِم، فَطَلَبَتِ الأُمُّ سَيّارَةَ الإسْعافِ؛ فَقَدْ كانَ المَطْعَمُ وَعُمّالُهُ وَأَطْباقُهُ وَأَكْوابُهُ غَيْرَ نَظيفَةٍ. وَقَرَّرَتْ هِنْدٌ أَلّا تَتَناوَلَ الطَّعامَ خارِجَ البَيْتِ مَرَّةً أُخْرى.'});
+/* التدريب ٣ */
+workshop($('#w3'),{id:'d3',title:'النَّظافَةُ في الإسْلامِ',min:60,
+ parts:[{n:'مُقَدِّمَة',q:'ماذا يَقولُ الإسْلامُ عَنِ النَّظافَة؟',t:head(/اسلام|دين|نظاف|طهار/)},
+  {n:'آيَةٌ أوْ حَديث',q:'اذْكُرْ آيَةً أوْ حَديثًا عَنِ الطَّهارَة.',t:has(/قال تعالي|قال الله|قول الله|قال الرسول|قال النبي|ﷺ|صلي الله عليه|﴿|\(/)},
+  {n:'الوُضوء',q:'مَتى يَتَوَضَّأُ المُسْلِم؟ وَماذا يَغْسِل؟',t:has(/وضو|يتوضا|توضا|نتوضا|اتوضا/)},
+  {n:'الغُسْل',q:'مَتى يَغْتَسِلُ المُسْلِم؟',t:has(/غسل|يغتسل|اغتسل|نغتسل|الاستحمام|يستحم/)},
+  {n:'الثَّوْبُ وَالمَكان',q:'نَظافَةُ الثَّوْبِ وَالبَيْتِ وَالطَّريق.',t:has(/ثوب|ثياب|ملبس|مسكن|مكان|بيت|طريق|بيئه/)},
+  {n:'نَظافَةُ القَلْب',q:'النَّوْعُ الثّالِثُ مِنَ النَّظافَةِ (الدَّرْس ١١٨).',t:has(/قلب/)},
+  {n:'خاتِمَة',q:'اخْتِمْ بِجُمْلَةٍ تَجْمَعُ الفِكْرَة.',t:(v,n)=>n>=30&&tail(/اخيرا|ختام|هكذا|لذلك|اذن|دين النظاف/)(v)}],
+ bank:['دَعا الإسْلامُ إلى','الطَّهارَةِ','يَتَوَضَّأُ','يَغْتَسِلُ','جِسْمِهِ','ثَوْبِهِ','مَسْكَنِهِ','قالَ تَعالى','قالَ ﷺ','الطُّهورُ شَطْرُ الإيمانِ','نَظافَةُ القَلْبِ','كَما','وَهَكَذا'],
+ model:'دَعا الإسْلامُ إلى النَّظافَةِ وَالطَّهارَةِ، قالَ تَعالى: <span class="ayah">﴿إِنَّ ٱللَّهَ يُحِبُّ ٱلتَّوَّٰبِينَ وَيُحِبُّ ٱلْمُتَطَهِّرِينَ﴾</span> [البقرة: ٢٢٢]، وَقالَ ﷺ: (الطُّهورُ شَطْرُ الإيمانِ). فَالمُسْلِمُ يَتَوَضَّأُ في اليَوْمِ خَمْسَ مَرّاتٍ لِلصَّلاةِ، فَيَغْسِلُ وَجْهَهُ وَيَدَيْهِ وَرِجْلَيْهِ. وَيَغْتَسِلُ لِنَظافَةِ جِسْمِهِ كُلِّهِ، كَما يَغْتَسِلُ لِصَلاةِ الجُمُعَةِ وَالعيدَيْنِ. وَيَهْتَمُّ بِنَظافَةِ ثَوْبِهِ، قالَ تَعالى: <span class="ayah">﴿وَثِيَابَكَ فَطَهِّرْ﴾</span> [المدثر: ٤]، وَبِنَظافَةِ مَسْكَنِهِ وَالبيئَةِ الَّتي يَعيشُ فيها؛ فَـ(إماطَةُ الأَذى عَنِ الطَّريقِ صَدَقَةٌ). وَلا يَنْسى المُسْلِمُ نَظافَةَ القَلْبِ؛ فَيُحِبُّ لِأَخيهِ ما يُحِبُّ لِنَفْسِهِ. وَهَكَذا كانَ الإسْلامُ دينَ النَّظافَةِ: في الجِسْمِ وَالثَّوْبِ وَالمَكانِ وَالقَلْبِ.'});
+/* التدريب ٤ */
+workshop($('#w4'),{id:'d4',title:'النَّظافَةُ الخاصَّةُ وَالنَّظافَةُ العامَّةُ',min:40,
+ parts:[{n:'الخاصَّة',q:'ما النَّظافَةُ الخاصَّة؟ (الجِسْم، الثَّوْب…)',t:has(/خاص/,/جسم|جسد|ثوب|طعام|بيت|ملابس/)},
+  {n:'العامَّة',q:'ما النَّظافَةُ العامَّة؟ (الشَّوارِع…)',t:has(/عام/,/شارع|شوارع|حدائق|حديق|اماكن|مكان/)},
+  {n:'المَسْؤولِيَّة',q:'عَلى مَنْ تَقَعُ مَسْؤولِيَّةُ كُلٍّ مِنْهُما؟',t:has(/مسوول|مسيول|مسؤول|تقع علي/,/افراد|فرد|حكوم|دول/)},
+  {n:'أداةُ مُقارَنَة',q:'اسْتَعْمِلْ: أمّا … فَـ، بَيْنَما، في حينِ.',t:has(/(^|\s)(اما|بينما|حين|تختلف|يختلف|تشترك|كلتاهما|كلاهما|اما)(\s|$)/)},
+  {n:'رَأْيُك',q:'اخْتِمْ بِرَأْيِكَ: أيُّهُما أهَمّ؟ أمْ كِلْتاهُما؟',t:(v,n)=>n>=20&&tail(/لذلك|اخيرا|اري|يجب|كلتاهما|كلاهما|مهم/,20)(v)}],
+ bank:['النَّظافَةُ نَوْعانِ','الخاصَّةُ','العامَّةُ','أَمّا','فَـ','بَيْنَما','في حينِ أَنَّ','تَقَعُ مَسْؤولِيَّةُ','الأَفْرادِ','الحُكوماتِ','الشَّوارِعِ','الحَدائِقِ','كِلْتاهُما مُهِمَّةٌ'],
+ model:'النَّظافَةُ نَوْعانِ: خاصَّةٌ وَعامَّةٌ. فَالنَّظافَةُ الخاصَّةُ نَظافَةُ جِسْمِ الإنْسانِ وَثَوْبِهِ وَطَعامِهِ وَبَيْتِهِ، أَمّا النَّظافَةُ العامَّةُ فَنَظافَةُ الأَماكِنِ العامَّةِ كَالشَّوارِعِ وَالحَدائِقِ. وَتَقَعُ مَسْؤولِيَّةُ النَّظافَةِ الخاصَّةِ عَلى الأَفْرادِ، بَيْنَما تَقَعُ مَسْؤولِيَّةُ النَّظافَةِ العامَّةِ عَلى الأَفْرادِ وَالحُكوماتِ مَعًا. وَأَرى أَنَّ كِلْتَيْهِما مُهِمَّةٌ؛ فَلا تَكْتَمِلُ نَظافَةُ الإنْسانِ إلّا إذا كانَ نَظيفًا في بَيْتِهِ وَفي شارِعِهِ.'});
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🫧 نِقاطُكَ: ${AR(U.score())} — كاتِبٌ صَفَحاتُهُ نَظيفَة ✍️`});
+U.init();
+}
+</script></body></html>

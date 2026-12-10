@@ -1,0 +1,205 @@
+<!--META {"unit":10,"num":"١١٩","title":"تَفْخيمُ الرّاءِ وَتَرْقيقُها","title_plain":"تفخيم الراء وترقيقها","kind":"أصوات","desc":"درس أصوات تفاعلي: تفخيم الراء وترقيقها — «راءُ الفُقاعَة» تمتلئ أو ترقّ بحسب حركتها أو حركة ما قبلها، مع آيات الكتاب وتدريبيه بوضع «المعلّم يقرأ» — العربية بين يديك ٢، الدرس ١١٩"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «راءُ الفُقاعَة» — الراء فقاعة: تمتلئ وتثقل (مُفَخَّمَة) أو تصير خيطًا رقيقًا (مُرَقَّقَة).
+   من يقرّر؟ طريقٌ ذو بوّابتين: هل الراء متحركة؟ فحركتُها هي الحَكَم. أم ساكنة؟ فالحَكَمُ جارُها الذي قبلها.
+   لونان ثابتان في الدرس كله: أزرق عميق للمفخّمة، ووردي للمرقّقة. */
+.k-h{--c:#0b4f86;--s:#dcebf7}.k-l{--c:#b8376a;--s:#fbe4ee}
+.ra{color:#c0262d;font-weight:700}
+.pv{background:#ffe9a8;border-radius:4px;box-shadow:0 0 0 2px #ffe9a8}
+/* الشجرة */
+.tree{display:flex;flex-direction:column;align-items:center}
+.tree .root{font-family:var(--u-r);font-weight:700;font-size:clamp(1.5rem,3.4vw,2.1rem);background:#fff;border:3px solid var(--u-main);border-radius:var(--leaf);padding:4px 24px}
+.tree .stem{width:4px;height:18px;background:var(--u-main)}
+.tree .bar{height:4px;background:var(--u-main);width:min(560px,60%)}
+.tree .kids{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:min(980px,100%)}
+@media(max-width:760px){.tree .kids{grid-template-columns:1fr}.tree .bar{display:none}}
+.tree .kid{display:flex;flex-direction:column;align-items:center}
+.tree .kid>h3{font-size:clamp(1.3rem,2.8vw,1.7rem);color:var(--u-main-d);background:var(--u-main-s);border-radius:var(--leaf-s);padding:2px 20px}
+.tree .kid>small{font-weight:700;color:var(--u-mute)}
+.tree ul{list-style:none;display:flex;flex-direction:column;gap:8px;width:100%;margin-top:6px}
+.tree li{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.15fr);gap:6px;align-items:center;border:2.5px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:6px 10px}
+.tree li .cs{font-weight:700;font-size:1.08rem}
+.tree li .ar{color:var(--c);font-weight:700}
+.tree li .res{font-weight:700;color:var(--c);font-size:1.12rem}
+.tree li .ws{grid-column:1/-1;font-family:var(--u-r);font-size:clamp(1.4rem,3vw,1.8rem);text-align:center;background:#fff;border-radius:12px;line-height:1.7}
+/* المختبر */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+@media(max-width:780px){.lab{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chips h4{width:100%;text-align:center;color:var(--u-mute);font-size:1rem;margin-top:4px}
+.chipb{font:700 1.55rem var(--u-r);border:2.5px solid var(--u-line);background:#fff;border-radius:var(--leaf-s);padding:2px 16px;cursor:pointer;min-height:50px}
+.chipb[aria-pressed="true"]{border-color:var(--u-main);background:var(--u-main-s)}
+.chipb.seen{box-shadow:inset 0 -4px 0 var(--u-line)}
+.rabox{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:10px;text-align:center}
+.phr{font-family:var(--u-r);font-size:clamp(2.4rem,6vw,3.4rem);line-height:1.5;min-height:1.5em}
+.path{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:6px 0}
+.path span{font-weight:700;font-size:1.05rem;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:3px 12px;color:var(--u-mute);background:#f7fafb;opacity:.45;transition:opacity .35s,background .35s,color .35s,border-color .35s}
+.path span.on{opacity:1;background:#fff;color:var(--u-ink);border-color:var(--u-main)}
+.path span.res.on{background:var(--c);border-color:var(--c);color:#fff}
+.path i{font-style:normal;color:var(--u-mute)}
+#bub svg{width:100%;max-width:300px;height:auto;display:block;margin:0 auto}
+#bub g.pop{animation:pop .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.6)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#bub g.pop{animation:none}.path span{transition:none}}
+/* المعلّم يقرأ */
+.teacher{display:flex;align-items:center;gap:10px;justify-content:center;font-weight:700;color:var(--u-alt);font-size:1.15rem}
+.teacher svg{width:54px;height:54px}
+.veil{position:relative;border:2px dashed var(--u-line);border-radius:var(--leaf);padding:8px;margin-top:6px;min-height:3.4em}
+.veil .ay{font-family:var(--u-r);font-size:clamp(1.35rem,3vw,1.8rem);line-height:2;filter:blur(10px);user-select:none;transition:filter .5s}
+.veil.open .ay{filter:none;user-select:auto}
+.veil .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 1.05rem var(--u-h);color:var(--u-mute)}
+.veil.open .hint{display:none}
+.ref{font-family:var(--u-h);font-size:.85rem;color:var(--u-mute)}
+.ra sup{font:700 .5em var(--u-h);color:var(--u-mute)}
+.peek{font:700 .95rem var(--u-h);border:2px solid var(--u-line);color:var(--u-mute);background:#fff;border-radius:var(--leaf-s);padding:3px 12px;cursor:pointer;margin-top:6px}
+.got{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
+.got span{font:700 1.2rem var(--u-r);border:2px solid var(--c);background:var(--s);color:var(--c);border-radius:var(--leaf-s);padding:0 10px}
+.got small{font:700 .8rem var(--u-h);color:var(--u-mute)}
+.bigw{font-family:var(--u-r);font-size:clamp(2.6rem,7vw,3.6rem);line-height:1.5}
+#e1 [data-st]>div,#e2 [data-st]>div{display:flex;align-items:center;justify-content:center;gap:4px 12px;flex-wrap:wrap;margin-top:4px}
+#e1 [data-st] .u-step,#e2 [data-st] .u-step{margin:0}
+#e1 [data-st] .u-opts,#e2 [data-st] .u-opts{margin:0}
+.sumz{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.sumz{grid-template-columns:1fr}}
+.sumz>div{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:12px;text-align:center}
+.sumz h3{color:var(--c)}.sumz p{font-weight:700;font-size:1.1rem}.sumz .w{font-family:var(--u-r);font-size:1.55rem;line-height:1.9}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة العاشرة · النَّظافَة</div>
+  <h1>تَفْخيمُ الرّاءِ وَتَرْقيقُها</h1>
+  <p class="sub">أصوات · الدرس ١١٩ · راءُ الفُقاعَة: مَتى تَمْتَلِئ؟ وَمَتى تَرِقّ؟</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c119"></div></div>
+</section>
+
+<section class="slide" data-t="القاعدة">
+ <h2 class="u-h2">أصْوات: تَفْخيمُ الرّاءِ وَتَرْقيقُها</h2>
+ <p class="u-lead">أوَّلًا: هَلِ الرّاءُ <b>مُتَحَرِّكَة</b> أمْ <b>ساكِنَة</b>؟ ثُمَّ انْظُرْ إلى الحَرَكَةِ المُلَوَّنَة.</p>
+ <div class="tree">
+  <div class="root">تَفْخيمُ الرّاءِ وَتَرْقيقُها</div><div class="stem"></div><div class="bar"></div>
+  <div class="kids" id="kids"></div>
+ </div>
+ <p class="u-lead" style="margin-top:10px;text-align:center">مُفَخَّمَة = مُمْتَلِئَةٌ ثَقيلَة · مُرَقَّقَة = خَفيفَةٌ رَقيقَة</p>
+</section>
+
+<section class="slide" data-t="راء الفقاعة">
+ <h2 class="u-h2">راءُ الفُقاعَة 🫧 مَنْ يُقَرِّر؟</h2>
+ <p class="u-lead">اخْتَرْ كَلِمَةً، وَاتْبَعِ الطَّريق: الرّاءُ مُتَحَرِّكَة ← حَرَكَتُها تُقَرِّر. الرّاءُ ساكِنَة ← الحَرَكَةُ <b>قَبْلَها</b> تُقَرِّر. ثُمَّ انْطِقِ الكَلِمَة.</p>
+ <div class="lab">
+  <div class="chips" id="chips"></div>
+  <div class="rabox"><div class="phr" id="phr">اخْتَرْ كَلِمَة…</div>
+   <div class="path" id="path"><span data-p="0">الرّاء…</span><i>←</i><span data-p="1">الحَكَم…</span><i>←</i><span data-p="2" class="res">النَّتيجَة</span></div>
+   <div id="bub"></div></div>
+ </div>
+</section>
+
+<section class="slide" data-t="التدريب ١" data-ex>
+ <h2 class="u-h2">التَّدْريب (١): ضَعْ (ر) أمامَ الرّاءِ المُرَقَّقَةِ، وَ(خ) أمامَ المُفَخَّمَة</h2>
+ <p class="u-lead">اتْبَعِ الطَّريق: الرّاءُ مُتَحَرِّكَةٌ أمْ ساكِنَة؟ ← الحَرَكَةُ الَّتي تُقَرِّر ← (ر) أوْ (خ).</p>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢): اسْتَمِعْ، ثُمَّ أَعِدْ</h2>
+ <p class="u-lead">🧑‍🏫 الآيَةُ مَخْفِيَّة: <b>المُعَلِّمُ يَقْرَؤُها</b>، وَأنْتَ تَسْتَمِعُ إلى كُلِّ راءٍ بِالتَّرْتيب: مُفَخَّمَةٌ أمْ مُرَقَّقَة؟ بَعْدَ إجابَتِكَ تَظْهَرُ الآيَةُ وَراءاتُها بِالأحْمَر، فَأعِدْ قِراءَتَها.</p>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة</h2>
+ <div class="sumz">
+  <div class="k-l"><h3>مُرَقَّقَة (ر) 🪶</h3><p>مَكْسورَة، أوْ ساكِنَةٌ قَبْلَها كَسْر</p><div class="w">رِبْح · رِماح · فِرْعَون · بِرّ</div></div>
+  <div class="k-h"><h3>مُفَخَّمَة (خ) 🫧</h3><p>مَفْتوحَةٌ أوْ مَضْمومَة، أوْ ساكِنَةٌ قَبْلَها فَتْحٌ أوْ ضَمّ</p><div class="w">رَجُل · رُسُل · قَرْيَة · غُرْفَة</div></div>
+ </div>
+ <p class="u-lead" style="text-align:center;margin-top:12px">قُلْ: «رِحْلَةٌ إلى المَغْرِبِ» ثُمَّ «رَجُلٌ في غُرْفَتِهِ» — وَاسْمَعِ الفَرْقَ في صَوْتِك.</p>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* ترميز: [..] الراء بحركتها، {..} الحرف الذي يقرّر حين تكون الراء ساكنة */
+const mk=(t,n)=>{let i=0;return t.replace(/\{([^}]*)\}/g,'<span class="pv">$1</span>').replace(/\[([^\]]*)\]/g,(m,x)=>`<span class="ra">${x}${n?`<sup>${AR(++i)}</sup>`:''}</span>`)};
+const plain=t=>t.replace(/[{}\[\]]/g,'');
+const VN={k:'كَسْرَة',d:'ضَمَّة',f:'فَتْحَة'},VS={k:'مَكْسورَة',d:'مَضْمومَة',f:'مَفْتوحَة'},VB={k:'كَسْر',d:'ضَمّ',f:'فَتْح'};
+const KN={l:'مُرَقَّقَة',h:'مُفَخَّمَة'},KL={l:'ر',h:'خ'};
+const kind=v=>v==='k'?'l':'h';
+/* ---------- الشجرة (كما في الكتاب) ---------- */
+const TR={m:[['k','[رِ]بْح','[رِ]حال','[رِ]ماح'],['d','[رُ]سُل','قَ[رُ]بَ','[رُ]بَّ'],['f','[رَ]قَبَة','[رَ]جُل','قَ[رَ]أَ']],
+ s:[['k','{فِ}[رْ]عَون','{بِ}[رّ]','{سِ}[رْ]'],['d','{غُ}[رْ]فَة','{قُ}[رْ]آن','{فُ}[رْ]ن'],['f','{قَ}[رْ]يَة','{مَ}[رْ]يَم','{أَ}[رْ]كَبُ']]};
+$('#kids').innerHTML=[['m','مُتَحَرِّكَة','حَرَكَتُها هِيَ الحَكَم'],['s','ساكِنَة','الحَرَكَةُ قَبْلَها هِيَ الحَكَم']].map(([k,h,sub])=>`<div class="kid"><div class="stem"></div><h3>${h}</h3><small>${sub}</small><ul>${TR[k].map(([v,...w])=>`<li class="k-${kind(v)}"><span class="cs">${k==='m'?VS[v]:'قَبْلَها '+VB[v]}</span><span class="ar">←</span><span class="res">${KN[kind(v)]} (${KL[kind(v)]})</span><span class="ws">${w.map(x=>mk(x)).join('، ')}</span></li>`).join('')}</ul></div>`).join('');
+/* ---------- راء الفقاعة ---------- */
+function bubble(st){const c=st==='h'?'#0b4f86':st==='l'?'#b8376a':'#9fb1bb';
+ const r=st==='h'?118:st==='l'?74:96;
+ const ra=st==='h'?`<text y="52" font-family="AmiriL,serif" font-weight="700" font-size="190" fill="${c}" stroke="${c}" stroke-width="7" stroke-linejoin="round" text-anchor="middle">ر</text>`
+  :st==='l'?`<text y="36" font-family="AmiriL,serif" font-weight="400" font-size="120" fill="#fff" stroke="${c}" stroke-width="1.6" text-anchor="middle">ر</text>`
+  :`<text y="44" font-family="AmiriL,serif" font-weight="700" font-size="150" fill="#d5dee3" text-anchor="middle">ر</text>`;
+ const shine=`<ellipse cx="${-r*.45}" cy="${-r*.5}" rx="${r*.2}" ry="${r*.12}" fill="#fff" opacity=".9" transform="rotate(-35 ${-r*.45} ${-r*.5})"/>`;
+ const fill=st==='h'?`<circle r="${r}" fill="#dcebf7"/>`:st==='l'?`<circle r="${r}" fill="#fff"/>`:`<circle r="${r}" fill="#f4f8fa"/>`;
+ const lab=st?`${KN[st]} (${KL[st]}) — ${st==='h'?'مُمْتَلِئَةٌ ثَقيلَة':'خَفيفَةٌ رَقيقَة'}`:'راءُ الفُقاعَة';
+ return ART.svg('0 0 300 300',`<g transform="translate(150 140)"><g class="pop">${fill}<circle r="${r}" fill="none" stroke="${c}" stroke-width="${st==='h'?9:st==='l'?2:4}" ${st==='l'?'stroke-dasharray="4 6"':''}/>${shine}${ra}</g></g>
+  <text x="150" y="292" font-family="NaskhL,serif" font-weight="700" font-size="19" fill="${c}" text-anchor="middle">${lab}</text>`,lab)}
+$('#bub').innerHTML=bubble('');
+/* [ترميز، m|s، الحركة] */
+const LW=[['[رِ]بْح','m','k'],['[رُ]سُل','m','d'],['[رَ]جُل','m','f'],['قَ[رُ]بَ','m','d'],['[رِ]ماح','m','k'],['قَ[رَ]أَ','m','f'],
+ ['{فِ}[رْ]عَون','s','k'],['{غُ}[رْ]فَة','s','d'],['{قَ}[رْ]يَة','s','f'],['{بِ}[رّ]','s','k'],['{قُ}[رْ]آن','s','d'],['{مَ}[رْ]يَم','s','f'],['{سِ}[رْ]','s','k'],['{أَ}[رْ]كَبُ','s','f']];
+$('#chips').innerHTML='<h4>الرّاءُ مُتَحَرِّكَة</h4>'+LW.map((w,i)=>(i===6?'<h4>الرّاءُ ساكِنَة</h4>':'')+`<button type="button" class="chipb" data-i="${i}" aria-pressed="false">${plain(w[0])}</button>`).join('');
+let tms=[];
+$$('#chips .chipb').forEach(b=>b.onclick=()=>{$$('#chips .chipb').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');b.classList.add('seen');
+ const [t,ms,v]=LW[+b.dataset.i],st=kind(v);tms.forEach(clearTimeout);
+ $('#phr').innerHTML=ms==='m'?mk(t).replace('class="ra"','class="ra pv"'):mk(t);
+ const P=$$('#path span');P.forEach(p=>p.classList.remove('on'));$('#path').className='path k-'+st;
+ P[0].textContent=ms==='m'?'الرّاءُ مُتَحَرِّكَة':'الرّاءُ ساكِنَة';
+ P[1].textContent=ms==='m'?`حَرَكَتُها ${VN[v]}`:`قَبْلَها ${VN[v]}`;
+ P[2].textContent=`${KN[st]} (${KL[st]})`;
+ $('#bub').innerHTML=bubble('');
+ const D=matchMedia('(prefers-reduced-motion: reduce)').matches?0:420;
+ tms=[setTimeout(()=>P[0].classList.add('on'),D*.3),setTimeout(()=>P[1].classList.add('on'),D*1.3),setTimeout(()=>{P[2].classList.add('on');$('#bub').innerHTML=bubble(st)},D*2.3)];
+ if(innerWidth<780)$('.rabox').scrollIntoView({behavior:'smooth',block:'nearest'});
+ U.markDone(b.closest('.slide'))});
+/* ---------- التدريب ١ ---------- */
+const T1=[['عَ[رَ]بِيَّة','m','f'],['الْمَغْ[رِ]ب','m','k'],['تُ[رْ]كِيا','s','d'],['ال[رِّ]ياض','m','k'],['الحَ[رَ]م','m','f'],['عَ[رَ]فَة','m','f'],['عُمْ[رَ]ة','m','f'],['[رَ]مْي','m','f'],
+ ['جَمْ[رَ]ة','m','f'],['ال[رَّ]حْمَن','m','f'],['ال[رَّ]حيم','m','f'],['اقْ[رَ]أ','m','f'],['[رِ]سالَة','m','k'],['[رَ]بِّ','m','f'],['سو[رِ]يَّة','m','k']];
+const VC=['فَتْحَة','ضَمَّة','كَسْرَة'],VK=['f','d','k'];
+U.drill($('#e1'),T1.map(([t,ms,v])=>{const st=kind(v);
+ const deco=ms==='s'?t.replace(/([ء-ي][ً-ْ]*)\[/,'{$1}['):t;
+ return {q:`<div class="bigw">${mk(t)}</div>`,
+ steps:[{ask:'١) الرّاء:',choices:['مُتَحَرِّكَة','ساكِنَة'],a:ms==='m'?0:1,keep:true,hint:'هَلْ عَلى الرّاءِ حَرَكَة (ـَ ـُ ـِ) أمْ سُكون (ـْ)؟'},
+  {ask:ms==='m'?'٢) ما حَرَكَةُ الرّاء؟':'٢) ما الحَرَكَةُ الَّتي قَبْلَ الرّاء؟',choices:VC,a:VK.indexOf(v),keep:true},
+  {ask:'٣) ضَعْ:',choices:['(ر) مُرَقَّقَة 🪶','(خ) مُفَخَّمَة 🫧'],a:st==='l'?0:1,keep:true,hint:'الكَسْرُ يُرَقِّق، وَالفَتْحُ وَالضَّمُّ يُفَخِّمان.'}],
+ ok:`<span class="k-${st}" style="color:var(--c)">✔ (${KL[st]}) — <span style="font-family:var(--u-r);font-size:1.3em">${mk(deco)}</span> ${ms==='m'?'الرّاءُ '+VS[v]:'ساكِنَةٌ قَبْلَها '+VB[v]} ← ${KN[st]}</span>`}}),{prog:'#p1',end:'🫧 أحْسَنْت! مَيَّزْتَ الرّاءاتِ الخَمْسَ عَشْرَة.'});
+/* ---------- التدريب ٢: المعلّم يقرأ ---------- */
+const TEACH=ART.svg('0 0 60 60',`<circle cx="30" cy="30" r="29" fill="#fbe4ee"/>${ART.person(30,58,'#0a7398',{cap:'#fff',s:.62,arm:'up'})}`,'المعلّم');
+/* [الآية، المرجع، [[الكلمة، h|l، السبب]...]] */
+const T2=[['وَقَالَ الْآخَ[رُ] إِنِّي أَ[رَ]ىٰنِي أَحْمِلُ فَوْقَ [رَ]أْسِي خُبْزًا تَأْكُلُ الطَّيْ[رُ] مِنْهُ','يوسف: ٣٦',
+  [['الْآخَرُ','h','مَضْمومَة'],['أَرَىٰنِي','h','مَفْتوحَة'],['رَأْسِي','h','مَفْتوحَة'],['الطَّيْرُ','h','مَضْمومَة']]],
+ ['وَامْسَحُوا بِ[رُ]ءُوسِكُمْ وَأَ[رْ]جُلَكُمْ إِلَى الْكَعْبَيْنِ','المائدة: ٦',
+  [['بِرُءُوسِكُمْ','h','مَضْمومَة'],['وَأَرْجُلَكُمْ','h','ساكِنَةٌ قَبْلَها فَتْح']]],
+ ['وَلَوْ تَ[رَ]ىٰ إِذِ الْمُجْ[رِ]مُونَ نَاكِسُو [رُ]ءُوسِهِمْ عِنْدَ [رَ]بِّهِمْ','السجدة: ١٢',
+  [['تَرَىٰ','h','مَفْتوحَة'],['الْمُجْرِمُونَ','l','مَكْسورَة'],['رُءُوسِهِمْ','h','مَضْمومَة'],['رَبِّهِمْ','h','مَفْتوحَة']]],
+ ['وَإِن لَّمْ تَغْفِ[رْ] لَنَا وَتَ[رْ]حَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِ[رِ]ينَ','الأعراف: ٢٣',
+  [['تَغْفِرْ','l','ساكِنَةٌ قَبْلَها كَسْر'],['وَتَرْحَمْنَا','h','ساكِنَةٌ قَبْلَها فَتْح'],['الْخَاسِرِينَ','l','مَكْسورَة']]],
+ ['وَإِذَا ذُكِّ[رُ]وا لَا يَذْكُ[رُ]ونَ ۝ وَإِذَا [رَ]أَوْا آيَةً يَسْتَسْخِ[رُ]ونَ','الصافات: ١٣-١٤',
+  [['ذُكِّرُوا','h','مَضْمومَة'],['يَذْكُرُونَ','h','مَضْمومَة'],['رَأَوْا','h','مَفْتوحَة'],['يَسْتَسْخِرُونَ','h','مَضْمومَة']]],
+ ['ا[رْ]كُضْ بِ[رِ]جْلِكَ هَٰذَا مُغْتَسَلٌ بَا[رِ]دٌ وَشَ[رَ]ابٌ','ص: ٤٢',
+  [['ارْكُضْ','h','ساكِنَة، وَنَبْدَأُ: «اُرْكُضْ» فَقَبْلَها ضَمّ'],['بِرِجْلِكَ','l','مَكْسورَة'],['بَارِدٌ','l','مَكْسورَة'],['وَشَرَابٌ','h','مَفْتوحَة']]],
+ ['مِنَ اللَّهِ ذِي الْمَعَا[رِ]جِ ۝ تَعْ[رُ]جُ الْمَلَائِكَةُ وَال[رُّ]وحُ إِلَيْهِ','المعارج: ٣-٤',
+  [['الْمَعَارِجِ','l','مَكْسورَة'],['تَعْرُجُ','h','مَضْمومَة'],['وَالرُّوحُ','h','مَضْمومَة']]],
+ ['وَالذَّا[رِ]يَاتِ ذَ[رْ]وًا ۝ فَالْحَامِلَاتِ وِقْ[رً]ا ۝ فَالْجَا[رِ]يَاتِ يُسْ[رً]ا','الذاريات: ١-٣',
+  [['وَالذَّارِيَاتِ','l','مَكْسورَة'],['ذَرْوًا','h','ساكِنَةٌ قَبْلَها فَتْح'],['وِقْرًا','h','مَفْتوحَة'],['فَالْجَارِيَاتِ','l','مَكْسورَة'],['يُسْرًا','h','مَفْتوحَة']]]];
+const NUM=['الأولى','الثّانِيَة','الثّالِثَة','الرّابِعَة','الخامِسَة'];
+U.drill($('#e2'),T2.map(([t,ref,occ])=>({q:`<div class="teacher">${TEACH}<span>المُعَلِّمُ يَقْرَأُ الآيَة… فيها ${AR(occ.length)} ${occ.length>2?'راءات':'راءان'}</span></div><div class="veil"><div class="ay">﴿${mk(t,1)}﴾ <span class="ref">[${ref}]</span></div><div class="hint">🔒 الآيَةُ مَخْفِيَّة</div></div><button type="button" class="peek">👁 أظْهِرِ الآيَة (لِلْمُعَلِّم)</button><div class="got"></div>`,
+ steps:occ.map(([w,st,why],j)=>({ask:`الرّاءُ ${NUM[j]} (${AR(j+1)}):`,choices:['مُفَخَّمَة 🫧','مُرَقَّقَة 🪶'],a:st==='h'?0:1,keep:true,hint:'اسْتَمِعْ مَرَّةً أُخْرى: هَلِ الرّاءُ مُمْتَلِئَةٌ أمْ رَقيقَة؟',
+  then:b=>{$('.got',b).insertAdjacentHTML('beforeend',`<span class="k-${st}">${AR(j+1)}. ${w} <small>${why} ← ${KN[st]}</small></span>`);if(j===occ.length-1){$('.veil',b).classList.add('open');const p=$('.peek',b);if(p)p.remove()}}})),
+ ok:'✔ أحْسَنْت — الآنَ أعِدْ قِراءَةَ الآيَة، وَأعْطِ كُلَّ راءٍ حَقَّها.'})),{prog:'#p2',end:'🫧 أحْسَنْت! اسْتَمَعْتَ إلى الآياتِ الثَّماني وَأعَدْتَها.'});
+document.addEventListener('click',e=>{const k=e.target.closest('.peek');if(k){const v=k.previousElementSibling;v.classList.toggle('open');k.textContent=v.classList.contains('open')?'🙈 أخْفِ الآيَة':'👁 أظْهِرِ الآيَة (لِلْمُعَلِّم)'}});
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🫧 نِقاطُكَ: ${AR(U.score())} — أذُنُكَ تُمَيِّزُ الرّاءَ المُمْتَلِئَةَ مِنَ الرَّقيقَة.`});
+U.init();
+}
+</script></body></html>

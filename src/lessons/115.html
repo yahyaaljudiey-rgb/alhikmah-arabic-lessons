@@ -1,0 +1,203 @@
+<!--META {"unit":9,"num":"١١٥","title":"إعْرابُ الفِعْلِ المُضارِعِ","title_plain":"إعراب الفعل المضارع","kind":"ملاحظة نحوية","desc":"درس قواعد تفاعلي: إعراب الفعل المضارع (الرفع والنصب بأن ولن والجزم بلم ولا الناهية) بمفتاح الحالات الثلاث، مع تدريبات الكتاب الخمسة وست آيات — العربية بين يديك ٢، الدرس ١١٥"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «مِفْتاحُ الحالاتِ الثَّلاث» — الفعل المضارع جهاز له ثلاث حالات (مرفوع/منصوب/مجزوم)، والأداة قبله هي المفتاح:
+   بلا أداة ← الرفع، أنْ/لنْ ← النصب، لمْ/لا ← الجزم. يتحرّك المؤشّر وتتبدّل حركة آخر الفعل أمام العين. */
+.k-r{--c:#5b3aa6;--s:#ece6f8}.k-n{--c:#b85f0e;--s:#fbecdc}.k-j{--c:#9a4a8a;--s:#f6e6f2}
+.mk{color:var(--c)}
+.rule{background:#fff;border:3px solid #c0392b;border-radius:var(--leaf-s);padding:12px 16px;font-family:var(--u-r);font-size:clamp(1.3rem,2.7vw,1.7rem);line-height:1.9;color:#7a1f16;margin-bottom:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.three{grid-template-columns:1fr}}
+.col{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:10px 12px;text-align:center}
+.col h3{color:var(--c);font-size:1.35rem}
+.col p{font-family:var(--u-r);font-size:clamp(1.35rem,2.6vw,1.7rem);line-height:1.9;background:#fff;border-radius:12px;margin-top:8px;padding:2px 6px}
+.col p b{color:var(--c)}
+/* المفتاح */
+.sw{display:grid;grid-template-columns:250px 1fr;gap:16px}
+@media(max-width:760px){.sw{grid-template-columns:1fr}}
+.vl{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.vl button{font:700 1.25rem var(--u-r);border:2px solid var(--u-line);background:#fff;border-radius:var(--leaf-s);padding:6px 12px;cursor:pointer;min-height:46px;flex:1 1 100px}
+.vl button[aria-pressed="true"]{background:var(--u-main);color:#fff;border-color:var(--u-main)}
+.dev{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:16px;text-align:center}
+.parts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:6px}
+.parts button{font:700 1.3rem var(--u-r);border:2.5px solid var(--c);color:var(--c);background:#fff;border-radius:var(--leaf-s);padding:4px 16px;cursor:pointer;min-height:48px;min-width:74px}
+.parts button[aria-pressed="true"]{background:var(--c);color:#fff}
+.parts button[disabled]{opacity:.35;cursor:not-allowed}
+.screen{font-family:var(--u-r);font-weight:700;font-size:clamp(2.8rem,8.5vw,5rem);line-height:1.7;min-height:1.75em;direction:rtl}
+.screen .pt{color:var(--c);margin-inline-end:.15em}
+.screen .end{color:var(--c)}
+.screen .w.pop{animation:pop .7s ease-out}
+@keyframes pop{0%{background:var(--s);box-shadow:0 0 0 10px var(--s)}100%{background:transparent;box-shadow:0 0 0 0 transparent}}
+.screen .w{border-radius:14px}
+.track{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin:10px auto 6px;max-width:560px;background:var(--u-sky);border-radius:99px;padding:5px}
+.track .st{position:relative;z-index:1;text-align:center;font-weight:700;font-size:1.05rem;padding:6px 2px;color:var(--u-mute);transition:color .3s}
+.track .st i{font-style:normal;font-family:var(--u-r);font-weight:700;font-size:1.7rem;display:block;line-height:1.5}
+.track .st.on{color:#fff}
+.track .knob{position:absolute;top:5px;bottom:5px;width:calc((100% - 10px)/3);inset-inline-start:5px;border-radius:99px;background:var(--c);transition:transform .45s cubic-bezier(.4,1.4,.5,1),background .3s}
+.dev .why{font-weight:700;font-size:1.15rem;color:var(--c);min-height:3.4em;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.screen .w.pop{animation:none}.track .knob{transition:none}}
+.ayah{font-family:var(--u-r);line-height:2.1}
+.ayah .v{border-bottom:3px dotted var(--u-mute);padding:0 2px}
+.ayah .v.cur{background:#fff3c4;border-bottom-color:var(--u-ink)}
+.ayah .v.k-r,.ayah .v.k-n,.ayah .v.k-j{color:var(--c);border-bottom:4px solid var(--c);background:var(--s)}
+.ref{font-family:var(--u-h);font-size:.5em;color:var(--u-mute)}
+.ex1{font-size:1rem;color:var(--u-mute);font-weight:700;text-align:center;margin-bottom:10px}
+.ex1 span{font-family:var(--u-r);font-size:1.4rem;color:var(--u-ink)}
+.sumz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.sumz{grid-template-columns:1fr}}
+.sumz>div{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:12px}
+.sumz h3{color:var(--c)}.sumz p{font-family:var(--u-r);font-size:1.5rem;line-height:1.9}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة التاسعة · العالَمُ قَرْيَةٌ صَغيرَة</div>
+  <h1>إعْرابُ الفِعْلِ المُضارِعِ</h1>
+  <p class="sub">ملاحظة نحوية · الدرس ١١٥ · مِفْتاحُ الحالاتِ الثَّلاث 🎚️</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c115"></div></div>
+</section>
+
+<section class="slide" data-t="القاعدة">
+ <h2 class="u-h2">ادْرُسْ وَلاحِظْ</h2>
+ <div class="rule">يُنْصَبُ الفِعْلُ المُضارِعُ إذا سُبِقَ بِأداةِ نَصْبٍ مِثْل: أَنْ وَلَنْ. وَيُجْزَمُ المُضارِعُ إذا سُبِقَ بِأداةِ جَزْمٍ مِثْل: لَمْ وَلا النّاهِيَةِ. وَيُرْفَعُ المُضارِعُ إذا لَمْ يُسْبَقْ بِأداةِ نَصْبٍ أَوْ بِأداةِ جَزْمٍ.</div>
+ <div class="three">
+  <div class="col k-r"><h3>المَرْفوع</h3><p><b>يَقْرَأُ</b> مُحَمَّدٌ القُرْآنَ.</p><p><b>يَشْرَبُ</b> المَريضُ الدَّواءَ.</p></div>
+  <div class="col k-n"><h3>المَنْصوب</h3><p>أُريدُ أَنْ <b>أَتَعَلَّمَ</b> العَرَبِيَّةَ.</p><p>لَنْ <b>تَصِلَ</b> الرِّسالَةُ اليَوْمَ.</p></div>
+  <div class="col k-j"><h3>المَجْزوم</h3><p>لَمْ <b>أَعْمَلْ</b> حَتّى الآنَ.</p><p>لا <b>تُسافِرْ</b> غَدًا.</p></div>
+ </div>
+</section>
+
+<section class="slide" data-t="المفتاح" data-ex>
+ <h2 class="u-h2">جَرِّبِ المِفْتاح 🎚️</h2>
+ <p class="u-lead">اخْتَرْ فِعْلًا، ثُمَّ اضْغَطْ أداةً قَبْلَه، وَانْظُرْ كَيْفَ يَنْتَقِلُ إلى حالٍ جَديدَةٍ وَتَتَغَيَّرُ حَرَكَةُ آخِرِه. جَرِّبِ الحالاتِ الثَّلاث.</p>
+ <div class="sw"><div class="vl" id="vl"></div>
+  <div class="dev k-r" id="dev">
+   <div class="parts" id="parts"></div>
+   <div class="screen" id="scr"></div>
+   <div class="track" id="trk"><span class="knob" id="knob"></span><span class="st on">مَرْفوع<i>بُ</i></span><span class="st">مَنْصوب<i>بَ</i></span><span class="st">مَجْزوم<i>بْ</i></span></div>
+   <div class="why" id="why"></div>
+  </div></div>
+</section>
+
+<section class="slide" data-t="التدريب ١" data-ex>
+ <h2 class="u-h2">التَّدْريب (١): اضْبِطِ الفِعْلَ المُضارِعَ الَّذي تَحْتَهُ خَطٌّ بِالشَّكْل</h2>
+ <div class="ex1">المِثال: <span>جاءَ الإسْلامُ بِأَساليبَ لَمْ <b style="color:#9a4a8a">يَعْرِفْ</b> مِثْلَها العَرَبُ.</span></div>
+ <p class="u-lead">أوَّلًا: انْظُرْ إلى المِفْتاح (ما قَبْلَ الفِعْل) وَاعْرِفْ حالَه، ثُمَّ اضْبِطْ آخِرَه.</p>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢): حَوِّلِ المَنْصوبَ إلى مَجْزومٍ بِـ«لَمْ» أَوْ بِـ«لا» النّاهِيَة</h2>
+ <div class="ex1">المِثالانِ: <span>أُريدُ أَنْ أُسافِرَ. ← لا تُسافِرْ.</span> · <span>لَنْ تَعْمَلَ هُنا. ← لَمْ تَعْمَلْ هُنا.</span></div>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٣" data-ex>
+ <h2 class="u-h2">التَّدْريب (٣): حَوِّلِ المَنْصوبَ وَالمَجْزومَ إلى مَرْفوع</h2>
+ <div class="ex1">المِثال: <span>لَمْ تَصِلِ الرَّسائِلُ بِالبَريدِ الإلِكْتْرونِيِّ. ← تَصِلُ الرَّسائِلُ بِالبَريدِ الإلِكْتْرونِيِّ.</span></div>
+ <p class="u-lead">نَنْزِعُ الأداةَ ← يَعودُ المِفْتاحُ إلى «مَرْفوع».</p>
+ <div class="u-prog"><i id="p3"></i></div><div id="e3"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٤" data-ex>
+ <h2 class="u-h2">التَّدْريب (٤): اخْتَرِ الفِعْلَ المُضارِعَ الصَّحيحَ مِمّا بَيْنَ القَوْسَيْن</h2>
+ <div class="u-prog"><i id="p4"></i></div><div id="e4"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٥" data-ex>
+ <h2 class="u-h2">التَّدْريب (٥): اقْرَأِ الآياتِ، وَاذْكُرْ إعْرابَ الفِعْلِ المُضارِع</h2>
+ <p class="u-lead">الفِعْلُ المُظَلَّلُ بِالأصْفَر: هَلْ هُوَ مَرْفوعٌ أَمْ مَنْصوبٌ أَمْ مَجْزوم؟ يَتَلَوَّنُ بِلَوْنِ حالِهِ حينَ تُصيب.</p>
+ <div class="u-prog"><i id="p5"></i></div><div id="e5"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة: المِفْتاحُ قَبْلَ الفِعْل</h2>
+ <div class="sumz">
+  <div class="k-r"><h3>بِلا أداة ← مَرْفوع</h3><p>يَكْتُبُ · يَسْتَخْدِمُ · سَنُعْلِنُ</p></div>
+  <div class="k-n"><h3>أَنْ · لَنْ ← مَنْصوب</h3><p>أَنْ يَكْتُبَ · لَنْ يَكْتُبَ</p></div>
+  <div class="k-j"><h3>لَمْ · لا النّاهِيَة ← مَجْزوم</h3><p>لَمْ يَكْتُبْ · لا تَكْتُبْ</p></div>
+ </div>
+ <p class="u-lead" style="text-align:center;margin-top:14px">⚠️ السّينُ وَ«سَوْفَ» لَيْسَتا أداةَ نَصْبٍ وَلا جَزْم: <b>سَنُعْلِنُ</b> مَرْفوع.</p>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+const ST=[{k:'r',n:'مَرْفوع',m:'ُ',h:'الضَّمَّة'},{k:'n',n:'مَنْصوب',m:'َ',h:'الفَتْحَة'},{k:'j',n:'مَجْزوم',m:'ْ',h:'السُّكون'}];
+/* المفتاح: [الجذع، الحرف الأخير] */
+const VB=[['يَكْتُ','ب'],['يَقْرَ','أ'],['يَشْرَ','ب'],['أَتَعَلَّ','م'],['تَصِ','ل'],['أَعْمَ','ل'],['تُسافِ','ر']];
+const PT=[['','بِلا أداة',0],['أَنْ','أَنْ',1],['لَنْ','لَنْ',1],['لَمْ','لَمْ',2],['لا','لا النّاهِيَة',2]];
+let cv=0,cp=0;const seen=new Set();
+function drawV(){$('#vl').innerHTML=VB.map((v,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===cv}">${v[0]+v[1]+'ُ'}</button>`).join('');
+ $$('#vl button').forEach(b=>b.onclick=()=>{cv=+b.dataset.i;if(PT[cp][0]==='لا'&&!VB[cv][0].startsWith('ت'))cp=0;drawV();show(false)});
+ const ta=VB[cv][0].startsWith('ت');
+ $('#parts').innerHTML=PT.map((p,i)=>`<button type="button" class="k-${ST[p[2]].k}" data-p="${i}" aria-pressed="${i===cp}" ${p[0]==='لا'&&!ta?'disabled title="لا النّاهِيَةُ لِلْمُخاطَب: اخْتَرْ فِعْلًا يَبْدَأُ بِالتّاء"':''}>${p[1]}</button>`).join('');
+ $$('#parts button').forEach(b=>b.onclick=()=>{cp=+b.dataset.p;drawV();show(true)})}
+function show(anim){const v=VB[cv],p=PT[cp],s=ST[p[2]];$('#dev').className='dev k-'+s.k;
+ $('#scr').innerHTML=`${p[0]?`<span class="pt">${p[0]}</span> `:''}<span class="w${anim?' pop':''}">${v[0]}<span class="end">${v[1]+s.m}</span></span>`;
+ $('#knob').style.transform=`translateX(${-p[2]*100}%)`;$$('#trk .st').forEach((e,i)=>e.classList.toggle('on',i===p[2]));
+ $('#why').innerHTML=p[0]?`«${p[1]}» أداةُ ${p[2]===1?'نَصْب':'جَزْم'} ← الفِعْلُ <b>${s.n}</b>، وَعَلامَتُهُ ${s.h}.`:`لا أداةَ نَصْبٍ وَلا جَزْمٍ قَبْلَه ← الفِعْلُ <b>مَرْفوع</b>، وَعَلامَتُهُ الضَّمَّة.`;
+ seen.add(p[2]);if(seen.size===3)U.markDone($('#dev').closest('.slide'))}
+drawV();show(false);
+const STEP_STATE=(a,hint)=>({ask:'١) ما حالُهُ؟',choices:ST.map(s=>s.n),a,keep:true,hint});
+/* ت1: [الجملة مع … للفعل، الجذع، الحرف الأخير، الحال، السبب] */
+const T1=[['لا … يا بُنَيَّ اليَوْمَ.','تُسافِ','ر',2,'«لا» النّاهِيَة أداةُ جَزْم'],['ماذا … مَعَكَ يا وَلَدي؟','تَحْمِ','ل',0,'«ماذا» لَيْسَتْ أداةَ نَصْبٍ وَلا جَزْم'],
+ ['… النّاسُ الشَّبَكَةَ الدَّوْلِيَّةَ كَثيرًا.','يَسْتَخْدِ','م',0,'لا أداةَ قَبْلَه'],['لَنْ … إلى بِلادٍ غَريبَةٍ عَنْ ثَقافَتي.','أَذْهَ','ب',1,'«لَنْ» أداةُ نَصْب'],
+ ['… مُؤَسَّسَةُ المَلِكِ فَيْصَلٍ الخَيْرِيَّةُ جَوائِزَ عالَمِيَّةً.','تَمْنَ','ح',0,'لا أداةَ قَبْلَه']];
+const unv=(stem,l)=>stem+l;
+const forms=(stem,l)=>ST.map(s=>stem+l+s.m);
+const mk1=(sen,stem,l,st,why)=>({q:sen.replace('…',`<u>${unv(stem,l)}</u>`),steps:[STEP_STATE(st,'انْظُرْ: هَلْ قَبْلَهُ أَنْ أَوْ لَنْ أَوْ لَمْ أَوْ لا النّاهِيَة؟'),
+ {ask:'٢) اضْبِطْ آخِرَه:',choices:forms(stem,l),a:st,keep:true,r:true,then:box=>{$('u',box).textContent=stem+l+ST[st].m}}],
+ ok:`<span class="k-${ST[st].k} mk">✔ ${ST[st].n}</span> — ${why}`});
+const I1=T1.map(t=>mk1(...t));
+I1.splice(5,0,{q:'<u data-w="0">أُحِبّ</u> أَنْ <u data-w="1">تَصْحَب</u> أَوْلادَكَ في سَفَرِكَ.',steps:[
+ {ask:'١) «أُحِبّ»: ما حالُه؟',choices:ST.map(s=>s.n),a:0,keep:true},{ask:'٢) اضْبِطْهُ:',choices:forms('أُحِ','بّ'),a:0,keep:true,r:true,then:b=>{$('[data-w="0"]',b).textContent='أُحِبُّ'}},
+ {ask:'٣) «تَصْحَب»: ما حالُه؟',choices:ST.map(s=>s.n),a:1,keep:true},{ask:'٤) اضْبِطْهُ:',choices:forms('تَصْحَ','ب'),a:1,keep:true,r:true,then:b=>{$('[data-w="1"]',b).textContent='تَصْحَبَ'}}],
+ ok:'✔ أُحِبُّ: مَرْفوع (لا أداةَ قَبْلَه)، تَصْحَبَ: مَنْصوب بِـ«أَنْ»'});
+I1.push({q:'<u>سَنُعْلِن</u> النَّتيجَةَ غَدًا.',steps:[STEP_STATE(0,'السّينُ لَيْسَتْ أداةَ نَصْبٍ وَلا جَزْم'),{ask:'٢) اضْبِطْ آخِرَه:',choices:forms('سَنُعْلِ','ن'),a:0,keep:true,r:true,then:b=>{$('u',b).textContent='سَنُعْلِنُ'}}],
+ ok:'<span class="k-r mk">✔ مَرْفوع</span> — السّينُ لِلْمُسْتَقْبَل، وَلَيْسَتْ أداةَ نَصْبٍ وَلا جَزْم'});
+U.drill($('#e1'),I1,{prog:'#p1'});
+/* ت2 */
+const C2=(from,pt,ans,w1,w2,note)=>({q:`${from} ← ${pt} <u>……</u>`,steps:[{choices:[ans,w1,w2],a:0,r:true,then:b=>{$('u',b).textContent=ans.replace(pt+' ','')}}],ok:'<span class="k-j mk">✔ مَجْزوم</span> — '+note});
+U.drill($('#e2'),[C2('أُريدُ أَنْ أَتَعَلَّمَ.','لا','لا تَتَعَلَّمْ.','لا تَتَعَلَّمَ.','لا أَتَعَلَّمْ.','«لا» النّاهِيَةُ لِلْمُخاطَب: تَتَعَلَّمْ بِالسُّكون'),
+ C2('لَنْ تَنْجَحَ بِسُهولَةٍ.','لَمْ','لَمْ تَنْجَحْ بِسُهولَةٍ.','لَمْ تَنْجَحَ بِسُهولَةٍ.','لَمْ تَنْجَحُ بِسُهولَةٍ.','الفَتْحَةُ صارَتْ سُكونًا'),
+ C2('أُريدُ أَنْ أَجْلِسَ.','لا','لا تَجْلِسْ.','لا أَجْلِسَ.','لا تَجْلِسُ.','لا تَجْلِسْ: بِالسُّكون'),
+ C2('لَنْ أَحْصُلَ عَلى ما أُريدُ.','لَمْ','لَمْ أَحْصُلْ عَلى ما أُريدُ.','لَمْ أَحْصُلَ عَلى ما أُريدُ.','لَمْ أَحْصُلُ عَلى ما أُريدُ.','لَمْ أَحْصُلْ: بِالسُّكون (وَ«أُريدُ» تَبْقى مَرْفوعَة)'),
+ C2('أُحِبُّ أَنْ أَدْرُسَ الطِّبَّ.','لا','لا تَدْرُسِ الطِّبَّ.','لا تَدْرُسَ الطِّبَّ.','لا تَدْرُسُ الطِّبَّ.','السُّكونُ كُسِرَ لِأنَّ بَعْدَهُ «ال»: لا تَدْرُسِ الطِّبَّ'),
+ C2('لَنْ أُقَدِّمَ أَوْراقي.','لَمْ','لَمْ أُقَدِّمْ أَوْراقي.','لَمْ أُقَدِّمَ أَوْراقي.','لَمْ أُقَدِّمُ أَوْراقي.','لَمْ أُقَدِّمْ: بِالسُّكون')],{prog:'#p2'});
+/* ت3 */
+const C3=(from,ans,w1,w2,note)=>({q:`${from}<br>← <u>……</u>`,steps:[{choices:[ans,w1,w2],a:0,r:true,then:b=>{$('u',b).textContent=ans}}],ok:'<span class="k-r mk">✔ مَرْفوع</span> — '+note});
+U.drill($('#e3'),[C3('لَنْ أَبْعَثَ رَسائِلي إلى أَيِّ مَكانٍ.','أَبْعَثُ رَسائِلي إلى أَيِّ مَكانٍ.','أَبْعَثَ رَسائِلي إلى أَيِّ مَكانٍ.','أَبْعَثْ رَسائِلي إلى أَيِّ مَكانٍ.','حَذَفْنا «لَنْ» فَصارَتِ الفَتْحَةُ ضَمَّة'),
+ C3('لَمْ يَتَحَدَّثِ النّاسُ عَنِ الشَّبَكَةِ الدَّوْلِيَّةِ.','يَتَحَدَّثُ النّاسُ عَنِ الشَّبَكَةِ الدَّوْلِيَّةِ.','يَتَحَدَّثَ النّاسُ عَنِ الشَّبَكَةِ الدَّوْلِيَّةِ.','يَتَحَدَّثِ النّاسُ عَنِ الشَّبَكَةِ الدَّوْلِيَّةِ.','حَذَفْنا «لَمْ» فَعادَتِ الضَّمَّة'),
+ C3('لَنْ تُرْبَطَ الحَواسيبُ بِالهاتِفِ.','تُرْبَطُ الحَواسيبُ بِالهاتِفِ.','تُرْبَطَ الحَواسيبُ بِالهاتِفِ.','تُرْبَطْ الحَواسيبُ بِالهاتِفِ.','حَذَفْنا «لَنْ» فَصارَتِ الفَتْحَةُ ضَمَّة'),
+ C3('لا تَمْنَحِ الطّالِبَ جائِزَةً.','تَمْنَحُ الطّالِبَ جائِزَةً.','تَمْنَحَ الطّالِبَ جائِزَةً.','تَمْنَحِ الطّالِبَ جائِزَةً.','حَذَفْنا «لا» النّاهِيَةَ فَعادَتِ الضَّمَّة'),
+ C3('لَمْ تَزْدَهِرِ العُلومُ عِنْدَنا.','تَزْدَهِرُ العُلومُ عِنْدَنا.','تَزْدَهِرَ العُلومُ عِنْدَنا.','تَزْدَهِرِ العُلومُ عِنْدَنا.','حَذَفْنا «لَمْ» فَعادَتِ الضَّمَّة')],{prog:'#p3'});
+/* ت4: الخيارات كما في الكتاب */
+const C4=(s,stem,l,a,note)=>{const o=forms(stem,l);const ord=[1,2,0].map(i=>o[i]);/* الكتاب: مفتوح/ساكن/مضموم */
+ return {q:s.replace('…','<u>……</u>')+` <span class="u-tag">(${ord.join(' / ')})</span>`,steps:[{choices:ord,a:[1,2,0].indexOf(a),keep:true,r:true,then:b=>{$('u',b).textContent=o[a]}}],ok:`<span class="k-${ST[a].k} mk">✔ ${ST[a].n}</span> — ${note}`}};
+U.drill($('#e4'),[C4('لَمْ … الدَّرْسَ.','تَتَعَلَّ','م',2,'بَعْدَ «لَمْ»'),C4('لَنْ … أَحَدًا عَلى الكَسَلِ.','أُشَجِّ','ع',1,'بَعْدَ «لَنْ»'),
+ C4('أَخي … في كُلِّ الأَنْشِطَةِ.','يُشارِ','ك',0,'لا أداةَ قَبْلَه'),C4('لا … مِنَ العَرَبِيَّةِ إلى لُغَتِكَ.','تُتَرْجِ','م',2,'بَعْدَ «لا» النّاهِيَة'),
+ C4('أُريدُ أَنْ … خارِجَ الوَطَنِ.','أَغْتَرِ','ب',1,'بَعْدَ «أَنْ»')],{prog:'#p4'});
+/* ت5: الآيات — كل فعل بين [[ ]] مع حاله */
+const A=[['لَمْ [[يَلِدْ|2]] وَلَمْ [[يُولَدْ|2]] ۝ وَلَمْ [[يَكُنْ|2]] لَهُ كُفُوًا أَحَدٌ','الإخلاص: ٣–٤'],
+ ['قَالُوا [[نُرِيدُ|0]] أَنْ [[نَأْكُلَ|1]] مِنْهَا وَ[[تَطْمَئِنَّ|1]] قُلُوبُنَا وَ[[نَعْلَمَ|1]] أَنْ قَدْ صَدَقْتَنَا وَ[[نَكُونَ|1]] عَلَيْهَا مِنَ الشَّاهِدِينَ','المائدة: ١١٣'],
+ ['وَإِذْ قَالَ لُقْمَانُ لِابْنِهِ وَهُوَ [[يَعِظُهُ|0]] يَا بُنَيَّ لَا [[تُشْرِكْ|2]] بِاللَّهِ إِنَّ الشِّرْكَ لَظُلْمٌ عَظِيمٌ','لقمان: ١٣'],
+ ['قَالَ إِنَّكَ لَنْ [[تَسْتَطِيعَ|1]] مَعِيَ صَبْرًا','الكهف: ٦٧'],
+ ['قَالَ رَبِّ أَوْزِعْنِي أَنْ [[أَشْكُرَ|1]] نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَى وَالِدَيَّ وَأَنْ [[أَعْمَلَ|1]] صَالِحًا [[تَرْضَاهُ|0]]','الأحقاف: ١٥'],
+ ['أَلَمْ [[نَشْرَحْ|2]] لَكَ صَدْرَكَ','الشرح: ١']];
+const WHY={'يَلِدْ':'بِـ«لَمْ»','يُولَدْ':'بِـ«لَمْ»','يَكُنْ':'بِـ«لَمْ»','نُرِيدُ':'لا أداةَ قَبْلَه','نَأْكُلَ':'بِـ«أَنْ»','تَطْمَئِنَّ':'مَعْطوفٌ عَلى «نَأْكُلَ»','نَعْلَمَ':'مَعْطوفٌ عَلى «نَأْكُلَ»','نَكُونَ':'مَعْطوفٌ عَلى «نَأْكُلَ»',
+ 'يَعِظُهُ':'لا أداةَ قَبْلَه','تُشْرِكْ':'بِـ«لا» النّاهِيَة','تَسْتَطِيعَ':'بِـ«لَنْ»','أَشْكُرَ':'بِـ«أَنْ»','أَعْمَلَ':'بِـ«أَنْ»','تَرْضَاهُ':'لا أداةَ قَبْلَه (وَالضَّمَّةُ مُقَدَّرَةٌ عَلى الألِف)','نَشْرَحْ':'بِـ«لَمْ» (أَلَمْ = هَمْزَةُ الاسْتِفْهامِ + لَمْ)'};
+U.drill($('#e5'),A.map(([t,ref])=>{const vs=[];let k=0;
+ const html=t.replace(/\[\[([^|\]]+)\|(\d)\]\]/g,(m,w,s)=>{vs.push([w,+s]);return `<span class="v${k?'':' cur'}" data-v="${k++}">${w}</span>`});
+ return {q:`<span class="ayah">﴿${html}﴾</span> <span class="ref">[${ref}]</span>`,
+  steps:vs.map(([w,s],i)=>({ask:`«${w}»`,choices:ST.map(x=>x.n),a:s,keep:true,then:b=>{const e=$(`[data-v="${i}"]`,b);e.classList.remove('cur');e.classList.add('k-'+ST[s].k);const n=$(`[data-v="${i+1}"]`,b);if(n)n.classList.add('cur')}})),
+  ok:vs.map(([w,s])=>`<span class="k-${ST[s].k} mk">${w}: ${ST[s].n}</span> <small style="color:var(--u-mute)">(${WHY[w]})</small>`).join(' · ')}}),{prog:'#p5'});
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🌐 نِقاطُكَ: ${AR(U.score())} — أَتْقَنْتَ مِفْتاحَ الحالاتِ الثَّلاث 🎚️`});
+U.init();
+}
+</script></body></html>

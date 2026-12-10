@@ -1,0 +1,157 @@
+<!--META {"unit":9,"num":"١١٢","title":"عَلاماتُ الإعْرابِ الأَصْلِيّةُ","title_plain":"علامات الإعراب الأصلية","kind":"ملاحظة نحوية","desc":"درس قواعد تفاعلي: علامات الإعراب الأصلية الأربع (الضمة والفتحة والكسرة والسكون) في الاسم والفعل، أربعة مصابيح تضيء، مع تدريبي الكتاب — العربية بين يديك ٢، الدرس ١١٢"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «أرْبَعَةُ مَصابيح» — لكل حالة إعراب مصباح يضيء بعلامتها: الرفع بالضمة، والنصب بالفتحة، والجر بالكسرة، والجزم بالسكون. لون كل علامة ثابت في الدرس كله. */
+.k-r{--c:#5b3aa6;--s:#ece6f8}.k-n{--c:#b85f0e;--s:#fbecdc}.k-j{--c:#1f8a6a;--s:#e1f3ec}.k-z{--c:#9a4a8a;--s:#f6e4f1}
+.mk{color:var(--c)}
+.lamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:4px}
+@media(max-width:700px){.lamps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lamp{border:3px solid var(--u-line);background:#fff;border-radius:var(--leaf);padding:8px 6px 10px;text-align:center;cursor:pointer;font-family:var(--u-h);transition:border-color .3s,background .3s}
+.lamp svg{width:min(120px,100%);height:auto;display:block;margin:0 auto}
+.lamp .bulb{fill:#f1f0f5;stroke:#c8cbd8;transition:fill .35s,stroke .35s}
+.lamp .glow{opacity:0;transition:opacity .35s}
+.lamp .sym{fill:#a3a6b5;transition:fill .35s}
+.lamp .st{font-weight:700;font-size:1.35rem;color:var(--u-mute)}
+.lamp .nm{font-weight:700;font-size:1.05rem;color:var(--u-mute)}
+.lamp.lit{border-color:var(--c);background:var(--s)}
+.lamp.lit .bulb{fill:#fff;stroke:var(--c)}
+.lamp.lit .glow{opacity:1}
+.lamp.lit .sym{fill:var(--c)}
+.lamp.lit .st,.lamp.lit .nm{color:var(--c)}
+.show{margin-top:14px;border:3px solid var(--c,var(--u-line));border-radius:var(--leaf);background:#fff;padding:14px 16px;min-height:150px}
+.show .rule{font-weight:700;font-size:clamp(1.15rem,2.4vw,1.45rem);color:var(--c);margin-bottom:8px;text-align:center}
+.exs{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.ex{border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:4px 18px;text-align:center;min-width:150px}
+.ex .w{font-family:var(--u-r);font-weight:700;font-size:clamp(2rem,5vw,3rem);line-height:1.6}
+.ex .t{font-size:.95rem;color:var(--u-mute);font-weight:700}
+.ex.none .w{color:#b9bccb}
+/* جدول الكتاب */
+.tbl{width:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed}
+.tbl th,.tbl td{border-radius:14px;text-align:center;padding:6px 4px}
+.tbl thead th{background:var(--s);color:var(--c);font-size:clamp(1rem,2.2vw,1.3rem);border:2px solid var(--c)}
+.tbl tbody th{background:var(--u-main-s);color:var(--u-main-d);font-size:1.15rem;width:16%}
+.tbl td{background:#fff;border:2px solid var(--u-line);font-family:var(--u-r);font-weight:700;font-size:clamp(1.35rem,3.6vw,2.3rem);line-height:1.7}
+.tbl td.dash{color:#b9bccb}
+.tbl td.on{border-color:var(--c);background:var(--s)}
+.tree{text-align:center;font-family:var(--u-r);font-weight:700;font-size:clamp(1.5rem,3.4vw,2.1rem);color:var(--u-main-d)}
+.tree svg{display:block;width:100%;height:34px}
+/* شريط المصابيح الصغير فوق التدريب */
+.strip{display:flex;gap:8px;justify-content:center;margin-bottom:10px}
+.strip .lamp{padding:4px 6px;width:96px;cursor:default}
+.strip .lamp svg{width:52px}
+.strip .lamp .st{font-size:.95rem}
+.strip .lamp .nm{display:none}
+.ttl{font-family:var(--u-r);font-weight:700}
+.sumf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.sumf>div{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:12px}
+.sumf h3{color:var(--c);font-size:1.3rem}.sumf p{font-family:var(--u-r);font-size:1.6rem;line-height:1.8}.sumf small{color:var(--u-mute);font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.links a{font-weight:700;text-decoration:none;border:2px solid var(--c);color:var(--c);background:var(--s);border-radius:var(--leaf-s);padding:6px 14px}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة التاسعة · العالَمُ قَرْيَةٌ صَغيرَة</div>
+  <h1>عَلاماتُ الإعْرابِ الأَصْلِيّةُ</h1>
+  <p class="sub">ملاحظة نحوية · الدرس ١١٢ · أرْبَعَةُ مَصابيحَ لِأرْبَعِ حالات</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c112"></div></div>
+</section>
+
+<section class="slide" data-t="المصابيح">
+ <h2 class="u-h2">أُدْرُسْ وَلاحِظْ: أرْبَعَةُ مَصابيح</h2>
+ <p class="u-lead">لِلْكَلِمَةِ المُعْرَبَةِ أرْبَعُ حالات، ولِكُلِّ حالَةٍ عَلامَةٌ أصْلِيَّةٌ في آخِرِ الكَلِمَة. اضْغَطْ كُلَّ مِصْباحٍ لِيُضيءَ.</p>
+ <div class="lamps" id="lamps"></div>
+ <div class="show" id="show"><p class="u-lead" style="text-align:center;margin:36px 0">اضْغَطْ مِصْباحًا 💡</p></div>
+</section>
+
+<section class="slide" data-t="جدول الكتاب">
+ <h2 class="u-h2">جَدْوَلُ الكِتاب</h2>
+ <div class="tree">عَلاماتُ الإعْرابِ الأَصْلِيّةُ<svg viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M168 0 V12 M42 12 H294 M42 12 V34 M126 12 V34 M210 12 V34 M294 12 V34" stroke="#c8cbd8" stroke-width="3" fill="none"/></svg></div>
+ <table class="tbl" id="tbl"></table>
+ <p class="u-lead" style="text-align:center;margin-top:10px">اضْغَطْ عَمودًا لِتُضيءَ مِصْباحَه. لاحِظِ الشَّرْطَة (—): <b>الاسْمُ لا يُجْزَم</b>، و<b>الفِعْلُ لا يُجَرّ</b>.</p>
+</section>
+
+<section class="slide" data-t="التدريب ١" data-ex>
+ <h2 class="u-h2">التَّدْريب (١): ما اسْمُ العَلامَةِ في آخِرِ الكَلِمَة؟</h2>
+ <p class="u-lead">المِثال: <span class="ttl">يَدْرُسْ</span> ← <b class="k-z mk">السُّكون</b>. اضْغَطِ المِصْباحَ الصَّحيح.</p>
+ <div class="u-prog"><i id="p1"></i></div>
+ <div class="strip" id="strip1"></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢): اضْبِطْ آخِرَ الكَلِمَةِ الَّتي تَحْتَها خَطٌّ، ثُمَّ اذْكُرِ اسْمَ العَلامَة</h2>
+ <p class="u-lead">المِثال: لِماذا لَمْ <u>تَحْضُرْ</u>؟ ← <span class="ttl">تَحْضُرْ</span> — <b class="k-z mk">السُّكون</b>. انْظُرْ إلى ما قَبْلَ الكَلِمَة!</p>
+ <div class="u-prog"><i id="p2"></i></div>
+ <div class="strip" id="strip2"></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة</h2>
+ <div class="sumf" id="sum"></div>
+ <div class="links"><a class="k-r" href="188.html">💡 الرَّفْعُ وعَلاماتُهُ كُلُّها (الدَّرْسُ ١٨٨)</a><a class="k-n" href="190.html">💡 النَّصْبُ وعَلاماتُهُ (الدَّرْسُ ١٩٠)</a><a class="k-z" href="193.html">💡 الجَزْمُ وعَلاماتُهُ (الدَّرْسُ ١٩٣)</a></div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+const ORDER=['r','n','j','z'];
+const K={r:{st:'الرَّفْع',nm:'الضَّمَّة',sym:'ـُ',ism:'الطِّفلُ',fi:'يجْلِسُ',rule:'الرَّفْعُ عَلامَتُهُ الأصْلِيَّةُ الضَّمَّة، في الاسْمِ والفِعْل.'},
+ n:{st:'النَّصْب',nm:'الفَتْحَة',sym:'ـَ',ism:'الطِّفلَ',fi:'لَنْ يجْلِسَ',rule:'النَّصْبُ عَلامَتُهُ الأصْلِيَّةُ الفَتْحَة، في الاسْمِ والفِعْل.'},
+ j:{st:'الجَرّ',nm:'الكَسْرَة',sym:'ـِ',ism:'الطِّفلِ',fi:null,rule:'الجَرُّ عَلامَتُهُ الأصْلِيَّةُ الكَسْرَة، ولا يَكونُ إلّا في الاسْم.'},
+ z:{st:'الجَزْم',nm:'السُّكون',sym:'ـْ',ism:null,fi:'لمْ يجْلِسْ',rule:'الجَزْمُ عَلامَتُهُ الأصْلِيَّةُ السُّكون، ولا يَكونُ إلّا في الفِعْل.'}};
+const SYM={r:'ُ',n:'َ',j:'ِ',z:'ْ'};
+function lampSVG(k){return `<svg viewBox="0 0 120 150" aria-hidden="true"><circle class="glow" cx="60" cy="58" r="56" fill="var(--s)"/>
+ ${[0,1,2,3,4,5,6].map(i=>{const a=(-160+i*23.3)*Math.PI/180;return `<path class="glow" d="M${60+Math.cos(a)*50} ${58+Math.sin(a)*50} L${60+Math.cos(a)*58} ${58+Math.sin(a)*58}" stroke="var(--c)" stroke-width="4" stroke-linecap="round"/>`}).join('')}
+ <path class="bulb" d="M60 14 C34 14 20 34 20 54 C20 72 32 82 38 92 L40 104 H80 L82 92 C88 82 100 72 100 54 C100 34 86 14 60 14Z" stroke-width="4"/>
+ <rect x="40" y="106" width="40" height="8" rx="3" fill="#9a9cb0"/><rect x="42" y="116" width="36" height="8" rx="3" fill="#9a9cb0"/><path d="M48 126 h24 l-6 8 h-12z" fill="#7b7e92"/>
+ <text class="sym" x="60" y="${k==='j'?70:80}" font-family="AmiriL,serif" font-weight="700" font-size="58" text-anchor="middle">${'ب'+SYM[k]}</text></svg>`}
+const lampHTML=(k,tag='button')=>`<${tag}${tag==='button'?' type="button" aria-pressed="false"':''} class="lamp k-${k}" data-k="${k}">${lampSVG(k)}<div class="st">${K[k].st}</div><div class="nm">${K[k].nm}</div></${tag}>`;
+/* المصابيح */
+$('#lamps').innerHTML=ORDER.map(k=>lampHTML(k)).join('');
+const lit=new Set();
+$$('#lamps .lamp').forEach(b=>b.onclick=()=>{const k=b.dataset.k;b.classList.add('lit');b.setAttribute('aria-pressed','true');lit.add(k);
+ const s=$('#show');s.className='show k-'+k;const d=K[k];
+ s.innerHTML=`<div class="rule">${d.rule}</div><div class="exs">
+  <div class="ex${d.ism?'':' none'}"><div class="w">${d.ism?d.ism.replace(/([^\u064B-\u0652][\u064B-\u0652]*)$/,'<span class="mk">$1</span>'):'—'}</div><div class="t">${d.ism?'اسْم':'الاسْمُ لا يُجْزَم'}</div></div>
+  <div class="ex${d.fi?'':' none'}"><div class="w">${d.fi?d.fi.replace(/([^\u064B-\u0652][\u064B-\u0652]*)$/,'<span class="mk">$1</span>'):'—'}</div><div class="t">${d.fi?'فِعْل':'الفِعْلُ لا يُجَرّ'}</div></div></div>`;
+ if(lit.size===4)s.insertAdjacentHTML('beforeend','<p class="u-fb ok" style="text-align:center">💡 أضَأْتَ المَصابيحَ الأرْبَعَة!</p>')});
+/* جدول الكتاب */
+const cell=(w)=>w?`<td>${w}</td>`:`<td class="dash">—</td>`;
+$('#tbl').innerHTML=`<thead><tr><th style="background:none;border:0"></th>${ORDER.map(k=>`<th class="k-${k}" data-k="${k}">${K[k].nm} <span style="font-family:var(--u-r);font-size:1.4em">${'ـ'+SYM[k]}</span></th>`).join('')}</tr></thead>
+ <tbody><tr><th>اِسْم:</th>${ORDER.map(k=>cell(K[k].ism).replace('<td','<td data-k="'+k+'" class="k-'+k+'"').replace('class="k-'+k+'" class="dash"','class="k-'+k+' dash"')).join('')}</tr>
+ <tr><th>فِعْل:</th>${ORDER.map(k=>cell(K[k].fi).replace('<td','<td data-k="'+k+'" class="k-'+k+'"').replace('class="k-'+k+'" class="dash"','class="k-'+k+' dash"')).join('')}</tr></tbody>`;
+$$('#tbl [data-k]').forEach(c=>{c.style.cursor='pointer';c.onclick=()=>{const k=c.dataset.k;$$('#tbl td').forEach(t=>t.classList.toggle('on',t.dataset.k===k&&!t.classList.contains('dash')))}});
+/* شريط المصابيح في التدريبين */
+const strip=id=>{$(id).innerHTML=ORDER.map(k=>lampHTML(k,'div')).join('')};strip('#strip1');strip('#strip2');
+const light=(id,k)=>{$$(id+' .lamp').forEach(l=>l.classList.toggle('lit',l.dataset.k===k))};
+const NAMES=ORDER.map(k=>K[k].nm);
+/* التدريب ١ — كلمات الكتاب */
+const T1=[['بَيْتَ','n'],['عِلْمَ','n'],['الصِّحَّةُ','r'],['يَكْتُبْ','z'],['القُرْآنُ','r'],['بالحضورِ','j'],['يَقولُ','r'],['بِكُلِّ','j'],['يَجْلِسْ','z'],['يُحَدِّثَ','n'],['بالمَسجِدِ','j']]
+ .map(([w,k])=>({q:`<span class="ttl">${w}</span>`,steps:[{ask:'ما اسْمُ العَلامَةِ في آخِرِها؟',choices:NAMES,a:ORDER.indexOf(k),keep:true,hint:'انْظُرْ إلى الحَرَكَةِ فَوْقَ الحَرْفِ الأخيرِ أوْ تَحْتَهُ 👀',then:()=>light('#strip1',k)}],
+  ok:`<span class="k-${k}" style="color:var(--c)">💡 ${K[k].nm}</span>`}));
+U.drill($('#e1'),T1,{prog:'#p1',end:'💡 أحْسَنْت! عَرَفْتَ عَلاماتِ الكَلِماتِ كُلِّها.',onEnd:()=>light('#strip1','')});
+U.onGo((i,s)=>{if(s.querySelector('#strip1'))light('#strip1','');if(s.querySelector('#strip2'))light('#strip2','')});
+/* التدريب ٢ — جمل الكتاب */
+const T2=[
+ {pre:'',w:'يَتَحَدَّث',post:' العُلَماءُ عَنِ العَوْلَمَةِ.',b:'يَتَحَدَّث',k:'r',forms:['ُ','َ','ْ'],why:'لَمْ يَسْبِقْهُ ناصِبٌ وَلا جازِم: مَرْفوعٌ بِالضَّمَّة.'},
+ {pre:'لَمْ ',w:'يَتَحَدَّث',post:' الطُّلابُ عَنِ العَوْلَمَةِ.',b:'يَتَحَدَّث',k:'z',forms:['ُ','َ','ْ'],why:'بَعْدَ «لَمْ»: مَجْزومٌ بِالسُّكون.'},
+ {pre:'لَنْ ',w:'يَتَحَدَّث',post:' التَّلاميذُ عَنِ العَوْلَمَةِ.',b:'يَتَحَدَّث',k:'n',forms:['ُ','َ','ْ'],why:'بَعْدَ «لَنْ»: مَنْصوبٌ بِالفَتْحَة.'},
+ {pre:'تَتَأَثَّرُ الدُّوَلُ الغَنِيَّةُ ',w:'وَالدُّوَل',post:' الفَقيرَةُ.',b:'وَالدُّوَل',k:'r',forms:['ُ','َ','ِ'],why:'مَعْطوفٌ عَلى الفاعِلِ «الدُّوَلُ»: مَرْفوعٌ بِالضَّمَّة.'},
+ {pre:'تُساعِدُ الدُّوَلُ الغَنِيَّةُ ',w:'الدُّوَل',post:' الفَقيرَةَ.',b:'الدُّوَل',k:'n',forms:['ُ','َ','ِ'],why:'مَفْعولٌ بِهِ: مَنْصوبٌ بِالفَتْحَة.'},
+ {pre:'تُهَيْمِنُ الدُّوَلُ الغَنِيَّةُ عَلى ',w:'الدُّوَل',post:' الفَقيرَةِ.',b:'الدُّوَل',k:'j',forms:['ُ','َ','ِ'],why:'بَعْدَ حَرْفِ الجَرِّ «عَلى»: مَجْرورٌ بِالكَسْرَة.'}];
+U.drill($('#e2'),T2.map(t=>{const right=t.b+SYM[t.k];const ch=t.forms.map(h=>t.b+h);
+ return {q:`${t.pre}<u>${t.w}</u>${t.post}`,steps:[
+  {ask:'١) اضْبِطِ الكَلِمَة:',choices:ch,a:ch.indexOf(right),r:true,keep:true,hint:'انْظُرْ ماذا قَبْلَها: لَمْ؟ لَنْ؟ حَرْفُ جَرٍّ؟ أمْ لا شَيْء؟',then:box=>{$('u',box).textContent=right}},
+  {ask:'٢) ما اسْمُ العَلامَة؟',choices:NAMES,a:ORDER.indexOf(t.k),keep:true,then:()=>light('#strip2',t.k)}],
+  ok:`<span class="k-${t.k}" style="color:var(--c)">💡 ${right} — ${K[t.k].nm}. ${t.why}</span>`}}),{prog:'#p2',end:'💡 أحْسَنْت! ضَبَطْتَ الكَلِماتِ كُلَّها.',onEnd:()=>light('#strip2','')});
+/* الخلاصة */
+$('#sum').innerHTML=ORDER.map(k=>`<div class="k-${k}"><h3>${K[k].st} ← ${K[k].nm}</h3><p>${[K[k].ism,K[k].fi].filter(Boolean).join('، ')}</p><small>${k==='j'?'في الاسْمِ فَقَطْ':k==='z'?'في الفِعْلِ فَقَطْ':'في الاسْمِ والفِعْل'}</small></div>`).join('');
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🌐 نِقاطُكَ: ${AR(U.score())} — أضَأْتَ المَصابيحَ الأرْبَعَة.`});
+U.init();
+}
+</script></body></html>

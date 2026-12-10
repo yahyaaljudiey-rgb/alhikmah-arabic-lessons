@@ -1,0 +1,178 @@
+<!--META {"unit":9,"num":"١٠٦","title":"تَرْقيقُ لامِ اسْمِ الجَلالَةِ \"الله\" وَتَفْخيمُها","title_plain":"ترقيق لام اسم الجلالة الله وتفخيمها","kind":"أصوات","desc":"درس أصوات تفاعلي: ترقيق لام اسم الجلالة وتفخيمها — «ميزان اللام» يثقل ويخفّ بحسب الحركة قبلها، مع آيات الكتاب وتدريبيه بوضع «المعلّم يقرأ» — العربية بين يديك ٢، الدرس ١٠٦"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «ميزانُ اللّام» — لام لفظ الجلالة توضع في كفّة الميزان: إن سبقتها كسرة خفّت فارتفعت (مُرَقَّقة)،
+   وإلا ثقلت فنزلت (مُفَخَّمة). الحركة التي قبلها هي التي تقرّر. لونان ثابتان في الدرس كله. */
+.k-h{--c:#b85f0e;--s:#fbecdc}.k-l{--c:#5b3aa6;--s:#ece6f8}
+.lj{color:#b3261e;font-weight:700}
+.show .pv{background:#ffe9a8;border-radius:4px}
+.tree{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:6px}
+.tree .root{font-family:var(--u-r);font-weight:700;font-size:clamp(1.6rem,3.6vw,2.3rem);background:#fff;border:3px solid var(--u-main);border-radius:var(--leaf);padding:6px 26px}
+.tree .stem{width:4px;height:26px;background:var(--u-main)}
+.tree .bar{height:4px;background:var(--u-main);width:min(560px,70%)}
+.tree .kids{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:min(760px,100%)}
+.tree .kid{display:flex;flex-direction:column;align-items:center}
+.tree .kid>div:last-child{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:12px;text-align:center;width:100%}
+.tree h3{color:var(--c);font-size:clamp(1.4rem,3vw,1.9rem)}
+.tree .kid p{font-size:1.2rem;font-weight:700}
+.tree .ex{font-family:var(--u-r);font-size:clamp(1.4rem,3vw,1.9rem);background:#fff;border-radius:12px;margin-top:8px}
+/* الميزان */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+@media(max-width:780px){.lab{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chipb{font:700 1.5rem var(--u-r);border:2.5px solid var(--u-line);background:#fff;border-radius:var(--leaf-s);padding:4px 14px;cursor:pointer;min-height:52px}
+.chipb[aria-pressed="true"]{border-color:var(--u-main);background:var(--u-main-s)}
+.chipb.seen{border-style:solid;box-shadow:inset 0 -4px 0 var(--u-leaf-s)}
+.scalebox{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:10px;text-align:center}
+.scalebox svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto}
+.phr{font-family:var(--u-r);font-size:clamp(2rem,5vw,3rem);line-height:1.7;min-height:1.7em}
+.why{font-weight:700;font-size:1.2rem;min-height:1.8em;color:var(--c,var(--u-mute))}
+/* الآيات */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.col{border:3px solid var(--c);border-radius:var(--leaf);background:var(--s);padding:12px}
+.col h3{color:var(--c);text-align:center;font-size:1.4rem}
+.col ol{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.col li{font-family:var(--u-r);font-size:clamp(1.35rem,2.7vw,1.75rem);line-height:1.9;background:#fff;border-radius:12px;padding:4px 12px}
+.col .ref,.ref{font-family:var(--u-h);font-size:.85rem;color:var(--u-mute)}
+.teacher{display:flex;align-items:center;gap:10px;justify-content:center;font-weight:700;color:var(--u-alt);font-size:1.15rem}
+.teacher svg{width:54px;height:54px}
+.veil{position:relative;border:2px dashed var(--u-line);border-radius:var(--leaf-s);padding:8px;margin-top:6px;min-height:3.4em}
+.veil .ay{filter:blur(10px);user-select:none;transition:filter .5s}
+.veil.open .ay{filter:none;user-select:auto}
+.veil .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 1.05rem var(--u-h);color:var(--u-mute)}
+.veil.open .hint{display:none}
+.peek{font:700 .95rem var(--u-h);border:2px solid var(--u-line);color:var(--u-mute);background:#fff;border-radius:var(--leaf-s);padding:3px 12px;cursor:pointer;margin-top:6px}
+.lj sup{font:700 .5em var(--u-h);color:var(--u-mute)}
+.got{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:6px}
+.got span{font:700 1.25rem var(--u-r);border:2px solid var(--c);background:var(--s);color:var(--c);border-radius:var(--leaf-s);padding:0 10px}
+.sumz{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:700px){.sumz{grid-template-columns:1fr}}
+.sumz>div{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:12px;text-align:center}
+.sumz h3{color:var(--c)}.sumz p{font-family:var(--u-r);font-size:1.6rem;line-height:1.9}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة التاسعة · العالَمُ قَرْيَةٌ صَغيرَة</div>
+  <h1>تَرْقيقُ لامِ اسْمِ الجَلالَةِ "الله" وَتَفْخيمُها</h1>
+  <p class="sub">أصوات · الدرس ١٠٦ · ميزانُ اللّام: مَتى تَخِفُّ؟ وَمَتى تَثْقُل؟</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c106"></div></div>
+</section>
+
+<section class="slide" data-t="القاعدة">
+ <h2 class="u-h2">أصْوات: لامُ اسْمِ الجَلالَةِ "الله"</h2>
+ <p class="u-lead">انْظُرْ إلى الحَرَكَةِ الَّتي <b>قَبْلَ</b> اللّام: هِيَ الَّتي تُقَرِّر.</p>
+ <div class="tree">
+  <div class="root">لامُ اسْمِ الجَلالَةِ "الله"</div><div class="stem"></div><div class="bar"></div>
+  <div class="kids">
+   <div class="kid k-l"><div class="stem" style="background:var(--c)"></div><div><h3>مُرَقَّقَة 🪶</h3><p>إذا كانَتْ مَسْبوقَةً بِكَسْرَةٍ</p><div class="ex show">بِسْ<span class="pv">مِ</span> <span class="lj">اللهِ</span></div></div></div>
+   <div class="kid k-h"><div class="stem" style="background:var(--c)"></div><div><h3>مُفَخَّمَة 🪨</h3><p>فيما عَدا ذَلِكَ</p><div class="ex show"><span class="pv">وَ</span><span class="lj">اللهُ</span> غَفورٌ</div></div></div>
+  </div>
+ </div>
+ <p class="u-lead" style="margin-top:14px;text-align:center">مُرَقَّقَة = خَفيفَة رَقيقَة · مُفَخَّمَة = ثَقيلَة مَمْلوءَة بِالصَّوْت</p>
+</section>
+
+<section class="slide" data-t="الميزان">
+ <h2 class="u-h2">ميزانُ اللّام ⚖️</h2>
+ <p class="u-lead">اخْتَرْ عِبارَة، وانْظُرْ إلى الحَرَكَةِ المُلَوَّنَةِ قَبْلَ اللّام: هَلْ تَخِفُّ اللّامُ أمْ تَثْقُل؟ ثُمَّ انْطِقْها.</p>
+ <div class="lab">
+  <div class="chips" id="chips"></div>
+  <div class="scalebox"><div class="phr show" id="phr">اخْتَرْ عِبارَة…</div><div id="scale"></div><div class="why" id="why"></div></div>
+ </div>
+</section>
+
+<section class="slide" data-t="استمع وأعد">
+ <h2 class="u-h2">اسْتَمِعْ وَأَعِدْ وَلاحِظْ</h2>
+ <p class="u-lead">🧑‍🏫 <b>المُعَلِّمُ يَقْرَأُ</b> كُلَّ آيَة، وَأنْتَ تُعيدُها. لاحِظِ الفَرْقَ بَيْنَ اللّامِ في (أ) وَ(ب).</p>
+ <div class="cols" id="cols"></div>
+ <p style="text-align:center;margin-top:12px"><button type="button" class="u-btn ghost" id="showPv">👁 ماذا قَبْلَ اللّام؟</button></p>
+</section>
+
+<section class="slide" data-t="التدريب ١" data-ex>
+ <h2 class="u-h2">التَّدْريب (١): ضَعْ (خ) أمامَ اللّامِ المُفَخَّمَةِ في لَفْظِ الجَلالَةِ، وَ(ر) أمامَ اللّامِ المُرَقَّقَةِ</h2>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢): اسْتَمِعْ، ثُمَّ أَعِدْ، وَبَيِّنْ نَوْعَ اللّامِ في لَفْظِ الجَلالَةِ</h2>
+ <p class="u-lead">🧑‍🏫 الآيَةُ مَخْفِيَّة: <b>المُعَلِّمُ يَقْرَؤُها</b>، وَأنْتَ تَسْتَمِعُ إلى كُلِّ لَفْظِ جَلالَةٍ بِالتَّرْتيب. بَعْدَ إجابَتِكَ تَظْهَرُ الآيَة، فَأعِدْ قِراءَتَها.</p>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة</h2>
+ <div class="sumz">
+  <div class="k-l"><h3>مُرَقَّقَة 🪶 — قَبْلَها كَسْرَة</h3><p>بِسْمِ اللهِ · الحَمْدُ للهِ · عَبْدِ اللهِ · في أمانِ اللهِ</p></div>
+  <div class="k-h"><h3>مُفَخَّمَة 🪨 — قَبْلَها فَتْحَة أوْ ضَمَّة، أوْ نَبْدَأُ بِها</h3><p>اللهُ رَبّي · عَبْدُ اللهِ · مِنَ اللهِ · إنْ شاءَ اللهُ</p></div>
+ </div>
+ <p class="u-lead" style="text-align:center;margin-top:12px">قُلْ: «بارَكَ اللهُ فيكَ» وَ«في أمانِ اللهِ» — وَاسْمَعِ الفَرْقَ في صَوْتِك.</p>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* ترميز النص: {..} الحرف وحركته قبل اللام، [..] لفظ الجلالة */
+const mk=(t,n)=>{let i=0;return t.replace(/\{([^}]*)\}/g,'<span class="pv">$1</span>').replace(/\[([^\]]*)\]/g,(m,x)=>`<span class="lj">${x}${n?`<sup>${AR(++i)}</sup>`:''}</span>`)};
+const plain=t=>t.replace(/[{}\[\]]/g,'');
+const VN={k:'كَسْرَة',f:'فَتْحَة',d:'ضَمَّة','0':'لا شَيْءَ قَبْلَها — نَبْدَأُ بِها'};
+const kind=v=>v==='k'?'l':'h';
+const KN={l:'مُرَقَّقَة',h:'مُفَخَّمَة'};
+/* ---------- رسم الميزان ---------- */
+function scaleSVG(a,st){const r=a*Math.PI/180,L=120,cx=200,cy=78;const R=[cx+L*Math.cos(r),cy+L*Math.sin(r)],Lf=[cx-L*Math.cos(r),cy-L*Math.sin(r)];
+ const c=st==='h'?'#b85f0e':st==='l'?'#5b3aa6':'#575a6e';
+ const pan=([x,y],inner,col)=>`<path d="M${x} ${y} L${x-48} ${y+62} M${x} ${y} L${x+48} ${y+62}" stroke="#9a96ad" stroke-width="2.5"/><path d="M${x-62} ${y+62} h124 q-10 26 -62 26 q-52 0 -62 -26z" fill="${col}"/>${inner(x,y+58)}`;
+ const lam=(x,y)=>st==='h'?`<text x="${x}" y="${y}" font-family="AmiriL,serif" font-weight="700" font-size="92" fill="${c}" stroke="${c}" stroke-width="3" text-anchor="middle">ل</text>`
+  :st==='l'?`<text x="${x}" y="${y}" font-family="AmiriL,serif" font-weight="400" font-size="92" fill="#fff" stroke="${c}" stroke-width="1.6" text-anchor="middle">ل</text>`
+  :`<text x="${x}" y="${y}" font-family="AmiriL,serif" font-weight="700" font-size="92" fill="#c8cbd8" text-anchor="middle">ل</text>`;
+ const wt=(x,y)=>`<path d="M${x-22} ${y} l6 -30 h32 l6 30z" fill="#6b6f80"/><circle cx="${x}" cy="${y-34}" r="6" fill="none" stroke="#6b6f80" stroke-width="3"/>`;
+ return ART.svg('0 0 400 270',`<rect width="400" height="270" fill="#fff"/><path d="M200 78 V236 M150 246 h100" stroke="#42287d" stroke-width="9" stroke-linecap="round"/><path d="M168 236 h64 l10 10 h-84z" fill="#42287d"/>
+  <path d="M${Lf[0]} ${Lf[1]} L${R[0]} ${R[1]}" stroke="#42287d" stroke-width="8" stroke-linecap="round"/><circle cx="200" cy="78" r="10" fill="${st?c:'#f2a93b'}"/>
+  ${pan(R,lam,st==='h'?'#fbecdc':st==='l'?'#ece6f8':'#eeeff3')}${pan(Lf,wt,'#eeeff3')}
+  <text x="200" y="30" font-family="NaskhL,serif" font-weight="700" font-size="22" fill="${c}" text-anchor="middle">${st==='h'?'ثَقيلَة ← مُفَخَّمَة':st==='l'?'خَفيفَة ← مُرَقَّقَة':'ميزانُ اللّام'}</text>`,st?`ميزان اللام: ${KN[st]}`:'ميزان اللام')}
+let ang=0,raf;
+function tilt(to,st){cancelAnimationFrame(raf);const from=ang,t0=performance.now(),D=matchMedia('(prefers-reduced-motion: reduce)').matches?1:650;
+ const f=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);ang=from+(to-from)*e;$('#scale').innerHTML=scaleSVG(ang,st);if(p<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+$('#scale').innerHTML=scaleSVG(0,'');
+const PG=[['بِسْ{مِ} [اللهِ]','k'],['{وَ}[اللهُ] غَفورٌ','f'],['عَبْ{دُ} [اللهِ]','d'],['عَبْ{دِ} [اللهِ]','k'],['مِ{نَ} [اللهِ]','f'],['الحَمْدُ {لِ}[لهِ]','k'],['[اللهُ] رَبّي','0'],['يَتَّ{قِ} [اللهَ]','k']];
+$('#chips').innerHTML=PG.map((p,i)=>`<button type="button" class="chipb" data-i="${i}" aria-pressed="false">${plain(p[0])}</button>`).join('');
+$$('#chips .chipb').forEach(b=>b.onclick=()=>{$$('#chips .chipb').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');b.classList.add('seen');
+ const [t,v]=PG[+b.dataset.i],st=kind(v);$('#phr').innerHTML=mk(t);const w=$('#why');w.className='why k-'+st;
+ w.textContent=v==='0'?`${VN[v]} ← ${KN[st]}`:`قَبْلَ اللّامِ ${VN[v]} ← ${KN[st]}`;tilt(st==='h'?16:-16,st)});
+/* ---------- استمع وأعد ولاحظ ---------- */
+const A=[['{لِ}[لهِ] مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ',''],['بِسْ{مِ} [اللهِ] الرَّحْمَنِ الرَّحِيْمِ','الفاتحة: ١'],['وَمَنْ يَتَّ{قِ} [اللهَ] يَجْعَلْ لَهُ مَخْرَجاً','الطلاق: ٢'],['إِنْ كُنَّ يُؤْمِنَّ {بِ}[اللهِ] وَالْيَوْمِ الآخِرِ','البقرة: ٢٢٨']];
+const B=[['{وَ}[اللهُ] غَفُورٌ رَحِيمٌ',''],['وَمَا بِكُم مِنْ نِعْمَةٍ فَمِ{نَ} [اللَّهِ]','النحل: ٥٣'],['يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُو{ا} [اللهَ] حَقَّ تُقَاتِهِ','آل عمران: ١٠٢'],['وَأَنَّهُ لَمَّا قَامَ عَبْ{دُ} [اللهِ] يَدْعُوهُ','الجن: ١٩']];
+const col=(h,k,L)=>`<div class="col k-${k}"><h3>${h}</h3><ol>${L.map(([t,r])=>`<li>﴿${mk(t)}﴾.${r?` <span class="ref">[${r}]</span>`:''}</li>`).join('')}</ol></div>`;
+$('#cols').innerHTML=col('(أ) مُرَقَّقَة 🪶','l',A)+col('(ب) مُفَخَّمَة 🪨','h',B);
+$('#showPv').onclick=e=>{const c=$('#cols');c.classList.toggle('show');e.target.textContent=c.classList.contains('show')?'🙈 أخْفِ التَّلْوين':'👁 ماذا قَبْلَ اللّام؟';
+ if(c.classList.contains('show'))$('#showPv').insertAdjacentHTML('afterend',$('#pvn')?'':'<span id="pvn" class="u-lead" style="display:block;margin-top:6px">في (أ) قَبْلَ اللّامِ <b>كَسْرَة</b>: لِـ، مِـ، قِـ، بِـ. وَفي (ب) <b>فَتْحَة</b> أوْ <b>ضَمَّة</b>: وَ، نَ، (اتَّقُوا ← قُـ)، دُ.</span>')};
+/* ---------- التدريب ١ ---------- */
+const mini=st=>st==='h'?'🪨':'🪶';
+const T1=[['﴿بِسْ{مِ} [اللهِ] الرَّحْمَنِ الرَّحِيْمِ﴾.','k'],['﴿وَكَفَى {بِ}[اللَّهِ] وَكِيلاً﴾.','k'],['كِتابُ عبْ{دِ} [اللهِ] جَديدٌ.','k'],['[اللهُ] رَبّي.','0'],['جاءَ عب{دُ} [اللهِ].','d'],['هذا فَضْلٌ مِ{نَ} [اللهِ].','f'],['فَحَصَ الطَّبيبُ عَبْ{دَ} [اللهِ].','f'],
+ ['وفَّقَ{كَ} [اللهُ].','f'],['في أما{نِ} [اللهِ].','k'],['إنْ شا{ءَ} [اللهُ].','f'],['بارَ{كَ} [اللهُ] فيكَ.','f'],['جزا{كَ} [اللهُ] خيراً.','f'],['السَّلامُ عَليكُمْ ورَحْمَ{ةُ} [اللهِ].','d'],['الحَمْدُ {ل}[لهِ].','k']];
+U.drill($('#e1'),T1.map(([t,v])=>{const st=kind(v);return {q:t.replace(/\{([^}]*)\}/g,'$1').replace(/\[([^\]]*)\]/g,'<span class="lj">$1</span>'),
+ steps:[{ask:'اللّامُ في لَفْظِ الجَلالَة:',choices:['(خ) مُفَخَّمَة','(ر) مُرَقَّقَة'],a:st==='h'?0:1,keep:true,hint:'انْظُرْ إلى الحَرْفِ الَّذي قَبْلَ اللّام: ما حَرَكَتُه؟'}],
+ ok:`<span class="k-${st}" style="color:var(--c)">${mini(st)} ✔ (${st==='h'?'خ':'ر'}) — <span class="show" style="font-family:var(--u-r);font-size:1.3em">${mk(t.replace(/[﴿﴾]/g,''))}</span> ${v==='0'?'نَبْدَأُ بِها، فَلا كَسْرَةَ قَبْلَها':'قَبْلَها '+VN[v]}</span>`}}),{prog:'#p1'});
+/* ---------- التدريب ٢: المعلّم يقرأ ---------- */
+const TEACH=ART.svg('0 0 60 60',`<circle cx="30" cy="30" r="29" fill="#ece6f8"/>${ART.person(30,58,'#5b3aa6',{cap:'#fff',s:.62,arm:'up'})}`,'المعلّم');
+const T2=[['وَاسْتَغْفِ{رُوا} [اللهَ] إِ{نَّ} [اللهَ] غَفُورٌ رَحِيمٌ','المزمل: ٢٠',[['اسْتَغْفِرُوا اللهَ','d'],['إِنَّ اللهَ','f']]],
+ ['قُلْ {هُوَ} [اللهُ] أَحَدٌ ۝ [اللهُ] الصَّمَدُ','الإخلاص: ١-٢',[['هُوَ اللهُ','f'],['اللهُ الصَّمَدُ','0']]],
+ ['بِسْ{مِ} [اللهِ] الرَّحْمَنِ الرَّحِيْمِ ۝ الْحَمْدُ {لِ}[لهِ] رَبِّ الْعَالَمِينَ','الفاتحة: ١-٢',[['بِسْمِ اللهِ','k'],['لِلهِ','k']]],
+ ['يَا أَيُّهَا الَّذِينَ آمَنُوا لا تُقَدِّمُوا بَيْنَ يَدَ{يِ} [اللهِ] وَرَسُولِهِ وَاتَّقُو{ا} [اللهَ] إِ{نَّ} [اللهَ] سَمِيعٌ عَلِيمٌ','الحجرات: ١',[['يَدَيِ اللهِ','k'],['وَاتَّقُوا اللهَ','d'],['إِنَّ اللهَ','f']]],
+ ['إِنَّ أَكْرَمَكُمْ عِنْ{دَ} [اللهِ] أَتْقَاكُمْ إِ{نَّ} [اللهَ] عَلِيمٌ خَبِيرٌ','الحجرات: ١٣',[['عِنْدَ اللهِ','f'],['إِنَّ اللهَ','f']]],
+ ['فَضْلاً مِ{نَ} [اللهِ] وَنِعْمَةً {وَ}[اللهُ] عَلِيمٌ حَكِيمٌ','الحجرات: ٨',[['مِنَ اللهِ','f'],['وَاللهُ','f']]]];
+const ORD=['الأوَّل','الثّاني','الثّالِث'];
+U.drill($('#e2'),T2.map(([t,ref,occ])=>({q:`<div class="teacher">${TEACH}<span>المُعَلِّمُ يَقْرَأُ الآيَةَ… لَفْظُ الجَلالَةِ فيها ${occ.length===2?'مَرَّتانِ':'ثَلاثُ مَرّاتٍ'}</span></div><div class="veil"><div class="ay">﴿${mk(t,1)}﴾. <span class="ref">[${ref}]</span></div><div class="hint">🔒 الآيَةُ مَخْفِيَّة</div></div><button type="button" class="peek">👁 أظْهِرِ الآيَة (لِلْمُعَلِّم)</button><div class="got"></div>`,
+ steps:occ.map(([ph,v],j)=>({ask:`لَفْظُ الجَلالَةِ ${ORD[j]} (${AR(j+1)}): اللّامُ…`,choices:['مُفَخَّمَة 🪨','مُرَقَّقَة 🪶'],a:kind(v)==='h'?0:1,keep:true,
+  then:b=>{$('.got',b).insertAdjacentHTML('beforeend',`<span class="k-${kind(v)}">${AR(j+1)}. ${ph}: ${KN[kind(v)]}</span>`);if(j===occ.length-1){$('.veil',b).classList.add('open','show');const p=$('.peek',b);if(p)p.remove()}}})),
+ ok:'✔ أحْسَنْت — الآنَ أعِدْ قِراءَةَ الآيَةِ، وَأعْطِ كُلَّ لامٍ حَقَّها.'})),{prog:'#p2'});
+document.addEventListener('click',e=>{const k=e.target.closest('.peek');if(k){const v=k.previousElementSibling;v.classList.toggle('open');k.textContent=v.classList.contains('open')?'🙈 أخْفِ الآيَة':'👁 أظْهِرِ الآيَة (لِلْمُعَلِّم)'}});
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🌐 نِقاطُكَ: ${AR(U.score())} — ميزانُكَ دَقيقٌ ⚖️`});
+U.init();
+}
+</script></body></html>

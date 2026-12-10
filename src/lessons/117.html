@@ -1,0 +1,161 @@
+<!--META {"unit":9,"num":"١١٧","title":"حَذْفُ أَلِفِ (ما) الاسْتِفْهامِيَّةِ","title_plain":"حذف ألف (ما) الاستفهامية","kind":"الخطّ والإملاء","ruqaa":true,"desc":"درس الخط والإملاء التفاعلي: حروف الرقعة النازلة تحت السطر وما ليس بداخله فراغ وما بداخله فراغ بلوح تتبّع، وحذف ألف (ما) الاستفهامية بعد حروف الجر (لِمَ، بِمَ، عَمَّ، مِمَّ، فيمَ، إلامَ، عَلامَ، حَتّامَ) — العربية بين يديك ٢، الدرس ١١٧"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «الألِفُ الطّائِرَة» — حرف الجر يلتقي «ما» في سؤال، فتطير ألفها من الكلمة وتبقى الفتحة على الميم.
+   والخط: ثلاث مجموعات من حروف الرقعة على سطر حقيقي، ولوح نتتبّع عليه. */
+.rq{font-family:"ArefRuqaa",var(--u-r)}
+.grps{display:flex;flex-direction:column;gap:12px}
+.grp{background:#fff;border:2px solid var(--u-line);border-inline-start:6px solid var(--c);border-radius:var(--leaf);padding:10px 14px}
+.grp h3{font-size:clamp(1.05rem,2.2vw,1.25rem);color:var(--c);margin-bottom:2px}
+.g1{--c:#5b3aa6}.g2{--c:#b85f0e}.g3{--c:#1f8a6a}
+.lin{position:relative;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.9;text-align:center;letter-spacing:.12em;word-spacing:.25em;color:var(--u-ink)}
+.lin .bm{display:inline-block;width:0;height:0}
+.lin span{position:relative;z-index:1}
+.boardwrap{position:relative;background:#fffdf7;border:2px solid #e0d8c4;border-radius:var(--leaf);overflow:hidden;touch-action:none}
+.boardwrap .guide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 16px;font-size:clamp(2rem,5.4vw,3.6rem);color:#15212b;opacity:.17;pointer-events:none;text-align:center;line-height:1.5;user-select:none;letter-spacing:.12em;word-spacing:.25em}
+.boardwrap canvas{display:block;width:100%;height:clamp(210px,36vh,310px);cursor:crosshair}
+.boardwrap .base{position:absolute;inset-inline:16px;bottom:38%;border-bottom:2px dashed #e0d8c4;pointer-events:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.rule{background:#fff;border:3px solid var(--u-alt);border-radius:var(--leaf-s);padding:10px 14px;text-align:center;font-weight:700;font-size:clamp(1.15rem,2.4vw,1.45rem);color:var(--u-alt);margin-bottom:12px}
+.fly{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:860px){.fly{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fc{position:relative;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:10px 8px 8px;text-align:center;cursor:pointer;font:inherit;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.fc:hover{border-color:var(--u-main)}
+.fc .eq{font-family:var(--u-r);font-weight:700;font-size:clamp(1.6rem,3.6vw,2.2rem);line-height:1.6}
+.fc .eq .p{color:var(--u-main-d)}.fc .eq .m{color:var(--u-alt)}
+.fc .eq .ghost{color:transparent}
+.fc .res{font-family:var(--u-r);font-weight:700;font-size:clamp(2rem,4.6vw,2.8rem);line-height:1.4;color:var(--u-main-d)}
+.fc .ex{font-family:var(--u-r);font-size:clamp(1.15rem,2.4vw,1.4rem);color:var(--u-ink)}
+.fc .tip{font-size:.85rem;color:var(--u-mute);font-weight:700}
+.fc[data-done="1"]{border-color:var(--u-leaf);background:var(--u-leaf-s)}
+.fc .hint{font-size:.9rem;color:var(--u-mute);font-weight:700}
+.alif{position:fixed;z-index:20;font-family:var(--u-r);font-weight:700;color:var(--u-alt);pointer-events:none;animation:flyout 1s cubic-bezier(.3,.1,.6,1) forwards}
+@keyframes flyout{0%{transform:none;opacity:1}30%{transform:translateY(-30px) rotate(-15deg) scale(1.3);opacity:1}100%{transform:translate(-60px,-180px) rotate(-120deg) scale(.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.alif{display:none}}
+.qv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.qv{grid-template-columns:1fr}}
+.qv>div{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:12px 14px;text-align:center}
+.qv .ay{font-family:var(--u-r);font-size:clamp(1.6rem,3.6vw,2.2rem);line-height:2}
+.qv .ay b{color:var(--u-alt)}
+.qv small{font-family:var(--u-h);color:var(--u-mute);font-weight:700}
+.dict{text-align:center}
+.dict .big{font-family:var(--u-r);font-size:clamp(2rem,5vw,3.3rem);min-height:1.7em;line-height:1.7}
+.dict .hide{filter:blur(14px);user-select:none}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة التاسعة · العالَمُ قَرْيَةٌ صَغيرَة</div>
+  <h1>حَذْفُ أَلِفِ (ما) الاسْتِفْهامِيَّةِ</h1>
+  <p class="sub">الخطّ والإملاء · الدرس ١١٧ · خَطُّ الرُّقْعَة · الألِفُ الطّائِرَة 🕊️</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c117"></div></div>
+</section>
+
+<section class="slide" data-t="الخطّ: لاحظ">
+ <h2 class="u-h2">الخَطّ: خَطُّ الرُّقْعَة</h2>
+ <p class="u-lead">لاحِظِ الحُروفَ عَلى السَّطْر في كُلِّ مَجْموعَة.</p>
+ <div class="grps">
+  <div class="grp g1"><h3>❊ كُلُّ هَذِهِ الحُروفِ يَنْزِلُ جُزْءٌ مِنْها تَحْتَ السَّطْرِ دونَ غَيْرِها.</h3><div class="lin rq"><span>ج ح خ ع غ م<b class="bm"></b></span></div></div>
+  <div class="grp g2"><h3>❊ هَذِهِ حُروفٌ لَيْسَ بِداخِلِها فَراغ.</h3><div class="lin rq"><span>ـعـ ـغـ ف ق و<b class="bm"></b></span></div></div>
+  <div class="grp g3"><h3>❊ هَذِهِ حُروفٌ بِداخِلِها فَراغ.</h3><div class="lin rq"><span>جـ حـ خـ صـ ضـ ع غ ط ظ ـفـ ـقـ كلا هـ ه ـه<b class="bm"></b></span></div></div>
+ </div>
+</section>
+
+<section class="slide" data-t="الخطّ: اكتب">
+ <h2 class="u-h2">اكْتُبْها بِخَطِّ الرُّقْعَة</h2>
+ <p class="u-lead">اخْتَرِ المَجْموعَة، وَتَتَبَّعْ حُروفَها بِإصْبَعِكَ أَوْ بِالفَأْرَة، ثُمَّ اكْتُبْها في دَفْتَرِكَ سَطْرَيْن.</p>
+ <div class="boardwrap"><div class="guide rq" id="guide">ج ح خ ع غ م</div><div class="base"></div><canvas id="cv" aria-label="لوح الكتابة"></canvas></div>
+ <div class="tools"><button type="button" class="u-btn ghost" data-line="0">النّازِلَةُ تَحْتَ السَّطْر</button><button type="button" class="u-btn ghost" data-line="1">لَيْسَ بِداخِلِها فَراغ</button><button type="button" class="u-btn ghost" data-line="2">بِداخِلِها فَراغ</button><button type="button" class="u-btn ghost" id="tg">أخْفِ الدَّليل</button><button type="button" class="u-btn alt" id="clr">امْسَحِ اللَّوْح</button></div>
+</section>
+
+<section class="slide" data-t="الإملاء">
+ <h2 class="u-h2">الإمْلاء: حَذْفُ أَلِفِ (ما) الاسْتِفْهامِيَّة</h2>
+ <div class="rule">(ما) الاسْتِفْهامِيَّةُ بَعْدَ حُروفِ الجَرِّ تُحْذَفُ أَلِفُها، وَتَبْقى الفَتْحَةُ عَلى الميم.</div>
+ <p class="u-lead">اضْغَطْ كُلَّ بِطاقَة: يَلْتَقي حَرْفُ الجَرِّ بِـ«ما»… فَتَطيرُ الألِف 🕊️</p>
+ <div class="fly" id="fly"></div>
+</section>
+
+<section class="slide" data-t="الكتابة الصحيحة" data-ex>
+ <h2 class="u-h2">أَيُّها الكِتابَةُ الصَّحيحَة؟</h2>
+ <p class="u-lead">«ما» هُنا في سُؤال، وَقَبْلَها حَرْفُ جَرّ.</p>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="من القرآن">
+ <h2 class="u-h2">وَفي القُرْآنِ الكَريم</h2>
+ <p class="u-lead">القاعِدَةُ نَفْسُها في كِتابِ اللهِ: حَرْفُ جَرٍّ + «ما» في سُؤال ← بِلا ألِف.</p>
+ <div class="qv">
+  <div><div class="ay">﴿<b>عَمَّ</b> يَتَسَاءَلُونَ﴾</div><small>[النبأ: ١] · عَنْ + ما</small></div>
+  <div><div class="ay">﴿<b>فِيمَ</b> أَنْتَ مِنْ ذِكْرَاهَا﴾</div><small>[النازعات: ٤٣] · في + ما</small></div>
+  <div><div class="ay">﴿يَا أَيُّهَا الَّذِينَ آمَنُوا <b>لِمَ</b> تَقُولُونَ مَا لَا تَفْعَلُونَ﴾</div><small>[الصف: ٢] · لِـ + ما</small></div>
+  <div><div class="ay">﴿فَ<b>بِمَ</b> تُبَشِّرُونَ﴾</div><small>[الحجر: ٥٤] · بِـ + ما</small></div>
+ </div>
+</section>
+
+<section class="slide" data-t="تدريب: الإملاء">
+ <h2 class="u-h2">تَدْريب: اكْتُبْ ما يُمْلى عَلَيْك</h2>
+ <p class="u-lead">المُعَلِّمُ يَقْرَأُ الجُمْلَة، وَأَنْتَ تَكْتُبُها في دَفْتَرِك، ثُمَّ اكْشِفْها لِتُصَحِّحَ بِنَفْسِك.</p>
+ <div class="u-card dict"><div class="u-num" id="dn"></div><div class="big hide" id="dw"></div>
+  <div class="tools"><button type="button" class="u-btn" id="show">👁️ اكْشِفِ الجُمْلَة</button><button type="button" class="u-btn ghost" id="dnext">الجُمْلَةُ التّالِيَة</button></div></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة</h2>
+ <div class="u-sum">
+  <div><b>حَرْفُ جَرٍّ + ما (في سُؤال)</b><p class="u-text">لِمَ · بِمَ · فيمَ · عَمَّ · مِمَّ</p></div>
+  <div><b>وَتُكْتَبُ الألِفُ المَقْصورَةُ ألِفًا</b><p class="u-text">إلامَ · عَلامَ · حَتّامَ</p></div>
+  <div><b>خَطُّ الرُّقْعَة</b><p class="u-text rq">ج ح خ ع غ م</p></div>
+ </div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* لوح الكتابة */
+const cv=$('#cv'),ctx=cv.getContext('2d');let drawing=false,last=null;
+function fit(){const r=cv.getBoundingClientRect();if(!r.width)return;const d=window.devicePixelRatio||1;
+ cv.width=r.width*d;cv.height=r.height*d;ctx.scale(d,d);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#5b3aa6';ctx.lineWidth=5}
+const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.beginPath();ctx.moveTo(...last);ctx.lineTo(...p);ctx.stroke();last=p});
+['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,()=>{drawing=false}));
+$('#clr').onclick=()=>{ctx.clearRect(0,0,cv.width,cv.height)};
+const GL=['ج ح خ ع غ م','ـعـ ـغـ ف ق و','جـ حـ خـ صـ ضـ ع غ ط ظ ـفـ ـقـ كلا هـ ه ـه'];
+$$('[data-line]').forEach(b=>b.onclick=()=>{$('#guide').textContent=GL[+b.dataset.line];$('#clr').click()});
+$('#tg').onclick=()=>{const g=$('#guide');const h=g.style.visibility==='hidden';g.style.visibility=h?'visible':'hidden';$('#tg').textContent=h?'أخْفِ الدَّليل':'أظْهِرِ الدَّليل'};
+const baseL=s=>$$('.lin',s).forEach(l=>{const m=$('.bm',l);const lh=parseFloat(getComputedStyle(l).lineHeight),o=(m.getBoundingClientRect().top-l.getBoundingClientRect().top)%lh;l.style.backgroundImage=`repeating-linear-gradient(transparent 0 ${o-1}px,#c9c3dc ${o-1}px ${o+1}px,transparent ${o+1}px ${lh}px)`});
+U.onGo((i,s)=>{if(s.querySelector('.lin'))requestAnimationFrame(()=>baseL(s))});window.addEventListener('resize',()=>{const s=$('.slide.on');if(s)baseL(s)});
+if(document.fonts)document.fonts.ready.then(()=>{const s=$('.slide.on');if(s)baseL(s)});
+U.onGo((i,s)=>{if(s.contains(cv))requestAnimationFrame(fit)});window.addEventListener('resize',fit);
+/* الألف الطائرة: [حرف الجر، الناتج، مثال الكتاب، ملاحظة] */
+const F=[['عَنْ','عَمَّ','عَمَّ تَسْأَلُ؟','النّونُ دَخَلَتْ في الميم: مّ'],['إلى','إلامَ','إلامَ تُسافِرُ؟','«إلى» صارَتْ «إلا»'],['مِنْ','مِمَّ','مِمَّ أَنْتَ خائِفٌ؟','النّونُ دَخَلَتْ في الميم: مّ'],['لِـ','لِمَ','لِمَ حَضَرْتَ؟',''],
+ ['بِـ','بِمَ','بِمَ تُسافِرُ؟',''],['في','فيمَ','فيمَ تَتَناقَشانِ؟',''],['عَلى','عَلامَ','عَلامَ أَنْتَ قَلِقٌ؟','«عَلى» صارَتْ «عَلا»'],['حَتّى','حَتّامَ','حَتّامَ تَنْتَظِرُ هُنا؟','«حَتّى» صارَتْ «حَتّا»']];
+const seen=new Set();
+const face=(f,i)=>`<div class="eq"><span class="p">${f[0]}</span> + <span class="m">م<span class="a">ا</span></span>؟</div><div class="hint">اضْغَطْ ←</div>`;
+$('#fly').innerHTML=F.map((f,i)=>`<button type="button" class="fc" data-i="${i}" aria-label="${f[0]} + ما">${face(f,i)}</button>`).join('');
+$$('.fc').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,f=F[i];if(b.dataset.done==='1'){b.dataset.done='0';b.innerHTML=face(f,i);return}
+ const a=$('.a',b);const r=a.getBoundingClientRect();const cs=getComputedStyle(a);
+ const fl=document.createElement('span');fl.className='alif';fl.textContent='ا';fl.style.left=r.left+'px';fl.style.top=r.top+'px';fl.style.fontSize=cs.fontSize;fl.style.lineHeight=cs.lineHeight;document.body.appendChild(fl);
+ a.classList.add('ghost');setTimeout(()=>fl.remove(),1100);
+ setTimeout(()=>{b.dataset.done='1';b.innerHTML=`<div class="res">${f[1]}</div><div class="ex">${f[2]}</div>${f[3]?`<div class="tip">${f[3]}</div>`:''}`;
+  if(!seen.has(i)){seen.add(i);U.addScore(1)}if(seen.size===F.length)U.markDone(b.closest('.slide'))},matchMedia('(prefers-reduced-motion:reduce)').matches?0:650)});
+/* أيها الصحيحة: [الجملة بلا الكلمة، الصحيح، خطأ١، خطأ٢، الأصل، أصلان خاطئان] */
+const D=[['… تَسْأَلُ؟','عَمَّ','عَمّا','عَنْ ما','عَنْ + ما',['عَلى + ما','مِنْ + ما']],['… تُسافِرُ؟','إلامَ','إلى ما','إلاما','إلى + ما',['عَلى + ما','لِـ + ما']],
+ ['… أَنْتَ خائِفٌ؟','مِمَّ','مِمّا','مِنْ ما','مِنْ + ما',['مَعَ + ما','عَنْ + ما']],['… حَضَرْتَ؟','لِمَ','لِما','لَمْ','لِـ + ما',['بِـ + ما','في + ما']],
+ ['… تُسافِرُ؟','بِمَ','بِما','بِمْ','بِـ + ما',['لِـ + ما','في + ما']],['… تَتَناقَشانِ؟','فيمَ','فيما','في مَ','في + ما',['بِـ + ما','إلى + ما']],
+ ['… أَنْتَ قَلِقٌ؟','عَلامَ','عَلى ما','عَلاما','عَلى + ما',['إلى + ما','حَتّى + ما']],['… تَنْتَظِرُ هُنا؟','حَتّامَ','حَتّى ما','حَتّاما','حَتّى + ما',['عَلى + ما','عَنْ + ما']]];
+U.drill($('#e1'),D.map(([s,ok,w1,w2,o,wo])=>({q:s.replace('…','<u>……</u>'),steps:[{ask:'١) اخْتَرِ الكِتابَةَ الصَّحيحَة:',choices:[ok,w1,w2],a:0,r:true,then:b=>{$('u',b).textContent=ok},hint:'«ما» في سُؤالٍ بَعْدَ حَرْفِ جَرّ ← تُحْذَفُ ألِفُها 🕊️'},
+ {ask:`٢) «${ok}» أَصْلُها:`,choices:[o,...wo],a:0,r:true}],ok:`✔ ${o} = ${ok}`})),{prog:'#p1',shuffle:true});
+/* الإملاء: جمل الكتاب */
+const DT=F.map(f=>f[2]);
+let di=0;const dshow=()=>{$('#dn').textContent=`${AR(di+1)} / ${AR(DT.length)}`;$('#dw').textContent=DT[di];$('#dw').classList.add('hide')};
+$('#show').onclick=()=>{$('#dw').classList.remove('hide')};$('#dnext').onclick=()=>{di=(di+1)%DT.length;dshow()};dshow();
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🌐 نِقاطُكَ: ${AR(U.score())} — طارَتِ الألِفُ وَبَقِيَتِ الفَتْحَة 🕊️`});
+U.init();
+}
+</script></body></html>

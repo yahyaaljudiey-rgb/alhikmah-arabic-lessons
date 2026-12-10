@@ -1,0 +1,237 @@
+<!--META {"unit":10,"num":"١٢٨","title":"حَذْفُ نونِ المُثَنّى وَجَمْعِ المُذَكَّرِ السّالِمِ عِنْدَ الإضافَةِ","title_plain":"حذف نون المثنى وجمع المذكر السالم عند الإضافة","kind":"ملاحظة نحوية","desc":"درس قواعد تفاعلي: حذف نون المثنى وجمع المذكر السالم عند الإضافة — «يَدًا بِيَد»: حين تُمسك الكلمةُ بيد الاسم الذي بعدها تسقط النون، مع أمثلة الكتاب وتدريباته الخمسة والآيات — العربية بين يديك ٢، الدرس ١٢٨"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «يَدًا بِيَد» — المثنى والجمع يقفان وحدهما ومعهما النون؛ فإذا أمسكت الكلمةُ بيد الاسم الذي بعدها (الإضافة)
+   سقطت النونُ من بينهما، لأنها كانت تفصل اليدين. لون ثابت: المثنى أزرق، الجمع وردي، النون برتقالية. */
+.k-d{--c:#0a7398;--s:#def2f8}.k-j{--c:#b8376a;--s:#fbe4ee}
+.mk{color:var(--c);font-weight:700}
+.nn{color:#c95a0c;font-weight:700}
+.gn{color:#c95a0c;opacity:.6;text-decoration:line-through;text-decoration-thickness:3px;font-size:.7em}
+/* ادرس ولاحظ */
+.tbl{display:flex;flex-direction:column;gap:8px}
+.tbl .hd{display:grid;grid-template-columns:1fr 64px 1fr;text-align:center;font-weight:700;color:var(--u-main-d)}
+.row{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;gap:0;width:100%;border:2px solid var(--u-line);background:#fff;border-radius:var(--leaf);padding:4px 10px;cursor:pointer;font:inherit;text-align:center}
+.row:hover{border-color:var(--u-main)}
+.row .s{font-family:var(--u-r);font-size:clamp(1.25rem,2.8vw,1.75rem);line-height:1.8}
+.row .ar{font-size:1.4rem;color:var(--u-mute)}
+.row[aria-pressed="true"]{border-color:var(--c);background:var(--s)}
+.row .w{border-bottom:3px solid transparent}
+.row[aria-pressed="true"] .w{border-color:var(--c);color:var(--c);font-weight:700}
+.row[aria-pressed="true"] .fl{color:#c95a0c}
+@media(max-width:700px){.row,.tbl .hd{grid-template-columns:1fr 34px 1fr;padding:4px 6px}}
+.tip{margin-top:12px;background:#fff8ef;border:2px dashed #e7b98b;border-radius:var(--leaf);padding:10px 14px;font-weight:700;font-size:1.1rem;text-align:center;min-height:2.6em}
+/* يدًا بيد */
+.hh{display:grid;grid-template-columns:230px 1fr;gap:16px}
+@media(max-width:760px){.hh{grid-template-columns:1fr}}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.pick button{font:700 1.15rem var(--u-r);border:2px solid var(--u-line);background:#fff;border-radius:var(--leaf-s);padding:6px 12px;cursor:pointer;min-height:46px;flex:1 1 96px}
+.pick button.k-d{border-inline-start:6px solid var(--c)}.pick button.k-j{border-inline-start:6px solid var(--c)}
+.pick button[aria-pressed="true"]{background:var(--c);color:#fff;border-color:var(--c)}
+.pick button.seen::after{content:" ✓";font-size:.8em}
+.bench{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:14px 12px 16px;text-align:center;min-height:330px;position:relative;overflow:hidden}
+.scene{display:flex;justify-content:center;align-items:flex-end;gap:0;min-height:190px;direction:rtl}
+.card{display:flex;flex-direction:column;align-items:center}
+.card svg{width:clamp(64px,14vw,96px);height:auto;display:block}
+.card .wd{font-family:var(--u-r);font-weight:700;font-size:clamp(2.2rem,6.4vw,3.8rem);line-height:1.4;white-space:nowrap}
+.card.a .wd{color:var(--c)}
+.card.b .wd{color:var(--u-ink)}
+.gapz{width:clamp(40px,10vw,110px);transition:width .7s ease;display:flex;align-items:flex-end;justify-content:center;padding-bottom:.4em}
+.nun{display:inline-block;font-family:var(--u-r);font-weight:700;font-size:clamp(2.2rem,6.4vw,3.8rem);color:#c95a0c;background:#fff1e3;border:2px solid #f0c49a;border-radius:18px;padding:0 .2em;line-height:1.3;transition:transform .8s cubic-bezier(.5,-.3,.7,1),opacity .8s}
+.al{color:#c95a0c}
+.al.fall,.nun.fall{transform:translateY(150px) rotate(30deg);opacity:0}
+.al{display:inline-block;transition:transform .8s cubic-bezier(.5,-.3,.7,1),opacity .8s}
+.scene.join .gapz{width:10px}
+.arm{stroke:var(--c);stroke-width:7;stroke-linecap:round;fill:none}
+.card.b .arm{stroke:#6b7a85}
+.hand{transition:transform .7s}
+.scene.join .card.a .hand{transform:translate(-14px,0)}
+.scene.join .card.b .hand{transform:translate(14px,0)}
+.lbls{display:flex;justify-content:center;gap:24px;margin-top:4px;font-weight:700;min-height:1.6em}
+.lbls span{border-radius:var(--leaf-s);padding:2px 12px}
+.lbls .l1{background:var(--s);color:var(--c)}.lbls .l2{background:var(--u-smog-s);color:var(--u-mute)}
+.bench .why{font-weight:700;font-size:1.15rem;color:var(--c);min-height:1.8em;margin:6px 0}
+@media(prefers-reduced-motion:reduce){.nun,.al,.gapz,.hand{transition:none}}
+.ayah{font-family:var(--u-r);line-height:2.1}
+.ayah small{font-family:var(--u-h);font-size:.45em;color:var(--u-mute);white-space:nowrap}
+.u-opt.ay{font-family:var(--u-r);font-size:clamp(1.3rem,3vw,1.7rem)}
+.sumh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.sumh{grid-template-columns:1fr}}
+.sumh>div{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:12px 14px}
+.sumh h3{color:var(--c);font-size:1.3rem}
+.sumh p{font-family:var(--u-r);font-size:clamp(1.35rem,2.8vw,1.7rem);line-height:2}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة العاشرة · النَّظافَة</div>
+  <h1>حَذْفُ نونِ المُثَنّى وَجَمْعِ المُذَكَّرِ السّالِمِ عِنْدَ الإضافَةِ</h1>
+  <p class="sub">ملاحظة نحوية · الدرس ١٢٨ · يَدًا بِيَد 🤝: حينَ تُمْسِكُ الكَلِمَةُ بِيَدِ جارَتِها تَسْقُطُ النّون</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c128"></div></div>
+</section>
+
+<section class="slide" data-t="ادرس ولاحظ">
+ <h2 class="u-h2">أُدْرُسْ وَلاحِظْ</h2>
+ <p class="u-lead">اضْغَطْ كُلَّ سَطْرٍ، وَقارِنِ الكَلِمَةَ في (أ) بِالكَلِمَةِ في (ب). ماذا سَقَطَ؟</p>
+ <div class="tbl" id="tbl"><div class="hd"><span>(أ)</span><span></span><span>(ب)</span></div></div>
+ <div class="tip" id="tip">👆 اضْغَطْ سَطْرًا</div>
+</section>
+
+<section class="slide" data-t="يدًا بيد">
+ <h2 class="u-h2">يَدًا بِيَد 🤝</h2>
+ <p class="u-lead">النّونُ تَقِفُ بَيْنَ الكَلِمَتَيْنِ. اخْتَرْ كَلِمَةً، ثُمَّ اضْغَطْ «أمْسِكْ بِيَدِه» وانْظُرْ ماذا يَحْدُث. (جَرِّبْ ثَلاثَ كَلِماتٍ عَلى الأقَلّ)</p>
+ <div class="hh"><div class="pick" id="pick"></div>
+  <div class="bench" id="bench"><div class="scene" id="scene"></div><div class="lbls" id="lbls"></div><div class="why" id="why"></div>
+   <button type="button" class="u-btn" id="hold">🤝 أمْسِكْ بِيَدِه</button></div></div>
+</section>
+
+<section class="slide" data-t="القاعدة">
+ <h2 class="u-h2">القاعِدَة</h2>
+ <div class="sumh">
+  <div class="k-d"><h3>المُثَنّى</h3><p>قَلَما<span class="gn">نِ</span> سَعيدٍ جَديدانِ.<br>كَتَبْتُ بِقَلَمَيْ<span class="gn">نِ</span>كَ ← بِقَلَمَيْكَ.</p></div>
+  <div class="k-j"><h3>جَمْعُ المُذَكَّرِ السّالِم</h3><p>هَؤُلاءِ مُسْلِمو<span class="gn">نَ</span> الهِنْدِ.<br>هَذا الكِتابُ لِمُعَلِّمي<span class="gn">نَ</span>هِمْ ← لِمُعَلِّميهِمْ.</p></div>
+ </div>
+ <div class="u-card" style="margin-top:12px;text-align:center">
+  <p class="u-text"><b>إذا أُضيفَ المُثَنّى أوْ جَمْعُ المُذَكَّرِ السّالِمِ إلى اسْمٍ أوْ ضَميرٍ <span class="nn">حُذِفَتْ نونُهُما</span>.</b></p>
+  <p class="u-lead" style="margin-top:6px">وَتَسْقُطُ «ال» مِنَ المُضافِ أيْضًا: <b>المُهَنْدِسينَ</b> ← <b>مُهَنْدِسي الشَّرِكَة</b>.</p>
+  <p class="u-lead" style="margin-top:6px">🔁 تَذَكَّرْ: رَأَيْتَ النّونَ تَسْقُطُ مِنَ <b>الأفْعالِ</b> الخَمْسَةِ في النَّصْبِ وَالجَزْم (الدَّرْسانِ ١٩٠ و١٩٣). واليَوْمَ تَسْقُطُ مِنَ <b>الأسْماءِ</b> بِالإضافَة.</p>
+ </div>
+</section>
+
+<section class="slide" data-t="التدريب ١" data-ex>
+ <h2 class="u-h2">التَّدْريب (١): اجْعَلِ الكَلِمَةَ الَّتي تَحْتَها خَطٌّ مَرَّةً لِلْمُثَنّى وَمَرَّةً لِجَمْعِ المُذَكَّرِ السّالِم</h2>
+ <p class="u-lead">المِثال: وَصَلَ <u>مُعَلِّمُ</u> المَدْرَسَةِ ← وَصَلَ <b class="k-d mk">مُعَلِّما</b> المَدْرَسَةِ. / وَصَلَ <b class="k-j mk">مُعَلِّمو</b> المَدْرَسَةِ.</p>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢): اخْتَرِ المُثَنّى أوِ الجَمْعَ الصَّحيحَيْنِ مِمّا بَيْنَ القَوْسَيْن</h2>
+ <p class="u-lead">المِثال: <b class="nn">مَطْعَما</b> المَدينَةِ نَظيفانِ. (مَطْعَمانِ / مَطْعَما / مَطْعَمُ)</p>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٣" data-ex>
+ <h2 class="u-h2">التَّدْريب (٣): حَوِّلْ ما تَحْتَهُ خَطٌّ إلى المُثَنّى أوِ الجَمْع، مُسْتَعينًا بِما بَيْنَ القَوْسَيْن</h2>
+ <p class="u-lead">المِثال: وَصَلَ <u>مُديرُ</u> الشَّرِكَةِ. (مُثَنّى) ← وَصَلَ <b class="nn">مُديرا</b> الشَّرِكَةِ.</p>
+ <div class="u-prog"><i id="p3"></i></div><div id="e3"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٤" data-ex>
+ <h2 class="u-h2">التَّدْريب (٤): أجِبْ بِجُمَلٍ فيها مُثَنّى أوْ جَمْعٌ، مُسْتَخْدِمًا ما بَيْنَ القَوْسَيْن</h2>
+ <p class="u-lead">المِثال: مَنْ سافَرَ إلى مَكَّةَ؟ (مُسْلِمونَ / الصّينِ) ← سافَرَ <b class="nn">مُسْلِمو</b> الصّينِ إلى مَكَّةَ.</p>
+ <div class="u-prog"><i id="p4"></i></div><div id="e4"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٥" data-ex>
+ <h2 class="u-h2">التَّدْريب (٥): اقْرَأِ الآياتِ التّالِيَةَ، وَحَدِّدِ المُثَنّى أوِ الجَمْعَ المُضافَيْن</h2>
+ <p class="u-lead">اضْغَطِ الكَلِمَةَ المُضافَة، ثُمَّ اخْتَرْ نَوْعَها.</p>
+ <div class="u-prog"><i id="p5"></i></div><div id="e5"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة</h2>
+ <div class="sumh">
+  <div class="k-d"><h3>المُثَنّى + مُضافٌ إلَيْه</h3><p>مُعَلِّمانِ ← مُعَلِّما المَدْرَسَةِ<br>سائِقَيْنِ ← سائِقَيِ السَّيّارَةِ<br>قَلَمَيْنِ ← قَلَمَيْكَ</p></div>
+  <div class="k-j"><h3>الجَمْعُ + مُضافٌ إلَيْه</h3><p>مُعَلِّمونَ ← مُعَلِّمو المَدْرَسَةِ<br>سائِقينَ ← سائِقي السَّيّارَةِ<br>مُعَلِّمينَ ← مُعَلِّميهِمْ</p></div>
+ </div>
+ <p class="u-lead" style="text-align:center;margin-top:12px">🤝 يَدًا بِيَد: الكَلِمَةُ تُمْسِكُ بِيَدِ ما بَعْدَها، فَلا مَكانَ لِلنّونِ بَيْنَهُما.</p>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* ادرس ولاحظ — نص الكتاب: [أ، ب، نوع، كلمة أ، كلمة ب، تعليق] */
+const OB=[['القَلَمانِ جَديدانِ.','قَلَما سَعيدٍ جَديدانِ.','d','القَلَمانِ','قَلَما','مُثَنّى: «القَلَمانِ» ← «قَلَما سَعيدٍ»: سَقَطَتِ النّون (وَسَقَطَتْ «ال»)'],
+ ['بعثتُ رِسالَتَيْنِ.','بَعَثْتُ رِسالَتَي شُكْرٍ لأَخي.','d','رِسالَتَيْنِ','رِسالَتَي','مُثَنّى: «رِسالَتَيْنِ» ← «رِسالَتَي شُكْرٍ»: سَقَطَتِ النّون'],
+ ['كَتَبْتُ بِقَلَمَيْنِ.','كَتَبْتُ بِقَلَمَيْكَ.','d','بِقَلَمَيْنِ','بِقَلَمَيْكَ','مُثَنّى أُضيفَ إلى ضَمير: «قَلَمَيْنِ» + «كَ» ← «قَلَمَيْكَ»'],
+ ['هَؤُلاءِ مُسْلِمونَ مِنَ الهِنْدِ.','هَؤُلاءِ مُسْلِمو الهِنْدِ.','j','مُسْلِمونَ','مُسْلِمو','جَمْعٌ: «مُسْلِمونَ» ← «مُسْلِمو الهِنْدِ»: سَقَطَتِ النّون'],
+ ['أُحِبُّ المُهَندِسينَ المُخلِصينَ.','أُحِبُّ مُهَندِسي الشَّرِكَةِ المُخْلِصينَ.','j','المُهَندِسينَ','مُهَندِسي','جَمْعٌ: «المُهَنْدِسينَ» ← «مُهَنْدِسي الشَّرِكَةِ» (وَ«المُخْلِصينَ» صِفَةٌ، لَمْ تُضَفْ، فَبَقِيَتْ نونُها)'],
+ ['هذِهِ الكُتُبُ لِلْمُعَلِّمينَ.','هَذا الكِتابُ لِمُعَلِّميهِم.','j','لِلْمُعَلِّمينَ','لِمُعَلِّميهِم','جَمْعٌ أُضيفَ إلى ضَمير: «مُعَلِّمينَ» + «هِمْ» ← «مُعَلِّميهِمْ»']];
+const mark=(s,w,inner)=>s.replace(w,`<span class="w">${inner||w}</span>`);
+/* في (أ): «ال» والنون بلون النون حين يُضغط السطر */
+const fall=w=>{let pre='';const m=w.match(/^(لِلْ|ال)/);if(m){pre=m[1]==='ال'?'<span class="fl">ال</span>':'لِ<span class="fl">لْ</span>';w=w.slice(m[1].length)}
+ return pre+w.slice(0,-2)+`<span class="fl">${w.slice(-2)}</span>`};
+$('#tbl').insertAdjacentHTML('beforeend',OB.map((r,i)=>`<button type="button" class="row k-${r[2]}" data-i="${i}" aria-pressed="false"><span class="s">${mark(r[0],r[3],fall(r[3]))}</span><span class="ar">←</span><span class="s">${mark(r[1],r[4])}</span></button>`).join(''));
+const seen1=new Set();
+$$('.row').forEach(b=>b.onclick=()=>{const r=OB[+b.dataset.i];b.setAttribute('aria-pressed','true');seen1.add(b.dataset.i);
+ $('#tip').innerHTML=`<span class="k-${r[2]} mk">${r[5]}</span>`;if(seen1.size>=OB.length){$('#tip').insertAdjacentHTML('beforeend','<div style="margin-top:6px;color:var(--u-ink)">💡 الكَلِمَةُ في (ب) <b>أُضيفَتْ</b> إلى ما بَعْدَها، <span class="nn">فَحُذِفَتْ نونُها</span>.</div>');U.markDone(b.closest('.slide'))}});
+/* يدًا بيد: {w: الكلمة, al:«ال» تسقط, stem, nun, p: المضاف إليه, glue: ضمير متصل, out: الناتج, k} */
+const H=[{w:'مُعَلِّمانِ',stem:'مُعَلِّما',nun:'نِ',p:'المَدْرَسَةِ',out:'مُعَلِّما المَدْرَسَةِ',k:'d'},
+ {w:'مُعَلِّمونَ',stem:'مُعَلِّمو',nun:'نَ',p:'المَدْرَسَةِ',out:'مُعَلِّمو المَدْرَسَةِ',k:'j'},
+ {w:'القَلَمانِ',al:'ال',stem:'قَلَما',nun:'نِ',p:'سَعيدٍ',out:'قَلَما سَعيدٍ',k:'d'},
+ {w:'رِسالَتَيْنِ',stem:'رِسالَتَيْ',fin:'رِسالَتَي',nun:'نِ',p:'شُكْرٍ',out:'رِسالَتَي شُكْرٍ',k:'d'},
+ {w:'سَيّارَتانِ',stem:'سَيّارَتا',nun:'نِ',p:'الإسْعافِ',out:'سَيّارَتا الإسْعافِ',k:'d'},
+ {w:'المُهَنْدِسينَ',al:'ال',stem:'مُهَنْدِسي',nun:'نَ',p:'الشَّرِكَةِ',out:'مُهَنْدِسي الشَّرِكَةِ',k:'j'},
+ {w:'مُسْلِمونَ',stem:'مُسْلِمو',nun:'نَ',p:'الهِنْدِ',out:'مُسْلِمو الهِنْدِ',k:'j'},
+ {w:'قَلَمَيْنِ',stem:'قَلَمَيْ',nun:'نِ',p:'كَ',glue:true,out:'قَلَمَيْكَ',k:'d'},
+ {w:'مُعَلِّمينَ',stem:'مُعَلِّمي',nun:'نَ',p:'هِمْ',glue:true,out:'مُعَلِّميهِمْ',k:'j'}];
+const ZWJ='‍';
+/* يد مرسومة: ذراع تمتد نحو الجار */
+const armSvg=side=>`<svg viewBox="0 0 96 60" aria-hidden="true"><g class="hand"><path class="arm" d="${side==='a'?'M86 54 Q70 20 30 30':'M10 54 Q26 20 66 30'}"/><circle cx="${side==='a'?26:70}" cy="30" r="9" fill="${side==='a'?'var(--c)':'#6b7a85'}"/></g></svg>`;
+let ch=0,busy=false;const tried=new Set();
+function drawH(){$('#pick').innerHTML=H.map((h,i)=>`<button type="button" class="k-${h.k}${tried.has(i)?' seen':''}" data-i="${i}" aria-pressed="${i===ch}">${h.w}</button>`).join('');
+ $$('#pick button').forEach(b=>b.onclick=()=>{if(busy)return;ch=+b.dataset.i;drawH()});
+ const h=H[ch];$('#bench').className='bench k-'+h.k;
+ $('#scene').className='scene';
+ $('#scene').innerHTML=`<div class="card a">${armSvg('a')}<div class="wd">${h.al?`<span class="al" id="al">${h.al}</span>`:''}<span id="stem">${h.stem}${ZWJ}</span></div></div>
+  <div class="gapz" id="gapz"><span class="nun" id="nun">${ZWJ}${h.nun}</span></div>
+  <div class="card b">${armSvg('b')}<div class="wd">${h.p}</div></div>`;
+ $('#lbls').innerHTML='';$('#why').innerHTML=`<span style="color:var(--u-mute)">${h.k==='d'?'مُثَنّى':'جَمْعُ مُذَكَّرٍ سالِم'} وَحْدَهُ: <b>${h.w}</b></span>`;$('#hold').disabled=false}
+$('#hold').onclick=()=>{const h=H[ch];busy=true;$('#hold').disabled=true;
+ $('#nun').classList.add('fall');if($('#al'))$('#al').classList.add('fall');
+ setTimeout(()=>{$('#scene').classList.add('join');$('#gapz').innerHTML=''},450);
+ setTimeout(()=>{if(h.glue){$('#scene').innerHTML=`<div class="card a">${armSvg('a')}<div class="wd">${h.stem}<span style="color:var(--u-ink)">${h.p}</span></div></div>`}
+  else{$('#stem').textContent=h.fin||h.stem;if($('#al'))$('#al').remove()}
+  $('#lbls').innerHTML=h.glue?`<span class="l1">مُضاف + ضَميرٌ مُضافٌ إلَيْه</span>`:`<span class="l1">مُضاف</span><span class="l2">مُضافٌ إلَيْه</span>`;
+  $('#why').innerHTML=`🤝 <b>${h.out}</b> — سَقَطَتِ <span class="nn">النّون</span>${h.al?' وَ<span class="nn">«ال»</span>':''}`;
+  tried.add(ch);busy=false;drawPickOnly();if(tried.size>=3)U.markDone($('#bench').closest('.slide'))},1000)};
+function drawPickOnly(){$$('#pick button').forEach(b=>b.classList.toggle('seen',tried.has(+b.dataset.i)))}
+drawH();
+/* التدريب ١ — [الجملة بـ{}، الكلمة، [مثنى صحيح، خطأ، خطأ]، [جمع صحيح، خطأ، خطأ]] */
+const T1=[['أَعْرِفُ {} القُرْآنِ.','مُدَرِّسَ',['مُدَرِّسَيِ','مُدَرِّسَيْنِ','مُدَرِّسا'],['مُدَرِّسي','مُدَرِّسينَ','مُدَرِّسو']],
+ ['هَذِهِ الأَرْضُ {} البَلَدِ.','لِكاتِبِ',['لِكاتِبَيِ','لِكاتِبَيْنِ','لِكاتِبا'],['لِكاتِبي','لِكاتِبينَ','لِكاتِبو']],
+ ['رَأَيْتُ {} السَّيّارَةِ.','سائِقَ',['سائِقَيِ','سائِقَيْنِ','سائِقا'],['سائِقي','سائِقينَ','سائِقو']],
+ ['{} الرِّسالَةِ هُنا.','كاتِبُ',['كاتِبا','كاتِبانِ','كاتِبَيِ'],['كاتِبو','كاتِبونَ','كاتِبي']],
+ ['{} العِلْمِ هُنا.','كَثيرُ',['كَثيرا','كَثيرانِ','كَثيرَيِ'],['كَثيرو','كَثيرونَ','كَثيري']],
+ ['يَكْرَهُ النّاسُ {} الحَياءِ.','قَليلَ',['قَليلَيِ','قَليلَيْنِ','قَليلا'],['قَليلي','قَليلينَ','قَليلو']]];
+U.drill($('#e1'),T1.map(([s,w,d,j])=>({q:s.replace('{}',`<u>${w}</u>`),
+ steps:[{ask:'١) المُثَنّى:',choices:d,a:0,r:true,hint:'المُضافُ لا نونَ فيه 🤝'},{ask:'٢) جَمْعُ المُذَكَّرِ السّالِم:',choices:j,a:0,r:true,hint:'احْذِفِ النّونَ، وَانْتَبِهْ لِمَوْقِعِ الكَلِمَة: مَرْفوعَةٌ أمْ مَنْصوبَةٌ أمْ مَجْرورَة؟'}],
+ ok:`<div class="k-d mk">${s.replace('{}',d[0])}</div><div class="k-j mk">${s.replace('{}',j[0])}</div>`})),{prog:'#p1',end:'🤝 أحْسَنْت! حَذَفْتَ النّونَ في كُلِّ إضافَة.'});
+/* التدريب ٢ — ترتيب الخيارات كما في الكتاب */
+const T2=[['{} القَرْيَةِ نَشيطونَ.',['مُزارِعا','مُزارِعونَ','مُزارِعو'],2,'جَمْعٌ مُضافٌ، وَالخَبَرُ «نَشيطونَ» جَمْع'],['{} الإسْعافِ سَريعَتانِ.',['سَيّارَتا','سَيّارَتانِ','سَيّاراتُ'],0,'مُثَنّى مُضافٌ، وَالخَبَرُ «سَريعَتانِ» مُثَنّى'],
+ ['{} الطِّفْلِ مَوْجودانِ.',['والِدانِ','والِدا','والِدُ'],1,'مُثَنّى مُضافٌ: والِدا الطِّفْلِ'],['{} الجامِعَةِ نَشيطونَ.',['مُعَلِّمانِ','مُعَلِّمونَ','مُعَلِّمو'],2,'جَمْعٌ مُضافٌ: مُعَلِّمو الجامِعَةِ'],
+ ['{} الطّالِبَةِ جَديدانِ.',['مُعْجَما','مُعْجَمانِ','مُعْجَمُ'],0,'مُثَنّى مُضافٌ: مُعْجَما الطّالِبَةِ'],['{} المَصْنَعِ مُخْلِصونَ.',['مُهَنْدِسو','مُهَنْدِسانِ','مُهَنْدِسونَ'],0,'جَمْعٌ مُضافٌ: مُهَنْدِسو المَصْنَعِ']];
+U.drill($('#e2'),T2.map(([s,o,a,why])=>({q:`${s.replace('{}','<u>……</u>')} <span class="u-tag">(${o.join(' / ')})</span>`,steps:[{choices:o,a,keep:true,r:true,hint:'انْظُرْ إلى الخَبَر: مُثَنّى أمْ جَمْع؟ وَهَلْ بَعْدَ الكَلِمَةِ مُضافٌ إلَيْه؟',then:box=>{$('u',box).textContent=o[a]}}],ok:'✔ '+why})),{prog:'#p2'});
+/* التدريب ٣ */
+const T3=[['{} الصَّفِّ هُنا.','مُعَلِّمُ','جَمْع',['مُعَلِّمو','مُعَلِّمونَ','مُعَلِّمي']],['{} الصَّيْدَلَةِ هُناكَ.','كُلِّيَّةُ','مُثَنّى',['كُلِّيَّتا','كُلِّيَّتانِ','كُلِّيّاتُ']],
+ ['غادَرَ {} روسْيا مَكَّةَ.','مُسْلِمُ','جَمْع',['مُسْلِمو','مُسْلِمونَ','مُسْلِمي']],['تَأَخَّرَ {} المَصْنَعِ.','مُهَنْدِسُ','مُثَنّى',['مُهَنْدِسا','مُهَنْدِسانِ','مُهَنْدِسَيِ']],
+ ['أَفْسَدَتْ {} البَيْتِ الأَوْلادَ.','خادِمَةُ','مُثَنّى',['خادِمَتا','خادِمَتانِ','خادِماتُ']],['جاءَ {} المَدْرَسَةِ.','مُعَلِّمُ','جَمْع',['مُعَلِّمو','مُعَلِّمونَ','مُعَلِّمي']]];
+U.drill($('#e3'),T3.map(([s,w,t,o])=>({q:`${s.replace('{}',`<u>${w}</u>`)} <span class="u-tag">(${t})</span>`,steps:[{ask:`حَوِّلْ «${w}» إلى ال${t==='جَمْع'?'جَمْع':'مُثَنّى'}:`,choices:o,a:0,r:true,then:box=>{$('u',box).textContent=o[0]}}],
+ ok:`✔ ${s.replace('{}',`<b class="nn">${o[0]}</b>`)}${w==='كُلِّيَّةُ'||w==='خادِمَةُ'?' <small>(وَالتّاءُ المَرْبوطَةُ صارَتْ مَفْتوحَة: سَتَراها في الدَّرْسِ ١٣٠)</small>':''}`})),{prog:'#p3',shuffle:true});
+/* التدريب ٤ */
+const T4=[['مَنْ تَحَدَّثَ مَعَ المُديرِ؟','مُهَنْدِسانِ / الشَّرِكَةِ',['مُهَنْدِسا','مُهَنْدِسانِ','مُهَنْدِسَيِ'],'تَحَدَّثَ مُهَنْدِسا الشَّرِكَةِ مَعَ المُديرِ.'],
+ ['ماذا تَقْرَأُ هِبَةُ؟','كِتابَيْنِ / القَواعِدِ',['كِتابَيِ','كِتابَيْنِ','كِتابا'],'تَقْرَأُ هِبَةُ كِتابَيِ القَواعِدِ.'],
+ ['مَنْ سَيَحْضُرُ غَدًا؟','مُعَلِّمونَ / فَرَنْسا',['مُعَلِّمو','مُعَلِّمونَ','مُعَلِّمي'],'سَيَحْضُرُ مُعَلِّمو فَرَنْسا غَدًا.'],
+ ['مَنْ يَتَحَدَّثُ عَنِ العَوْلَمَةِ؟','فَريقانِ / الجامِعَةِ',['فَريقا','فَريقانِ','فَريقَيِ'],'يَتَحَدَّثُ فَريقا الجامِعَةِ عَنِ العَوْلَمَةِ.'],
+ ['مَنْ سَتُقابِلُ اليَوْمَ؟','مُمَرِّضينَ / المُسْتَشْفى',['مُمَرِّضي','مُمَرِّضينَ','مُمَرِّضو'],'سَأُقابِلُ مُمَرِّضي المُسْتَشْفى اليَوْمَ.']];
+U.drill($('#e4'),T4.map(([q,h,o,ans])=>({q:`${q} <span class="u-tag">(${h})</span>`,steps:[{ask:'اخْتَرِ المُضافَ الصَّحيحَ لِجَوابِك:',choices:o,a:0,r:true,hint:'المُضافُ تَسْقُطُ نونُه 🤝'}],
+ ok:`✔ قُلِ الجَوابَ كامِلًا: <b>${ans.replace(o[0],`<span class="nn">${o[0]}</span>`)}</b>`})),{prog:'#p4'});
+/* التدريب ٥ — الآيات بالرسم العثماني: [النص، فهرس الكلمة المضافة، النوع، المرجع، أصلها] */
+const A=[['فَأْتِيَاهُ فَقُولَآ إِنَّا رَسُولَا رَبِّكَ فَأَرْسِلْ',3,'d','طه: ٤٧','رَسولانِ'],
+ ['إِنَّا مُرْسِلُوا۟ ٱلنَّاقَةِ فِتْنَةًۭ لَّهُمْ',1,'j','القمر: ٢٧','مُرْسِلونَ'],
+ ['قَالُوٓا۟ إِنَّا مُهْلِكُوٓا۟ أَهْلِ هَٰذِهِ ٱلْقَرْيَةِ',2,'j','العنكبوت: ٣١','مُهْلِكونَ'],
+ ['إِنَّا كَاشِفُوا۟ ٱلْعَذَابِ قَلِيلًا',1,'j','الدخان: ١٥','كاشِفونَ'],
+ ['وَمَا كُنَّا مُهْلِكِى ٱلْقُرَىٰٓ إِلَّا وَأَهْلُهَا ظَٰلِمُونَ',2,'j','القصص: ٥٩','مُهْلِكينَ']];
+const TY={d:'مُثَنّى',j:'جَمْعُ مُذَكَّرٍ سالِم'};
+U.drill($('#e5'),A.map(([t,ix,k,ref,orig])=>{const w=t.split(' ');return {q:`<span class="ayah">﴿${t}﴾ <small>[${ref}]</small></span>`,
+ steps:[{ask:'١) أيْنَ المُثَنّى أوِ الجَمْعُ المُضاف؟',choices:w.map(x=>`<span class="ay">${x}</span>`),a:ix,keep:true,r:true,hint:'ابْحَثْ عَنْ كَلِمَةٍ تُمْسِكُ بِيَدِ الاسْمِ الَّذي بَعْدَها، وَقَدْ سَقَطَتْ نونُها 🤝'},
+  {ask:'٢) ما نَوْعُه؟',choices:[TY.d,TY.j],a:k==='d'?0:1,keep:true}],
+ ok:`<span class="k-${k} mk">✔ «${w[ix]}» ${TY[k]} مُضاف — أصْلُها «${orig}»، وَحُذِفَتِ النّونُ لِلْإضافَة.</span>${k==='j'&&w[ix].includes('ا۟')?'<br><small style="color:var(--u-mute)">(الألِفُ بَعْدَ الواوِ في رَسْمِ المُصْحَفِ تُكْتَبُ وَلا تُنْطَق)</small>':''}`}}),{prog:'#p5',end:'📖 أحْسَنْت! وَجَدْتَ الإضافَةَ في كَلامِ اللهِ تَعالى.'});
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🫧 نِقاطُكَ: ${AR(U.score())} — صِرْتَ تَعْرِفُ مَتى تَسْقُطُ النّون 🤝`});
+U.init();
+}
+</script></body></html>

@@ -1,0 +1,186 @@
+<!--META {"unit":9,"num":"١١١","title":"نَدْوَةٌ عَنِ العَوْلَمَةِ","title_plain":"ندوة عن العولمة","kind":"حوار","desc":"درس حوار تفاعلي: ندوة عن العولمة بصوت الكتاب، مع لوحة الندوة التي تمتلئ بحجج الفريقين، وتدريبات الاستيعاب والمفردات — العربية بين يديك ٢، الدرس ١١١"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «لَوْحَةُ النَّدْوَة» — كلما قالت زينب حجةً ظهرت في عمود فريقها على اللوحة، ثم يميل مؤشر الحضور إلى الرفض. */
+.dlg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.dlg{grid-template-columns:1fr}.boardbox{position:static!important}}
+.lines{display:flex;flex-direction:column;gap:4px}
+.ln{display:grid;grid-template-columns:72px 1fr;gap:8px;align-items:baseline}
+.ln .who{font-weight:700;font-size:1.05rem;text-align:center;border-radius:var(--leaf-s);padding:2px 4px;color:#fff;background:var(--c)}
+.ln .say{font-family:var(--u-r);font-size:clamp(1.4rem,2.8vw,1.8rem);line-height:1.95}
+.w-z{--c:#5b3aa6}.w-f{--c:#b85f0e}
+.gl{color:var(--u-main-d);border-bottom:2px dotted var(--u-main);cursor:pointer;background:none;border-top:0;border-inline:0;font:inherit;padding:0}
+.boardbox{position:sticky;top:84px}
+.board{background:#fff;border:3px solid var(--u-main-d);border-radius:18px;padding:10px 12px 12px;box-shadow:0 6px 0 #d9d2ee}
+.board h3{text-align:center;color:var(--u-main-d);font-size:1.2rem;margin-bottom:6px}
+.aud{font-size:1rem;font-weight:700;text-align:center;color:var(--u-mute);min-height:1.7em}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.col{border:2.5px dashed var(--c);background:var(--s);border-radius:var(--leaf-s);padding:6px;min-height:150px;opacity:.35;transition:opacity .4s}
+.col.on{opacity:1}
+.col h4{color:var(--c);text-align:center;font-size:1rem;line-height:1.5}
+.col ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.col li{font-family:var(--u-r);font-size:1.15rem;line-height:1.6;background:#fff;border-radius:10px;padding:2px 8px;border-inline-start:4px solid var(--c);animation:pop .45s ease-out}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.c-pro{--c:#1f8a6a;--s:#e1f3ec}.c-con{--c:#b85f0e;--s:#fbecdc}
+.meter{margin-top:10px;opacity:.3;transition:opacity .4s}
+.meter.on{opacity:1}
+.meter .bar{display:flex;height:22px;border-radius:99px;overflow:hidden;border:2px solid var(--u-line)}
+.meter .bar i{display:block;transition:width .8s}
+.meter .t{font-weight:700;font-size:.95rem;text-align:center;margin-top:2px;min-height:1.5em;color:var(--u-alt)}
+.vow{margin-top:8px;text-align:center;font-family:var(--u-r);font-weight:700;font-size:1.25rem;color:var(--u-main-d);min-height:2em;border-radius:12px}
+.vow.on{background:var(--u-main-s);animation:pop .45s ease-out}
+.gloss{margin-top:10px;min-height:3em;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:8px 12px;font-size:1.05rem}
+/* الفرز */
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
+.chip{font-family:var(--u-r);font-size:1.3rem;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:4px 12px}
+.chip .bb{display:inline-flex;gap:4px;margin-inline-start:8px;vertical-align:middle}
+.chip .bb button{font:700 .95rem var(--u-h);border-radius:8px;padding:3px 9px;cursor:pointer;border:2px solid var(--c);color:var(--c);background:var(--s)}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.team{grid-template-columns:1fr}}
+.team .col{opacity:1;min-height:180px;padding:12px}
+.team .col h4{font-size:1.25rem}
+.team .col li{font-size:1.35rem}
+.match .u-q{font-size:clamp(1.8rem,4.4vw,2.8rem)}
+.opinion{font-family:var(--u-r);font-size:clamp(1.6rem,3.6vw,2.3rem);text-align:center;line-height:1.9;color:var(--u-main-d)}
+.starters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.starters span{font-family:var(--u-r);font-size:1.35rem;background:var(--u-main-s);color:var(--u-main-d);border-radius:var(--leaf-s);padding:2px 12px}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة التاسعة · العالَمُ قَرْيَةٌ صَغيرَة</div>
+  <h1>نَدْوَةٌ عَنِ العَوْلَمَةِ</h1>
+  <p class="sub">حوار · الدرس ١١١ · لَوْحَةُ النَّدْوَةِ: مَعَ العَوْلَمَةِ أمْ ضِدَّها؟</p>
+  <button type="button" class="u-btn go" data-go="1">ادْخُلِ النَّدْوَة</button></div>
+  <div class="art" data-art="c111"></div></div>
+</section>
+
+<section class="slide" data-t="الحوار">
+ <h2 class="u-h2">الحِوار: اسْمَعْ واقْرَأْ</h2>
+ <div class="u-audio"><span class="lbl">🔊 صَوْتُ الكِتاب</span><audio id="aud" controls preload="auto" src="{{AUDIO:111}}"></audio><button type="button" class="u-btn" id="playAll">▶ الحِوارُ كامِلًا</button></div>
+ <p class="u-lead" style="margin-bottom:8px">اضْغَطْ أيَّ سَطْرٍ لِتَسْمَعَهُ وَحْدَه، وانْظُرْ إلى لَوْحَةِ النَّدْوَةِ تَمْتَلِئ. والكَلِماتُ المُنَقَّطَةُ: اضْغَطْها لِتَعْرِفَ مَعْناها.</p>
+ <div class="dlg">
+  <div class="lines" id="lines">
+   <div class="ln w-z u-line" data-s="12.3" data-e="17.2"><span class="who">زَيْنَب</span><span class="say">كانَتْ نَدْوَةً مُفيدَةً. لِماذا لَمْ تَحْضُري؟</span></div>
+   <div class="ln w-f u-line" data-s="17.2" data-e="20.3"><span class="who">فاطِمَة</span><span class="say">كُنْتُ أَمْسِ مَشْغولَةً. زارَنا بَعْضُ الضُّيوفِ.</span></div>
+   <div class="ln w-z u-line" data-s="20.3" data-e="24.3"><span class="who">زَيْنَب</span><span class="say">حَضَرَتِ النَّدْوَةَ <button type="button" class="gl" data-g="0">مُعْظَمُ</button> مُدَرِّساتِ الجامِعَةِ وَطالِباتِها.</span></div>
+   <div class="ln w-f u-line" data-s="24.3" data-e="26.6"><span class="who">فاطِمَة</span><span class="say">ماذا حَدَثَ في النَّدْوَةِ؟</span></div>
+   <div class="ln w-z u-line" data-s="26.6" data-e="33.9"><span class="who">زَيْنَب</span><span class="say">كانَتِ المُتَحَدِّثاتُ فَريقَيْنِ: فَريقًا يَدْعو إلى العَوْلَمَةِ، وَفَريقًا يَرْفُضُ العَوْلَمَةَ.</span></div>
+   <div class="ln w-f u-line" data-s="33.9" data-e="36.5"><span class="who">فاطِمَة</span><span class="say">وَما حُجَّةُ كُلِّ فَريقٍ؟</span></div>
+   <div class="ln w-z u-line" data-s="36.5" data-e="44.3"><span class="who">زَيْنَب</span><span class="say">يَقولُ الفَريقُ الأَوَّلُ: سَتُؤَدّي العَوْلَمَةُ إلى تَنْمِيَةِ جَميعِ الدُّوَلِ، خاصَّةً الدُّوَلَ الفَقيرَةَ.</span></div>
+   <div class="ln w-f u-line" data-s="44.3" data-e="47.4"><span class="who">فاطِمَة</span><span class="say">وَماذا يَقولُ الفَريقُ الثّاني؟</span></div>
+   <div class="ln w-z u-line" data-s="47.4" data-e="53.3"><span class="who">زَيْنَب</span><span class="say">يَقولُ: إنَّ العَوْلَمَةَ سَتُؤَدّي إلى هَيْمَنَةِ الدُّوَلِ الغَنِيَّةِ عَلى الدُّوَلِ الفَقيرَةِ.</span></div>
+   <div class="ln w-f u-line" data-s="53.3" data-e="55.5"><span class="who">فاطِمَة</span><span class="say">وَكَيْفَ انْتَهَتِ النَّدْوَةُ؟</span></div>
+   <div class="ln w-z u-line" data-s="55.5" data-e="61.1"><span class="who">زَيْنَب</span><span class="say">دارَ <button type="button" class="gl" data-g="1">نِقاشٌ ساخِنٌ</button> بَعْدَ النَّدْوَةِ، وَرَفَضَ مُعْظَمُ <button type="button" class="gl" data-g="2">الحُضورِ</button> العَوْلَمَةَ.</span></div>
+   <div class="ln w-f u-line" data-s="61.1" data-e="62.3"><span class="who">فاطِمَة</span><span class="say">لِماذا؟</span></div>
+   <div class="ln w-z u-line" data-s="62.3" data-e="68.1"><span class="who">زَيْنَب</span><span class="say">لِأَنَّ الدُّوَلَ الغَنِيَّةَ، <button type="button" class="gl" data-g="3">سَتَفْرِضُ</button> لُغاتِها وَثَقافاتِها عَلى الدُّوَلِ الفَقيرَةِ.</span></div>
+   <div class="ln w-f u-line" data-s="68.1" data-e="71.9"><span class="who">فاطِمَة</span><span class="say">أنا <button type="button" class="gl" data-g="4">أَتَّفِقُ</button> مَعَ هَذا الرَّأْيِ، أَنا أَرْفُضُ العَوْلَمَةَ.</span></div>
+   <div class="ln w-z u-line" data-s="71.9" data-e="75.2"><span class="who">زَيْنَب</span><span class="say">وَأنا لَنْ أَتْرُكَ لُغَتي وَثَقافَتي.</span></div>
+  </div>
+  <div class="boardbox"><div class="board" aria-live="polite">
+   <h3>📋 لَوْحَةُ النَّدْوَة: العَوْلَمَة</h3>
+   <div class="aud" id="bAud"></div>
+   <div class="cols"><div class="col c-pro" id="cPro"><h4>✅ فَريقٌ يَدْعو إلى العَوْلَمَة</h4><ul></ul></div><div class="col c-con" id="cCon"><h4>✋ فَريقٌ يَرْفُضُ العَوْلَمَة</h4><ul></ul></div></div>
+   <div class="meter" id="meter"><div class="bar"><i id="mPro" style="width:50%;background:#1f8a6a"></i><i id="mCon" style="width:50%;background:#e08a2b"></i></div><div class="t" id="mT">رَأْيُ الحُضور</div></div>
+   <div class="vow" id="vow"></div>
+  </div><div class="gloss" id="gloss">💡 اضْغَطْ كَلِمَةً مُنَقَّطَة.</div></div>
+ </div>
+</section>
+
+<section class="slide" data-t="مع أم ضد؟" data-ex>
+ <h2 class="u-h2">مَنْ قالَ هَذا؟</h2>
+ <p class="u-lead">هَذِهِ أفْكارٌ مِنَ النَّدْوَة. ضَعْ كُلَّ فِكْرَةٍ عِنْدَ فَريقِها.</p>
+ <div class="chips" id="chips"></div>
+ <div class="team"><div class="col c-pro"><h4>✅ الفَريقُ الأوَّل: يَدْعو إلى العَوْلَمَة</h4><ul id="tPro"></ul></div><div class="col c-con"><h4>✋ الفَريقُ الثّاني: يَرْفُضُ العَوْلَمَة</h4><ul id="tCon"></ul></div></div>
+ <div class="u-fb" id="tfb" role="status" aria-live="polite"></div>
+</section>
+
+<section class="slide" data-t="استيعاب ١" data-ex>
+ <h2 class="u-h2">التَّدْريب (١): ضَعْ (✓) أوْ (✗)، ثُمَّ صَحِّحِ الخَطَأ</h2>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="استيعاب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢): أجِبْ بِاخْتِصارٍ عَمّا يَلي</h2>
+ <p class="u-lead">اخْتَرِ الإجابَةَ الَّتي في الحِوار، ثُمَّ قُلْها بِصَوْتٍ واضِح.</p>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="مفردات ١" data-ex>
+ <h2 class="u-h2">مُفْرَدات (١): صِلْ بَيْنَ الكَلِمَتَيْنِ المُتَضادَّتَيْن</h2>
+ <div class="u-prog"><i id="p3"></i></div><div id="e3" class="match"></div>
+</section>
+
+<section class="slide" data-t="مفردات ٢" data-ex>
+ <h2 class="u-h2">مُفْرَدات (٢): صِلْ بَيْنَ الكَلِمَةِ وَالتَّعْريفِ المُناسِب</h2>
+ <div class="u-prog"><i id="p4"></i></div><div id="e4" class="match"></div>
+</section>
+
+<section class="slide" data-t="رأيك">
+ <h2 class="u-h2">وَأنْتَ، ما رَأْيُك؟</h2>
+ <p class="opinion">«وَأنا لَنْ أَتْرُكَ لُغَتي وَثَقافَتي.»</p>
+ <p class="u-lead" style="text-align:center">قُلْ رَأْيَكَ في العَوْلَمَةِ بِجُمْلَتَيْنِ، واذْكُرْ حُجَّتَك:</p>
+ <div class="starters"><span>أنا أتَّفِقُ مَعَ…</span><span>أنا أرْفُضُ… لِأنَّ…</span><span>حُجَّتي أنَّ…</span><span>لَنْ أتْرُكَ…</span></div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* اللوحة: حالة اللوحة عند كل سطر (تراكمية) */
+const lines=$$('#lines .u-line');const au=$('#aud');const sync=U.syncAudio(au,lines,{from:9.4});
+const PRO=[[6,'سَتُؤَدّي إلى تَنْمِيَةِ جَميعِ الدُّوَلِ، خاصَّةً الدُّوَلَ الفَقيرَةَ.']];
+const CON=[[8,'سَتُؤَدّي إلى هَيْمَنَةِ الدُّوَلِ الغَنِيَّةِ عَلى الدُّوَلِ الفَقيرَةِ.'],[12,'الدُّوَلُ الغَنِيَّةُ سَتَفْرِضُ لُغاتِها وَثَقافاتِها عَلى الدُّوَلِ الفَقيرَةِ.']];
+let shown=-1;
+function board(i){if(i===shown)return;shown=i;
+ $('#bAud').textContent=i>=2?'👥 الحُضور: مُعْظَمُ مُدَرِّساتِ الجامِعَةِ وَطالِباتِها':'';
+ $('#cPro').classList.toggle('on',i>=4);$('#cCon').classList.toggle('on',i>=4);
+ $('#cPro ul').innerHTML=PRO.filter(p=>i>=p[0]).map(p=>`<li>${p[1]}</li>`).join('');
+ $('#cCon ul').innerHTML=CON.filter(p=>i>=p[0]).map(p=>`<li>${p[1]}</li>`).join('');
+ const m=i>=10;$('#meter').classList.toggle('on',m);$('#mPro').style.width=m?'22%':'50%';$('#mCon').style.width=m?'78%':'50%';
+ $('#mT').textContent=m?'رَفَضَ مُعْظَمُ الحُضورِ العَوْلَمَةَ.':'رَأْيُ الحُضور';
+ const v=$('#vow');v.classList.toggle('on',i>=13);v.innerHTML=i>=14?'فاطِمَةُ وَزَيْنَبُ: نَرْفُضُ العَوْلَمَةَ، وَلَنْ نَتْرُكَ لُغَتَنا وَثَقافَتَنا.':i>=13?'فاطِمَةُ: أنا أرْفُضُ العَوْلَمَةَ.':''}
+board(-1);
+au.addEventListener('timeupdate',()=>{const k=lines.findIndex(x=>x.classList.contains('now'));if(k>=0)board(k)});
+lines.forEach((l,k)=>l.addEventListener('click',()=>board(k)));
+$('#playAll').onclick=()=>{board(-1);sync.playAll()};
+const G=[['مُعْظَم','أكْثَر: مُعْظَمُ المُدَرِّساتِ = أكْثَرُهُنَّ، لا كُلُّهُنّ.'],['نِقاشٌ ساخِن','كَلامٌ قَوِيٌّ بَيْنَ رَأْيَيْنِ مُخْتَلِفَيْن.'],['الحُضور','الَّذينَ حَضَروا النَّدْوَة.'],['تَفْرِض','تُلْزِمُ غَيْرَها بِالشَّيْءِ وَلَوْ لَمْ يُرِدْه.'],['أتَّفِق','رَأْيي مِثْلُ رَأْيِك. وضِدُّها: أخْتَلِف.']];
+$$('.gl').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const g=G[+b.dataset.g];$('#gloss').innerHTML=`<b style="color:var(--u-main-d)">${g[0]}</b>: ${g[1]}`}));
+/* من قال هذا؟ */
+const CH=[['يَدْعو إلى العَوْلَمَةِ',1],['يَرْفُضُ العَوْلَمَةَ',0],['تَنْمِيَةُ جَميعِ الدُّوَلِ',1],['خاصَّةً الدُّوَلَ الفَقيرَةَ',1],['هَيْمَنَةُ الدُّوَلِ الغَنِيَّةِ',0],['تَفْرِضُ الدُّوَلُ الغَنِيَّةُ لُغاتِها',0]];
+let left=CH.length;
+$('#chips').innerHTML=U.shuffle(CH.map((c,i)=>i)).map(i=>`<span class="chip" data-i="${i}">${CH[i][0]}<span class="bb"><button type="button" class="c-pro" data-to="1" aria-label="الفريق الأول">✅</button><button type="button" class="c-con" data-to="0" aria-label="الفريق الثاني">✋</button></span></span>`).join('');
+$$('#chips .chip').forEach(c=>$$('button',c).forEach(b=>b.onclick=()=>{const it=CH[+c.dataset.i],fb=$('#tfb');
+ if(+b.dataset.to!==it[1]){fb.className='u-fb bad';fb.textContent='ارْجِعْ إلى كَلامِ زَيْنَبَ: ماذا قالَ كُلُّ فَريق؟';b.disabled=true;return}
+ $(it[1]?'#tPro':'#tCon').insertAdjacentHTML('beforeend',`<li>${it[0]}</li>`);c.remove();U.addScore(2);fb.className='u-fb ok';fb.textContent='✔';
+ if(--left===0){fb.textContent='👏 أحْسَنْت! هَذِهِ حُجَجُ الفَريقَيْن.';U.markDone($('#chips').closest('.slide'))}}));
+/* استيعاب ١ */
+const TF=(q,ok,fix,wrong,why)=>{const steps=[{ask:'✓ أمْ ✗ ؟',choices:['✓ صَواب','✗ خَطَأ'],a:ok?0:1,keep:true}];
+ if(!ok)steps.push({ask:'الصَّواب:',choices:[fix,...wrong],a:0,r:true});return {q,steps,ok:ok?`✔ صَواب${why?' — '+why:'، كَما في الحِوار.'}`:`✔ الصَّواب: <span class="u-hl">${fix}</span>`}};
+U.drill($('#e1'),[TF('زَيْنَبُ حَضَرَتْ نَدْوَةً عَنِ العَوْلَمَةِ.',true),
+ TF('حَضَرَتْ كُلُّ المُدَرِّساتِ وَالطّالِباتِ النَّدْوَةَ.',false,'حَضَرَتْ مُعْظَمُ المُدَرِّساتِ وَالطّالِباتِ النَّدْوَةَ.',['حَضَرَتْ كُلُّ الضُّيوفِ النَّدْوَةَ.','لَمْ تَحْضُرْ أيُّ مُدَرِّسَةٍ النَّدْوَةَ.']),
+ TF('يَدْعو الفَريقُ الأَوَّلُ إلى العَوْلَمَةِ.',true),
+ TF('رَفَضَ مُعْظَمُ الحُضورِ العَوْلَمَةَ.',true),
+ TF('فاطِمَةُ وَزَيْنَبُ مُتَّفِقَتانِ في رَأْيِهِما.',true,null,null,'كِلْتاهُما تَرْفُضُ العَوْلَمَة.')],{prog:'#p1'});
+/* استيعاب ٢ */
+const Q=(q,a,w)=>({q,steps:[{choices:[a,...w],a:0,r:true}],ok:'✔ أحْسَنْت — قُلِ الإجابَةَ بِصَوْتِك.'});
+U.drill($('#e2'),[Q('لِماذا لَمْ تَحْضُرْ فاطِمَةُ النَّدْوَةَ؟','لِأنَّها كانَتْ مَشْغولَةً؛ زارَها بَعْضُ الضُّيوفِ.',['لِأنَّها كانَتْ مَريضَةً.','لِأنَّها تَرْفُضُ النَّدَواتِ.']),
+ Q('كَمْ فَريقًا كانَ في النَّدْوَةِ؟','فَريقانِ.',['فَريقٌ واحِدٌ.','ثَلاثَةُ فِرَقٍ.']),
+ Q('ما رَأْيُ الفَريقِ الأَوَّلِ؟','سَتُؤَدّي العَوْلَمَةُ إلى تَنْمِيَةِ جَميعِ الدُّوَلِ، خاصَّةً الدُّوَلَ الفَقيرَةَ.',['سَتُؤَدّي العَوْلَمَةُ إلى هَيْمَنَةِ الدُّوَلِ الغَنِيَّةِ.','يَجِبُ أنْ تَتْرُكَ الدُّوَلُ لُغاتِها.']),
+ Q('ما رَأْيُ الفَريقِ الثّاني؟','سَتُؤَدّي العَوْلَمَةُ إلى هَيْمَنَةِ الدُّوَلِ الغَنِيَّةِ عَلى الدُّوَلِ الفَقيرَةِ.',['سَتُؤَدّي العَوْلَمَةُ إلى تَنْمِيَةِ جَميعِ الدُّوَلِ.','العَوْلَمَةُ تُساعِدُ الدُّوَلَ الفَقيرَةَ.']),
+ Q('هَلْ تَكَلَّمَ الرِّجالُ في هَذِهِ النَّدْوَةِ؟','لا؛ كانَ المُتَحَدِّثاتُ نِساءً: مُدَرِّساتٍ وَطالِباتٍ.',['نَعَمْ؛ تَكَلَّمَ الضُّيوفُ الرِّجالُ.','نَعَمْ؛ تَكَلَّمَ مُدَرِّسو الجامِعَةِ.'])],{prog:'#p2'});
+/* مفردات ١: المتضادات */
+const OPP=[['يَخْتَلِفُ','يَتَّفِقُ'],['يَبْدَأُ','يَنْتَهي'],['قَبْلَ','بَعْدَ'],['سَريع','بَطيء'],['غَنِيَّةٌ','فَقيرَةٌ'],['الحَديث','القَديم']];
+const ALL=OPP.map(o=>o[1]);
+U.drill($('#e3'),OPP.map(([w,o])=>({q:`${w} ⟷ <span style="color:var(--u-smog)">؟</span>`,steps:[{choices:ALL,a:ALL.indexOf(o),r:true}],ok:`✔ ${w} ⟷ <span class="u-hl">${o}</span>`})),{prog:'#p3',end:'🌐 أحْسَنْت! وَصَلْتَ كُلَّ كَلِمَةٍ بِضِدِّها.'});
+/* مفردات ٢: التعريفات */
+const DEF=[['النَّدْوَةُ','عَدَدٌ مِنَ النّاسِ يُناقِشونَ مَوْضوعًا واحِدًا.'],['العَوْلَمَةُ','أنْ تَفْرِضَ دَوْلَةٌ عَلى أُخْرى ثَقافَتَها.'],['التَّنْمِيَةُ','تَقَدُّمُ الدَّوْلَةِ في مَجالِ الاقْتِصادِ.'],['الهَيْمَنَةُ','سَيْطَرَةُ شَخْصٍ عَلى شَخْصٍ، أوْ دَوْلَةٍ عَلى دَوْلَةٍ.'],['الحُجَّةُ','كَلامٌ يُؤَيِّدُ رَأْيَ الإنْسانِ.']];
+const DA=DEF.map(d=>d[1]);
+U.drill($('#e4'),DEF.map(([w,d])=>({q:w,steps:[{choices:DA,a:DA.indexOf(d),r:true}],ok:`✔ ${w}: <span class="u-hl">${d}</span>`})),{prog:'#p4',end:'🌐 أحْسَنْت! عَرَفْتَ كَلِماتِ النَّدْوَة.'});
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🌐 نِقاطُكَ: ${AR(U.score())} — شُكْرًا لِحُضورِكَ النَّدْوَة.`});
+U.init();
+}
+</script></body></html>

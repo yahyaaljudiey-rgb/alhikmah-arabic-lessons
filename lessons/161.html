@@ -390,7 +390,7 @@ let S=[],cur=0,onGo=[];
 function dots(){const d=$('#dots');if(!d)return;d.innerHTML=S.map((s,i)=>`<button type="button" class="${i===cur?'on':''} ${done.has(i)?'done':''}" data-i="${i}" title="${s.dataset.t}" aria-label="${s.dataset.t}">${AR(i+1)}</button>`).join('');
  $$('button',d).forEach(b=>b.onclick=()=>go(+b.dataset.i))}
 function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach((s,k)=>s.classList.toggle('on',k===cur));
- if(!S[cur].querySelector('[data-ex]'))done.add(cur);dots();$('#pos').textContent=S[cur].dataset.t;
+ if(!S[cur].hasAttribute('data-ex')&&!S[cur].querySelector('[data-ex]'))done.add(cur);dots();$('#pos').textContent=S[cur].dataset.t;
  $('#prev').disabled=cur===0;$('#nxt').disabled=cur===S.length-1;window.scrollTo({top:0});
  $$('audio').forEach(a=>{if(!S[cur].contains(a))a.pause()});onGo.forEach(f=>f(cur,S[cur]))}
 function init(){S=$$('.slide');$('#prev').onclick=()=>go(cur-1);$('#nxt').onclick=()=>go(cur+1);

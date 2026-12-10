@@ -1,0 +1,28 @@
+/* =====================================================================
+   هوية الوحدة ٩ «العالَمُ قَرْيَةٌ صَغيرَة» — «شَبَكَةٌ واحِدَة»
+   فكرة الهوية: الأرض تصلها خيوط الاتصال؛ بنفسجي الشبكة وبرتقالي الإشارة.
+   الشكل: زاوية «فقاعة الحوار» في البطاقات والأزرار، ونقش عُقَد شبكة متصلة.
+   © 2026 الأستاذ يحيى الجديعي — أكاديمية الحكمة
+   ===================================================================== */
+:root{
+  --u-main:#5b3aa6;      /* بنفسجي الشبكة — الرئيسي */
+  --u-main-d:#42287d;
+  --u-main-s:#ece6f8;
+  --u-alt:#b85f0e;       /* برتقالي الإشارة — الثانوي */
+  --u-alt-s:#fbecdc;
+  --u-leaf:#1f8a6a;      /* الصواب */
+  --u-leaf-s:#e1f3ec;
+  --u-smog:#6b6f80;
+  --u-smog-s:#eeeff3;
+  --u-sky:#eef0fb;
+  --u-ink:#1a1730;
+  --u-mute:#575a6e;
+  --u-paper:#f8f7fc;
+  --u-line:#e2dff0;
+  --u-gold:#f2a93b;
+  --u-r:"AmiriL","Amiri",serif;
+  --u-h:"NaskhL","Noto Naskh Arabic",serif;
+  --leaf:24px 24px 4px 24px;              /* فقاعة حوار */
+  --leaf-s:14px 14px 3px 14px;
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='24' viewBox='0 0 72 24'%3E%3Cg stroke='%235b3aa6' stroke-opacity='.28' stroke-width='1.6' fill='none'%3E%3Cpath d='M6 16L24 6L42 18L60 8L72 14'/%3E%3C/g%3E%3Cg fill='%235b3aa6' fill-opacity='.35'%3E%3Ccircle cx='6' cy='16' r='2.4'/%3E%3Ccircle cx='24' cy='6' r='2.4'/%3E%3Ccircle cx='42' cy='18' r='2.4'/%3E%3Ccircle cx='60' cy='8' r='2.4'/%3E%3C/g%3E%3C/svg%3E");
+}

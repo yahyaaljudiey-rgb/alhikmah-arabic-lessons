@@ -1,0 +1,175 @@
+<!--META {"unit":10,"num":"١٢٠","title":"الاسْمُ المَوْصولُ","title_plain":"الاسم الموصول","kind":"ملاحظة نحوية","desc":"درس قواعد تفاعلي: الاسم الموصول (الَّذي، الَّتي، اللَّذانِ، اللَّتانِ، الَّذينَ، اللّاتي/اللّائي) — «جُسورُ الكَلام» تصل جملة بجملة، مع آيات الكتاب وتدريبيه — العربية بين يديك ٢، الدرس ١٢٠"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «جُسورُ الكَلام» — الاسم الموصول جسرٌ يصل الاسم بجملةٍ تصفه: ضفّتان (جملتان) ونهر بينهما،
+   ولكل اسم جسرُه المناسب (مفرد/مثنى/جمع، مذكر/مؤنث). حين يُبنى الجسر يسقط الضمير المكرَّر في النهر
+   وتصير الجملتان جملة واحدة. لون لكل جنس ثابت في الدرس كله: أزرق للمذكر، ووردي للمؤنث. */
+.g-m{--c:#0a6694;--s:#def2f8}.g-f{--c:#b8376a;--s:#fbe4ee}
+.rel{color:#c0262d;font-weight:700}
+.ref{font-family:var(--u-h);font-size:.85rem;color:var(--u-mute)}
+/* شبكة الجسور الستة */
+.grid6{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:stretch}
+.grid6 .hd{font-weight:700;color:var(--u-mute);text-align:center;align-self:center;font-size:1.05rem}
+.grid6 .rw{font-weight:700;color:var(--u-main-d);align-self:center;font-size:1.1rem;padding-inline-end:4px}
+.br{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:4px 6px 2px;cursor:pointer;font:inherit;text-align:center;min-height:64px}
+.br .pn{font-family:var(--u-r);font-weight:700;font-size:clamp(1.5rem,3.6vw,2.1rem);color:var(--c);line-height:1.4}
+.br[aria-pressed="true"]{background:var(--c)}.br[aria-pressed="true"] .pn{color:#fff}
+.br.seen{box-shadow:inset 0 -5px 0 rgba(0,0,0,.08)}
+.show{margin-top:12px;border:3px solid var(--c,var(--u-line));border-radius:var(--leaf);background:#fff;padding:10px 14px;min-height:150px;display:grid;grid-template-columns:minmax(0,190px) 1fr;gap:12px;align-items:center}
+@media(max-width:700px){.show{grid-template-columns:1fr}}
+.show svg{width:100%;height:auto;display:block}
+.show .rule{font-weight:700;font-size:clamp(1.1rem,2.4vw,1.35rem);color:var(--c)}
+.show .ex{font-family:var(--u-r);font-size:clamp(1.4rem,3.2vw,1.9rem);line-height:1.9}
+.note{margin-top:10px;background:var(--u-alt-s);border-radius:var(--leaf);padding:8px 14px;font-weight:700;font-size:1.08rem}
+.note .w{font-family:var(--u-r);font-size:1.35rem}
+/* ادرس ولاحظ */
+.study{list-style:none;display:flex;flex-direction:column;gap:8px}
+.study li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:4px 14px}
+.study .t{font-family:var(--u-r);font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.9;flex:1 1 360px}
+.study button.rel{font:inherit;background:none;border:0;border-bottom:3px dotted #c0262d;cursor:pointer;padding:0;color:#c0262d}
+.study .tag{font-weight:700;font-size:1rem;border:2px solid var(--c);background:var(--s);color:var(--c);border-radius:var(--leaf-s);padding:1px 12px}
+/* الضفتان والجسر */
+.banks{display:grid;grid-template-columns:minmax(0,1fr) minmax(96px,170px) minmax(0,1fr);align-items:end;gap:0;margin:6px 0 4px}
+.bank{background:#fff;border:2.5px solid var(--u-line);border-bottom:10px solid #b9a27a;border-radius:18px 18px 6px 6px;padding:8px 10px;font-family:var(--u-r);font-size:clamp(1.2rem,3vw,1.7rem);line-height:1.8;text-align:center;min-height:88px;display:flex;align-items:center;justify-content:center;transition:transform .5s}
+.drop{display:inline-block;transition:transform .7s ease-in,opacity .7s;color:var(--u-mute);text-decoration:line-through 3px #c0262d}
+.fell .drop{transform:translateY(40px) rotate(-12deg);opacity:0}
+.bridge svg{width:100%;height:auto;display:block}
+@media(max-width:600px){.banks{grid-template-columns:1fr}.bridge{width:150px;margin:-6px auto -4px}.bank{min-height:56px}}
+.joined{font-family:var(--u-r);font-size:clamp(1.35rem,3.2vw,1.9rem);line-height:1.9;text-align:center;background:var(--u-main-s);border-radius:var(--leaf);padding:4px 10px;margin-top:6px}
+.gap{display:inline-block;min-width:3.5em;border-bottom:3px dashed var(--u-main);color:var(--u-main)}
+.gap.ok{border-bottom-color:transparent;color:#c0262d;font-weight:700}
+.bigq{font-family:var(--u-r);font-size:clamp(1.45rem,3.4vw,2rem);line-height:1.9}
+.exl{font-family:var(--u-r);font-size:clamp(1.25rem,2.8vw,1.6rem);background:#fff;border:2px dashed var(--u-line);border-radius:var(--leaf);padding:4px 14px;text-align:center}
+#e1 .u-opt.r{font-size:clamp(1.2rem,2.8vw,1.55rem)}
+.sum6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:820px;margin:0 auto}
+.sum6>div{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:8px 12px;text-align:center}
+.sum6 b{font-family:var(--u-r);font-size:1.9rem;color:var(--c);display:block;line-height:1.5}
+.sum6 small{font-weight:700;color:var(--u-mute);font-size:1rem}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة العاشرة · النَّظافَة</div>
+  <h1>الاسْمُ المَوْصولُ</h1>
+  <p class="sub">ملاحظة نحوية · الدرس ١٢٠ · جُسورُ الكَلام: كَلِمَةٌ تَصِلُ جُمْلَةً بِجُمْلَة</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c120"></div></div>
+</section>
+
+<section class="slide" data-t="ستة جسور">
+ <h2 class="u-h2">مُلاحَظَةٌ نَحْوِيَّة: سِتَّةُ جُسور</h2>
+ <p class="u-lead">لِكُلِّ اسْمٍ جِسْرٌ يُناسِبُه. اضْغَطْ كُلَّ جِسْرٍ لِتَرى لِمَنْ هُوَ، وَمِثالَهُ مِنَ الكِتاب.</p>
+ <div class="grid6" id="grid6"></div>
+ <div class="show" id="show"><div id="showArt"></div><div><p class="u-lead" style="margin:0">اخْتَرْ جِسْرًا 🌉</p></div></div>
+ <div class="note">تَنْبيه: «الَّتي» أيْضًا لِجَمْعِ التَّكْسيرِ لِغَيْرِ العاقِل: <span class="w">أَخَذْتُ الطَّوابِعَ <span class="rel">الَّتي</span> أَرْسَلْتَها.</span><br>وَالمُثَنّى بِالياءِ في النَّصْبِ وَالجَرّ: <span class="w"><span class="rel">اللَّذانِ</span> ← <span class="rel">اللَّذَيْنِ</span>، <span class="rel">اللَّتانِ</span> ← <span class="rel">اللَّتَيْنِ</span></span></div>
+</section>
+
+<section class="slide" data-t="ادرس ولاحظ">
+ <h2 class="u-h2">ادْرُسْ وَلاحِظْ</h2>
+ <p class="u-lead">الاسْمُ المَوْصولُ بِالأحْمَر. اضْغَطْهُ لِتَعْرِفَ لِمَنْ هُوَ.</p>
+ <ul class="study" id="study"></ul>
+</section>
+
+<section class="slide" data-t="ابن الجسر" data-ex>
+ <h2 class="u-h2">ابْنِ الجِسْر 🌉</h2>
+ <p class="u-lead">جُمْلَتانِ عَلى ضِفَّتَيْن. اخْتَرِ الجِسْرَ المُناسِبَ لِلاسْمِ المُلَوَّن، فَتَصيرانِ جُمْلَةً واحِدَة، وَيَسْقُطُ الضَّميرُ المُكَرَّرُ في النَّهْر.</p>
+ <div class="u-prog"><i id="p0"></i></div><div id="e0"></div>
+</section>
+
+<section class="slide" data-t="التدريب ١" data-ex>
+ <h2 class="u-h2">التَّدْريب (١): بَيِّنِ الاسْمَ المَوْصولَ، كَما في المِثال</h2>
+ <p class="exl">المِثال: ﴿اقْرَأْ بِاسْمِ رَبِّكَ <span class="rel">الَّذِي</span> خَلَقَ﴾ <span class="ref">[العلق: ١]</span> ← الاسْمُ المَوْصول: <span class="rel">الَّذي</span></p>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢): اخْتَرِ الاسْمَ المَوْصولَ المُناسِبَ مِمّا بَيْنَ القَوْسَيْن</h2>
+ <p class="exl">المِثال: ما أَطْيَبَ العِطْرَ <span class="rel">الَّذي</span> تَسْتَعْمِلُهُ. (الَّتي / الَّذي / اللَّذَيْنِ)</p>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة: جُسورُ الكَلام</h2>
+ <div class="sum6" id="sum6"></div>
+ <p class="u-lead" style="text-align:center;margin-top:12px">قُلْ جُمْلَةً عَنِ النَّظافَةِ فيها «الَّذي»، وَأُخْرى فيها «الَّتي».</p>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* ---------- رسم الجسر ---------- */
+function bridge(label,g,built=true){const c=g==='f'?'#b8376a':g==='m'?'#0a6694':'#8aa0ab';
+ const river=`<path d="M0 96 Q25 88 50 96 T100 96 T150 96 T200 96 V120 H0Z" fill="#9fd6e8"/><path d="M10 106 q10 -5 20 0 M80 110 q10 -5 20 0 M150 106 q10 -5 20 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+ const deck=built?`<path d="M4 80 Q100 18 196 80" stroke="${c}" stroke-width="10" fill="none" stroke-linecap="round"/>${[30,55,80,100,120,145,170].map(x=>{const y=80-62*(1-Math.pow((x-100)/96,2));return `<path d="M${x} ${y} V${Math.min(96,y+26)}" stroke="${c}" stroke-width="3" opacity=".55"/>`}).join('')}
+  <rect x="32" y="30" width="136" height="38" rx="19" fill="#fff" stroke="${c}" stroke-width="3"/><text x="100" y="58" font-family="AmiriL,serif" font-weight="700" font-size="26" fill="${c}" text-anchor="middle">${label}</text>`
+  :`<path d="M4 80 Q100 18 196 80" stroke="${c}" stroke-width="4" stroke-dasharray="8 8" fill="none"/><text x="100" y="62" font-family="NaskhL,serif" font-weight="700" font-size="30" fill="${c}" text-anchor="middle">؟</text>`;
+ return ART.svg('0 0 200 120',`<rect x="0" y="74" width="8" height="24" fill="#b9a27a"/><rect x="192" y="74" width="8" height="24" fill="#b9a27a"/>${river}${deck}`,built?`جسر: ${label}`:'جسر لم يُبْنَ بعد')}
+/* ---------- الجسور الستة ---------- */
+const P={
+ mS:{pn:'الَّذي',g:'m',rule:'لِلْمُفْرَدِ المُذَكَّر',ex:'﴿الْحَمْدُ لِلَّهِ <span class="rel">الَّذِي</span> أَنْزَلَ عَلَىٰ عَبْدِهِ الْكِتَابَ﴾ <span class="ref">[الكهف: ١]</span>'},
+ fS:{pn:'الَّتي',g:'f',rule:'لِلْمُفْرَدَةِ المُؤَنَّثَة، وَلِجَمْعِ التَّكْسيرِ لِغَيْرِ العاقِل',ex:'﴿قَدْ سَمِعَ اللَّهُ قَوْلَ <span class="rel">الَّتِي</span> تُجَادِلُكَ فِي زَوْجِهَا﴾ <span class="ref">[المجادلة: ١]</span>'},
+ mD:{pn:'اللَّذانِ',g:'m',rule:'لِلْمُثَنّى المُذَكَّر',ex:'﴿وَ<span class="rel">اللَّذَانِ</span> يَأْتِيَانِهَا مِنْكُمْ فَآذُوهُمَا﴾ <span class="ref">[النساء: ١٦]</span>'},
+ fD:{pn:'اللَّتانِ',g:'f',rule:'لِلْمُثَنّى المُؤَنَّث',ex:'هاتانِ هُما الطّالِبَتانِ <span class="rel">اللَّتانِ</span> فازَتا بِالجائِزَةِ.'},
+ mP:{pn:'الَّذينَ',g:'m',rule:'لِجَماعَةِ الذُّكور',ex:'﴿لَقَدْ كَفَرَ <span class="rel">الَّذِينَ</span> قَالُوا إِنَّ اللَّهَ ثَالِثُ ثَلَاثَةٍ﴾ <span class="ref">[المائدة: ٧٣]</span>'},
+ fP:{pn:'اللّاتي / اللّائي',g:'f',rule:'لِجَماعَةِ الإناث',ex:'﴿إِنْ أُمَّهَاتُهُمْ إِلَّا <span class="rel">اللَّائِي</span> وَلَدْنَهُمْ﴾ <span class="ref">[المجادلة: ٢]</span>'}};
+const ROWS=[['S','المُفْرَد'],['D','المُثَنّى'],['P','الجَمْع']];
+$('#grid6').innerHTML='<span></span><span class="hd">مُذَكَّر</span><span class="hd">مُؤَنَّث</span>'+ROWS.map(([r,n])=>`<span class="rw">${n}</span>`+['m','f'].map(g=>`<button type="button" class="br g-${g}" data-k="${g}${r}" aria-pressed="false"><span class="pn">${P[g+r].pn}</span></button>`).join('')).join('');
+$('#showArt').innerHTML=bridge('','',false);
+$$('#grid6 .br').forEach(b=>b.onclick=()=>{const p=P[b.dataset.k];$$('#grid6 .br').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));b.classList.add('seen');
+ const s=$('#show');s.className='show g-'+p.g;s.innerHTML=`<div>${bridge(p.pn.split(' / ')[0],p.g)}</div><div><div class="rule">${p.pn}: ${p.rule}</div><div class="ex">${p.ex}</div></div>`;U.markDone(b.closest('.slide'))});
+/* ---------- ادرس ولاحظ ---------- */
+const ST=[['mS','﴿الْحَمْدُ لِلَّهِ {الَّذِي} أَنْزَلَ عَلَىٰ عَبْدِهِ الْكِتَابَ﴾ <span class="ref">[الكهف: ١]</span>'],
+ ['mD','﴿وَ{اللَّذَانِ} يَأْتِيَانِهَا مِنْكُمْ فَآذُوهُمَا﴾ <span class="ref">[النساء: ١٦]</span>'],
+ ['mP','﴿لَقَدْ كَفَرَ {الَّذِينَ} قَالُوا إِنَّ اللَّهَ ثَالِثُ ثَلَاثَةٍ﴾ <span class="ref">[المائدة: ٧٣]</span>'],
+ ['fS','﴿قَدْ سَمِعَ اللَّهُ قَوْلَ {الَّتِي} تُجَادِلُكَ فِي زَوْجِهَا﴾ <span class="ref">[المجادلة: ١]</span>'],
+ ['fD','هاتانِ هُما الطّالِبَتانِ {اللَّتانِ} فازَتا بِالجائِزَةِ.'],
+ ['fP','﴿إِنْ أُمَّهَاتُهُمْ إِلَّا {اللَّائِي} وَلَدْنَهُمْ﴾ <span class="ref">[المجادلة: ٢]</span>']];
+$('#study').innerHTML=ST.map(([k,t],i)=>`<li class="g-${P[k].g}"><span class="t">${t.replace(/\{([^}]*)\}/,`<button type="button" class="rel" data-i="${i}">$1</button>`)}</span><span class="tag" hidden></span></li>`).join('');
+$$('#study button.rel').forEach(b=>b.onclick=()=>{const p=P[ST[+b.dataset.i][0]];const tg=b.closest('li').querySelector('.tag');tg.hidden=false;tg.textContent=`${p.pn.split(' / ')[0]}: ${p.rule.split('،')[0]}`});
+/* ---------- ابن الجسر ---------- */
+const ALL=['الَّذي','الَّتي','اللَّذانِ','اللَّذَيْنِ','اللَّتانِ','اللَّتَيْنِ','الَّذينَ','اللّاتي'];
+/* [الجملة ١ مع {الاسم}، الجملة ٢ مع [الضمير المكرر]، الجسر، الجنس، السبب، بدائل] */
+const BJ=[['هَذا هُوَ {العِطْرُ}.','أَسْتَعْمِلُهُ كُلَّ يَوْمٍ.','الَّذي','m','العِطْرُ: مُفْرَدٌ مُذَكَّر',['الَّتي','الَّذينَ','اللَّذانِ']],
+ ['هَذِهِ هِيَ {الطّالِبَةُ}.','[هِيَ] تَهْتَمُّ بِنَظافَةِ فَصْلِها.','الَّتي','f','الطّالِبَةُ: مُفْرَدَةٌ مُؤَنَّثَة',['الَّذي','اللّاتي','اللَّتانِ']],
+ ['جاءَ {الطّالِبانِ}.','[هُما] نَظَّفا الفَصْلَ.','اللَّذانِ','m','الطّالِبانِ: مُثَنًّى مُذَكَّرٌ مَرْفوع',['الَّذينَ','اللَّتانِ','الَّذي']],
+ ['رَأَيْتُ {المُصَلّينَ}.','[هُمْ] يَتَوَضَّؤونَ لِلصَّلاةِ.','الَّذينَ','m','المُصَلّينَ: جَماعَةُ ذُكور',['اللَّذانِ','الَّذي','اللّاتي']],
+ ['شَكَرْتُ {البِنْتَيْنِ}.','[هُما] نَظَّفَتا الحَديقَةَ.','اللَّتَيْنِ','f','البِنْتَيْنِ: مُثَنًّى مُؤَنَّثٌ مَنْصوب ← بِالياء',['اللَّتانِ','اللَّذَيْنِ','الَّتي']],
+ ['جاءَتِ {الطّالِباتُ}.','[هُنَّ] نَظَّفْنَ المَكْتَبَةَ.','اللّاتي','f','الطّالِباتُ: جَماعَةُ إناث',['الَّتي','الَّذينَ','اللَّتانِ']],
+ ['غَسَلْتُ {الثِّيابَ}.','لَبِسْتُها أَمْسِ.','الَّتي','f','الثِّيابُ: جَمْعُ تَكْسيرٍ لِغَيْرِ العاقِل',['اللّاتي','الَّذينَ','الَّذي']]];
+const nm=t=>t.replace(/\{([^}]*)\}/,'<b class="rel" style="color:var(--u-main-d)">$1</b>');
+U.drill($('#e0'),BJ.map(([a,b,pn,g,why,w])=>({q:`<div class="banks"><div class="bank"><span>${nm(a)}</span></div><div class="bridge" data-b>${bridge('','',false)}</div><div class="bank" data-b2><span>${b.replace(/\[([^\]]*)\]/,'<span class="drop">$1</span>')}</span></div></div><div class="joined" data-j hidden></div>`,
+ steps:[{ask:'أيُّ جِسْرٍ يَصِلُ الجُمْلَتَيْن؟',choices:[pn,...w],a:0,hint:`انْظُرْ إلى الاسْمِ المُلَوَّن: مُفْرَدٌ أمْ مُثَنًّى أمْ جَمْع؟ مُذَكَّرٌ أمْ مُؤَنَّث؟`,
+  then:box=>{$('[data-b]',box).innerHTML=bridge(pn,g);const b2=$('[data-b2]',box);b2.classList.add('fell');
+   const j=$('[data-j]',box);j.hidden=false;j.innerHTML=a.replace(/\{([^}]*)\}/,'$1').replace(/\.$/,'')+` <span class="rel">${pn}</span> `+b.replace(/\[[^\]]*\]\s*/,'')}}],
+ ok:`✔ ${why} ← <span class="rel">${pn}</span>`})),{prog:'#p0',end:'🌉 أحْسَنْت! بَنَيْتَ سَبْعَةَ جُسور.'});
+/* ---------- التدريب ١: اضغط الاسم الموصول ---------- */
+const T1=[['وَمَرْيَمَ ابْنَتَ عِمْرَانَ الَّتِي أَحْصَنَتْ فَرْجَهَا','التحريم: ١٢','الَّتِي','fS'],
+ ['وَاللَّائِي يَئِسْنَ مِنَ الْمَحِيضِ مِنْ نِسَائِكُمْ','الطلاق: ٤','وَاللَّائِي','fP'],
+ ['وَيَقُولُ الَّذِينَ كَفَرُوا لَسْتَ مُرْسَلًا','الرعد: ٤٣','الَّذِينَ','mP'],
+ ['تَبَارَكَ الَّذِي نَزَّلَ الْفُرْقَانَ عَلَىٰ عَبْدِهِ','الفرقان: ١','الَّذِي','mS']];
+const KS=['mS','fS','mD','fD','mP','fP'];
+U.drill($('#e1'),T1.map(([v,ref,rw,k])=>{const ws=v.split(' ');const p=P[k];const shown=rw.replace(/^وَ/,'');
+ return {q:`<div class="u-lead" style="margin:0">آيَةٌ مِنْ سورَةِ ${ref.split(':')[0]} <span class="ref">[${ref}]</span></div>`,
+ steps:[{ask:'١) اضْغَطِ الاسْمَ المَوْصولَ في الآيَة:',choices:ws,a:ws.indexOf(rw),keep:true,r:true,hint:'ابْحَثْ عَنْ كَلِمَةٍ مِنَ الجُسورِ السِّتَّة.'},
+  {ask:`٢) «${shown}»: لِمَنْ هُوَ؟`,choices:KS.map(x=>P[x].rule.split('،')[0]),a:KS.indexOf(k),keep:true}],
+ ok:`✔ الاسْمُ المَوْصول: <span class="rel">${shown}</span> — ${p.rule.split('،')[0]}<div class="bigq">﴿${v.replace(rw,`<span class="rel">${rw}</span>`)}﴾</div>`}}),{prog:'#p1',end:'🌉 أحْسَنْت! وَجَدْتَ الأسْماءَ المَوْصولَةَ في الآيات.'});
+/* ---------- التدريب ٢: اختر ---------- */
+const T2=[['المُؤْمِنونَ هُمُ {} يُؤْمِنونَ بِاللهِ.',['اللَّذَيْنِ','الَّذينَ','الَّذي'],1,'المُؤْمِنونَ: جَماعَةُ ذُكور'],
+ ['مَنِ الفَريقانِ {} تَحَدَّثا عَنِ العَوْلَمَةِ؟',['اللَّذانِ','الَّذينَ','الَّذي'],0,'الفَريقانِ: مُثَنًّى مُذَكَّرٌ مَرْفوع'],
+ ['قابَلْتُ البِنْتَيْنِ {} عادَتا مِنَ الحَجِّ.',['اللّاتي','الَّتي','اللَّتَيْنِ'],2,'البِنْتَيْنِ: مُثَنًّى مُؤَنَّثٌ مَنْصوب ← بِالياء'],
+ ['أَخَذْتُ الطَّوابِعَ {} أَرْسَلْتَها.',['الَّتي','اللّاتي','اللَّتَيْنِ'],0,'الطَّوابِعُ: جَمْعُ تَكْسيرٍ لِغَيْرِ العاقِل'],
+ ['مَنِ الطّالِباتُ {} تَحَدَّثْنَ عَنْ أَخْطارِ التَّلَوُّثِ؟',['الَّتي','اللّاتي','اللَّتَيْنِ'],1,'الطّالِباتُ: جَماعَةُ إناث'],
+ ['الرَّسولُ ﷺ هُوَ {} نُحِبُّهُ كَثيرًا.',['اللَّذَيْنِ','الَّذينَ','الَّذي'],2,'الرَّسولُ ﷺ: مُفْرَدٌ مُذَكَّر']];
+U.drill($('#e2'),T2.map(([s,ch,a,why])=>({q:`<div class="bigq">${s.replace('{}','<span class="gap">……</span>')}</div><div class="ref">(${ch.join(' / ')})</div>`,
+ steps:[{choices:ch,a,keep:true,r:true,hint:'مَنِ الاسْمُ الَّذي قَبْلَ الفَراغ؟ مُفْرَدٌ أمْ مُثَنًّى أمْ جَمْع؟',then:box=>{const g=$('.gap',box);g.textContent=ch[a];g.classList.add('ok')}}],
+ ok:`✔ ${why} ← <span class="rel">${ch[a]}</span>`})),{prog:'#p2',end:'🌉 أحْسَنْت! اخْتَرْتَ الجِسْرَ المُناسِبَ في كُلِّ جُمْلَة.'});
+/* ---------- الخلاصة ---------- */
+$('#sum6').innerHTML=KS.map(k=>`<div class="g-${P[k].g}"><b>${P[k].pn}</b><small>${P[k].rule}</small></div>`).join('');
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🫧 نِقاطُكَ: ${AR(U.score())} — أنْتَ الآنَ مُهَنْدِسُ جُسورِ الكَلام 🌉`});
+U.init();
+}
+</script></body></html>

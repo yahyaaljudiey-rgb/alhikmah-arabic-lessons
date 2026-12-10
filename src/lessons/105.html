@@ -1,0 +1,205 @@
+<!--META {"unit":9,"num":"١٠٥","title":"الشَّبَكَةُ الدَّوْلِيَّةُ","title_plain":"الشبكة الدولية","kind":"حوار","desc":"درس حوار تفاعلي: الشبكة الدولية — بصوت الكتاب، مع شاشة حاسوب تتغيّر مع كل سطر، وتدريبات الاستيعاب والمفردات — العربية بين يديك ٢، الدرس ١٠٥"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «شاشَةُ مَحْمود» — الحوار يجري، وشاشة الحاسوب أمام أحمد تعرض ما يتكلّمان عنه سطرًا سطرًا:
+   التلفاز والحاسوب، صندوق الرسائل، عناوين الأصحاب، رسالة عمر من دمشق، الشبكة، عناوين الجامعات… */
+.dlg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.dlg{grid-template-columns:1fr}.mon{position:static!important;order:-1;width:min(100%,320px);margin:0 auto}}
+.lines{display:flex;flex-direction:column;gap:4px}
+.ln{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:baseline;border-radius:12px;padding:2px 4px}
+.ln .who{font-weight:700;font-size:1.05rem;text-align:center;border-radius:var(--leaf-s);padding:2px 4px;color:#fff;background:var(--c)}
+.ln .say{font-family:var(--u-r);font-size:clamp(1.4rem,2.8vw,1.85rem);line-height:1.95}
+.ln .say .u-line{display:inline;padding:2px 4px}
+.w-ah{--c:#b85f0e}.w-ma{--c:#5b3aa6}
+.mon{position:sticky;top:84px}
+.screen{background:#2a2346;border-radius:18px 18px 6px 6px;padding:10px 10px 12px;box-shadow:0 8px 0 -2px #cfc8e6}
+.screen .glass{border-radius:8px;overflow:hidden;background:#fff;aspect-ratio:4/3}
+.screen svg{display:block;width:100%;height:100%}
+.screen .glass>div{animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.97)}}
+.base{height:14px;margin:0 -16px;background:#c9c3dc;border-radius:0 0 14px 14px}
+.cap{text-align:center;font-weight:700;color:var(--u-main-d);margin-top:8px;min-height:1.6em}
+.gl{color:var(--u-main-d);border-bottom:2px dotted var(--u-main);cursor:pointer;background:none;border-top:0;border-inline:0;font:inherit;padding:0}
+.gloss{margin-top:10px;min-height:3.2em;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:8px 12px;font-size:1.1rem}
+/* أيّ سطر على الشاشة */
+.qscr{max-width:360px;margin:0 auto}
+/* الترتيب */
+.ord{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.ord{grid-template-columns:1fr}}
+.ord .pool{display:flex;flex-direction:column;gap:8px}
+.ord .pool .u-opt{text-align:start;width:100%}
+.tl{list-style:none;counter-reset:t;display:flex;flex-direction:column;gap:8px;border-inline-start:4px dashed var(--u-main);padding-inline-start:14px;min-height:240px}
+.tl li{counter-increment:t;font-family:var(--u-r);font-size:1.4rem;line-height:1.8;background:var(--u-leaf-s);border-radius:var(--leaf-s);padding:4px 12px;position:relative;animation:pop .3s}
+.tl li::before{content:counter(t,arabic-indic);position:absolute;inset-inline-start:-34px;top:6px;width:26px;height:26px;border-radius:50%;background:var(--u-main);color:#fff;font:700 .95rem/26px var(--u-h);text-align:center}
+.tl:empty::after{content:"اضْغَطِ الجُمْلَةَ الأولى…";color:var(--u-mute);font-weight:700}
+.box{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;background:var(--u-alt-s);border:2px dashed var(--u-alt);border-radius:var(--leaf);padding:10px;margin-bottom:12px;font-family:var(--u-r);font-size:1.4rem}
+.box span{background:#fff;border-radius:10px;padding:0 12px}
+.sumq{font-family:var(--u-r);font-size:clamp(1.5rem,3vw,2rem);line-height:1.9}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة التاسعة · العالَمُ قَرْيَةٌ صَغيرَة</div>
+  <h1>الشَّبَكَةُ الدَّوْلِيَّةُ</h1>
+  <p class="sub">حوار · الدرس ١٠٥ · شاشَةُ مَحْمود: انْظُرْ مَعَ أحْمَدَ إلى ما عَلى الشّاشَة</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c105"></div></div>
+</section>
+
+<section class="slide" data-t="الحوار">
+ <h2 class="u-h2">الحِوار: اسْمَعْ واقْرَأْ</h2>
+ <div class="u-audio"><span class="lbl">🔊 صَوْتُ الكِتاب</span><audio id="aud" controls preload="auto" src="{{AUDIO:105}}"></audio><button type="button" class="u-btn" id="playAll">▶ الحِوارُ كامِلًا</button></div>
+ <p class="u-lead" style="margin-bottom:8px">اضْغَطْ أيَّ جُمْلَةٍ لِتَسْمَعَها وَتَرى الشّاشَة. والكَلِماتُ المُنَقَّطَةُ: اضْغَطْها لِتَعْرِفَ مَعْناها.</p>
+ <div class="dlg">
+  <div class="lines" id="lines">
+   <div class="ln w-ah"><span class="who">أَحْمَد</span><span class="say"><span class="u-line" data-s="30.5" data-e="39.3" data-v="tv">كُنْتَ تَقْضي وَقْتاً طَويلاً أَمامَ التِّلْفازِ، وَالآنَ تَقْضي وَقْتاً أَطْوَلَ أَمامَ الحاسوبِ. ما سَبَبُ ذَلِكَ؟!</span></span></div>
+   <div class="ln w-ma"><span class="who">مَحْمود</span><span class="say"><span class="u-line" data-s="39.3" data-e="43.4" data-v="more">السَّبَبُ أَنَّ فَوائِدَ الحاسوبِ، أَكْثَرُ مِنْ فَوائِدِ التِّلْفازِ.</span></span></div>
+   <div class="ln w-ah"><span class="who">أَحْمَد</span><span class="say"><span class="u-line" data-s="43.4" data-e="46.0" data-v="inbox">أَرى رَسائِلَ عَلى شاشَةِ الحاسوبِ.</span></span></div>
+   <div class="ln w-ma"><span class="who">مَحْمود</span><span class="say"><span class="u-line" data-s="46.0" data-e="48.8" data-v="at">هَذا هُوَ <button type="button" class="gl" data-g="0">البَريدُ الإلِكْترونيُّ</button>.</span></span></div>
+   <div class="ln w-ah"><span class="who">أَحْمَد</span><span class="say"><span class="u-line" data-s="48.8" data-e="52.8" data-v="fly">عَفْواً، كَيْفَ تَصِلُ الرَّسائِلُ بالبَريدِ الإلِكْترونيِّ؟</span></span></div>
+   <div class="ln w-ma"><span class="who">مَحْمود</span><span class="say"><span class="u-line" data-s="52.8" data-e="58.1" data-v="book">هَذِهِ عَناوينُ أَصْحابيَ <button type="button" class="gl" data-g="1">المُشْتَرِكينَ</button> في البَريدِ الإلِكْترونيِّ.</span> <span class="u-line" data-s="58.1" data-e="62.9" data-v="world">أَسْتَطيعُ أَنْ <button type="button" class="gl" data-g="2">أَبْعَثَ</button> رَسائلي إلى أَيِّ مَكانٍ في العالَمِ.</span></span></div>
+   <div class="ln w-ah"><span class="who">أَحْمَد</span><span class="say"><span class="u-line" data-s="62.9" data-e="65.9" data-v="world">هَذا أَمْرٌ عَجيبٌ فِعْلاً!</span></span></div>
+   <div class="ln w-ma"><span class="who">مَحْمود</span><span class="say"><span class="u-line" data-s="65.9" data-e="69.1" data-v="omar">هَذِهِ رِسالَةٌ مِنْ صَديقي عُمَرَ مِنْ دِمَشْقَ.</span></span></div>
+   <div class="ln w-ah"><span class="who">أَحْمَد</span><span class="say"><span class="u-line" data-s="69.1" data-e="74.85" data-v="ask">يَتَحَدَّثُ النّاسُ كَثيراً عَنِ <button type="button" class="gl" data-g="3">الشَّبَكَةِ الدَّوْلِيَّةِ</button>. ما هَذِهِ الشَّبَكَةُ الدَّوْلِيَّةُ؟</span></span></div>
+   <div class="ln w-ma"><span class="who">مَحْمود</span><span class="say"><span class="u-line" data-s="74.85" data-e="80.1" data-v="net">الشَّبَكَةُ الدَّوْلِيَّةُ <button type="button" class="gl" data-g="4">تَرْبِطُ</button> مَلايينَ الحواسيبِ عَنْ طَريقِ الهاتِفِ.</span></span></div>
+   <div class="ln w-ah"><span class="who">أَحْمَد</span><span class="say"><span class="u-line" data-s="80.1" data-e="82.8" data-v="ask">ما فائِدَةُ الشَّبَكَةِ الدَّوْلِيَّةِ؟</span></span></div>
+   <div class="ln w-ma"><span class="who">مَحْمود</span><span class="say"><span class="u-line" data-s="82.8" data-e="90.1" data-v="dirs">فَوائِدُها كَثيرَةٌ: اُنْظُرْ: هَذِهِ عَناوينُ الجامِعاتِ وَالمَكْتَباتِ وَ<button type="button" class="gl" data-g="5">مَراكِزِ البُحوثِ</button>.</span> <span class="u-line" data-s="90.1" data-e="98.2" data-v="home">تَسْتَطيعُ الحُصولَ عَلى المَعْلوماتِ التي تُريدُها، وَأَنْتَ في بَيْتِكَ، أَوْ في مَكْتَبِكَ.</span></span></div>
+   <div class="ln w-ah"><span class="who">أَحْمَد</span><span class="say"><span class="u-line" data-s="98.2" data-e="100.5" data-v="home">يا لَهُ مِنْ أَمْرٍ عَجيبٍ!</span></span></div>
+  </div>
+  <div class="mon"><div class="screen"><div class="glass" id="scr" aria-live="polite"></div></div><div class="base"></div><div class="cap" id="cap"></div><div class="gloss" id="gloss">💡 اضْغَطْ كَلِمَةً مُنَقَّطَة.</div></div>
+ </div>
+</section>
+
+<section class="slide" data-t="ماذا على الشاشة؟" data-ex>
+ <h2 class="u-h2">ماذا عَلى الشّاشَة؟</h2>
+ <p class="u-lead">انْظُرْ إلى شاشَةِ مَحْمود، ثُمَّ اخْتَرِ الجُمْلَةَ الَّتي قيلَتْ عِنْدَها في الحِوار.</p>
+ <div class="u-prog"><i id="p0"></i></div><div id="e0"></div>
+</section>
+
+<section class="slide" data-t="استيعاب ١" data-ex>
+ <h2 class="u-h2">اسْتيعاب — التَّدْريب (١): ضَعْ عَلامَةَ ( ✓ ) أو ( ✗ ) ثُمَّ صَحِّحِ الخَطَأَ</h2>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="استيعاب ٢" data-ex>
+ <h2 class="u-h2">اسْتيعاب — التَّدْريب (٢): رَتِّبِ الجُمَلَ التّالِيَةَ كَما وَرَدَتْ في الحِوارِ</h2>
+ <p class="u-lead">اضْغَطِ الجُمَلَ بِالتَّرْتيب: الأولى، ثُمَّ الثّانِيَة… تَنْزِلُ إلى «الجُمَلُ مُرَتَّبَة».</p>
+ <div class="ord"><div class="pool" id="opool"></div><div><h3 style="color:var(--u-main-d);margin-bottom:6px">الجُمَلُ مُرَتَّبَة</h3><ol class="tl" id="tl"></ol></div></div>
+ <div class="u-fb" id="ofb" role="status" aria-live="polite"></div>
+</section>
+
+<section class="slide" data-t="مفردات ١ (أ)" data-ex>
+ <h2 class="u-h2">مُفْرَدات — التَّدْريب (١): هاتِ جَمْعَ الكَلِماتِ التّالِيَةِ مِنَ النَّصِّ</h2>
+ <p class="u-lead">اخْتَرِ الجَمْعَ كَما جاءَ في الحِوار (لا المُثَنّى!).</p>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="مفردات ١ (ب)" data-ex>
+ <h2 class="u-h2">… ثُمَّ اسْتَعْمِلْها في جُمَلٍ مِنْ إنْشائِكَ</h2>
+ <p class="u-lead">رَتِّبِ الكَلِماتِ لِتَبْنِيَ جُمْلَةً فيها الجَمْع، ثُمَّ قُلْ جُمْلَةً أُخْرى مِنْ عِنْدِك.</p>
+ <div class="u-prog"><i id="p3"></i></div><div id="e3"></div>
+</section>
+
+<section class="slide" data-t="مفردات ٢" data-ex>
+ <h2 class="u-h2">مُفْرَدات — التَّدْريب (٢): ضَعِ الكَلِماتِ المُشْتَقَّةَ مِنْ مادَّةِ (ج، م، ع) في الأماكِنِ المُناسِبَةِ</h2>
+ <div class="box"><span>جَميعُهُمْ</span><span>الجامِع</span><span>الجامِعَة</span><span>جَمْعِيَّة</span><span>اجْتَمَعَ</span><span>جَماعَة</span></div>
+ <div class="u-prog"><i id="p4"></i></div><div id="e4"></div>
+</section>
+
+<section class="slide" data-t="شاشتك">
+ <h2 class="u-h2">وَأنْتَ: ماذا عَلى شاشَتِكَ؟</h2>
+ <div class="u-grid2" style="align-items:center">
+  <div class="screen"><div class="glass" id="scrEnd"></div></div>
+  <div><p class="sumq">• الشَّبَكَةُ الدَّوْلِيَّةُ تَرْبِطُ مَلايينَ الحَواسيب.<br>• البَريدُ الإلِكْتْرونِيُّ يَحْمِلُ الرَّسائِلَ إلى أيِّ مَكانٍ في العالَم.</p>
+  <p class="u-lead">قُلْ لِزَميلِك: ماذا تَفْعَلُ أنْتَ عَلى الحاسوب؟ وَما فائِدَتُهُ لَك؟ (جُمْلَتان)</p></div></div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* ---------- شاشة الحاسوب: رسوم أصلية لكل سطر ---------- */
+const K={p:'#5b3aa6',pD:'#42287d',pS:'#ece6f8',o:'#e08a2b',oD:'#b85f0e',g:'#1f8a6a',gS:'#e1f3ec',sea:'#7fb3d9',land:'#9fcf8e',ink:'#1a1730',grey:'#c8cbd8',mute:'#575a6e'};
+const T=(x,y,t,sz=18,c=K.ink,w=700,f='NaskhL')=>`<text x="${x}" y="${y}" font-family="${f},serif" font-weight="${w}" font-size="${sz}" fill="${c}" text-anchor="middle">${t}</text>`;
+const globe=(x,y,r)=>`<g transform="translate(${x} ${y})"><circle r="${r}" fill="${K.sea}"/><path d="M${-r*.6} ${-r*.3} q${r*.3} ${-r*.4} ${r*.6} ${-r*.1} q${r*.2} ${r*.4} ${-r*.1} ${r*.6} q${-r*.4} ${r*.1} ${-r*.5} ${-r*.5}z M${r*.15} ${r*.1} q${r*.4} ${-r*.2} ${r*.6} ${r*.2} q${-r*.1} ${r*.5} ${-r*.4} ${r*.5} q${-r*.3} ${-r*.2} ${-r*.2} ${-r*.7}z" fill="${K.land}"/><ellipse rx="${r}" ry="${r*.35}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2"/></g>`;
+const env=(x,y,s=1,c=K.o)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-16" y="-11" width="32" height="22" rx="3" fill="#fff" stroke="${c}" stroke-width="2.5"/><path d="M-16 -10 L0 3 L16 -10" stroke="${c}" stroke-width="2.5" fill="none"/></g>`;
+const lap=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-22" y="-26" width="44" height="28" rx="3" fill="${K.pD}"/><rect x="-18" y="-22" width="36" height="20" fill="${K.pS}"/><path d="M-27 2 h54 l-4 5 h-46z" fill="${K.grey}"/></g>`;
+const tv=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-46" y="-36" width="92" height="64" rx="8" fill="#6b6f80"/><rect x="-38" y="-28" width="70" height="48" rx="4" fill="#b9bfd0"/><circle cx="40" cy="-14" r="3" fill="#fff"/><circle cx="40" cy="-2" r="3" fill="#fff"/><path d="M-20 -36 L-34 -56 M20 -36 L34 -56" stroke="#6b6f80" stroke-width="3"/><path d="M-30 28 l-6 12 M30 28 l6 12" stroke="#6b6f80" stroke-width="4"/></g>`;
+const bar=(addr)=>`<rect width="400" height="300" fill="#fff"/><rect width="400" height="34" fill="${K.pS}"/>${[0,1,2].map(i=>`<circle cx="${380-i*16}" cy="17" r="5" fill="${['#e46b6b','#f2a93b','#5fbf7a'][i]}"/>`).join('')}<rect x="20" y="8" width="300" height="18" rx="9" fill="#fff"/>${T(170,22,addr,13,K.mute,400)}`;
+const row=(y,c,w=180)=>`<g>${env(338,y,.8,c)}<rect x="${310-w}" y="${y-8}" width="${w}" height="7" rx="3.5" fill="#d9d4ec"/><rect x="${310-w*.6}" y="${y+3}" width="${w*.6}" height="5" rx="2.5" fill="#ebe8f5"/></g>`;
+const SCR={
+ tv:{c:'مِنَ التِّلْفازِ… إلى الحاسوب',b:()=>`<rect width="400" height="300" fill="#f5f1ea"/>${tv(290,150,1.1)}${T(290,225,'قَبْلُ',20,K.mute)}<path d="M222 150 h-34" stroke="${K.o}" stroke-width="5"/><path d="M190 140 L176 150 L190 160z" fill="${K.o}"/>${lap(110,170,2.6)}${T(110,225,'الآنَ',20,K.pD)}<g transform="translate(200 60)"><circle r="26" fill="#fff" stroke="${K.p}" stroke-width="4"/><path d="M0 0 V-16 M0 0 L12 6" stroke="${K.p}" stroke-width="4" stroke-linecap="round"/></g>${T(200,272,'وَقْتٌ طَويلٌ ← وَقْتٌ أطْوَل',20,K.ink)}`},
+ more:{c:'فَوائِدُ الحاسوبِ أكْثَرُ',b:()=>`<rect width="400" height="300" fill="#fff"/>${T(200,40,'الفَوائِد',22,K.pD)}<g transform="translate(0 0)">${lap(345,118,1.2)}<rect x="60" y="92" width="240" height="34" rx="10" fill="${K.p}"/>${['📧','📚','🌍','✍️'].map((e,i)=>`<text x="${270-i*55}" y="117" font-size="20" text-anchor="middle">${e}</text>`).join('')}${tv(345,210,.55)}<rect x="210" y="194" width="90" height="34" rx="10" fill="#b9bfd0"/></g>${T(200,272,'أكْثَرُ مِنْ',22,K.oD)}`},
+ inbox:{c:'رَسائِلُ عَلى الشّاشَة',b:()=>`${bar('البَريد')}${T(200,62,'الرَّسائِلُ الوارِدَة',18,K.pD)}${[90,130,170,210,250].map((y,i)=>row(y,i<2?K.o:K.p)).join('')}`},
+ at:{c:'البَريدُ الإلِكْتْرونِيّ',b:()=>`<rect width="400" height="300" fill="${K.pS}"/>${env(200,140,4.4,K.p)}<circle cx="290" cy="80" r="34" fill="${K.o}"/>${T(290,94,'@',44,'#fff',700,'Arial')}${T(200,262,'رِسالَةٌ بِلا وَرَقٍ وَلا ساعي بَريد',20,K.pD)}`},
+ fly:{c:'كَيْفَ تَصِلُ الرِّسالَة؟',b:()=>`<rect width="400" height="300" fill="#eef0fb"/>${lap(330,210,2.2)}${lap(70,210,2.2)}<path d="M320 150 Q200 20 80 150" stroke="${K.o}" stroke-width="4" fill="none" stroke-dasharray="10 8"/>${env(200,74,1.6)}${T(330,262,'مِنْ هُنا',18,K.mute)}${T(70,262,'إلى هُناك',18,K.mute)}${T(200,180,'؟',60,K.p)}`},
+ book:{c:'عَناوينُ الأصْحابِ المُشْتَرِكين',b:()=>`${bar('العَناوين')}${[70,115,160,205,250].map((y,i)=>`<g><circle cx="340" cy="${y}" r="15" fill="${[K.p,K.o,K.g,K.oD,K.pD][i]}"/><rect x="150" y="${y-12}" width="170" height="9" rx="4.5" fill="#d9d4ec"/><rect x="190" y="${y+3}" width="130" height="7" rx="3.5" fill="#ebe8f5"/><g transform="translate(120 ${y})"><circle r="11" fill="${K.pS}"/>${T(0,5,'@',14,K.p,700,'Arial')}</g></g>`).join('')}`},
+ world:{c:'إلى أيِّ مَكانٍ في العالَم',b:()=>`<rect width="400" height="300" fill="#eef0fb"/>${globe(200,155,95)}${[[90,70],[320,60],[340,220],[70,230],[200,30]].map(([x,y])=>`<path d="M200 155 L${x} ${y}" stroke="${K.o}" stroke-width="2.5" stroke-dasharray="6 5"/>${env(x,y,1.1)}`).join('')}${lap(200,175,1.2)}`},
+ omar:{c:'رِسالَةٌ مِنْ عُمَرَ — دِمَشْق',b:()=>`${bar('رِسالَةٌ جَديدَة')}<rect x="40" y="52" width="320" height="230" rx="10" fill="#faf8ff" stroke="#d9d4ec" stroke-width="2"/>${T(250,84,'مِنْ: صَديقي عُمَر',20,K.pD)}${T(250,112,'المَكان: دِمَشْق',18,K.oD)}<path d="M60 126 H340" stroke="#d9d4ec" stroke-width="2"/>${T(240,160,'السَّلامُ عَلَيْكُمْ يا مَحْمود،',22,K.ink,400,'AmiriL')}${[190,214,238].map((y,i)=>`<rect x="${90+i*30}" y="${y}" width="${240-i*30}" height="8" rx="4" fill="#e6e2f3"/>`).join('')}${env(80,84,1.3)}`},
+ ask:{c:'ما هَذِهِ الشَّبَكَةُ الدَّوْلِيَّة؟',b:()=>`<rect width="400" height="300" fill="#eef0fb"/>${globe(200,150,90)}${[[200,60],[110,150],[290,150],[200,240]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="${K.o}"/>`).join('')}${T(200,170,'؟',90,K.pD)}`},
+ net:{c:'مَلايينُ الحَواسيبِ عَنْ طَريقِ الهاتِف',b:()=>{const P=[[70,60],[200,40],[330,60],[360,160],[320,250],[200,270],[80,250],[40,160]];return `<rect width="400" height="300" fill="#eef0fb"/>${globe(200,155,70)}${P.map(([x,y])=>`<path d="M200 155 L${x} ${y}" stroke="${K.o}" stroke-width="3" stroke-dasharray="7 5"/>`).join('')}${P.map(([x,y])=>lap(x,y+10,1)).join('')}<g transform="translate(200 155)"><circle r="24" fill="#fff" stroke="${K.p}" stroke-width="3"/><path d="M-11 -6 q11 -10 22 0 l-3 6 h-4 l-1 -4 q-4 -2 -6 0 l-1 4 h-4z" fill="${K.p}"/><rect x="-9" y="3" width="18" height="9" rx="2" fill="${K.p}"/></g>`}},
+ dirs:{c:'الجامِعات، المَكْتَبات، مَراكِزُ البُحوث',b:()=>`${bar('عَناوينُ العِلْم')}${[['الجامِعات',320,`<path d="M-30 10 h60 v6 h-60z M-26 -14 v24 M-13 -14 v24 M0 -14 v24 M13 -14 v24 M26 -14 v24 M-34 -14 h68 L0 -34z" stroke="${K.p}" stroke-width="5" fill="${K.p}"/>`],['المَكْتَبات',200,`${[0,1,2,3].map(i=>`<rect x="${-26+i*14}" y="${-30+(i%2)*6}" width="11" height="${46-(i%2)*6}" rx="2" fill="${[K.p,K.o,K.g,K.pD][i]}"/>`).join('')}<path d="M-32 18 h64" stroke="${K.ink}" stroke-width="4"/>`],['مَراكِزُ البُحوث',80,`<path d="M-8 -32 h16 M-5 -32 v20 l-18 30 h46 l-18 -30 v-20" stroke="${K.g}" stroke-width="5" fill="${K.gS}" stroke-linejoin="round"/><circle cx="-4" cy="8" r="4" fill="${K.g}"/><circle cx="6" cy="2" r="3" fill="${K.g}"/>`]].map(([n,x,ic])=>`<g><rect x="${x-56}" y="70" width="112" height="170" rx="14" fill="#faf8ff" stroke="#d9d4ec" stroke-width="2"/><g transform="translate(${x} 140)">${ic}</g>${T(x,210,n,17,K.pD)}</g>`).join('')}`},
+ home:{c:'المَعْلوماتُ وَأنْتَ في بَيْتِكَ أوْ مَكْتَبِك',b:()=>`<rect width="400" height="300" fill="#eef0fb"/><g transform="translate(110 170)"><path d="M-60 0 L0 -50 L60 0z" fill="${K.oD}"/><rect x="-48" y="0" width="96" height="70" fill="#fff" stroke="${K.oD}" stroke-width="3"/>${lap(0,50,1.2)}</g>${T(110,272,'بَيْتُك',20,K.oD)}<g transform="translate(290 170)"><rect x="-50" y="-60" width="100" height="130" fill="#fff" stroke="${K.p}" stroke-width="3"/>${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${-38+c*28}" y="${-48+r*26}" width="20" height="16" fill="${K.pS}"/>`).join('')).join('')}${lap(0,50,1.2)}</g>${T(290,272,'مَكْتَبُك',20,K.p)}${globe(200,60,30)}<path d="M180 80 L120 120 M220 80 L280 110" stroke="${K.o}" stroke-width="3" stroke-dasharray="6 5"/>`}
+};
+const scr=v=>ART.svg('0 0 400 300',SCR[v].b(),SCR[v].c);
+function view(v){$('#scr').innerHTML=`<div>${scr(v)}</div>`;$('#cap').textContent='🖥️ '+SCR[v].c}
+view('tv');
+const lines=$$('#lines .u-line');const au=$('#aud');const sync=U.syncAudio(au,lines,{from:27.9});
+au.addEventListener('timeupdate',()=>{const l=lines.find(x=>x.classList.contains('now'));if(l&&l.dataset.v!==au._v){au._v=l.dataset.v;view(l.dataset.v)}});
+$('#playAll').onclick=()=>sync.playAll();
+lines.forEach(l=>l.addEventListener('click',()=>{au._v=l.dataset.v;view(l.dataset.v)}));
+const G=[['البَريدُ الإلِكْتْرونِيّ','رَسائِلُ تُكْتَبُ عَلى الحاسوبِ وَتَصِلُ بِالشَّبَكَةِ في لَحَظات.'],['المُشْتَرِكون','الَّذينَ لَهُمْ عُنْوانٌ في البَريدِ الإلِكْتْرونِيّ.'],['أبْعَثُ','أُرْسِلُ.'],['الشَّبَكَةُ الدَّوْلِيَّة','حَواسيبُ كَثيرَةٌ في العالَمِ مُتَّصِلٌ بَعْضُها بِبَعْض.'],['تَرْبِطُ','تَصِلُ شَيْئًا بِشَيْء.'],['مَراكِزُ البُحوث','أماكِنُ يَدْرُسُ فيها العُلَماءُ وَيَبْحَثون.']];
+$$('.gl').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const g=G[+b.dataset.g];$('#gloss').innerHTML=`<b style="color:var(--u-main-d)">${g[0]}</b>: ${g[1]}`}));
+
+/* ---------- ماذا على الشاشة؟ ---------- */
+const SL=[['tv','كُنْتَ تَقْضي وَقْتاً طَويلاً أَمامَ التِّلْفازِ، وَالآنَ تَقْضي وَقْتاً أَطْوَلَ أَمامَ الحاسوبِ.'],['inbox','أَرى رَسائِلَ عَلى شاشَةِ الحاسوبِ.'],['book','هَذِهِ عَناوينُ أَصْحابيَ المُشْتَرِكينَ في البَريدِ الإلِكْترونيِّ.'],
+ ['world','أَسْتَطيعُ أَنْ أَبْعَثَ رَسائلي إلى أَيِّ مَكانٍ في العالَمِ.'],['omar','هَذِهِ رِسالَةٌ مِنْ صَديقي عُمَرَ مِنْ دِمَشْقَ.'],['net','الشَّبَكَةُ الدَّوْلِيَّةُ تَرْبِطُ مَلايينَ الحواسيبِ عَنْ طَريقِ الهاتِفِ.'],['dirs','هَذِهِ عَناوينُ الجامِعاتِ وَالمَكْتَباتِ وَمَراكِزِ البُحوثِ.']];
+U.drill($('#e0'),U.shuffle(SL).map(([v,t])=>({q:`<div class="screen qscr"><div class="glass">${scr(v)}</div></div>`,steps:[{choices:[t,...U.shuffle(SL.filter(x=>x[0]!==v)).slice(0,2).map(x=>x[1])],a:0,r:true}],ok:'✔ أحْسَنْت — اقْرَأِ الجُمْلَةَ بِصَوْتٍ واضِح.'})),{prog:'#p0'});
+
+/* ---------- استيعاب ١ ---------- */
+const TF=(q,ok,fix,wrong,note)=>{const steps=[{ask:'( ✓ ) أمْ ( ✗ )؟',choices:['✓','✗'],a:ok?0:1,keep:true}];
+ if(!ok)steps.push({ask:'الصَّواب:',choices:[fix,...wrong],a:0,r:true});return {q,steps,ok:ok?`✔ صَواب${note?' — '+note:''}`:`✔ الصَّواب: <span class="u-hl">${fix}</span>`}};
+U.drill($('#e1'),[
+ TF('يَقْضي أَحْمَدُ وَقْتاً طَويلاً أَمامَ الحاسوبِ.',false,'يَقْضي مَحْمودٌ وَقْتاً طَويلاً أَمامَ الحاسوبِ.',['يَقْضي أَحْمَدُ وَقْتاً قَليلاً أَمامَ الحاسوبِ.','يَقْضي عُمَرُ وَقْتاً طَويلاً أَمامَ الحاسوبِ.']),
+ TF('فَوائِدُ الحاسوبِ مِثْلُ فَوائِدِ التِّلْفازِ.',false,'فَوائِدُ الحاسوبِ أَكْثَرُ مِنْ فَوائِدِ التِّلْفازِ.',['فَوائِدُ الحاسوبِ أَقَلُّ مِنْ فَوائِدِ التِّلْفازِ.','لَيْسَ لِلْحاسوبِ فَوائِدُ.']),
+ TF('وَصَلَتْ رِسالَةٌ إلى مَحْمودٍ بالْبَريدِ الإلِكْترونيِّ.',true,'','','رِسالَةٌ مِنْ صَديقِهِ عُمَرَ مِنْ دِمَشْقَ.'),
+ TF('تَسْتَطيعُ الحُصولَ عَلى المَعْلوماتِ الآنَ وَأَنْتَ في أَيِّ مَكانٍ.',true,'','','«وَأَنْتَ في بَيْتِكَ، أَوْ في مَكْتَبِكَ».'),
+ TF('الشَّبَكَةُ الدَّوْلِيَّةُ مُتَّصِلَةٌ عَنْ طَريقِ الهاتِفِ.',true,'','','«تَرْبِطُ مَلايينَ الحواسيبِ عَنْ طَريقِ الهاتِفِ».')],{prog:'#p1'});
+
+/* ---------- استيعاب ٢: الترتيب (جواب الكتاب: ٢ ← ٥ ← ١ ← ٤ ← ٣) ---------- */
+const OS=['تَظْهَرُ على الشّاشَةِ عَناوينُ المُشْتَرِكينَ في البَريدِ الإلِكْترونيِّ.','كانَ مَحْمودٌ يَقْضي وَقْتاً طَويلاً أمامَ التِّلْفازِ.','يَنْظُرُ أَحْمَدُ إلى العَناوينِ على شاشَةِ الحاسوبِ.','وَصَلَتْ رِسالَةٌ بالبريدِ الإلِكْترونيِّ مِنْ دِمَشْقَ.','مَحْمودٌ يَقْضي الآنَ وَقْتاً طَويلاً أمامَ الحاسوبِ.'];
+const OK=[1,4,0,3,2];let oi=0,om=0;
+function drawOrd(){oi=0;om=0;$('#tl').innerHTML='';$('#ofb').textContent='';
+ $('#opool').innerHTML=U.shuffle(OS.map((_,k)=>k)).map(k=>`<button type="button" class="u-opt r" data-k="${k}">${AR(k+1)}- ${OS[k]}</button>`).join('');
+ $$('#opool .u-opt').forEach(b=>b.onclick=()=>{const fb=$('#ofb');
+  if(+b.dataset.k!==OK[oi]){om++;b.classList.add('no');fb.className='u-fb bad';fb.textContent='لَيْسَتْ هَذِهِ — تَذَكَّرْ: ماذا جاءَ قَبْلَها في الحِوار؟';setTimeout(()=>b.classList.remove('no'),400);return}
+  $('#tl').insertAdjacentHTML('beforeend',`<li>${OS[+b.dataset.k]}</li>`);b.remove();oi++;fb.className='u-fb ok';fb.textContent='✔';U.addScore(1);
+  if(oi===OK.length){fb.innerHTML=`✔ أحْسَنْت! التَّرْتيب: ${OK.map(k=>AR(k+1)).join(' ← ')}  <button type="button" class="u-btn ghost" id="oAgain">أعِد</button>`;$('#oAgain').onclick=drawOrd;U.markDone($('#tl').closest('.slide'))}})}
+drawOrd();
+
+/* ---------- مفردات ١ ---------- */
+const PL=[['فائِدَة','فَوائِد',['فائِدَتانِ','فائِدونَ'],'لِلْحاسوبِ فَوائِدُ كَثيرَةٌ.'],['عُنْوان','عَناوين',['عُنْوانانِ','عُنْوانونَ'],'هَذِهِ عَناوينُ أصْحابي.'],['رِسالَة','رَسائِل',['رِسالَتانِ','رِسالونَ'],'أرى رَسائِلَ عَلى الشّاشَةِ.'],
+ ['حاسوب','حَواسيب',['حاسوبانِ','حاسوبونَ'],'الشَّبَكَةُ تَرْبِطُ مَلايينَ الحَواسيبِ.'],['مَرْكَز','مَراكِز',['مَرْكَزانِ','مَرْكَزونَ'],'زُرْنا مَراكِزَ البُحوثِ.'],['بَحْث','بُحوث',['بَحْثانِ','بَحْثونَ'],'قَرَأْتُ بُحوثًا مُفيدَةً.']];
+U.drill($('#e2'),PL.map(([w,p,x,s])=>({q:`<span class="u-kind" style="font-size:1.5rem">${w}</span> ← ؟`,steps:[{choices:[p,...x],a:0,r:true}],ok:`✔ ${w} ← <span class="u-hl">${p}</span> — مِثال: ${s}`})),{prog:'#p2'});
+U.order($('#e3'),[
+ {w:'فَوائِد',tiles:['لِلْحاسوبِ','فَوائِدُ','كَثيرَةٌ'],ok:[[0,1,2],[1,0,2]]},
+ {w:'عَناوين',tiles:['كَتَبْتُ','عَناوينَ','أصْدِقائي','في','دَفْتَري'],ok:[[0,1,2,3,4]]},
+ {w:'رَسائِل',tiles:['وَصَلَتْني','رَسائِلُ','مِنْ','أصْحابي'],ok:[[0,1,2,3]]},
+ {w:'حَواسيب',tiles:['في','مَدْرَسَتِنا','حَواسيبُ','جَديدَةٌ'],ok:[[0,1,2,3]]},
+ {w:'مَراكِز',tiles:['زارَ','الطُّلّابُ','مَراكِزَ','البُحوثِ'],ok:[[0,1,2,3]]},
+ {w:'بُحوث',tiles:['قَرَأْتُ','بُحوثًا','مُفيدَةً','في','المَكْتَبَةِ'],ok:[[0,1,2,3,4]]}],{prog:'#p3',end:'🌐 أحْسَنْت! والآنَ قُلْ جُمْلَةً مِنْ إنْشائِكَ بِكُلِّ جَمْع.'});
+
+/* ---------- مفردات ٢ ---------- */
+const BOX=['جَميعُهُمْ','الجامِع','الجامِعَة','جَمْعِيَّة','اجْتَمَعَ','جَماعَة'];
+const J=(s,a,fill)=>({q:s.replace('…','<u>………</u>'),steps:[{choices:BOX,a,keep:true,r:true,then:box=>{$('u',box).textContent=fill}}],ok:`✔ ${s.replace('…',`<span class="u-hl">${fill}</span>`)}`});
+U.drill($('#e4'),[J('يَدْرُسُ أخي في …  الإسْلامِيَّةِ.',2,'الجامِعَةِ'),J('أُصَلّي في هَذا المَسْجِدِ …',1,'الجامِعِ'),J('وَصَلَ الطُّلّابُ …',0,'جَميعُهُمْ'),
+ J('أنا مُشْتَرِكٌ في … العُلومِ.',3,'جَمْعِيَّةِ'),J('… مُديرُ المَدْرَسَةِ وَالمُدَرِّسونَ.',4,'اجْتَمَعَ'),J('ما واجِبُ … عَلى الفَرْدِ؟',5,'الجَماعَةِ')],{prog:'#p4'});
+
+$('#scrEnd').innerHTML=scr('world');
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🌐 نِقاطُكَ: ${AR(U.score())} — العالَمُ عَلى شاشَتِكَ قَرْيَةٌ صَغيرَة.`});
+U.init();
+}
+</script></body></html>
