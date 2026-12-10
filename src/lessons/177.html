@@ -1,0 +1,179 @@
+<!--META {"unit":14,"num":"١٧٧","title":"الأَسْماءُ الخَمْسَةُ","title_plain":"الأسماء الخمسة","kind":"ملاحظة نحوية","desc":"درس قواعد تفاعلي: الأسماء الخمسة (أبو، أخو، حمو، فو، ذو) تُرفع بالواو وتُنصب بالألف وتُجرّ بالياء، بخمسة دروع تتغيّر نهاياتها، مع تدريبَي الكتاب — العربية بين يديك ٢، الدرس ١٧٧"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «خَمْسَةُ دُروع» — لكل اسم درع، وحرف آخره يتبدّل (و / ا / ي) حين تتغيّر حالة الإعراب. */
+.c-rf{--c:#2a7f8a;--s:#e0f1f3}.c-ns{--c:#b0502b;--s:#f9e6dd}.c-jr{--c:#6a4fb3;--s:#ece6f8}
+.mk{color:var(--c);font-weight:700}
+.rule{background:#fff;border:3px solid var(--u-main);border-radius:var(--leaf);padding:16px 20px;text-align:center}
+.rule .u-text{line-height:2.1}
+.rule .five{font-family:var(--u-r);font-weight:700;font-size:clamp(1.9rem,4.4vw,2.8rem);color:var(--u-main-d)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.three>div{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:8px;text-align:center}
+.three b{display:block;font-size:1.25rem;color:var(--c)}
+.three span{font-family:var(--u-r);font-size:2.2rem;font-weight:700;color:var(--c);line-height:1.3}
+@media(max-width:600px){.three span{font-size:1.7rem}.three b{font-size:1.05rem}}
+/* أزرار الحالات */
+.cases{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.cases button{font:700 1.2rem var(--u-h);border:3px solid var(--c);color:var(--c);background:#fff;border-radius:var(--leaf-s);padding:8px 20px;cursor:pointer;min-height:50px}
+.cases button[aria-pressed="true"]{background:var(--c);color:#fff}
+/* الدروع */
+.shields{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.sh .badge{max-width:96px!important}.shields{grid-template-columns:repeat(2,minmax(0,1fr))}.shields .sh:last-child{grid-column:1/-1;max-width:50%;margin-inline:auto;width:100%}}
+.sh{text-align:center}
+.sh .badge{position:relative;width:100%;max-width:150px;margin:0 auto;aspect-ratio:64/76}
+.sh .badge svg{position:absolute;inset:0;width:100%;height:100%}
+.sh .word{position:absolute;inset:0;display:grid;place-items:center;padding-bottom:12%;font-family:var(--u-r);font-weight:700;font-size:clamp(2rem,4.6vw,2.9rem);color:#fff;line-height:1}
+.sh .end{color:#ffe28f}
+.sh .end.flip{animation:flip .6s}
+.sh .badge.pop svg{animation:pop .5s}
+@keyframes flip{0%{opacity:1}40%{opacity:0}100%{opacity:1}}
+@keyframes pop{50%{transform:scale(1.06)}}
+.sh .sen{margin-top:8px;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:6px 6px;font-family:var(--u-r);font-size:clamp(1.25rem,2.4vw,1.5rem);line-height:1.7;min-height:3.6em;display:grid;place-items:center}
+.sh .why{font-size:.92rem;color:var(--u-mute);font-weight:700;margin-top:2px}
+.state{text-align:center;font-weight:700;font-size:1.2rem;color:var(--c);margin:12px 0 0;min-height:1.8em}
+/* الشرطان */
+.conds{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media(max-width:640px){.conds{grid-template-columns:1fr}}
+.conds>div{background:#fff;border:2px solid var(--u-line);border-inline-start:6px solid var(--u-main);border-radius:var(--leaf);padding:10px 14px}
+.conds b{color:var(--u-main-d);font-size:1.2rem}
+.conds p{font-family:var(--u-r);font-size:1.45rem;line-height:1.9}
+.conds s{color:var(--u-alt);text-decoration-thickness:2px}
+/* شريط الدروع الصغير في التدريبات */
+.mini{display:flex;gap:8px;justify-content:center;margin-bottom:10px}
+.mini .m{width:58px;text-align:center}
+.mini .m svg{width:100%;height:auto;display:block}
+.mini .m.lit svg path{fill:var(--u-gold)}
+.mini .m small{display:block;font-family:var(--u-r);font-weight:700;font-size:1.15rem;color:var(--u-main-d)}
+.ex1{font-family:var(--u-r);font-size:1.45rem;background:var(--u-main-s);border-radius:var(--leaf-s);padding:4px 14px;display:inline-block}
+/* الخلاصة */
+.tbl{width:100%;border-collapse:separate;border-spacing:6px;text-align:center}
+.tbl th{font-size:1.15rem;padding:6px;border-radius:12px;color:#fff;background:var(--c)}
+.tbl th.h{background:var(--u-main-d)}
+.tbl td{font-family:var(--u-r);font-weight:700;font-size:clamp(1.45rem,3vw,2rem);background:#fff;border:2px solid var(--u-line);border-radius:12px;padding:2px}
+.links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.links a{font-weight:700;color:var(--u-main-d);background:var(--u-main-s);border-radius:var(--leaf-s);padding:6px 14px;text-decoration:none}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة الرابعة عشرة · الأمْن</div>
+  <h1>الأَسْماءُ الخَمْسَةُ</h1>
+  <p class="sub">ملاحظة نحوية · الدرس ١٧٧ · خَمْسَةُ دُروعٍ تَتَبَدَّلُ نِهاياتُها</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c177"></div></div>
+</section>
+
+<section class="slide" data-t="القاعدة">
+ <h2 class="u-h2">مُلاحَظَةٌ نَحْوِيَّةٌ: الأَسْماءُ الخَمْسَةُ</h2>
+ <div class="rule">
+  <p class="u-text">الأَسْماءُ الخَمْسَةُ هِيَ:</p>
+  <p class="five">أَبو، أَخو، حَمو، فو، ذو.</p>
+  <p class="u-text">وَتُرْفَعُ <span class="c-rf mk">بالواوِ</span>، وَتُنْصَبُ <span class="c-ns mk">بِالأَلِفِ</span>، وَتُجَرُّ <span class="c-jr mk">بالياءِ</span> إذا كانَتْ مُفْرَدَةً، مُضافَةً إلى غيرِ ياءِ المُتَكَلِّمِ.</p>
+ </div>
+ <div class="three"><div class="c-rf"><b>الرَّفْع</b><span>و</span></div><div class="c-ns"><b>النَّصْب</b><span>ا</span></div><div class="c-jr"><b>الجَرّ</b><span>ي</span></div></div>
+</section>
+
+<section class="slide" data-t="ادرس ولاحظ">
+ <h2 class="u-h2">أُدْرُسْ وَلاحِظْ: خَمْسَةُ دُروع</h2>
+ <p class="u-lead">اخْتَرْ حالَةً، وانْظُرْ إلى آخِرِ كُلِّ اسْمٍ كَيْفَ يَتَبَدَّل. تَحْتَ كُلِّ دِرْعٍ جُمْلَتُهُ مِنَ الكِتاب.</p>
+ <div class="cases" id="cases">
+  <button type="button" class="c-rf" data-c="0" aria-pressed="true">(أ) الرَّفْع</button>
+  <button type="button" class="c-ns" data-c="1" aria-pressed="false">(ب) النَّصْب</button>
+  <button type="button" class="c-jr" data-c="2" aria-pressed="false">(ج) الجَرّ</button>
+ </div>
+ <div class="shields" id="shields"></div>
+ <p class="state" id="state"></p>
+</section>
+
+<section class="slide" data-t="الشرطان" data-ex>
+ <h2 class="u-h2">مَتى تُعْرَبُ بِالحُروف؟ شَرْطان</h2>
+ <div class="conds">
+  <div><b>١) مُفْرَدَة</b><p>جاءَ أبوكَ ✔ — جاءَ <s>آباؤُكَ</s> (جَمْع)</p></div>
+  <div><b>٢) مُضافَةٌ إلى غَيْرِ ياءِ المُتَكَلِّم</b><p>هَذا أخوكَ ✔ — هَذا <s>أخي</s></p></div>
+ </div>
+ <div class="u-prog"><i id="p0"></i></div><div id="e0"></div>
+</section>
+
+<section class="slide" data-t="التدريب ١" data-ex>
+ <h2 class="u-h2">التَّدْريب (١): ضَعْ خَطًّا تَحْتَ الأَسْماءِ الخَمْسَةِ، وَاذْكُرْ إعْرابَها</h2>
+ <p class="u-lead">المِثال: <span class="ex1"><u>أَبو</u> بَكْرٍ أَوَّلُ الخُلَفاءِ.</span> ← مَرْفوعٌ بالواوِ</p>
+ <div class="mini" id="mini1"></div>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢): امْلأ الفَراغَ بالاسْمِ الصَّحيحِ مِمّا بَيْنَ القَوْسَيْنِ</h2>
+ <p class="u-lead">المِثال: <span class="ex1">إنَّ <u>أَبانا</u> شَيْخٌ كَبيرٌ.</span> (أبونا / أبانا / أبينا)</p>
+ <div class="mini" id="mini2"></div>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة: خَمْسَةُ أسْماءٍ × ثَلاثُ حالات</h2>
+ <table class="tbl" id="tbl"></table>
+ <div class="links"><a href="188.html">↩ الدَّرْسُ ١٨٨: عَلاماتُ الرَّفْع (الواو)</a><a href="190.html">↩ الدَّرْسُ ١٩٠: عَلاماتُ النَّصْب (الألف)</a></div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+const CS=['c-rf','c-ns','c-jr'],CN=['الرَّفْع','النَّصْب','الجَرّ'],EN=['و','ا','ي'],CW=['مَرْفوعٌ بالواوِ','مَنْصوبٌ بِالأَلِفِ','مَجْرورٌ بالياءِ'];
+const COL=['#2a7f8a','#b0502b','#6a4fb3'];
+/* [الأصل، التشكيل قبل الحرف، ما بعد الحرف لكل حالة] + جمل الكتاب (أ)(ب)(ج) */
+const N=[
+ {b:'أَب',tail:['','',''],s:[['جاءَ ','أبو',' صَلاحٍ.','فاعِل'],['يا ','أبا',' صَلاحٍ تَعالَ.','مُنادًى مُضاف'],['أَمْرُكُمْ يَشْغَلُ بالَ ','أَبيكُم','.','مُضافٌ إلَيْه']]},
+ {b:'أَخ',tail:['','',''],s:[['سافَرَ ','أخو',' سَعيدٍ.','فاعِل'],['يا ','أخا',' سَعيدٍ قُمْ.','مُنادًى مُضاف'],['كَلامُ ','أَخيها',' مُفيدٌ.','مُضافٌ إلَيْه']]},
+ {b:'حَم',tail:['كَ','كَ','كَ'],s:[['','حَموكَ',' حاضِرٌ.','مُبْتَدَأ'],['رأيتُ ','حَماكَ','.','مَفْعولٌ بِه'],['سَيّارَةُ ','حَميكَ',' جَديدَةٌ.','مُضافٌ إلَيْه']]},
+ {b:'ف',tail:['كَ','كَ','كَ'],s:[['','فوكَ',' نَظيفٌ.','مُبْتَدَأ'],['نَظِّفْ ','فاكَ','.','مَفْعولٌ بِه'],['ماذا في ','فيكَ','؟','مَجْرورٌ بِـ«في»']]},
+ {b:'ذ',tail:['','',''],s:[['رَجَعَ ','ذو',' المالِ.','فاعِل'],['يا ','ذا',' المالِ أَنْفِقْ.','مُنادًى مُضاف'],['قُلْ لِ','ذي',' المالِ أَنْفِقْ.','مَجْرورٌ بِاللّام']]}];
+const SHP='M32 2 L62 13 V36 C62 56 48 68 32 74 C16 68 2 56 2 36 V13Z';
+const shieldSVG=col=>`<svg viewBox="0 0 64 76" aria-hidden="true"><path d="${SHP}" fill="${col}"/><path d="M32 8 L56 17 V36 C56 52 45 62 32 67" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/></svg>`;
+/* نهاية الكلمة المظلَّلة */
+const hl=(w,c)=>{const i=w.search(/[واي](?=[َُِ]?(كَ|كُم|ها)?$)/);return i<0?w:`${w.slice(0,i)}<span class="${CS[c]} mk">${w[i]}</span>${w.slice(i+1)}`};
+let cur=0;const seen=new Set();
+function drawSh(c,anim){cur=c;seen.add(c);$$('#cases button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.c===c)));
+ $('#shields').innerHTML=N.map((n,i)=>{const [pre,w,post,why]=n.s[c];return `<div class="sh"><div class="badge${anim?' pop':''}">${shieldSVG(COL[c])}<div class="word"><span>${n.b}<span class="end${anim?' flip':''}">${EN[c]}</span></span></div></div>
+  <div class="sen"><span>${pre}<span class="${CS[c]}" style="color:var(--c);font-weight:700">${hl(w,c)}</span>${post}</span></div><div class="why">${why}</div></div>`}).join('');
+ const st=$('#state');st.className='state '+CS[c];st.textContent=`${CN[c]}: ${['تُرْفَعُ بالواو','تُنْصَبُ بالألِف','تُجَرُّ بالياء'][c]} — ${['أبو، أخو، حَمو، فو، ذو','أبا، أخا، حَما، فا، ذا','أبي، أخي، حَمي، في، ذي'][c]}`}
+$$('#cases button').forEach(b=>b.onclick=()=>drawSh(+b.dataset.c,true));
+drawSh(0,false);
+/* شريط الدروع الصغير */
+const NM=['أَب','أَخ','حَم','ف','ذ'];
+const mini=id=>{$(id).innerHTML=NM.map((n,i)=>`<div class="m" data-i="${i}">${shieldSVG('#55692b')}<small>${n}ـ</small></div>`).join('')};
+mini('#mini1');mini('#mini2');
+const light=(id,i,c)=>{$$(id+' .m').forEach(m=>m.classList.remove('lit'));const m=$(`${id} .m[data-i="${i}"]`);if(!m)return;m.classList.add('lit');$('small',m).innerHTML=NM[i]+`<span style="color:${COL[c]}">${EN[c]}</span>`};
+/* الشرطان */
+const YN=(s,ok,why)=>({q:s,steps:[{ask:'هَلْ يُعْرَبُ ما تَحْتَهُ خَطٌّ بِالحُروف؟',choices:['✔ نَعَم','✗ لا'],a:ok?0:1,keep:true}],ok:`✔ ${why}`});
+U.drill($('#e0'),[YN('جاءَ <u>أبوكَ</u>.',1,'نَعَم: مُفْرَدٌ مُضافٌ إلى الكاف، فَهُوَ مَرْفوعٌ بالواو.'),
+ YN('جاءَ <u>أبي</u>.',0,'لا: مُضافٌ إلى ياءِ المُتَكَلِّم.'),
+ YN('رَأيْتُ <u>الآباءَ</u>.',0,'لا: جَمْع، لَيْسَ مُفْرَدًا.'),
+ YN('سَلَّمْتُ عَلى <u>أخيكَ</u>.',1,'نَعَم: مُفْرَدٌ مُضافٌ إلى الكاف، فَهُوَ مَجْرورٌ بالياء.'),
+ YN('هَذا <u>أخي</u>.',0,'لا: مُضافٌ إلى ياءِ المُتَكَلِّم.')],{prog:'#p0',end:'🛡️ أحْسَنْت! مُفْرَدَةٌ، مُضافَةٌ إلى غَيْرِ ياءِ المُتَكَلِّم.'});
+/* التدريب ١: [الجملة كلمات، فهرس الاسم، الحالة، فهرس الدرع] */
+const T1=[[['شُكْراً','لأبيكَ.'],1,2,0,'أبيكَ'],[['شَرِبَ','حَموكَ','الشّايَ','بارِداً.'],1,0,2],[['اِسْتَيْقَظَ','أَخوكَ','مُبَكِّراً.'],1,0,1],[['أُحِبُّ','أَبا','هُريرَةَ.'],1,1,0],
+ [['قابَلْتُ','ذا','العِلْمِ.'],1,1,4],[['أَخوها','يُساعِدُها.'],0,0,1],[['مَنْ','حَموكَ؟'],1,0,2],[['نَظِّفْ','فاكَ','بالسِّواكِ.'],1,1,3],[['اِسْتَفِدْ','مِنْ','ذي','العِلْمِ.'],2,2,4]];
+U.drill($('#e1'),T1.map(([w,k,c,sh,lab])=>{const word=lab||w[k];
+ return {q:w.map((x,j)=>`<span data-w="${j}">${x}</span>`).join(' '),
+  steps:[{ask:'١) أيْنَ الاسْمُ مِنَ الأسْماءِ الخَمْسَة؟',choices:w.map(x=>x.replace(/[.؟]$/,'')),a:k,keep:true,r:true,then:box=>{const s=$(`[data-w="${k}"]`,box);s.innerHTML=`<u>${s.textContent}</u>`}},
+   {ask:'٢) ما إعْرابُه؟',choices:CW,a:c,keep:true,hint:'انْظُرْ إلى الحَرْفِ الأخيرِ مِنَ الاسْم 👀'}],
+  ok:`<span class="${CS[c]}" style="color:var(--c)">✔ «${word.replace(/[.؟]$/,'').replace(/^ل/,'')}» ${CW[c]}</span>`,after:()=>light('#mini1',sh,c)}}),{prog:'#p1',end:'🛡️ أحْسَنْت! عَرَفْتَ إعْرابَ الأسْماءِ الخَمْسَة.'});
+/* التدريب ٢ */
+const F=(s,ch,a,c,sh,why)=>({q:s.replace('{}','<span style="color:var(--u-smog)">........</span>'),steps:[{choices:ch,a,keep:true,r:true}],
+ ok:`<span class="${CS[c]}" style="color:var(--c)">✔ ${s.replace('{}',`<b>${ch[a]}</b>`)} — ${why}</span>`,after:()=>light('#mini2',sh,c)});
+U.drill($('#e2'),[F('أَحْسِنْ إلى {} الصَّغيرِ.',['أخوكَ','أخاكَ','أخيكَ'],2,2,1,'مَجْرورٌ بالياءِ بَعْدَ «إلى»'),
+ F('كانَ مُحَمَّدٌ {} مالٍ كَثيرٍ.',['ذو','ذا','ذي'],1,1,4,'خَبَرُ «كانَ» مَنْصوبٌ بِالأَلِفِ'),
+ F('قابَلَ {} أباكَ اليَوْمَ.',['حَموكَ','حَماكَ','حَميكَ'],0,0,2,'فاعِلٌ مَرْفوعٌ بالواوِ'),
+ F('لا يَخْرُجْ مِنْ {} إلا الكَلامُ الطَّيِّبُ.',['فوكَ','فاكَ','فيكَ'],2,2,3,'مَجْرورٌ بالياءِ بَعْدَ «مِنْ»'),
+ F('هاجَرَ {} بَكْرٍ مَعَ الرَّسولِ ﷺ.',['أبو','أبا','أبي'],0,0,0,'فاعِلٌ مَرْفوعٌ بالواوِ'),
+ F('ذَهَبَ {} الأَكْبَرُ إلى مَكَّةَ لِلْحَجِّ.',['أخونا','أخانا','أخينا'],0,0,1,'فاعِلٌ مَرْفوعٌ بالواوِ')],{prog:'#p2',end:'🛡️ أحْسَنْت! مَلَأْتَ الفَراغاتِ كُلَّها.'});
+/* الخلاصة */
+$('#tbl').innerHTML=`<tr><th class="h">الاسْم</th>${CN.map((n,c)=>`<th style="--c:${COL[c]}">${n} (${EN[c]})</th>`).join('')}</tr>`+
+ N.map(n=>`<tr><td style="color:var(--u-main-d)">${n.b}ـ</td>${[0,1,2].map(c=>`<td><span class="${CS[c]}">${n.b}<span class="mk">${EN[c]}</span>${n.tail[c]}</span></td>`).join('')}</tr>`).join('');
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🕊️ نِقاطُكَ: ${AR(U.score())} — خَمْسَةُ دُروعٍ في يَدِك!`});
+U.init();
+}
+</script></body></html>

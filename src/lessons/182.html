@@ -1,0 +1,203 @@
+<!--META {"unit":14,"num":"١٨٢","title":"زِيادَةُ الواوِ","title_plain":"زيادة الواو","kind":"الخطّ والإملاء","ruqaa":true,"desc":"درس الخط والإملاء التفاعلي: لوح لتتبّع خط الرقعة، وزيادة الواو كتابةً لا نطقًا (أولاء، أولئك، أولو، أولي، أولات، عمرو) بالواو الحارسة وميزان عمرو وعمر، مع تدريب وإملاء — العربية بين يديك ٢، الدرس ١٨٢"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «الواوُ الحارِسَة» — الواو الزائدة حارسٌ صامت: لا يُنطق، لكنه يحرس الكلمة من أن تُشبه أختها (أولئك/إليك، أولي/إلى، عمرو/عُمَر). اصرف الحارس فترى الشبه، وأعده فيعود الأمن. وفي «عمرو» ميزان الإعراب: رفع وجرّ تبقى الواو، ونصبٌ منوّن تذهب وتأتي الألف. والخط: لوح نتتبّع عليه الرقعة. */
+.rq{font-family:"ArefRuqaa",var(--u-r)}
+.letters{font-size:clamp(2.6rem,7vw,4.6rem);text-align:center;line-height:1.6;color:var(--u-ink);background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:6px 12px;word-spacing:.3em}
+.verse{text-align:center;font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.8;margin:8px 0}
+.verse small{font-family:var(--u-h);font-size:.4em;color:var(--u-mute)}
+.note{background:var(--u-main-s);border-radius:var(--leaf-s);padding:10px 14px;font-weight:700;color:var(--u-main-d);font-size:clamp(1.02rem,2vw,1.2rem);line-height:1.9}
+.boardwrap{position:relative;background:#fffdf7;border:2px solid #e0d8c4;border-radius:var(--leaf);overflow:hidden;touch-action:none}
+.boardwrap .guide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 16px;font-size:clamp(2rem,4.6vw,3.4rem);color:#15212b;opacity:.16;pointer-events:none;text-align:center;line-height:1.4;user-select:none}
+.boardwrap canvas{display:block;width:100%;height:clamp(200px,34vh,300px);cursor:crosshair}
+.boardwrap .base{position:absolute;inset-inline:16px;bottom:34%;border-bottom:2px dashed #e0d8c4;pointer-events:none}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.tools .u-btn[aria-pressed="true"]{background:var(--u-main);color:#fff}
+.rule{background:#fff;border:3px solid var(--u-alt);border-radius:var(--leaf-s);padding:10px 16px;font-weight:700;font-size:clamp(1.05rem,2.2vw,1.3rem);line-height:1.9;color:var(--u-ink);margin-bottom:14px}
+.rule h3{color:var(--u-alt);font-size:1.2em}
+.w{color:var(--u-alt)}
+.guards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.gd{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:10px;text-align:center;display:flex;flex-direction:column;gap:6px}
+.gd .word{font-family:var(--u-r);font-weight:700;font-size:clamp(2.4rem,6vw,3.4rem);line-height:1.5}
+.gd .word .ww{color:var(--u-alt);display:inline-block;position:relative;transition:opacity .4s,transform .4s}
+.gd .word .ww::after{content:"🛡️";position:absolute;font-size:.28em;bottom:-.55em;inset-inline-start:50%;transform:translateX(50%)}
+.gd.off .word .ww{opacity:0;transform:translateY(-30px) scale(.4);width:0}
+.gd .mean{color:var(--u-mute);font-weight:700}
+.gd .twin{min-height:2.6em;font-weight:700;color:var(--u-main-d);line-height:1.5}
+.gd.off .twin{color:var(--u-alt)}
+.gd button{font:700 1rem var(--u-h);border:2px solid var(--u-main);background:#fff;color:var(--u-main-d);border-radius:var(--leaf-s);padding:6px 10px;cursor:pointer;min-height:44px}
+.gd.off button.tg{background:var(--u-alt);border-color:var(--u-alt);color:#fff}
+.scale{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.scale>div{background:#fff;border:3px solid var(--c);border-radius:var(--leaf);padding:12px;text-align:center}
+.scale h3{color:var(--c)}
+.scale .s{font-family:var(--u-r);font-weight:700;font-size:clamp(1.9rem,5vw,3rem);line-height:1.7}
+.scale .ww{color:var(--u-alt)}.scale .aa{color:var(--u-leaf)}
+.c-amr{--c:var(--u-alt)}.c-omar{--c:var(--u-leaf)}
+.cases{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.cases button{font:700 1.1rem var(--u-h);border:2.5px solid var(--u-line);background:#fff;border-radius:var(--leaf-s);padding:8px 14px;cursor:pointer;min-height:48px}
+.cases button[aria-pressed="true"]{border-color:var(--u-main);background:var(--u-main);color:#fff}
+.why{text-align:center;font-weight:700;font-size:clamp(1.05rem,2.2vw,1.3rem);color:var(--u-main-d);margin-top:12px;min-height:2em}
+.tb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.tb{grid-template-columns:1fr}}
+.tb>div{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:10px 12px}
+.tb h3{color:var(--u-main-d);text-align:center}
+.tb p{font-family:var(--u-r);font-size:clamp(1.35rem,2.8vw,1.7rem);line-height:1.9}
+.tb u{text-decoration:none;border-bottom:3px solid var(--u-ink)}
+.tb .cmp{border-top:2px dashed var(--u-line);margin-top:6px;padding-top:4px;color:var(--u-mute)}
+.ayat{margin-top:12px;background:#fff;border:2px solid #d7c48e;border-radius:var(--leaf);padding:10px 14px;text-align:center}
+.ayat p{font-family:var(--u-r);font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.9}
+.ayat small{font-family:var(--u-h);font-size:.55em;color:var(--u-mute)}
+.dict{text-align:center}
+.dict .big{font-family:var(--u-r);font-size:clamp(2rem,5vw,3.2rem);min-height:1.7em;line-height:1.7}
+.dict .hide{filter:blur(14px);user-select:none}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة الرابعة عشرة · الأمْن</div>
+  <h1>زِيادَةُ الواوِ</h1>
+  <p class="sub">الخطّ والإملاء · الدرس ١٨٢ · خَطُّ الرُّقْعَة · الواوُ الحارِسَة: تُكْتَبُ وَلا تُنْطَق 🛡️</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c182"></div></div>
+</section>
+
+<section class="slide" data-t="الخطّ: لاحظ">
+ <h2 class="u-h2">الخَطّ: لاحِظْ</h2>
+ <p class="u-lead">هَذِهِ كَلِماتٌ بِخَطِّ الرُّقْعَة. لاحِظِ الخاءَ وَالهاءَ في وَسَطِ الكَلِمَة، وَالمِيمَ وَالنّونَ.</p>
+ <div class="letters rq">لماخ لدمن جاهل</div>
+ <p class="u-lead" style="margin-top:14px">✻ اُكْتُبْ بِخَطِّ الرُّقْعَة:</p>
+ <div class="verse rq">تَعَلَّمْ فَلَيْسَ المَرْءُ يولَدُ عالِمًا ... وَلَيْسَ أَخو عِلْمٍ كَمَنْ هُوَ جاهِلُ <small>«بَيْتُ شِعْر»</small></div>
+ <p class="note">💡 مَعْناه: لا يولَدُ أحَدٌ عالِمًا، فَتَعَلَّمْ؛ فَصاحِبُ العِلْمِ لا يَسْتَوي هُوَ وَالجاهِل.<br>وَانْظُرْ: «<b>أَخو</b> عِلْمٍ» = صاحِبُ عِلْمٍ — مِنَ الأسْماءِ الخَمْسَةِ (الدَّرْس ١٧٧)، وَمِثْلُها في المَعْنى «<b>أُولو</b> العِلْم»: هَذِهِ واوٌ نَكْتُبُها وَلا نَنْطِقُها! وَهِيَ دَرْسُ الإمْلاءِ اليَوْم.</p>
+</section>
+
+<section class="slide" data-t="الخطّ: اكتب">
+ <h2 class="u-h2">اكْتُبْ بِخَطِّ الرُّقْعَة</h2>
+ <p class="u-lead">تَتَبَّعِ الحُروفَ بِإصْبَعِكَ أوْ بِالفَأْرَة، ثُمَّ اكْتُبْها في دَفْتَرِكَ ثَلاثَ مَرّات.</p>
+ <div class="boardwrap"><div class="guide rq" id="guide">لماخ لدمن جاهل</div><div class="base"></div><canvas id="cv" aria-label="لوح الكتابة"></canvas></div>
+ <div class="tools" id="gl"><button type="button" class="u-btn ghost" data-line="0" aria-pressed="true">الكَلِمات</button><button type="button" class="u-btn ghost" data-line="1" aria-pressed="false">الشَّطْرُ الأوَّل</button><button type="button" class="u-btn ghost" data-line="2" aria-pressed="false">الشَّطْرُ الثّاني</button></div>
+ <div class="tools"><button type="button" class="u-btn ghost" id="tg">أخْفِ الدَّليل</button><button type="button" class="u-btn alt" id="clr">امْسَحِ اللَّوْح</button></div>
+</section>
+
+<section class="slide" data-t="القاعدة">
+ <h2 class="u-h2">الإمْلاء: زِيادَةُ الواوِ</h2>
+ <div class="rule"><h3>تُزادُ الواوُ كِتابَةً لا نُطْقًا في ثَلاثَةِ مَواضِعَ:</h3>
+  ١- في أسْماءِ الإشارَةِ (أُ<span class="w">و</span>لاءِ، أُ<span class="w">و</span>لَئِكَ) بِشَرْطِ عَدَمِ تَقَدُّمِ (ها) التَّنْبيهِ عَلى (أُولاءِ).<br>
+  ٢- أُ<span class="w">و</span>لو بِمَعْنى أصْحابٍ، وَأُ<span class="w">و</span>لاتُ بِمَعْنى صاحِباتٍ.<br>
+  ٣- في آخِرِ اسْمِ (عَمْر<span class="w">و</span>) عَلى ألّا يَكونَ مَنْصوبًا مُنَوَّنًا.</div>
+ <p class="u-lead">كُلُّ واوٍ زائِدَةٍ <b>حارِسٌ صامِت</b> 🛡️: لا نَنْطِقُهُ، لَكِنَّهُ يَحْرُسُ الكَلِمَةَ مِنْ أنْ تُشْبِهَ غَيْرَها. اصْرِفِ الحارِسَ مِنْ كُلِّ كَلِمَةٍ وَانْظُرْ ماذا يَحْدُث.</p>
+ <div class="guards" id="guards"></div>
+</section>
+
+<section class="slide" data-t="ميزان عمرو">
+ <h2 class="u-h2">مِيزانُ «عَمْرو» وَ«عُمَر»</h2>
+ <p class="u-lead">اسْمانِ مُتَشابِهانِ في الحُروف. اخْتَرْ حالَةَ الإعْرابِ، وَراقِبِ الواوَ الحارِسَة: مَتى تَبْقى؟ وَمَتى تَذْهَب؟</p>
+ <div class="cases" id="cases"></div>
+ <div class="scale"><div class="c-amr"><h3>عَمْرو</h3><div class="s" id="amr"></div></div><div class="c-omar"><h3>عُمَر</h3><div class="s" id="omar"></div></div></div>
+ <div class="why" id="why"></div>
+</section>
+
+<section class="slide" data-t="ادرس ولاحظ">
+ <h2 class="u-h2">أُدْرُسْ وَلاحِظْ</h2>
+ <div class="tb">
+  <div><h3>( أ )</h3><p>١- <u>أُ<span class="w">و</span>لاءِ</u> الرِّجالُ عِظامٌ.</p><p>٢- <u>أُ<span class="w">و</span>لاءِ</u> النِّساءُ عَظيماتٌ.</p><p>٣- <u>أُ<span class="w">و</span>لَئِكَ</u> الشَّبابُ مُتَفَوِّقونَ.</p><p class="cmp">هَؤُلاءِ الرِّجالُ تَقَدَّموا لِلْعَمَلِ هُنا.</p></div>
+  <div><h3>( ب )</h3><p>١- الصَّحابَةُ كانوا مِنْ <u>أُ<span class="w">و</span>لي</u> الإيمانِ وَالتَّقْوى.</p><p>٢- وَالصَّحابِيّاتُ كُنَّ <u>أُ<span class="w">و</span>لاتِ</u> إيمانٍ وَتَقْوى.</p></div>
+  <div><h3>( ج )</h3><p>١- كانَ <u>عَمْر<span class="w">و</span></u> بْنُ العاصِ داهِيَةً مِنْ دُهاةِ العَرَبِ.</p><p>٢- تَكَنّى أخوهُ بِأبي <u>عَمْر<span class="w">و</span></u>.</p><p class="cmp">إنَّ عَمْرًا لَتَأْتَمُّ الهُداةُ بِهِ.</p></div>
+ </div>
+ <div class="ayat"><b style="color:var(--u-main-d)">وَفي آياتِ وَحْدَتِنا:</b>
+  <p>﴿الَّذِينَ آمَنُوا وَلَمْ يَلْبِسُوا إِيمَانَهُمْ بِظُلْمٍ أُ<span class="w">و</span>لَئِكَ لَهُمُ الْأَمْنُ وَهُمْ مُهْتَدُونَ﴾ <small>[الأنعام: ٨٢]</small></p>
+  <p>﴿وَلَكُمْ فِي الْقِصَاصِ حَيَاةٌ يَا أُ<span class="w">و</span>لِي الْأَلْبَابِ لَعَلَّكُمْ تَتَّقُونَ﴾ <small>[البقرة: ١٧٩]</small></p></div>
+</section>
+
+<section class="slide" data-t="تدريب: الواو" data-ex>
+ <h2 class="u-h2">أيُّهُما الكِتابَةُ الصَّحيحَة؟</h2>
+ <p class="u-lead">انْتَبِهْ: الحارِسُ لا يَقِفُ في كُلِّ مَكان!</p>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="تدريب: الإملاء">
+ <h2 class="u-h2">تَدْريب: اُكْتُبْ ما يُمْلى عَلَيْك</h2>
+ <p class="u-lead">المُعَلِّمُ يَقْرَأُ الجُمْلَة، وَأنْتَ تَكْتُبُها في دَفْتَرِك، ثُمَّ نَكْشِفُها لِتُصَحِّحَ بِنَفْسِك.</p>
+ <div class="u-card dict"><div class="u-num" id="dn"></div><div class="big hide" id="dw"></div>
+  <div class="tools"><button type="button" class="u-btn" id="show">👁️ اكْشِفِ الجُمْلَة</button><button type="button" class="u-btn ghost" id="dnext">الجُمْلَةُ التّالِيَة</button></div></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة</h2>
+ <div class="u-sum">
+  <div><b>أسْماءُ الإشارَة</b><p class="u-text">أُ<span class="w">و</span>لاءِ · أُ<span class="w">و</span>لَئِكَ — وَمَعَ «ها»: هَؤُلاءِ (بِلا واو)</p></div>
+  <div><b>بِمَعْنى أصْحاب وَصاحِبات</b><p class="u-text">أُ<span class="w">و</span>لو · أُ<span class="w">و</span>لي · أُ<span class="w">و</span>لاتُ</p></div>
+  <div><b>عَمْرو</b><p class="u-text">عَمْرٌ<span class="w">و</span> · عَمْرٍ<span class="w">و</span> — لَكِنْ: عَمْرًا</p></div>
+ </div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* ---------- لوح الكتابة ---------- */
+const cv=$('#cv'),ctx=cv.getContext('2d');let drawing=false,last=null;
+function fit(){const r=cv.getBoundingClientRect();if(!r.width)return;const d=window.devicePixelRatio||1;
+ cv.width=r.width*d;cv.height=r.height*d;ctx.scale(d,d);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#55692b';ctx.lineWidth=5}
+const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{drawing=true;last=pos(e);cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;const p=pos(e);ctx.beginPath();ctx.moveTo(...last);ctx.lineTo(...p);ctx.stroke();last=p});
+['pointerup','pointercancel','pointerleave'].forEach(t=>cv.addEventListener(t,()=>{if(drawing)U.markDone(cv.closest('.slide'));drawing=false}));
+$('#clr').onclick=()=>{ctx.clearRect(0,0,cv.width,cv.height)};
+const GL=['لماخ لدمن جاهل','تَعَلَّمْ فَلَيْسَ المَرْءُ يولَدُ عالِمًا','وَلَيْسَ أَخو عِلْمٍ كَمَنْ هُوَ جاهِلُ'];
+$$('[data-line]').forEach(b=>b.onclick=()=>{$('#guide').textContent=GL[+b.dataset.line];$$('[data-line]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));$('#clr').click()});
+$('#tg').onclick=()=>{const g=$('#guide');const h=g.style.visibility==='hidden';g.style.visibility=h?'visible':'hidden';$('#tg').textContent=h?'أخْفِ الدَّليل':'أظْهِرِ الدَّليل'};
+U.onGo((i,s)=>{if(s.contains(cv))requestAnimationFrame(fit)});window.addEventListener('resize',fit);
+
+/* ---------- الواو الحارسة ---------- */
+/* [قبل الواو، بعدها، المعنى، الشبيهة حين يغيب الحارس، ما يُقال حين يعود] */
+const G=[['أُ','لَئِكَ','اسْمُ إشارَةٍ لِلْجَمْع','⚠️ «أُلَئِكَ» تُشْبِهُ «إلَيْكَ»!','🛡️ الواوُ تُفَرِّقُ بَيْنَها وَبَيْنَ «إلَيْكَ». نَقْرَأُ: أُلائِكَ'],
+ ['أُ','لاءِ','اسْمُ إشارَةٍ لِلْجَمْع','⚠️ «أُلاءِ» بِلا حارِس — وَهِيَ أُخْتُ «أُولَئِكَ» فَتُكْتَبُ مِثْلَها','🛡️ تُكْتَبُ مِثْلَ «أُولَئِكَ». نَقْرَأُ: أُلاءِ',true],
+ ['أُ','لي','بِمَعْنى أصْحاب (نَصْبًا وَجَرًّا)','⚠️ «أُلي» تُشْبِهُ «إلى»!','🛡️ الواوُ تُفَرِّقُ بَيْنَها وَبَيْنَ «إلى». نَقْرَأُ: أُلي'],
+ ['أُ','لو','بِمَعْنى أصْحاب (رَفْعًا)','⚠️ «أُلو» بِلا حارِس — وَهِيَ أُخْتُ «أُولي» فَتُكْتَبُ مِثْلَها','🛡️ تُكْتَبُ مِثْلَ «أُولي». نَقْرَأُ: أُلو'],
+ ['أُ','لاتُ','بِمَعْنى صاحِبات','⚠️ «أُلاتُ» بِلا حارِس — وَهِيَ أُخْتُ «أُولي» فَتُكْتَبُ مِثْلَها','🛡️ تُكْتَبُ مِثْلَ «أُولي». نَقْرَأُ: أُلاتُ']];
+$('#guards').innerHTML=G.map((g,i)=>`<div class="gd" data-i="${i}"><div class="word">${g[0]}<span class="ww">و</span>${g[1]}</div><div class="mean">${g[2]}</div><div class="twin">${g[4]}</div>
+ <button type="button" class="tg" aria-pressed="false">اصْرِفِ الحارِس</button>${g[5]?`<button type="button" class="ha" aria-pressed="false">أضِفْ «ها» التَّنْبيه</button>`:''}</div>`).join('');
+const seenG=new Set();
+$$('.gd').forEach(card=>{const i=+card.dataset.i,g=G[i],w=$('.word',card),tw=$('.twin',card),tg=$('.tg',card),ha=$('.ha',card);
+ const base=()=>{w.innerHTML=`${g[0]}<span class="ww">و</span>${g[1]}`};
+ tg.onclick=()=>{if(ha&&ha.getAttribute('aria-pressed')==='true'){ha.click()}const off=!card.classList.contains('off');card.classList.toggle('off',off);tg.setAttribute('aria-pressed',String(off));
+  tg.textContent=off?'أعِدِ الحارِس':'اصْرِفِ الحارِس';tw.textContent=off?g[3]:g[4];seenG.add(i);if(seenG.size>=G.length)U.markDone(card.closest('.slide'))};
+ if(ha)ha.onclick=()=>{const on=ha.getAttribute('aria-pressed')!=='true';ha.setAttribute('aria-pressed',String(on));card.classList.remove('off');tg.setAttribute('aria-pressed','false');tg.textContent='اصْرِفِ الحارِس';
+  if(on){w.innerHTML='هَؤُلاءِ';tw.textContent='✋ جاءَتْ «ها» التَّنْبيه، فَلا واو: هَؤُلاءِ';ha.textContent='احْذِفْ «ها»'}else{base();tw.textContent=g[4];ha.textContent='أضِفْ «ها» التَّنْبيه'}}});
+
+/* ---------- ميزان عمرو وعمر ---------- */
+const CS=[{n:'رَفْع',a:['جاءَ عَمْرٌ','<span class="ww">و</span>',''],o:'جاءَ عُمَرُ',why:'🛡️ في الرَّفْعِ تَبْقى الواو: عَمْرٌو ≠ عُمَرُ'},
+ {n:'جَرّ',a:['مَرَرْتُ بِعَمْرٍ','<span class="ww">و</span>',''],o:'مَرَرْتُ بِعُمَرَ',why:'🛡️ في الجَرِّ تَبْقى الواو: عَمْرٍو ≠ عُمَرَ'},
+ {n:'نَصْبٌ مُنَوَّن',a:['رَأيْتُ عَمْرً','<span class="aa">ا</span>',''],o:'رَأيْتُ عُمَرَ',why:'✋ في النَّصْبِ المُنَوَّنِ تَذْهَبُ الواو، وَتَأْتي ألِفُ التَّنْوين؛ فَـ«عَمْرًا» لا تُشْبِهُ «عُمَرَ» (عُمَرُ لا يُنَوَّن).'},
+ {n:'نَصْبٌ بِلا تَنْوين',a:['رَأيْتُ عَمْرَ','<span class="ww">و</span>',' بْنَ العاصِ'],o:'رَأيْتُ عُمَرَ بْنَ الخَطّابِ',why:'🛡️ مَنْصوبٌ لَكِنْ بِلا تَنْوين (قَبْلَ «ابْن») فَتَبْقى الواو.'}];
+let ci=0;const seenC=new Set();
+function drawC(){$('#cases').innerHTML=CS.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===ci}">${c.n}</button>`).join('');
+ $$('#cases button').forEach(b=>b.onclick=()=>{ci=+b.dataset.i;drawC()});
+ const c=CS[ci];$('#amr').innerHTML=c.a.join('');$('#omar').textContent=c.o;$('#why').textContent=c.why;seenC.add(ci);if(seenC.size>=3)U.markDone($('#cases').closest('.slide'))}
+drawC();
+
+/* ---------- التدريب ---------- */
+const C=(s,ok,bad,msg)=>({q:s.replace('…','<u>……</u>'),steps:[{choices:[ok,bad],a:0,r:true,then:box=>{$('u',box).textContent=ok}}],ok:'✔ '+msg});
+U.drill($('#e1'),[C('جاءَ … إلى المَسْجِدِ.','عَمْرٌو','عَمْرٌ','مَرْفوعٌ: تَبْقى الواو'),
+ C('رَأيْتُ … في السّوقِ.','عَمْرًا','عَمْرًوا','مَنْصوبٌ مُنَوَّنٌ: لا واو'),
+ C('سَلَّمْتُ عَلى … .','عَمْرٍو','عَمْرٍ','مَجْرورٌ: تَبْقى الواو'),
+ C('كانَ … بْنُ العاصِ داهِيَةً.','عَمْرُو','عَمْرُ','مَرْفوعٌ: تَبْقى الواو'),
+ C('جاءَ … بْنُ الخَطّابِ.','عُمَرُ','عُمَرُو','«عُمَر» لا تُزادُ فيهِ واو؛ الواوُ لِـ«عَمْرو» وَحْدَه'),
+ C('… الطُّلّابُ مُجْتَهِدونَ.','أُولَئِكَ','أُلَئِكَ','اسْمُ إشارَة: تُزادُ الواو'),
+ C('… الرِّجالُ تَقَدَّموا لِلْعَمَلِ.','هَؤُلاءِ','هَأُولاءِ','مَعَ «ها» التَّنْبيهِ لا واو'),
+ C('… النِّساءُ صابِراتٌ.','أُولاءِ','أُلاءِ','اسْمُ إشارَةٍ بِلا «ها»: تُزادُ الواو'),
+ C('العُلَماءُ … عِلْمٍ وَفَضْلٍ.','أُولو','أُلو','بِمَعْنى أصْحاب: تُزادُ الواو'),
+ C('احْتَرِمْ … العِلْمِ.','أُولي','أُلي','بِمَعْنى أصْحاب: تُزادُ الواو'),
+ C('الأُمَّهاتُ … رَحْمَةٍ.','أُولاتُ','أُلاتُ','بِمَعْنى صاحِبات: تُزادُ الواو')],{prog:'#p1',shuffle:true,end:'🛡️ أحْسَنْت! عَرَفْتَ أيْنَ يَقِفُ الحارِس.'});
+
+/* ---------- الإملاء ---------- */
+const DT=['أُولَئِكَ رِجالُ الأمْنِ يَحْفَظونَ البِلادَ.','كانَ عَمْرٌو مِنْ أُولي العِلْمِ وَالفَضْلِ.','رَأيْتُ عَمْرًا يُساعِدُ الفُقَراءَ.','الأُمَّهاتُ أُولاتُ رَحْمَةٍ وَصَبْرٍ.','هَؤُلاءِ الطُّلّابُ يُحِبّونَ السَّلامَ.','أُولو العِلْمِ يَدْعونَ إلى الأمْنِ وَالسَّلامِ.'];
+let di=0;const dshow=()=>{$('#dn').textContent=`${AR(di+1)} / ${AR(DT.length)}`;$('#dw').textContent=DT[di];$('#dw').classList.add('hide')};
+$('#show').onclick=()=>{$('#dw').classList.remove('hide');if(di===DT.length-1)U.markDone($('#dw').closest('.slide'))};$('#dnext').onclick=()=>{di=(di+1)%DT.length;dshow()};dshow();
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🛡️ نِقاطُكَ: ${AR(U.score())} — أتْمَمْتَ الوَحْدَةَ الرّابِعَةَ عَشْرَة: الأمْن 🕊️`});
+U.init();
+}
+</script></body></html>

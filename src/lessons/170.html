@@ -1,0 +1,213 @@
+<!--META {"unit":14,"num":"١٧٠","title":"حادِثُ سَرِقَةٍ","title_plain":"حادث سرقة","kind":"حوار","desc":"درس حوار تفاعلي: حادث سرقة، بصوت الكتاب، مع شريط كاميرا المراقبة يعرض الحادث خطوة خطوة، وتدريبات الاستيعاب والمفردات — العربية بين يديك ٢، الدرس ١٧٠"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «شَريطُ الكاميرا» — الحوار يجري، وشاشة كاميرا المراقبة تُعيد كل خطوة من الحادث كما تُروى (بلا سلاح ولا عنف: رموز ونتائج فقط). */
+.dlg{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:820px){.dlg{grid-template-columns:1fr}.win{order:-1;position:sticky!important;top:98px;z-index:3;background:var(--u-paper);padding-bottom:6px}.mon{max-width:250px;margin:0 auto;padding:6px 6px 8px}.cap{font-size:.9rem;margin-top:4px}.strip,.gloss{display:none!important}}
+.lines{display:flex;flex-direction:column;gap:4px}
+.ln{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:baseline}
+.ln .who{font-weight:700;font-size:1.05rem;text-align:center;border-radius:var(--leaf-s);padding:2px 4px;color:#fff;background:var(--c,#55626e)}
+.ln .say{font-family:var(--u-r);font-size:clamp(1.4rem,2.8vw,1.85rem);line-height:1.95}
+.w-f{--c:#2a7f8a}.w-j{--c:#b0502b}
+.win{position:sticky;top:84px}
+.mon{background:#1c212b;border-radius:14px;padding:10px 10px 14px;box-shadow:0 6px 0 #11151c}
+.scr{position:relative;border-radius:8px;overflow:hidden;aspect-ratio:16/10;background:#283042}
+.scr svg{width:100%;height:100%;display:block}
+.scr::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.09) 0 2px,transparent 2px 4px);pointer-events:none}
+.hud{position:absolute;inset:0 0 auto 0;padding:4px 10px;background:rgba(15,18,26,.62);display:flex;justify-content:space-between;font:700 .85rem var(--u-h);color:#fff;text-shadow:0 1px 2px #000;z-index:2;pointer-events:none}
+.rec{display:inline-flex;align-items:center;gap:5px}.rec i{width:10px;height:10px;border-radius:50%;background:#e0412c;animation:blink 1.2s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.scr.glitch svg{animation:gl .35s steps(3)}
+@keyframes gl{0%{filter:contrast(3) brightness(1.6) blur(2px);transform:translateX(4px)}50%{filter:grayscale(1) contrast(2);transform:translateX(-3px)}100%{filter:none;transform:none}}
+.alarm{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.rec i,.alarm,.scr.glitch svg{animation:none}}
+.cap{text-align:center;font-weight:700;color:#e9eedb;margin-top:8px;min-height:1.6em;font-size:1.05rem}
+.strip{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+.strip button{flex:none;width:68px;border:2px solid var(--u-line);border-radius:8px;background:#fff;padding:2px;cursor:pointer;font:700 .72rem var(--u-h);color:var(--u-mute)}
+.strip button svg{width:100%;height:auto;display:block;border-radius:5px}
+.strip button[aria-current="true"]{border-color:var(--u-alt);color:var(--u-alt)}
+.gl{color:var(--u-main-d);border-bottom:2px dotted var(--u-main);cursor:pointer;background:none;border-top:0;border-inline:0;font:inherit;padding:0}
+.gloss{margin-top:10px;min-height:3.2em;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:8px 12px;font-size:1.1rem}
+/* ترتيب الأشرطة */
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+@media(max-width:700px){.slots{grid-template-columns:1fr;gap:5px}.slot{min-height:40px;padding:3px 8px}.slot svg{display:none}.slot .n{display:inline;margin-inline-end:8px}}
+.slot{border:2px dashed var(--u-line);border-radius:var(--leaf-s);min-height:92px;padding:6px;text-align:center;background:#fff;font-family:var(--u-r);font-size:1.15rem;line-height:1.7}
+.slot .n{display:block;font:700 .85rem var(--u-h);color:var(--u-mute)}
+.slot.full{border:2px solid var(--u-leaf);background:var(--u-leaf-s)}
+.slot svg{width:100%;max-width:120px;height:auto;display:block;margin:2px auto;border-radius:6px}
+.tapes{display:flex;flex-direction:column;gap:8px}
+.tapes .u-opt{text-align:start}
+.tapes .u-opt b{font-family:var(--u-h);color:var(--u-mute);margin-inline-end:8px}
+.pledge{font-family:var(--u-r);font-size:clamp(1.7rem,4vw,2.6rem);text-align:center;line-height:1.9;color:var(--u-main-d)}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة الرابعة عشرة · الأَمْن</div>
+  <h1>حادِثُ سَرِقَةٍ</h1>
+  <p class="sub">حوار · الدرس ١٧٠ · شَريطُ الكاميرا: الحادِثُ خُطْوَةً خُطْوَة</p>
+  <button type="button" class="u-btn go" data-go="1">شَغِّلِ الشَّريط</button></div>
+  <div class="art" data-art="c170"></div></div>
+</section>
+
+<section class="slide" data-t="الحوار">
+ <h2 class="u-h2">الحِوار: اسْمَعْ واقْرَأْ</h2>
+ <div class="u-audio"><span class="lbl">🔊 صَوْتُ الكِتاب</span><audio id="aud" controls preload="auto" src="{{AUDIO:170}}"></audio><button type="button" class="u-btn" id="playAll">▶ الحِوارُ كامِلًا</button></div>
+ <p class="u-lead" style="margin-bottom:8px">اضْغَطْ أيَّ سَطْرٍ لِتَسْمَعَهُ وَحْدَه، وانْظُرْ في شاشَةِ الكاميرا. والكَلِماتُ المُنَقَّطَةُ: اضْغَطْها لِتَعْرِفَ مَعْناها.</p>
+ <div class="dlg">
+  <div class="lines" id="lines">
+   <div class="ln w-f u-line" data-s="32.1" data-e="34.2" data-v="greet"><span class="who">فَيْصَل</span><span class="say">السَّلامُ عَلَيْكُمْ.</span></div>
+   <div class="ln w-j u-line" data-s="34.2" data-e="35.9" data-v="greet"><span class="who">جَعْفَر</span><span class="say">وَعَلَيْكُمُ السَّلامُ.</span></div>
+   <div class="ln w-j u-line" data-s="35.9" data-e="39.8" data-v="tv"><span class="who">جَعْفَر</span><span class="say">هَلْ شاهَدْتَ الأَخْبارَ في التِّلْفازِ أَمْسِ؟</span></div>
+   <div class="ln w-f u-line" data-s="39.8" data-e="42.9" data-v="bank"><span class="who">فَيْصَل</span><span class="say">تَقْصِدُ حادِثَ سَرِقَةِ المَصْرِفِ الوَطَنِيِّ؟</span></div>
+   <div class="ln w-j u-line" data-s="42.9" data-e="52.5" data-v="fear"><span class="who">جَعْفَر</span><span class="say">نَعَمْ، لَقَدْ أَخافَني ذلِكَ الحادِثُ كَثيرًا. لَمْ تَكُنْ بِلادُنا تَعْرِفُ هَذا النَّوْعَ مِنَ الجَريمَةِ مِنْ قَبْلُ.</span></div>
+   <div class="ln w-f u-line" data-s="52.5" data-e="58.1" data-v="police"><span class="who">فَيْصَل</span><span class="say">لَكِنَّني شَعَرْتُ بِـ<button type="button" class="gl" data-g="0">الاطْمِئْنانِ</button> عِنْدَما قَبَضَتِ الشُّرْطَةُ عَلى <button type="button" class="gl" data-g="1">الجُناةِ</button> بَعْدَ ساعاتٍ.</span></div>
+   <div class="ln w-j u-line" data-s="58.1" data-e="61.4" data-v="rise"><span class="who">جَعْفَر</span><span class="say">لَقَدْ زادَتِ الجَريمَةُ عِنْدَنا أَخيرًا.</span></div>
+   <div class="ln w-f u-line" data-s="61.4" data-e="66.0" data-v="compare"><span class="who">فَيْصَل</span><span class="say">وَلَكِنَّها ما زالَتْ قَليلَةً، <button type="button" class="gl" data-g="2">مُقارَنَةً</button> بِالدُّوَلِ الأُخْرى.</span></div>
+   <div class="ln w-j u-line" data-s="66.0" data-e="80.4" data-v="hotel"><span class="who">جَعْفَر</span><span class="say">أَتَّفِقُ مَعَكَ، فَقَدْ قَضَيْتُ <button type="button" class="gl" data-g="3">العُطْلَةَ</button> الماضِيَةَ، في إِحْدى الدُّوَلِ الكُبْرى. لَمْ نَكُنْ نَخْرُجُ مِنَ الفُنْدُقِ بَعْدَ غُروبِ الشَّمْسِ، خَوْفًا مِنْ حَوادِثِ السَّرِقَةِ وَالقَتْلِ.</span></div>
+   <div class="ln w-f u-line" data-s="80.4" data-e="84.8" data-v="day"><span class="who">فَيْصَل</span><span class="say">بَلْ تَقَعُ الجَريمَةُ – أَحْيانًا – في تِلْكَ البِلادِ في النَّهارِ.</span></div>
+   <div class="ln w-j u-line" data-s="84.8" data-e="91.3" data-v="spread"><span class="who">جَعْفَر</span><span class="say">أَخافُ أَنْ تَنْتَقِلَ <button type="button" class="gl" data-g="4">العَدْوى</button> إلى بِلادِنا؛ فَتَنْتَشِرَ جَرائِمُ القَتْلِ وَالاغْتِصابِ.</span></div>
+   <div class="ln w-f u-line" data-s="91.3" data-e="94.7" data-v="dua"><span class="who">فَيْصَل</span><span class="say">أَسْأَلُ اللهَ أَلّا يَحْدُثَ ذلِكَ.</span></div>
+   <div class="ln w-j u-line" data-s="94.7" data-e="100.2" data-v="peace"><span class="who">جَعْفَر</span><span class="say">أَحْسَنْتَ؛ فَالحَياةُ لا تُساوي شَيْئًا بِلا أَمْنٍ.</span></div>
+   <div class="ln w-f u-line" data-s="100.2" data-e="103.5" data-v="peace"><span class="who">فَيْصَل</span><span class="say">أَدامَ اللهُ عَلَيْنا نِعْمَةَ الأَمْنِ.</span></div>
+   <div class="ln w-j u-line" data-s="103.5" data-e="105.2" data-v="peace"><span class="who">جَعْفَر</span><span class="say">آمينَ.</span></div>
+  </div>
+  <div class="win">
+   <div class="mon"><div class="scr" id="scr" aria-live="polite"><div class="hud"><span class="rec"><i></i>تَسْجيل</span><span id="cam">كاميرا ١</span><span id="clk">٠٩:٠٠</span></div><div id="view"></div></div><div class="cap" id="cap"></div></div>
+   <div class="strip" id="strip" aria-label="مَقاطِعُ الشَّريط"></div>
+   <div class="gloss" id="gloss">💡 اضْغَطْ كَلِمَةً مُنَقَّطَة.</div>
+  </div>
+ </div>
+</section>
+
+<section class="slide" data-t="استيعاب ١" data-ex>
+ <h2 class="u-h2">التَّدْريب (١) ضَعْ عَلامَةَ ( ✓ ) أَوْ ( ✗ ) ثُمَّ صَحِّحِ الخَطَأَ</h2>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="استيعاب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢) رَتِّبِ الجُمَلَ التّالِيَةَ كَما وَرَدَتْ في الحِوارِ</h2>
+ <p class="u-lead">🎞 رَتِّبْ أَشْرِطَةَ الكاميرا: اضْغَطِ الجُمْلَةَ الَّتي تَأْتي <b>أوَّلًا</b>، ثُمَّ الَّتي بَعْدَها…</p>
+ <div class="slots" id="slots"></div>
+ <div class="tapes" id="tapes"></div>
+ <div class="u-fb" id="ofb" role="status" aria-live="polite"></div>
+</section>
+
+<section class="slide" data-t="مفردات ١" data-ex>
+ <h2 class="u-h2">مُفْرَدات (١) هاتِ جَمْعَ الكَلِماتِ التّالِيَةِ مِنَ النَّصِّ</h2>
+ <p class="u-lead">اخْتَرِ الجَمْعَ كَما جاءَ في الحِوار.</p>
+ <div class="u-prog"><i id="p3"></i></div><div id="e3"></div>
+</section>
+
+<section class="slide" data-t="مفردات ١: جمل" data-ex>
+ <h2 class="u-h2">مُفْرَدات (١) … وَاسْتَعْمِلْها في جُمَلٍ مِنْ إِنْشائِكَ</h2>
+ <p class="u-lead">رَتِّبِ الكَلِماتِ لِتَبْنِيَ جُمْلَةً فيها الجَمْع، ثُمَّ قُلْ جُمْلَةً مِنْ إنْشائِكَ بِالكَلِمَةِ نَفْسِها.</p>
+ <div class="u-prog"><i id="p4"></i></div><div id="e4"></div>
+</section>
+
+<section class="slide" data-t="مفردات ٢" data-ex>
+ <h2 class="u-h2">مُفْرَدات (٢) اِبْحَثْ عَنِ الكَلِماتِ في مُعْجَمٍ عَرَبِيٍّ</h2>
+ <p class="u-lead">في المُعْجَمِ نَبْحَثُ بِـ<b>الجَذْر</b>. اخْتَرِ الجَذْرَ، ثُمَّ المَعْنى، ثُمَّ سَجِّلْهُ في دَفْتَرِك.</p>
+ <div class="u-prog"><i id="p5"></i></div><div id="e5"></div>
+</section>
+
+<section class="slide" data-t="نعمة الأمن">
+ <h2 class="u-h2">نِعْمَةُ الأَمْن</h2>
+ <div class="u-grid2" style="align-items:center"><div class="u-card" style="padding:0;overflow:hidden" id="endArt"></div>
+ <div><p class="pledge">أَدامَ اللهُ عَلَيْنا نِعْمَةَ الأَمْنِ.</p>
+ <p class="u-lead" style="text-align:center">قُلْ لِزَميلِكَ: كَيْفَ عَرَفَ جَعْفَرٌ الحادِثَ؟ وَلِماذا شَعَرَ فَيْصَلٌ بِالاطْمِئْنان؟ (جُمْلَتانِ)</p></div></div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* ===== مشاهد الكاميرا (رموز ونتائج فقط) ===== */
+const K={night:'#283042',ink:'#1e2414',o:'#55692b',oD:'#3e4e1d',r:'#b0502b',gold:'#e2b13a',wall:'#f3f1e8',grey:'#c9ccbf',teal:'#2a7f8a',sky:'#eef3e6',road:'#3b4558'};
+const T=(x,y,t,sz=14,c='#fff',w=700)=>`<text x="${x}" y="${y}" font-family="NaskhL,'Noto Naskh Arabic',serif" font-weight="${w}" font-size="${sz}" fill="${c}" text-anchor="middle">${t}</text>`;
+const bank=(x,y,s=1,night=true)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-72 -70 L0 -102 L72 -70Z" fill="#d9d4c3"/><rect x="-68" y="-70" width="136" height="9" fill="#cbc4ae"/>${[-52,-30,30,52].map(c=>`<rect x="${c-5}" y="-61" width="10" height="53" fill="#ece8db"/>`).join('')}<rect x="-16" y="-50" width="32" height="42" rx="2" fill="${night?'#151a24':'#5b6577'}"/><rect x="-76" y="-8" width="152" height="8" fill="#cbc4ae"/>${T(0,-76,'المَصْرِفُ الوَطَنِيّ',10.5,'#5a5340')}</g>`;
+const house=(x,y,s=1,lit=true)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-30" y="-36" width="60" height="36" fill="${K.wall}"/><path d="M-35 -36 L0 -58 L35 -36Z" fill="${K.r}"/><rect x="-22" y="-28" width="13" height="11" fill="${lit?K.gold:'#8d93a3'}"/><rect x="9" y="-28" width="13" height="11" fill="${lit?K.gold:'#8d93a3'}"/><rect x="-5" y="-17" width="10" height="17" fill="${K.oD}"/></g>`;
+const shield=(x,y,s=1,col=K.o)=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0 -40 L32 -28 V-4 C32 18 16 32 0 40 C-16 32 -32 18 -32 -4 V-28Z" fill="${col}"/>`;
+const leaf=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-30 10 Q0 0 30 -14" stroke="${K.oD}" stroke-width="3" fill="none"/>${[[-20,0,-30],[-8,-4,30],[4,-8,-30],[16,-14,30],[26,-18,-20]].map(([a,b,r])=>`<ellipse cx="${a}" cy="${b}" rx="8" ry="3.4" fill="#7f9a45" transform="rotate(${r} ${a} ${b})"/>`).join('')}</g>`;
+const dove=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-26 2 Q-10 -18 10 -10 Q22 -16 30 -10 Q20 -6 18 2 Q8 16 -12 12 Q-20 10 -26 2Z" fill="#fff" stroke="${K.grey}" stroke-width="2"/><path d="M-6 -6 Q4 -30 22 -34 Q14 -16 8 -6Z" fill="#fff" stroke="${K.grey}" stroke-width="2"/><circle cx="22" cy="-10" r="1.8" fill="${K.ink}"/></g>`;
+const warn=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -26 L26 20 H-26Z" fill="${K.gold}" stroke="#8a6410" stroke-width="2.5" stroke-linejoin="round"/><rect x="-3" y="-10" width="6" height="18" rx="2" fill="${K.ink}"/><circle cy="13" r="3.2" fill="${K.ink}"/></g>`;
+const stars=n=>[...Array(n)].map((_,i)=>`<circle cx="${(i*67+13)%320}" cy="${(i*31)%70+8}" r="1.3" fill="#fff" opacity=".6"/>`).join('');
+const city=(col='#1f2532',lit=true)=>[[20,70],[62,96],[104,60],[150,110],[196,76],[240,100],[284,66]].map(([x,h],i)=>`<rect x="${x-20}" y="${170-h}" width="38" height="${h}" fill="${col}"/>${lit?[...Array(Math.floor(h/22))].map((_,k)=>`<rect x="${x-12+(k%2)*14}" y="${178-h+k*20}" width="8" height="8" fill="${(i+k)%3?K.gold:'#6b7385'}"/>`).join(''):''}`).join('');
+const car=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-60" y="-30" width="120" height="26" rx="8" fill="#f4f6f8"/><path d="M-34 -30 L-22 -50 H24 L36 -30Z" fill="#f4f6f8"/><path d="M-28 -32 L-19 -46 H-2 V-32Z M4 -32 V-46 H21 L30 -32Z" fill="#9fb4c8"/><rect x="-60" y="-20" width="120" height="7" fill="#2f5fb3"/>${T(0,-22.5,'الشُّرْطَة',8,'#2f5fb3')}<rect x="-14" y="-57" width="13" height="7" rx="2" fill="#3a7bff" class="alarm"/><rect x="1" y="-57" width="13" height="7" rx="2" fill="#e0412c"/><circle cx="-34" cy="-4" r="11" fill="${K.ink}"/><circle cx="34" cy="-4" r="11" fill="${K.ink}"/><circle cx="-34" cy="-4" r="4" fill="${K.grey}"/><circle cx="34" cy="-4" r="4" fill="${K.grey}"/></g>`;
+const clock=(x,y,s=1,h=3)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle r="22" fill="#fff" stroke="${K.ink}" stroke-width="3"/><path d="M0 0 V-15" stroke="${K.ink}" stroke-width="3" stroke-linecap="round"/><path d="M0 0 L${Math.sin(h/12*6.283)*11} ${-Math.cos(h/12*6.283)*11}" stroke="${K.r}" stroke-width="4" stroke-linecap="round"/><path d="M0 -22 A22 22 0 0 1 ${Math.sin(h/12*6.283)*22} ${-Math.cos(h/12*6.283)*22}" stroke="${K.r}" stroke-width="5" fill="none" opacity=".45"/></g>`;
+const SC={
+ greet:()=>`<rect width="320" height="200" fill="#dfe8d3"/><rect y="150" width="320" height="50" fill="#c9bf9f"/>${house(60,152,1)}${house(262,152,.9)}${ART.person(140,182,K.teal,{cap:'#fff',s:.95,arm:'up'})}${ART.person(185,182,K.r,{cap:'#fff',s:.95})}`,
+ tv:()=>`<rect width="320" height="200" fill="#ece6d6"/><rect x="58" y="22" width="204" height="138" rx="10" fill="${K.ink}"/><rect x="68" y="32" width="184" height="104" fill="#5f7aa0"/>${bank(160,128,.82,false)}<rect x="68" y="118" width="184" height="18" fill="#c0392b"/>${T(220,131.5,'عاجِل',10.5)}${T(140,131.5,'سَرِقَةُ المَصْرِفِ الوَطَنِيّ',10)}<rect x="140" y="160" width="40" height="10" fill="#6b6455"/><rect x="110" y="170" width="100" height="8" rx="3" fill="#6b6455"/>`,
+ bank:()=>`<rect width="320" height="200" fill="${K.night}"/>${stars(10)}<rect y="160" width="320" height="40" fill="${K.road}"/>${bank(150,162,1.05,true)}<g class="alarm"><circle cx="262" cy="70" r="30" fill="#e0412c" opacity=".25"/><circle cx="262" cy="70" r="12" fill="#e0412c"/></g><rect x="254" y="80" width="16" height="10" fill="${K.grey}"/>${[0,1,2,3].map(i=>`<ellipse cx="${185+i*22}" cy="${185-(i%2)*6}" rx="5" ry="3" fill="#8d93a3"/>`).join('')}${T(285,190,'؟',26,K.gold)}`,
+ fear:()=>`<rect width="320" height="200" fill="${K.night}"/>${stars(14)}${city()}<rect y="170" width="320" height="30" fill="${K.road}"/>${warn(160,70,1.4)}`,
+ police:()=>`<rect width="320" height="200" fill="#33405a"/>${stars(6)}<rect y="150" width="320" height="50" fill="${K.road}"/>${bank(70,152,.62,true)}${car(200,172,1)}${clock(274,52,1,3)}${T(274,96,'بَعْدَ ساعات',12,K.gold)}${shield(42,46,.55,K.teal)}<path d="M30 46 l9 9 l16 -18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+ rise:()=>`<rect width="320" height="200" fill="#f4f1e6"/><path d="M40 170 H290 M40 170 V46" stroke="${K.ink}" stroke-width="3"/>${[30,44,60,82,106].map((h,i)=>`<rect x="${62+i*44}" y="${170-h}" width="28" height="${h}" rx="3" fill="${i===4?K.r:'#d7a690'}"/>`).join('')}<path d="M70 118 L250 48" stroke="${K.r}" stroke-width="4" stroke-dasharray="7 6"/><path d="M250 48 l-16 0 m16 0 l-6 14" stroke="${K.r}" stroke-width="4" fill="none" stroke-linecap="round"/>${T(165,30,'الجَريمَةُ عِنْدَنا',15,K.ink)}`,
+ compare:()=>`<rect width="320" height="200" fill="#f4f1e6"/><path d="M30 166 H290" stroke="${K.ink}" stroke-width="3"/><rect x="70" y="132" width="60" height="34" rx="4" fill="${K.o}"/><rect x="190" y="40" width="60" height="126" rx="4" fill="${K.r}"/>${T(100,188,'بِلادُنا',14,K.ink)}${T(220,188,'دُوَلٌ أُخْرى',14,K.ink)}${shield(100,104,.5,K.teal)}`,
+ hotel:()=>`<defs><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3f6b"/><stop offset="1" stop-color="#e59b5a"/></linearGradient></defs><rect width="320" height="200" fill="url(#sun)"/><circle cx="262" cy="160" r="28" fill="#f3c561"/><rect y="160" width="320" height="40" fill="#5a4a48"/><rect x="70" y="40" width="130" height="122" fill="#efe6d4"/><rect x="62" y="30" width="146" height="14" fill="${K.r}"/>${T(135,41,'فُنْدُق',11)}${[0,1,2].map(r=>[0,1,2].map(c=>`<rect x="${84+c*38}" y="${54+r*28}" width="24" height="18" fill="${K.gold}"/>`).join('')).join('')}<rect x="122" y="134" width="26" height="28" fill="${K.oD}"/><rect x="128" y="144" width="14" height="12" rx="3" fill="${K.gold}"/><path d="M131 144 v-4 a4 4 0 0 1 8 0 v4" stroke="${K.gold}" stroke-width="2.5" fill="none"/>`,
+ day:()=>`<rect width="320" height="200" fill="#cfe3f2"/><circle cx="60" cy="44" r="26" fill="#f3c561"/>${[...Array(8)].map((_,i)=>`<path d="M${60+Math.cos(i*.785)*34} ${44+Math.sin(i*.785)*34} L${60+Math.cos(i*.785)*44} ${44+Math.sin(i*.785)*44}" stroke="#f3c561" stroke-width="4" stroke-linecap="round"/>`).join('')}${city('#8a93a3',false)}<rect y="170" width="320" height="30" fill="#9aa1ad"/>${warn(236,56,1.2)}`,
+ spread:()=>`<rect width="320" height="200" fill="#e6eef0"/><ellipse cx="80" cy="110" rx="62" ry="48" fill="#e7c7b8"/><ellipse cx="244" cy="110" rx="62" ry="48" fill="#d6e3bf"/>${[[60,90],[90,100],[72,124],[104,128],[52,112],[96,80]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="${K.r}"/>`).join('')}<path d="M140 104 Q162 76 186 104" stroke="${K.r}" stroke-width="4" stroke-dasharray="6 6" fill="none"/><path d="M186 104 l-12 -3 m12 3 l-2 -12" stroke="${K.r}" stroke-width="4" fill="none" stroke-linecap="round"/>${[[214,126]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="${K.r}" opacity=".7"/>`).join('')}${T(80,180,'هُناك',14,K.ink)}${T(244,180,'بِلادُنا',14,K.ink)}${T(164,62,'العَدْوى؟',13,K.r)}`,
+ dua:()=>`<rect width="320" height="200" fill="#e6eef0"/><ellipse cx="80" cy="110" rx="62" ry="48" fill="#e7c7b8"/><ellipse cx="244" cy="110" rx="62" ry="48" fill="#d6e3bf"/>${[[60,90],[90,100],[72,124],[104,128],[52,112],[96,80]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="${K.r}"/>`).join('')}<path d="M136 104 Q146 90 152 96" stroke="${K.r}" stroke-width="4" stroke-dasharray="6 6" fill="none" opacity=".6"/>${shield(166,104,.95,K.teal)}${leaf(166,108,.7)}${dove(252,52,.9)}${T(80,180,'هُناك',14,K.ink)}${T(244,180,'بِلادُنا',14,K.ink)}`,
+ peace:()=>`<rect width="320" height="200" fill="#e9f1dc"/><circle cx="270" cy="40" r="20" fill="#f3c561"/><rect y="160" width="320" height="40" fill="#cfe0b0"/>${house(56,162,1)}${house(262,164,.9)}${shield(160,96,1.25)}${leaf(160,104,1)}${dove(92,52,.8)}`};
+const SN={greet:'كاميرا ١ · الشّارِع',tv:'التِّلْفاز · أمْس',bank:'كاميرا ٢ · المَصْرِف',fear:'كاميرا ٣ · المَدينَة',police:'كاميرا ٢ · المَصْرِف',rise:'سِجِلُّ الشُّرْطَة',compare:'سِجِلُّ الشُّرْطَة',hotel:'العُطْلَةُ الماضِيَة',day:'العُطْلَةُ الماضِيَة',spread:'خَريطَة',dua:'خَريطَة',peace:'كاميرا ١ · الشّارِع'};
+const CK={greet:'٠٩:٠٠',tv:'٢١:٠٠',bank:'٠٢:١٤',fear:'٠٢:٣٠',police:'٠٥:٤٠',rise:'——',compare:'——',hotel:'١٨:٢٠',day:'١٣:٠٠',spread:'——',dua:'——',peace:'٠٩:٠٥'};
+const CAP={greet:'صَديقانِ يَلْتَقِيانِ في الشّارِع',tv:'نَشْرَةُ الأخْبارِ أمْسِ: خَبَرٌ عاجِل',bank:'المَصْرِفُ الوَطَنِيُّ لَيْلًا: جَرَسُ الإنْذارِ يَرِنّ',fear:'نَوْعٌ جَديدٌ مِنَ الجَريمَةِ في بِلادِنا',police:'بَعْدَ ساعاتٍ: الشُّرْطَةُ تَقْبِضُ عَلى الجُناة',rise:'زادَتِ الجَريمَةُ أخيرًا',compare:'لَكِنَّها قَليلَةٌ مُقارَنَةً بِالدُّوَلِ الأُخْرى',hotel:'لا خُروجَ مِنَ الفُنْدُقِ بَعْدَ غُروبِ الشَّمْس',day:'هُناكَ: الجَريمَةُ تَقَعُ في النَّهارِ أيْضًا',spread:'هَلْ تَنْتَقِلُ العَدْوى؟',dua:'نَسْألُ اللهَ ألّا يَحْدُثَ ذلِك',peace:'نِعْمَةُ الأَمْن'};
+const art=(k,lbl)=>ART.svg('0 0 320 200',SC[k](),lbl||CAP[k]);
+let curV='';
+function view(v,flash=true){if(v===curV)return;curV=v;$('#view').innerHTML=art(v);$('#cam').textContent=SN[v];$('#clk').textContent=CK[v];$('#cap').textContent=CAP[v];
+ const s=$('#scr');if(flash){s.classList.remove('glitch');void s.offsetWidth;s.classList.add('glitch')}
+ $$('#strip button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.v===v)))}
+const lines=$$('#lines .u-line');const au=$('#aud');const sync=U.syncAudio(au,lines,{from:27.5});
+const ORDER=[...new Set(lines.map(l=>l.dataset.v))];
+$('#strip').innerHTML=ORDER.map((v,i)=>`<button type="button" data-v="${v}" title="${CAP[v]}">${art(v)}${AR(i+1)}</button>`).join('');
+$$('#strip button').forEach(b=>b.onclick=()=>{view(b.dataset.v);const l=lines.find(x=>x.dataset.v===b.dataset.v);sync.seg(+l.dataset.s,+l.dataset.e)});
+view('greet',false);
+au.addEventListener('timeupdate',()=>{const l=lines.find(x=>x.classList.contains('now'));if(l)view(l.dataset.v)});
+$('#playAll').onclick=()=>sync.playAll();
+lines.forEach(l=>l.addEventListener('click',()=>view(l.dataset.v)));
+const G=[['الاطْمِئْنان','الرّاحَةُ وَذَهابُ الخَوْف.'],['الجُناة','الَّذينَ فَعَلوا الجَريمَة، مُفْرَدُها: جانٍ.'],['مُقارَنَةً بِـ','إذا نَظَرْنا إلَيْها مَعَ غَيْرِها.'],['العُطْلَة','أيّامُ الرّاحَةِ مِنَ العَمَلِ أوِ الدِّراسَة.'],['العَدْوى','انْتِقالُ الشَّيْءِ (كَالمَرَض) مِنْ مَكانٍ إلى مَكان.']];
+$$('.gl').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const g=G[+b.dataset.g];$('#gloss').innerHTML=`<b style="color:var(--u-main-d)">${g[0]}</b>: ${g[1]}`}));
+/* ===== استيعاب ١ ===== */
+const TF=(q,ok,fix,wrong)=>{const steps=[{ask:'صَوابٌ أمْ خَطَأ؟',choices:['✓ صَواب','✗ خَطَأ'],a:ok?0:1,keep:true}];
+ if(!ok)steps.push({ask:'الصَّوابُ:',choices:[fix,...wrong],a:0,r:true});return {q,steps,ok:ok?'✔ صَواب، كَما في الحِوار.':`✔ الصَّوابُ: <span class="u-hl">${fix}</span>`}};
+U.drill($('#e1'),[TF('عَرَفَ جَعْفَرٌ حادِثَ السَّرِقَةِ مِنَ التِّلْفازِ.',true),
+ TF('كانَ حادِثُ السَّرِقَةِ في المَصْرِفِ الكَبيرِ.',false,'كانَ حادِثُ السَّرِقَةِ في المَصْرِفِ الوَطَنِيِّ.',['كانَ حادِثُ السَّرِقَةِ في الفُنْدُقِ الكَبيرِ.','كانَ حادِثُ السَّرِقَةِ في المَصْرِفِ الصَّغيرِ.']),
+ TF('قَبَضَتِ الشُّرْطَةُ عَلى الجُناةِ بَعْدَ أَيّامٍ.',false,'قَبَضَتِ الشُّرْطَةُ عَلى الجُناةِ بَعْدَ ساعاتٍ.',['قَبَضَتِ الشُّرْطَةُ عَلى الجُناةِ بَعْدَ شُهورٍ.','لَمْ تَقْبِضِ الشُّرْطَةُ عَلى الجُناةِ.']),
+ TF('تَقَعُ الجَريمَةُ في بَعْضِ الدُّوَلِ الكُبْرى في اللَّيْلِ وَالنَّهارِ.',true),
+ TF('البَلَدُ الَّذي فيهِ جَعْفَرٌ وَفَيْصَلٌ، فيهِ أَمْنٌ.',true)],{prog:'#p1'});
+/* ===== استيعاب ٢: ترتيب الأشرطة ===== */
+const OS=[['لَكِنَّ فَيْصَلًا عَرَفَ الحادِثَ قَبْلَ مُقابَلَةِ جَعْفَرٍ.','tv'],['وَأَخْبَرَ جَعْفَرٌ فَيْصَلًا بِالحادِثِ.','greet'],['شاهَدَ جَعْفَرٌ الحادِثَ في التِّلْفازِ.','tv'],['يَتَّفِقُ الصَّديقانِ أَنَّ الجَريمَةَ قَليلَةٌ في بَلَدِهِما.','compare'],['كانَ هُناكَ حادِثُ سَرِقَةٍ في المَصْرِفِ.','bank']];
+const ANS=[4,2,1,0,3];let oi=0,om=0;
+$('#slots').innerHTML=ANS.map((_,k)=>`<div class="slot"><span class="n">${['أوَّلًا','ثانِيًا','ثالِثًا','رابِعًا','خامِسًا'][k]}</span></div>`).join('');
+$('#tapes').innerHTML=OS.map((o,k)=>`<button type="button" class="u-opt r" data-k="${k}"><b>${AR(k+1)}-</b>${o[0]}</button>`).join('');
+$$('#tapes .u-opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,fb=$('#ofb');
+ if(k!==ANS[oi]){om++;b.classList.add('no');fb.className='u-fb bad';fb.textContent='لَيْسَ هَذا الشَّريطَ التّالِي. ارْجِعْ إلى الحِوار: ماذا حَدَثَ قَبْلَ ذلِك؟';setTimeout(()=>b.classList.remove('no'),450);return}
+ const s=$$('#slots .slot')[oi];s.classList.add('full');s.insertAdjacentHTML('beforeend',`${art(OS[k][1],OS[k][0])}${OS[k][0]}`);b.disabled=true;b.classList.add('yes');b.style.display='none';fb.className='u-fb ok';fb.textContent='✔ صَحيح';U.addScore(om?1:2);om=0;
+ if(++oi===ANS.length){fb.textContent='🎞 أحْسَنْت! الشَّريطُ مُرَتَّب: ٥ ← ٣ ← ٢ ← ١ ← ٤';U.markDone($('#slots').closest('.slide'))}});
+/* ===== مفردات ١ ===== */
+const PL=[['جَريمَة','جَرائِم',['جَريمات','أجْرام'],'فَتَنْتَشِرَ <b>جَرائِمُ</b> القَتْلِ…'],['ساعَة','ساعات',['سُوَع','أساعِيّ'],'بَعْدَ <b>ساعاتٍ</b>'],['حادِث','حَوادِث',['حادِثات','أحْداث'],'خَوْفًا مِنْ <b>حَوادِثِ</b> السَّرِقَةِ'],
+ ['خَبَر','أَخْبار',['خُبور','خَبَرات'],'هَلْ شاهَدْتَ <b>الأَخْبارَ</b>؟'],['بَلَد','بِلاد',['بَلَدات','أبْلاد'],'لَمْ تَكُنْ <b>بِلادُنا</b> تَعْرِفُ…'],['دَوْلَة','دُوَل',['دَوْلات','أدْوال'],'مُقارَنَةً بِـ<b>الدُّوَلِ</b> الأُخْرى']];
+U.drill($('#e3'),PL.map(([w,p,x,ctx])=>({q:`<span style="font-family:var(--u-r);font-size:1.4em">${w}</span> ← جَمْعُها؟`,steps:[{choices:[p,...x],a:0,r:true}],ok:`✔ ${w} ← <span class="u-hl">${p}</span> &nbsp;— في الحِوار: «${ctx}»`})),{prog:'#p3'});
+U.order($('#e4'),[
+ {w:'جَرائِم',tiles:['الشُّرْطَةُ','تُحارِبُ','الجَرائِمَ'],ok:[[0,1,2],[1,0,2]]},
+ {w:'ساعات',tiles:['دَرَسْتُ','ثَلاثَ','ساعاتٍ','أمْسِ'],ok:[[0,1,2,3]]},
+ {w:'حَوادِث',tiles:['تَكْثُرُ','حَوادِثُ','السَّيّاراتِ','في','الشِّتاءِ'],ok:[[0,1,2,3,4]]},
+ {w:'أَخْبار',tiles:['أبي','يَسْمَعُ','الأخْبارَ','كُلَّ','يَوْمٍ'],ok:[[0,1,2,3,4],[1,0,2,3,4]]},
+ {w:'بِلاد',tiles:['البِلادُ','الإسْلامِيَّةُ','كَثيرَةٌ'],ok:[[0,1,2]]},
+ {w:'دُوَل',tiles:['زُرْتُ','دُوَلًا','كَثيرَةً'],ok:[[0,1,2]]}],{prog:'#p4',end:'🛡 أحْسَنْت! والآنَ قُلْ جُمْلَةً مِنْ عِنْدِكَ بِكُلِّ جَمْع.'});
+/* ===== مفردات ٢ ===== */
+const D=(w,root,rw,mean,mw)=>({q:`${w} <span style="font-size:.6em;color:var(--u-mute)">(${root.split(' ').join('، ')})</span>`,steps:[{ask:'١) أيْنَ نَبْحَثُ عَنْها في المُعْجَم؟',choices:[root,...rw]},{ask:'٢) ما المَعْنى؟',choices:[mean,...mw]}].map(s=>({...s,a:0,r:true})),ok:`✔ ${w}: ${mean}`});
+U.drill($('#e5'),[D('المَصْرِف','ص ر ف',['م ص ر','ص ر خ'],'مَكانٌ تُحْفَظُ فيهِ الأمْوالُ (البَنْك)',['مَكانٌ تُباعُ فيهِ الكُتُب','طَريقٌ واسِعٌ في المَدينَة']),
+ D('الجَريمَة','ج ر م',['ج م ر','ر ج م'],'عَمَلٌ سَيِّئٌ يُعاقِبُ عَلَيْهِ القانونُ، مِثْلُ السَّرِقَة',['عَمَلٌ طَيِّبٌ يَنْفَعُ النّاس','جائِزَةٌ يَأْخُذُها الفائِز']),
+ D('العَدْوى','ع د و',['ع د د','د و ي'],'انْتِقالُ الشَّيْءِ (كَالمَرَض) مِنْ واحِدٍ إلى آخَر',['الجَرْيُ السَّريع','الصَّداقَةُ بَيْنَ النّاس']),
+ D('الأَمْن','أ م ن',['م ن ن','أ م م'],'الطُّمَأْنينَةُ وَذَهابُ الخَوْف',['الخَوْفُ الشَّديد','الحَرْبُ بَيْنَ الدُّوَل']),
+ D('الجُناة','ج ن ي',['ج ن ن','ن ج و'],'الَّذينَ فَعَلوا الجَريمَة (مُفْرَدُها: جانٍ)',['رِجالُ الشُّرْطَة','الَّذينَ يَعْمَلونَ في الحَديقَة']),
+ D('الحادِث','ح د ث',['ح د د','د ث ر'],'أمْرٌ يَقَعُ فَجْأَةً',['كَلامٌ طَويل','بَيْتٌ جَديد'])],{prog:'#p5'});
+$('#endArt').innerHTML=art('peace');
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🛡 نِقاطُكَ: ${AR(U.score())} — أدامَ اللهُ عَلَيْكَ نِعْمَةَ الأَمْن.`});
+U.init();
+}
+</script></body></html>

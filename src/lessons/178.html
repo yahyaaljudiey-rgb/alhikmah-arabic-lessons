@@ -1,0 +1,157 @@
+<!--META {"unit":14,"num":"١٧٨","title":"فَهْمُ المَسْموعِ / تَكَلَّمْ","title_plain":"فهم المسموع / تكلم","kind":"فهم المسموع والتكلّم","desc":"درس فهم المسموع التفاعلي: خبر همّام بصوت كتاب المعلم، يُسمع أولًا ثم يُقرأ متزامنًا، مع ملف القضية الذي يكتمل بالإجابات، ونشاطا التكلّم — العربية بين يديك ٢، الدرس ١٧٨"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «مِلَفُّ القَضِيَّة» — الخبر يُسمع أولًا بلا نصّ، وكل إجابة صحيحة تكتب سطرًا في ملف همّام، ثم يُكشف النص متزامنًا. */
+.news{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+@media(max-width:820px){.news{grid-template-columns:1fr}.filew{position:static!important}}
+.filew{position:sticky;top:88px}
+.file{position:relative;background:#f3ead3;border:2px solid #d6c59c;border-radius:4px 14px 14px 14px;padding:16px 14px 12px;box-shadow:0 4px 10px #0001}
+.file::before{content:"مِلَفُّ القَضِيَّة";position:absolute;top:-16px;inset-inline-start:-2px;background:#d6c59c;color:#5e4724;font-weight:700;font-size:.95rem;padding:0 14px;border-radius:10px 10px 0 0}
+.file .head{display:flex;gap:10px;align-items:center;border-bottom:2px dashed #cdb98a;padding-bottom:8px;margin-bottom:6px}
+.file .head svg{width:54px;height:54px;flex:none}
+.file .head b{font-family:var(--u-r);font-size:1.6rem;color:#5e4724}
+.file dl{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:baseline}
+.file dt{font-weight:700;color:#7a6440;font-size:.95rem}
+.file dd{font-family:var(--u-r);font-size:1.2rem;line-height:1.6;border-bottom:1px solid #e0d2ae;min-height:1.7em;color:var(--u-ink)}
+.file dd.empty{color:#bfae86}
+.file dd.new{animation:ink .8s}
+@keyframes ink{from{background:#fff3c4}}
+.stamp{position:absolute;top:22px;inset-inline-end:12px;transform:rotate(-12deg);border:3px solid var(--u-alt);color:var(--u-alt);font-weight:700;padding:0 8px;border-radius:8px;opacity:0;transition:opacity .4s}
+.stamp.on{opacity:.85}
+.ql .dots{color:var(--u-smog);letter-spacing:2px}
+.rep{font:700 .95rem var(--u-h);border:2px solid var(--u-main);color:var(--u-main-d);background:var(--u-main-s);border-radius:var(--leaf-s);padding:4px 12px;cursor:pointer;margin-top:6px}
+.para{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:16px 18px}
+.para .u-line{display:inline;font-family:var(--u-r);font-size:clamp(1.4rem,2.9vw,1.9rem);line-height:2.1}
+.para .q{color:var(--u-main-d)}
+.locked{text-align:center;padding:40px 10px;color:var(--u-mute);font-weight:700;font-size:1.2rem}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.key{background:#fff;border:2px solid var(--u-line);border-inline-start:6px solid var(--u-alt);border-radius:var(--leaf);padding:12px 14px}
+.key b{font-family:var(--u-r);font-size:1.7rem;display:block;line-height:1.6}
+.key span{color:var(--u-mute);font-size:1.05rem}
+.think{margin-top:14px;background:var(--u-main-s);border-radius:var(--leaf);padding:12px 16px;font-weight:700;color:var(--u-main-d);font-size:1.15rem;text-align:center}
+.starters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.starters span{font-family:var(--u-r);font-size:1.35rem;background:var(--u-main-s);color:var(--u-main-d);border-radius:var(--leaf-s);padding:2px 12px}
+.topic{font-family:var(--u-r);font-weight:700;font-size:clamp(1.7rem,4vw,2.5rem);text-align:center;color:var(--u-alt);margin:6px 0 10px}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
+.roles>div{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:8px 12px;text-align:center;font-weight:700}
+.roles b{display:block;font-size:1.6rem}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة الرابعة عشرة · الأمْن</div>
+  <h1>فَهْمُ المَسْموعِ / تَكَلَّمْ</h1>
+  <p class="sub">فهم المسموع والتكلّم · الدرس ١٧٨ · مِلَفُّ القَضِيَّة: لِماذا سَرَقَ هَمّام؟</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c178"></div></div>
+</section>
+
+<section class="slide" data-t="قبل الاستماع">
+ <h2 class="u-h2">قَبْلَ الاسْتِماع: كَلِماتٌ في الخَبَر</h2>
+ <p class="u-lead">اقْرَأْ هَذِهِ الكَلِماتِ وَمَعانِيَها؛ سَتَسْمَعُها في الخَبَر.</p>
+ <div class="keys">
+  <div class="key"><b>يُقيمُ في السِّجْنِ</b><span>يَبْقى وَيَسْكُنُ في السِّجْن.</span></div>
+  <div class="key"><b>يُنْفِقُ عَلى</b><span>يُعْطي المالَ لِما يَحْتاجُهُ (الطَّعامِ وَاللِّباس).</span></div>
+  <div class="key"><b>طَلَّقَ</b><span>أنْهى الزَّواج.</span></div>
+  <div class="key"><b>يَكْسِبُ</b><span>يَأْخُذُ مالًا مِنْ عَمَلِه.</span></div>
+  <div class="key"><b>يُعامِلُ مُعامَلَةً سَيِّئَةً</b><span>لا يُحْسِنُ إلَيْهِ في كَلامِهِ وَفِعْلِه.</span></div>
+  <div class="key"><b>القَبْضُ عَلى</b><span>أخْذُ الشُّرْطَةِ الرَّجُلَ إلى السِّجْن.</span></div>
+ </div>
+</section>
+
+<section class="slide" data-t="استمع" data-ex>
+ <h2 class="u-h2">اِسْتَمِعْ إلى الخَبَرِ، ثُمَّ أَكْمِلِ العِباراتِ</h2>
+ <div class="u-audio"><span class="lbl">📻 الخَبَر</span><audio id="aud" controls preload="auto" src="{{AUDIO:178}}"></audio><button type="button" class="u-btn" id="playNews">▶ اسْمَعِ الخَبَر</button></div>
+ <div class="news"><div class="ql"><div class="u-prog"><i id="p1"></i></div><div id="e1"></div></div>
+  <div class="filew"><div class="file" id="file">
+   <div class="head"><svg viewBox="0 0 54 54" aria-hidden="true"><rect width="54" height="54" rx="8" fill="#e6d9b8"/><circle cx="27" cy="20" r="9" fill="#b49a6a"/><path d="M11 50q0 -18 16 -18t16 18z" fill="#b49a6a"/></svg><b>هَمّام</b></div>
+   <dl id="fields"></dl><div class="stamp" id="stamp">اكْتَمَلَ المِلَفّ</div></div></div>
+ </div>
+</section>
+
+<section class="slide" data-t="النص">
+ <h2 class="u-h2">نَصُّ الخَبَر: اسْمَعْ واقْرَأْ</h2>
+ <p class="u-lead">الآنَ اقْرَأْ ما سَمِعْتَ. اضْغَطْ أيَّ جُمْلَةٍ لِتَسْمَعَها.</p>
+ <div id="textBox"><div class="para locked">🔒 أكْمِلِ العِباراتِ أوَّلًا، ثُمَّ يَظْهَرُ النَّصّ.<br><button type="button" class="u-btn ghost" id="unlock" style="margin-top:12px">أظْهِرِ النَّصَّ الآن (لِلْمُعَلِّم)</button></div></div>
+ <div class="think">🤔 فَكِّرْ: أبوهُ غَنِيٌّ… فَلِماذا سَرَقَ هَمّام؟ وَمَنِ المَسْؤولُ مَعَهُ؟</div>
+</section>
+
+<section class="slide" data-t="تكلّم ١">
+ <h2 class="u-h2">تَكَلَّمْ: التَّدْريب (١) تَبادَلِ الأَسْئِلَةَ وَالأَجْوِبَةَ مَعَ زَميلِكَ <span class="u-tag">نَشاطٌ ثُنائيٌّ</span></h2>
+ <p class="u-lead">اسْأَلْ زَميلَكَ، وَاسْمَعْ جَوابَه، ثُمَّ بَدِّلا. بَعْدَ أنْ تَتَكَلَّما، افْتَحا المِثال.</p>
+ <div id="pair"></div>
+</section>
+
+<section class="slide" data-t="تكلّم ٢">
+ <h2 class="u-h2">التَّدْريب (٢): ناقِشِ المَوْضوعَ التّالي في فَريقٍ مِنْ زُمَلائِكَ <span class="u-tag">نَشاطُ الفَريقِ</span></h2>
+ <p class="topic">أَسْبابُ انْتِشارِ الجَريمَةِ في المُجْتَمَعِ</p>
+ <div class="roles">
+  <div><b>🎤</b>قائِدُ الحِوار: يَسْأَلُ وَيُنَظِّمُ الكَلام</div>
+  <div><b>📝</b>الكاتِب: يَكْتُبُ الأسْبابَ عَلى السَّبّورَة</div>
+  <div><b>🛡️</b>المُقْتَرِح: يَذْكُرُ عِلاجًا لِكُلِّ سَبَب</div>
+ </div>
+ <div class="starters"><span>مِنْ أَسْبابِ انْتِشارِ الجَريمَةِ…</span><span>في قِصَّةِ هَمّامٍ…</span><span>أَرى أنَّ…</span><span>أُوافِقُكَ، وَلَكِنْ…</span><span>العِلاجُ أنْ…</span></div>
+ <div id="team"></div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+const au=$('#aud');const S=U.syncAudio(au,[]);
+const NEWS=[13.0,100.8];
+$('#playNews').onclick=()=>S.seg(NEWS[0],NEWS[1]);
+/* المقاطع لكل عبارة */
+const SEG=[[13.0,21.3],[13.0,21.3],[21.3,28.0],[28.0,39.1],[74.8,87.1],[21.3,28.0]];
+const FIELDS=['العُمُر','أيْنَ هُوَ الآن؟','ماذا سَرَق؟','أبوه','أُمُّه','لِماذا سَرَق؟'];
+$('#fields').innerHTML=FIELDS.map((f,i)=>`<dt>${f}</dt><dd class="empty" data-f="${i}">…</dd>`).join('');
+const fill=(i,t)=>{const d=$(`[data-f="${i}"]`);d.classList.remove('empty');d.classList.add('new');d.textContent=t;if(!$$('#fields dd.empty').length)$('#stamp').classList.add('on')};
+const R=i=>`<button type="button" class="rep" data-seg="${i}">🔊 أعِدِ المَقْطَع</button>`;
+const Q=(i,q,a,w,f)=>({q:`${q} <span class="dots">……</span><br>${R(i)}`,steps:[{choices:[a,...w],a:0,r:true}],ok:`✔ ${q} <b>${a}</b>`,after:()=>fill(i,f)});
+const T=[Q(0,'عُمُرُ هَمّامٍ','سَبْعَ عَشْرَةَ سَنَةً.',['سَبْعُ سَنَواتٍ.','سَبْعٌ وَعِشْرونَ سَنَةً.'],'سَبْعَ عَشْرَةَ سَنَةً'),
+ Q(1,'هَمّامٌ الآنَ في','السِّجْنِ، مُنْذُ أَكْثَرَ مِنْ شَهْرٍ.',['بَيْتِ أبيهِ الغَنِيِّ.','مَحَلِّ الحَلَوِيّاتِ.'],'في السِّجْنِ، مُنْذُ أَكْثَرَ مِنْ شَهْرٍ'),
+ Q(2,'سَرَقَ هَمّامٌ','مَلابِسَ جارِهِ، وَباعَها.',['مالَ أبيهِ.','حَلَوِيّاتٍ مِنَ المَحَلِّ.'],'مَلابِسَ جارِهِ، وَباعَها في السّوق'),
+ Q(3,'تَزَوَّجَ والِدُ هَمّامٍ','مِنِ امْرَأَةٍ ثانِيَةٍ، بَعْدَ أنْ طَلَّقَ أُمَّهُمْ.',['مِنِ امْرَأَةٍ فَقيرَةٍ مِنَ السّوقِ.','وَلَمْ يُطَلِّقْ أُمَّهُمْ.'],'طَلَّقَ أُمَّهُمْ، وَتَزَوَّجَ امْرَأَةً ثانِيَةً'),
+ Q(4,'تَزَوَّجَتْ والِدَةُ هَمّامٍ','مِنْ رَجُلٍ آخَرَ.',['مِنْ جارِهِمْ صاحِبِ المَلابِسِ.','وَلَمْ تَتَزَوَّجْ بَعْدَ ذَلِكَ.'],'تَزَوَّجَتْ رَجُلًا آخَرَ لَمْ يُرَحِّبْ بِهِمْ'),
+ Q(5,'سَرَقَ هَمّامٌ المَلابِسَ لِـ','يُنْفِقَ عَلى نَفْسِهِ، وَعَلى إِخْوَتِهِ.',['يَشْتَرِيَ سَيّارَةً جَديدَةً.','يُساعِدَ جارَهُ الفَقيرَ.'],'لِيُنْفِقَ عَلى نَفْسِهِ وَعَلى إِخْوَتِهِ')];
+U.drill($('#e1'),T,{prog:'#p1',end:'📁 أحْسَنْت! اكْتَمَلَ مِلَفُّ هَمّام. انْتَقِلْ إلى النَّصّ.',onEnd:showText});
+document.addEventListener('click',e=>{const b=e.target.closest('.rep');if(b){const [s,t]=SEG[+b.dataset.seg];S.seg(s,t)}});
+/* النص المتزامن: [بداية، نهاية، نص، اقتباس؟] */
+const TX=[[13.0,21.3,'مُنْذُ أَكْثَرَ مِنْ شَهْرٍ، يُقيمُ هَمّامٌ الَّذي يَبْلُغُ مِنَ العُمُرِ سَبْعَ عَشْرَةَ سَنَةً في السِّجْنِ،'],
+ [21.3,28.0,'لِأَنَّهُ سَرَقَ مَلابِسَ جارِهِ وَباعَها، لِكَيْ يُنْفِقَ عَلى نَفْسِهِ، وَعَلى إِخْوَتِهِ،'],
+ [28.0,34.4,'بِالرَّغْمِ مِنْ أَنَّهُمْ يَعيشونَ مَعَ والِدِهِمُ الغَنِيِّ، صاحِبِ مَحَلِّ الحَلَوِيّاتِ،'],
+ [34.4,39.1,'الَّذي طَلَّقَ أُمَّهُمْ، وَتَزَوَّجَ مِنِ امْرَأَةٍ ثانِيَةٍ.'],
+ [39.1,44.6,'قالَ هَمّامٌ: كُنْتُ أَسْكُنُ مَعَ والِدي صاحِبِ مَحَلِّ الحَلَوِيّاتِ،',1],
+ [44.6,51.5,'وَكانَ يَكْسِبُ كَثيرًا، وَلَكِنَّهُ كانَ لا يُعْطينا إِلّا قَليلًا مِنَ المالِ،',1],
+ [51.5,55.0,'وَكانَ يُعامِلُ أُمّي مُعامَلَةً سَيِّئَةً،',1],
+ [55.0,60.5,'وَبَعْدَ أَشْهُرٍ قَليلَةٍ، تَزَوَّجَ أَبي مِنِ امْرَأَةٍ أُخْرى،',1],
+ [60.5,64.1,'وَأَحْضَرَها لِتَعيشَ مَعَنا في البَيْتِ،',1],
+ [64.1,69.5,'وَكانَتْ تَطْلُبُ مِنْ والِدي أَلّا يُعْطِيَنا شَيْئًا مِنَ المالِ،',1],
+ [69.5,74.8,'وَأَلّا يَشْتَرِيَ لَنا مَلابِسَ، وَأَنْ يَضْرِبَ إِخْوَتي الصِّغارَ.',1],
+ [74.8,78.6,'ثُمَّ تَزَوَّجَتْ والِدَتي مِنْ رَجُلٍ آخَرَ،',1],
+ [78.6,81.9,'لَمْ يُرَحِّبْ بِوُجودِنا مَعَهُ في البَيْتِ،',1],
+ [81.9,87.1,'وَطَلَبَ مِنْ والِدَتي أَنْ نَخْرُجَ مِنْ بَيْتِهِ، وَإِلّا طَلَّقَها.',1],
+ [87.1,93.0,'قالَ هَمّامٌ: في أَحَدِ الأَيّامِ، كُنْتُ أُريدُ بَعْضَ المالِ،',1],
+ [93.0,97.6,'فَسَرَقْتُ مَلابِسَ جارِنا، وَبِعْتُها في السّوقِ،',1],
+ [97.6,100.8,'فَقامَتِ الشُّرْطَةُ بِالقَبْضِ عَلَيَّ.',1]];
+function showText(){const tb=$('#textBox');if(tb.dataset.on)return;tb.dataset.on=1;
+ tb.innerHTML=`<div class="u-audio"><span class="lbl">🔊</span><audio id="aud2" controls preload="auto" src="${au.src}"></audio><button type="button" class="u-btn" id="pAll2">▶ النَّصُّ كامِلًا</button></div><div class="para">${TX.map(([s,e,t,q])=>`<span class="u-line${q?' q':''}" data-s="${s}" data-e="${e}">${t}</span> `).join('')}</div>`;
+ const s2=U.syncAudio($('#aud2'),$$('.para .u-line',tb));$('#pAll2').onclick=()=>s2.seg(NEWS[0],NEWS[1])}
+$('#unlock').onclick=showText;
+/* تكلّم ١ */
+U.reveal($('#pair'),[
+ {q:'ما عُقوبَةُ القَتْلِ في بَلَدِك؟',a:'أجِبْ عَنْ بَلَدِك. مِثال: عُقوبَةُ القَتْلِ في بَلَدي … (السِّجْنُ / الإعْدامُ …).'},
+ {q:'ما عُقوبَةُ السَّرِقَةِ في بَلَدِك؟',a:'مِثال: عُقوبَةُ السَّرِقَةِ في بَلَدي السِّجْنُ مُدَّةً، وَرَدُّ المالِ المَسْروق.'},
+ {q:'ما عُقوبَةُ الاغْتِصابِ في بَلَدِك؟',a:'أجِبْ عَنْ بَلَدِك. مِثال: عُقوبَتُهُ في بَلَدي … وَهِيَ مِنْ أشَدِّ العُقوبات.'},
+ {q:'هَلْ هَذِهِ العُقوباتُ رادِعَةٌ في رَأْيِكَ؟ لِماذا؟',a:'مِثال: لا أَظُنُّها رادِعَةً؛ لِأنَّ المُجْرِمَ يُسْجَنُ سَنَواتٍ، ثُمَّ يَخْرُجُ لِيَرْتَكِبَ جَرائِمَ أُخْرى.'},
+ {q:'ما عُقوبَةُ الجَرائِمِ السّابِقَةِ في الإِسْلامِ؟',a:'القَتْلُ العَمْدُ: القِصاصُ. السَّرِقَةُ: قَطْعُ اليَدِ بِشُروطِهِ. الاعْتِداءُ عَلى الأعْراضِ: عُقوبَتُهُ مِنْ أشَدِّ العُقوباتِ.'},
+ {q:'لِماذا جَعَلَ الإِسْلامُ عُقوبَةَ الجُناةِ رادِعَةً؟',a:'لِحِمايَةِ المُجْتَمَعِ وَحِفْظِ الأَمْنِ. قالَ تَعالى: ﴿وَلَكُمْ فِي الْقِصَاصِ حَيَاةٌ﴾ [البقرة: ١٧٩].'}],{btn:'أظْهِرْ مِثالًا (بَعْدَ أنْ تَتَكَلَّم)'});
+/* تكلّم ٢ */
+U.reveal($('#team'),[{q:'أفْكارٌ تُساعِدُ الفَريقَ (بَعْدَ النِّقاش)',a:'الفَقْرُ وَالجوعُ · البَطالَة · تَفَكُّكُ الأُسْرَةِ (كَما في قِصَّةِ هَمّام) · القَوانينُ غَيْرُ الرّادِعَة · وَسائِلُ الإعْلامِ الَّتي تُشَجِّعُ عَلى الجَريمَة · رُفَقاءُ السّوء · ضَعْفُ الإيمان.'}],{btn:'أظْهِرِ الأفْكار'});
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🕊️ نِقاطُكَ: ${AR(U.score())} — أنْتَ مُسْتَمِعٌ جَيِّد!`});
+U.init();
+}
+</script></body></html>

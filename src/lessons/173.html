@@ -1,0 +1,173 @@
+<!--META {"unit":14,"num":"١٧٣","title":"فَهْمُ المَسْموعِ","title_plain":"فهم المسموع","kind":"فهم المسموع والتكلّم","desc":"درس فهم المسموع التفاعلي: خبر سرقة الأموال وخطف الطائرة بصوت الكتاب، يُسمع أولًا بلا نص ويُتتبّع مسار الجناة مع كل إجابة، ثم النص المتزامن، ونشاطا التكلّم — العربية بين يديك ٢، الدرس ١٧٣"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «تَتَبُّعُ المَسار» — الخبر يُسمَع أوّلًا بلا نصّ، وكل إجابة صحيحة تُضيء محطّةً في خريطة هروب الجناة (سيارة مصفّحة ← طائرة ← مطار الريف ← سيارة صغيرة ← مكان مجهول)، ثم يُكشف النصّ متزامنًا. */
+.route{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:6px 8px 2px;margin-bottom:12px}
+.route svg{width:100%;height:auto;display:block}
+.route .st{opacity:.22;transition:opacity .6s}
+.route .st.on{opacity:1}
+.route .lnk{stroke:var(--u-line);transition:stroke .6s}
+.route .lnk.on{stroke:var(--u-main)}
+.rep{font:700 .95rem var(--u-h);border:2px solid var(--u-main);color:var(--u-main-d);background:var(--u-main-s);border-radius:var(--leaf-s);padding:4px 12px;cursor:pointer;margin:6px 4px 0}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.key{background:#fff;border:2px solid var(--u-line);border-inline-start:6px solid var(--u-alt);border-radius:var(--leaf);padding:12px 14px}
+.key b{font-family:var(--u-r);font-size:1.7rem;display:block;line-height:1.6}
+.key span{color:var(--u-mute);font-size:1.05rem}
+.para{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:16px 18px}
+.para .u-line{display:inline;font-family:var(--u-r);font-size:clamp(1.45rem,3vw,1.95rem);line-height:2.1}
+.para .u-line.p2{display:block;margin-top:10px}
+.locked{text-align:center;padding:40px 10px;color:var(--u-mute);font-weight:700;font-size:1.2rem}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.qs .u-card .u-text{font-size:clamp(1.35rem,2.7vw,1.7rem)}
+.qs .u-card .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50% 50% 50% 6px;background:var(--u-main);color:#fff;font-weight:700;margin-inline-end:6px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.pics{grid-template-columns:1fr}}
+.pics figure{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);overflow:hidden;margin:0}
+.pics svg{width:100%;height:auto;max-height:230px;display:block}
+.pics figcaption{text-align:center;font-weight:700;padding:6px}
+.starters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.starters span{font-family:var(--u-r);font-size:1.35rem;background:var(--u-main-s);color:var(--u-main-d);border-radius:var(--leaf-s);padding:2px 12px}
+.note{font-size:.98rem;color:var(--u-mute);text-align:center}
+.file{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.file{grid-template-columns:1fr 1fr}}
+.file div{background:#fff;border:2px solid var(--u-line);border-top:5px solid var(--u-alt);border-radius:var(--leaf-s);padding:8px 12px}
+.file b{display:block;color:var(--u-mute);font-size:1rem}
+.file span{font-family:var(--u-r);font-size:1.45rem;color:var(--u-ink)}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة الرابعة عشرة · الأمْن</div>
+  <h1>فَهْمُ المَسْموعِ</h1>
+  <p class="sub">فهم المسموع والتكلّم · الدرس ١٧٣ · تَتَبُّعُ المَسار: أيْنَ ذَهَبَ الجُناة؟</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c173"></div></div>
+</section>
+
+<section class="slide" data-t="قبل الاستماع">
+ <h2 class="u-h2">قَبْلَ الاسْتِماع: كَلِماتٌ في الخَبَر</h2>
+ <p class="u-lead">اقْرَأْ هَذِهِ الكَلِماتِ وَمَعانِيَها؛ سَتَسْمَعُها في الخَبَر.</p>
+ <div class="keys">
+  <div class="key"><b>سَيّارَةٌ مُصَفَّحَة</b><span>سَيّارَةٌ قَوِيَّةٌ مِنْ حَديدٍ سَميكٍ تَنْقُلُ الأمْوال.</span></div>
+  <div class="key"><b>خَطَفَ الطّائِرَة</b><span>أخَذَها بِالقُوَّةِ وَسَيْطَرَ عَلَيْها.</span></div>
+  <div class="key"><b>الجُناة</b><span>الَّذينَ فَعَلوا الجَريمَة (المُفْرَد: الجاني).</span></div>
+  <div class="key"><b>المَلّاحون</b><span>العامِلونَ في الطّائِرَة (طاقَمُها).</span></div>
+  <div class="key"><b>الإقْلاع</b><span>أنْ تَرْتَفِعَ الطّائِرَةُ عَنِ الأرْض؛ وَضِدُّهُ: الهُبوط.</span></div>
+  <div class="key"><b>مَكانٌ مَجْهول</b><span>مَكانٌ لا يَعْرِفُهُ أحَد.</span></div>
+ </div>
+</section>
+
+<section class="slide" data-t="استمع" data-ex>
+ <h2 class="u-h2">اسْتَمِعْ إلى الخَبَرِ، ثُمَّ أجِبْ عَنِ الأسْئِلَةِ التّالِيَةِ باخْتِصار</h2>
+ <div class="u-audio"><span class="lbl">📻 الخَبَر</span><audio id="aud" controls preload="auto" src="{{AUDIO:173}}"></audio><button type="button" class="u-btn" id="playNews">▶ اسْمَعِ الخَبَر</button></div>
+ <div class="route" id="route" aria-label="خريطة مسار الجناة"></div>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="النص">
+ <h2 class="u-h2">نَصُّ الخَبَر</h2>
+ <p class="u-lead">اسْمَعْ واقْرَأْ مَعًا. اضْغَطْ أيَّ جُمْلَةٍ لِتَسْمَعَها.</p>
+ <div id="textBox"><div class="para locked">🔒 أجِبْ عَنِ الأسْئِلَةِ أوَّلًا، ثُمَّ يَظْهَرُ النَّصّ.<br><button type="button" class="u-btn ghost" id="unlock" style="margin-top:12px">أظْهِرِ النَّصَّ الآن (لِلْمُعَلِّم)</button></div></div>
+</section>
+
+<section class="slide" data-t="تكلّم ١">
+ <h2 class="u-h2">تَكَلَّمْ: التَّدْريب (١) تَبادَلِ الأسْئِلَةَ وَالأجْوِبَةَ مَعَ زَميلِكَ <span class="u-tag">نَشاطٌ ثُنائِيّ</span></h2>
+ <p class="u-lead">يَسْأَلُ الأوَّلُ وَيُجيبُ الثّاني، ثُمَّ تَتَبادَلان. بَعْدَ أنْ تَتَكَلَّمَ اضْغَطْ لِتَرى إجابَةً مُمْكِنَة.</p>
+ <div id="talk1"></div>
+</section>
+
+<section class="slide" data-t="تكلّم ٢">
+ <h2 class="u-h2">التَّدْريب (٢) تَبادَلْ وَصْفَ الصّورَةِ مَعَ زَميلِكَ <span class="u-tag">نَشاطٌ ثُنائِيّ</span></h2>
+ <div class="pics"><figure><div id="picA"></div><figcaption>الصّورَةُ الأولى</figcaption></figure><figure><div id="picB"></div><figcaption>الصّورَةُ الثّانِيَة</figcaption></figure></div>
+ <p class="note">(رَسَمْنا الصّورَتَيْنِ بِالرُّموزِ بِلا سِلاح.)</p>
+ <div class="starters"><span>في الصّورَةِ الأولى رَجُلٌ…</span><span>يَحْمِلُ تَحْتَ إبْطِهِ…</span><span>أظُنُّ أنَّهُ…</span><span>في الصّورَةِ الثّانِيَةِ…</span><span>الشُّرْطِيُّ…</span></div>
+ <div id="model2"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">مَلَفُّ القَضِيَّة</h2>
+ <div class="file">
+  <div><b>الجُناة</b><span>ثَمانِيَةُ رِجالٍ</span></div>
+  <div><b>المَكان</b><span>البَرازيل</span></div>
+  <div><b>المَسْروق</b><span>ثَلاثَةُ مَلايينِ دولار</span></div>
+  <div><b>في الطّائِرَة</b><span>٦٦ راكِبًا وَ٧ مَلّاحين</span></div>
+  <div><b>الهُبوط</b><span>في مَطارٍ في الرّيف</span></div>
+  <div><b>الهَرَب</b><span>بِسَيّارَةٍ صَغيرَةٍ إلى مَكانٍ مَجْهول</span></div>
+ </div>
+ <div class="route" id="route2" style="margin-top:12px"></div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* خريطة المسار: المحطّات من اليمين إلى اليسار */
+const K={o:'#55692b',oD:'#3e4e1d',oS:'#edf2df',r:'#b0502b',rS:'#f9e6dd',ink:'#1e2414',grey:'#c9ccbf',teal:'#2a7f8a',gold:'#e2b13a',sky:'#eef3e6'};
+const ST=[[690,'سَيّارَةٌ مُصَفَّحَة','٨ رِجال'],[540,'طائِرَة','٦٦ راكِبًا + ٧'],[390,'مَطارٌ في الرّيف','هُبوط'],[240,'سَيّارَةٌ صَغيرَة','هَرَب'],[90,'مَكانٌ مَجْهول','؟']];
+const ICON=[
+ `<rect x="-34" y="-22" width="58" height="30" rx="5" fill="${K.oD}"/><rect x="24" y="-12" width="14" height="20" rx="3" fill="${K.oD}"/><rect x="27" y="-9" width="8" height="7" fill="#c9d6a8"/><path d="M-12 -16 l9 3 v5 c0 6 -4 9 -9 11 c-5 -2 -9 -5 -9 -11 v-5z" fill="${K.gold}"/><circle cx="-20" cy="10" r="7" fill="${K.ink}"/><circle cx="24" cy="10" r="7" fill="${K.ink}"/>`,
+ `<path d="M-40 0 Q-40 -8 -30 -8 L32 -8 Q44 -6 46 0 Q44 6 32 8 L-30 8 Q-40 8 -40 0Z" fill="#fff" stroke="${K.teal}" stroke-width="3"/><path d="M0 -8 L-14 -30 L-4 -30 L16 -8Z M0 8 L-14 30 L-4 30 L16 8Z M-34 -8 L-42 -22 L-36 -22 L-26 -8Z" fill="${K.teal}"/>${[-18,-8,2,12,22].map(x=>`<circle cx="${x}" cy="-1" r="2.4" fill="${K.teal}"/>`).join('')}`,
+ `<path d="M-50 14 H50" stroke="${K.ink}" stroke-width="10"/><path d="M-44 14 H44" stroke="#fff" stroke-width="2" stroke-dasharray="8 6"/><path d="M-50 22 Q0 16 50 22 V28 H-50Z" fill="#9cc07a"/><path d="M30 14 V-22" stroke="${K.ink}" stroke-width="3"/><path d="M30 -22 L48 -16 L30 -10Z" fill="${K.r}"/><path d="M-40 10 q4 -12 8 0 M-24 10 q4 -10 8 0" fill="#7f9a45"/>`,
+ `<path d="M-30 6 V-6 Q-28 -10 -22 -10 L-14 -22 H12 L22 -10 Q30 -10 30 -4 V6Z" fill="${K.r}"/><path d="M-10 -19 H0 V-10 H-16Z M4 -19 H10 L17 -10 H4Z" fill="#dfe8f0"/><circle cx="-18" cy="8" r="7" fill="${K.ink}"/><circle cx="18" cy="8" r="7" fill="${K.ink}"/><path d="M36 -8 h12 M38 0 h14 M36 8 h10" stroke="${K.grey}" stroke-width="3" stroke-linecap="round"/>`,
+ `<path d="M-34 10 Q-44 10 -44 0 Q-44 -12 -30 -12 Q-26 -28 -8 -26 Q4 -38 20 -28 Q38 -30 40 -12 Q50 -8 46 2 Q44 10 34 10Z" fill="${K.grey}"/><text y="6" font-family="NaskhL,serif" font-weight="700" font-size="30" fill="#fff" text-anchor="middle">؟</text>`];
+function routeSVG(n,full){return ART.svg('0 0 780 175',`<rect width="780" height="175" rx="14" fill="${K.sky}"/>
+ <text x="762" y="32" font-family="NaskhL,serif" font-weight="700" font-size="20" fill="${K.oD}" text-anchor="start" class="st ${n>=2||full?'on':''}" direction="rtl">📍 البَرازيل</text>
+ ${ST.slice(1).map((s,i)=>`<path class="lnk ${full||lit(i+1,n)?'on':''}" d="M${ST[i][0]-50} 80 H${s[0]+54}" stroke-width="7" stroke-dasharray="10 8" fill="none"/>`).join('')}
+ ${ST.map((s,i)=>`<g class="st ${full||lit(i,n)?'on':''}"><g transform="translate(${s[0]} 78)${i<2?' scale(-1 1)':''}">${ICON[i]}</g>
+  <text x="${s[0]}" y="135" font-family="NaskhL,serif" font-weight="700" font-size="23" fill="${K.ink}" text-anchor="middle">${s[1]}</text>
+  <text x="${s[0]}" y="164" font-family="NaskhL,serif" font-weight="700" font-size="21" fill="${K.r}" text-anchor="middle">${s[2]}</text></g>`).join('')}`,'مسار الجناة: سيارة مصفحة ثم طائرة ثم مطار في الريف ثم سيارة صغيرة ثم مكان مجهول')}
+/* أيُّ محطّة تُضيء بعد كم إجابة: س١←المصفّحة، س٣←الطائرة، س٤←المطار، س٥←السيارة، س٦←المجهول */
+const NEED=[1,3,4,5,6];const lit=(i,n)=>n>=NEED[i];
+let solved=0;const drawRoute=()=>{$('#route').innerHTML=routeSVG(solved)};drawRoute();$('#route2').innerHTML=routeSVG(6,true);
+
+const au=$('#aud');const S=U.syncAudio(au,[]);
+$('#playNews').onclick=()=>S.seg(13.9,82.5);
+/* مقاطع الإجابة ومقاطع قراءة السؤال في التسجيل */
+const SEG=[[13.9,20.1],[20.1,25.3],[54.5,61.9],[69.7,74.0],[74.0,82.5],[74.0,82.5]];
+const QSEG=[[82.5,88.9],[88.9,94.8],[94.8,99.8],[99.8,105.0],[105.0,111.6],[111.6,117.7]];
+const R=i=>`<br><button type="button" class="rep" data-q="${i}">🔊 اسْمَعِ السُّؤال</button><button type="button" class="rep" data-seg="${i}">🔁 أعِدْ مَقْطَعَ الإجابَة</button>`;
+const Q=(i,q,a,w)=>({q:`${AR(i+1)}- ${q}${R(i)}`,steps:[{choices:[a,...w],a:0,r:true}],ok:`✔ ${q} <b>${a}</b>`,after:()=>{solved=Math.max(solved,i+1);drawRoute()}});
+const T=[Q(0,'كَمْ رَجُلاً سَرَقَ الأَمْوالَ؟','ثَمانِيَةُ رِجالٍ.',['ثَلاثَةُ رِجالٍ.','سَبْعَةُ رِجالٍ.']),
+ Q(1,'في أَيِّ بَلَدٍ وَقَعَ الحادِثُ؟','في البرازيلِ.',['في مِصْرَ.','في الهِنْدِ.']),
+ Q(2,'كَمْ راكِباً في الطّائِرَةِ؟','سِتَّةٌ وَسِتّونَ راكِباً، بالإِضافَةِ إلى سَبْعَةٍ مِنْ مَلّاحيها.',['ثَمانِيَةُ رُكّابٍ، بالإِضافَةِ إلى سَبْعَةٍ مِنْ مَلّاحيها.','خَمْسَةَ عَشَرَ راكِباً.']),
+ Q(3,'أَيْنَ هَبَطَتِ الطّائِرَةُ؟','في مَطارٍ في الرّيفِ.',['في مَطارِ العاصِمَةِ.','في البَحْرِ.']),
+ Q(4,'ماذا رَكِبَ الجُناةُ بَعْدَ الطّائِرَةِ؟','سَيّارَةً صَغيرَةً.',['سَيّارَةً مُصَفَّحَةً.','طائِرَةً أُخْرى.']),
+ Q(5,'أَيْنَ ذَهَبوا بالأَمْوالِ؟','إلى مَكانٍ مَجْهولٍ.',['إلى البَنْكِ.','إلى مَرْكَزِ الشُّرْطَةِ.'])];
+U.drill($('#e1'),T,{prog:'#p1',end:'🔎 أحْسَنْت! تَتَبَّعْتَ المَسارَ كُلَّه. انْتَقِلْ إلى النَّصّ.',onEnd:showText});
+document.addEventListener('click',e=>{const b=e.target.closest('.rep');if(!b)return;const [s,t]=b.dataset.q!==undefined?QSEG[+b.dataset.q]:SEG[+b.dataset.seg];S.seg(s,t)});
+/* النص المتزامن — كما يُسمَع في التسجيل */
+const TX=[[13.9,20.1,'اسْتَطاعَ ثَمانِيَةُ رِجالٍ سَرِقَةَ ثَلاثَةِ مَلايينِ دولارٍ،'],[20.1,25.3,'بَعْدَ أنْ هاجَموا سَيّارَةً مُصَفَّحَةً في البَرازيلِ أوَّلَ أمْسِ،'],[25.3,32.7,'بَعْدَها خَطَفوا طائِرَةً، كانَ بِها اثْنانِ وَسَبْعونَ شَخْصًا في رِحْلَةٍ داخِلِيَّةٍ.'],
+ [32.7,42.5,'وَقالَتِ الشُّرْطَةُ، إنَّ الرِّجالَ الثَّمانِيَةَ سَرَقوا ثَلاثَةَ مَلايينِ دولارٍ مِنْ سَيّارَةٍ مُخَصَّصَةٍ لِنَقْلِ الأمْوالِ،'],[42.5,47.1,'وَأسْرَعوا إلى طائِرَةٍ، كانَتْ تَسْتَعِدُّ لِلْإقْلاعِ.'],
+ [47.1,54.5,'وَلَمْ تَعْرِفِ الشُّرْطَةُ، كَيْفَ اسْتَطاعَ الجُناةُ دُخولَ الطّائِرَةِ التّابِعَةِ لِشَرِكَةِ الطَّيَرانِ البَرازيلِيَّةِ،'],[54.5,61.9,'وَكانَ فيها سِتَّةٌ وَسِتّونَ راكِبًا، بِالإضافَةِ إلى سَبْعَةٍ مِنْ مَلّاحيها.'],
+ [61.9,69.7,'وَقالَتِ الشُّرْطَةُ، إنَّ الجُناةَ سَيْطَروا عَلى الطّائِرَةِ بَعْدَ خَمْسَ عَشْرَةَ دَقيقَةً مِنْ إقْلاعِها،',1],[69.7,74.0,'ثُمَّ طَلَبوا مِنَ الطَّيّارِ أنْ يَهْبِطَ في مَطارٍ في الرّيفِ،'],[74.0,82.5,'وَبَعْدَ هُبوطِ الطّائِرَةِ، غادَرَها الجُناةُ بِسُرْعَةٍ، وَهَرَبوا في سَيّارَةٍ صَغيرَةٍ إلى مَكانٍ مَجْهولٍ.']];
+function showText(){const tb=$('#textBox');if(tb.dataset.on)return;tb.dataset.on=1;
+ tb.innerHTML=`<div class="u-audio"><span class="lbl">🔊</span><audio id="aud2" controls preload="auto" src="${au.src}"></audio><button type="button" class="u-btn" id="pAll2">▶ النَّصُّ كامِلًا</button></div><div class="para">${TX.map(([s,e,t,p])=>`<span class="u-line${p?' p2':''}" data-s="${s}" data-e="${e}">${t}</span> `).join('')}</div>`;
+ const s2=U.syncAudio($('#aud2'),$$('.para .u-line',tb));$('#pAll2').onclick=()=>s2.seg(13.9,82.5)}
+$('#unlock').onclick=showText;
+/* تكلّم ١ */
+U.reveal($('#talk1'),[
+ {q:'هَلْ تَنْتَشِرُ الجَريمَةُ في بَلَدِك؟ لِماذا؟',a:'مِثال: لا تَنْتَشِرُ كَثيرًا في بَلَدي؛ لِأنَّ النّاسَ يَعْرِفُ بَعْضُهُمْ بَعْضًا، وَالشُّرْطَةَ قَريبَةٌ مِنْهُمْ.'},
+ {q:'ما الجَرائِمُ الّتي تَنْتَشِرُ كَثيراً الآنَ: السَّرِقَةُ أَمِ القَتْلُ أَمِ الاغْتِصابُ؟',a:'مِثال: أظُنُّ أنَّ السَّرِقَةَ أكْثَرُ الجَرائِمِ انْتِشارًا الآن.'},
+ {q:'أيْنَ تَكْثُرُ الجَريمَةُ؟ في المَدينَةِ، أَمِ القَرْيَةِ؟ لِماذا؟',a:'مِثال: تَكْثُرُ في المَدينَةِ؛ لِأنَّ النّاسَ فيها كَثيرونَ، وَلا يَعْرِفُ بَعْضُهُمْ بَعْضًا.'},
+ {q:'أينَ تَكْثُرُ الجَريمَةُ؟ في الدُّوَلِ الفَقيرَةِ، أَمِ الغَنِيَّةِ؟',a:'مِثال: تَكْثُرُ بَعْضُ الجَرائِمِ في الدُّوَلِ الفَقيرَةِ بِسَبَبِ الفَقْرِ وَالبَطالَةِ، وَفي الدُّوَلِ الغَنِيَّةِ جَرائِمُ أُخْرى.'},
+ {q:'لِماذا تَنْتَشِرُ الجَريمَةُ في المُجْتَمَعِ؟',a:'مِثال: بِسَبَبِ الفَقْرِ، وَالبَطالَةِ، وَالجَهْلِ، وَضَعْفِ الإيمانِ.'},
+ {q:'ماذا نَفْعَلُ، لِتُصْبِحَ الجَريمَةُ قَليلَةً في المُجْتَمَعِ؟',a:'مِثال: نُعَلِّمُ النّاسَ، وَنُساعِدُ الفُقَراءَ، وَنَجِدُ عَمَلًا لِلشَّبابِ، وَنُقَوّي الإيمانَ في القُلوبِ.'}],{btn:'إجابَةٌ مُمْكِنَة'});
+/* تكلّم ٢: صورتان بالرموز */
+const P=ART.person;
+$('#picA').innerHTML=ART.svg('0 0 300 200',`<rect width="300" height="200" fill="#eceee6"/><rect x="0" y="150" width="300" height="50" fill="#cfc9b8"/>
+ ${[40,80,120].map(x=>`<rect x="${x}" y="60" width="30" height="90" fill="#dcd8cc"/>`).join('')}
+ ${P(170,168,'#f4f4f0',{arm:'down',s:1.15})}<path d="M160 120 l6 8 l-4 8 l7 7" stroke="#8d93a3" stroke-width="2.5" fill="none"/>
+ <g transform="translate(196 128) rotate(-8)"><rect x="-6" y="-14" width="44" height="28" rx="5" fill="#7a4a26"/><rect x="2" y="-22" width="24" height="10" fill="#9cc07a" transform="rotate(-12 14 -17)"/><rect x="10" y="-24" width="22" height="10" fill="#8ab36a" transform="rotate(10 21 -19)"/><path d="M-6 -2 H38" stroke="#5a3418" stroke-width="2"/></g>
+ <path d="M120 100 h-24 M126 116 h-30 M120 132 h-22" stroke="#b9bdb0" stroke-width="4" stroke-linecap="round"/>`,'رجل بقميص أبيض ممزق يهرب وتحت إبطه حقيبة فيها نقود');
+$('#picB').innerHTML=ART.svg('0 0 300 200',`<rect width="300" height="200" fill="#e9eef3"/><rect x="0" y="150" width="300" height="50" fill="#c9ccbf"/>
+ <g transform="translate(220 0) scale(-1 1)">${P(110,170,'#24406b',{cap:'#24406b',arm:'point',s:1.15})}<path d="M100 98 l7 3 v4 c0 5 -3 7 -7 9 c-4 -2 -7 -4 -7 -9 v-4z" fill="#e2b13a"/></g>
+ <g transform="translate(200 170)"><path d="M-36 0 Q-36 -30 -10 -36 L12 -36 Q22 -30 22 0Z" fill="#f4f4f0"/><circle cx="0" cy="-48" r="12" fill="#e0b48c"/></g>
+ <g transform="translate(196 150)" fill="none" stroke="#6e6f66" stroke-width="4"><circle cx="-10" r="8"/><circle cx="12" r="8"/><path d="M-2 0 h6"/></g>`,'شرطي أمسك بالسارق، والسارق جالس على الأرض، وقيد بجانبه');
+U.reveal($('#model2'),[{q:'مِثالٌ لِلْوَصْف',a:'في الصّورَةِ الأولى رَجُلٌ يَلْبَسُ قَميصًا أبْيَضَ مُمَزَّقًا، وَيَحْمِلُ تَحْتَ إبْطِهِ حَقيبَةً فيها نُقودٌ. أظُنُّ أنَّهُ سَرَقَ هَذِهِ النُّقودَ، وَهُوَ يَهْرُبُ الآنَ. وَفي الصّورَةِ الثّانِيَةِ أمْسَكَ الشُّرْطِيُّ بِالسّارِقِ، وَهُوَ عَلى الأرْضِ لا يَسْتَطيعُ الهَرَب.'}],{btn:'أظْهِرْ مِثالًا (بَعْدَ أنْ تَتَكَلَّم)'});
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🛡️ نِقاطُكَ: ${AR(U.score())}`});
+U.init();
+}
+</script></body></html>

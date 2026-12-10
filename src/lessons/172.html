@@ -1,0 +1,201 @@
+<!--META {"unit":14,"num":"١٧٢","title":"تَمْييزُ الأعْدادِ (١١–٩٠)، (١٠٠، ١٠٠٠)","title_plain":"تمييز الأعداد (11 – 90)، (100، 1000)","kind":"ملاحظة نحوية","desc":"درس قواعد تفاعلي: تمييز الأعداد من ١١ إلى ٩٩ مفرد منصوب، وتمييز المئة والألف ومضاعفاتهما مفرد مجرور، مع عدّاد يدور وتدريب الكتاب — العربية بين يديك ٢، الدرس ١٧٢"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «العَدّادُ الدَّوّار» — تدور أرقام العدّاد، فيتغيّر آخر التمييز معها: من ١١ إلى ٩٩ مفرد منصوب (زيتوني)، ومع المئة والألف مفرد مجرور (طوبيّ)، ومن ٣ إلى ١٠ جمع مجرور (تذكير بالدرس ١٤١). */
+.rule{background:#fff;border:3px solid var(--u-alt);border-radius:var(--leaf);padding:12px 18px;font-family:var(--u-r);font-size:clamp(1.35rem,2.8vw,1.8rem);line-height:2;text-align:center}
+.rule p{margin:0}
+.k-a{--c:#55692b;--s:#edf2df}.k-g{--c:#b0502b;--s:#f9e6dd}.k-p{--c:#2a6f9a;--s:#e2eef6}
+.tm{color:var(--c);font-weight:700}
+.rule .tm{border-bottom:3px solid var(--c)}
+.exs{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-top:12px}
+@media(max-width:760px){.exs{grid-template-columns:1fr}}
+.exs>div{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:10px 14px}
+.exs h3{color:var(--c);font-size:1.2rem;text-align:center;margin-bottom:4px}
+.exs ol{list-style:none;columns:2;column-gap:16px}
+@media(max-width:760px){.exs ol{columns:1}}
+.exs li{font-family:var(--u-r);font-size:clamp(1.3rem,2.6vw,1.6rem);line-height:1.9;break-inside:avoid}
+.exs li b{font-family:var(--u-h);color:var(--u-mute);font-size:.8em;margin-inline-end:6px}
+.k-g ol{columns:1}
+.exs li.full{column-span:all}
+.ref{font-family:var(--u-h);font-size:.9rem;color:var(--u-mute);font-weight:700}
+/* العدّاد */
+.nouns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.nouns button{font:700 1.3rem var(--u-r);border:2px solid var(--u-line);background:#fff;border-radius:var(--leaf-s);padding:2px 14px;cursor:pointer;min-height:44px}
+.nouns button[aria-pressed="true"]{background:var(--u-main);border-color:var(--u-main);color:#fff}
+.nouns small{font:700 .75rem var(--u-h);opacity:.75;margin-inline-start:4px}
+.machine{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:14px;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);padding:16px}
+@media(max-width:760px){.machine{grid-template-columns:1fr;justify-items:center;padding:10px;margin-top:8px}.machine .jumps{display:none}.slide .nouns{gap:5px}.slide .nouns button{font-size:1.1rem;padding:0 9px;min-height:38px}.machine .btns{grid-template-columns:repeat(4,auto)}.machine .btns button{padding:2px 8px;font-size:.95rem}}
+.odo-box{display:flex;flex-direction:column;align-items:center;gap:8px}
+.odo{display:flex;direction:ltr;gap:4px;background:#232a36;padding:8px 10px;border-radius:12px;box-shadow:inset 0 3px 8px rgba(0,0,0,.5)}
+.wh{height:1.3em;overflow:hidden;font:700 clamp(2.6rem,7vw,3.6rem)/1.3 var(--u-h);width:.95em;text-align:center;background:linear-gradient(#e9ecef,#fff 40%,#fff 60%,#e1e5e8);border-radius:6px;color:var(--u-ink)}
+.wh .col{display:flex;flex-direction:column;transition:transform .7s cubic-bezier(.25,1.35,.45,1)}
+@media (prefers-reduced-motion:reduce){.wh .col{transition:none}}
+.wh .col span{height:1.3em}
+.wh.off{opacity:.25}
+.btns{display:grid;grid-template-columns:repeat(2,auto);gap:6px}
+.btns button{font:700 1.05rem var(--u-h);border:2px solid var(--u-main);color:var(--u-main-d);background:var(--u-main-s);border-radius:var(--leaf-s);padding:4px 12px;cursor:pointer;min-height:42px}
+.jumps{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;max-width:240px}
+.jumps button{font:700 .95rem var(--u-h);border:1.5px solid var(--u-line);background:#fff;border-radius:99px;padding:2px 10px;cursor:pointer;min-height:34px}
+.out{text-align:center}
+.phr{font:700 clamp(2rem,5vw,3rem) var(--u-r);line-height:1.8}
+.phr .nm{color:var(--u-ink)}
+.phr .e{color:var(--c);background:var(--s);border-radius:8px}
+.zone{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:4px;margin-top:10px}
+.zone div{border-radius:var(--leaf-s);padding:6px 4px;font-weight:700;font-size:.95rem;text-align:center;background:#f2f3ee;color:var(--u-mute);border:2px solid transparent;transition:all .3s}
+.zone div.on{background:var(--s);color:var(--c);border-color:var(--c);transform:translateY(-3px)}
+.zone a{color:inherit}
+.why{margin-top:10px;font-weight:700;font-size:1.15rem;min-height:1.7em;color:var(--c)}
+.model{font-family:var(--u-r);font-size:clamp(1.3rem,2.8vw,1.7rem);color:#b8452f;text-align:center;background:#fff;border:2px dashed #e7b8a8;border-radius:var(--leaf-s);padding:6px 10px;margin-bottom:10px}
+.model b{font-family:var(--u-h);color:var(--u-mute);font-size:.8em}
+.u-q .blank{display:inline-block;min-width:3.5em;border-bottom:3px dashed var(--u-line)}
+.numtag{display:inline-block;font:700 1.6rem var(--u-h);background:#232a36;color:#fff;border-radius:10px;padding:0 14px;margin-inline-end:8px}
+.links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.links a{font-weight:700;color:var(--u-main-d);background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:4px 12px;text-decoration:none}
+.sum3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+@media(max-width:760px){.sum3{grid-template-columns:1fr}}
+.sum3 div{border:3px solid var(--c);background:var(--s);border-radius:var(--leaf);padding:10px;text-align:center}
+.sum3 h3{color:var(--c);font-size:1.15rem}
+.sum3 p{font:700 clamp(1.4rem,3vw,1.8rem) var(--u-r);line-height:1.8}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة الرابعة عشرة · الأَمْن</div>
+  <h1>تَمْييزُ الأعْدادِ (١١–٩٠)، (١٠٠، ١٠٠٠)</h1>
+  <p class="sub">ملاحظة نحوية · الدرس ١٧٢ · العَدّادُ الدَّوّار: يَدورُ الرَّقْمُ فَيَتَغَيَّرُ آخِرُ التَّمْييز</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c172"></div></div>
+</section>
+
+<section class="slide" data-t="ادرس ولاحظ">
+ <h2 class="u-h2">مُلاحَظَةٌ نَحْوِيَّةٌ: اُدْرُسْ ولاحِظْ</h2>
+ <div class="rule"><p>يَأْتي تَمييزُ الأَعْدادِ مِنْ ١١ إلى ٩٠ <span class="tm k-a">مُفْرَدًا مَنْصوبًا</span>.</p><p>يَأْتي تَمييزُ العَدَدَيْنِ ١٠٠ و ١٠٠٠ وَمُضاعَفاتِهِما <span class="tm k-g">مُفْرَدًا مَجْرورًا</span>.</p></div>
+ <div class="exs">
+  <div class="k-a"><h3>(١١ – ٩٠) ← مُفْرَدٌ مَنْصوب</h3><ol>
+   <li class="full"><b>١-</b>﴿إِنِّي رَأَيْتُ أَحَدَ عَشَرَ <span class="tm">كَوْكَبًا</span>﴾ <span class="ref">[يوسف: ٤]</span></li>
+   <li><b>٢-</b>دَرَسَتْ إِحْدى عَشْرَةَ <span class="tm">طالِبَةً</span>.</li>
+   <li><b>٣-</b>في السَّنَةِ اثْنا عَشَرَ <span class="tm">شَهْرًا</span>.</li>
+   <li><b>٤-</b>قَضَيْتُ اثْنَتَيْ عَشْرَةَ <span class="tm">دَقيقَةً</span>.</li>
+   <li><b>٥-</b>مَعِيَ خَمْسَةَ عَشَرَ <span class="tm">دينارًا</span>.</li>
+   <li><b>٦-</b>نالَتِ الجَوائِزَ خَمْسَ عَشْرَةَ <span class="tm">بِنْتًا</span>.</li>
+   <li><b>٧-</b>في الفَصْلِ عِشْرونَ <span class="tm">طالِبًا</span>.</li>
+   <li><b>٨-</b>في الفَصْلِ عِشْرونَ <span class="tm">طالِبَةً</span>.</li></ol></div>
+  <div class="k-g"><h3>(١٠٠، ١٠٠٠) ← مُفْرَدٌ مَجْرور</h3><ol>
+   <li><b>٩-</b>في الفَصْلِ مِئَةُ <span class="tm">طالِبٍ</span>.</li>
+   <li><b>١٠-</b>في الفَصْلِ مِئَةُ <span class="tm">طالِبَةٍ</span>.</li>
+   <li><b>١١-</b>في المَدْرَسَةِ أَلْفُ <span class="tm">طالِبٍ</span>.</li>
+   <li><b>١٢-</b>في المَدْرَسَةِ أَلْفُ <span class="tm">طالِبَةٍ</span>.</li></ol></div>
+ </div>
+ <p class="u-lead" style="text-align:center;margin-top:10px">💡 لاحِظْ آخِرَ التَّمْييز: <span class="tm k-a">طالِبًا / طالِبَةً</span> (الفَتْحَة) ← مَنْصوب · <span class="tm k-g">طالِبٍ / طالِبَةٍ</span> (الكَسْرَة) ← مَجْرور.</p>
+</section>
+
+<section class="slide" data-t="العداد الدوار">
+ <h2 class="u-h2">العَدّادُ الدَّوّار</h2>
+ <p class="u-lead">اخْتَرْ مَعْدودًا، ثُمَّ أدِرِ العَدّاد. انْظُرْ إلى آخِرِ التَّمْييز: مَتى يَتَغَيَّر؟</p>
+ <div class="nouns" id="nouns"></div>
+ <div class="machine">
+  <div class="odo-box"><div class="odo" id="odo" aria-hidden="true"></div>
+   <div class="btns"><button type="button" data-d="1">▲ ١+</button><button type="button" data-d="-1">▼ ١−</button><button type="button" data-d="10">▲ ١٠+</button><button type="button" data-d="-10">▼ ١٠−</button></div>
+   <div class="jumps" id="jumps"></div></div>
+  <div class="out"><div class="phr" id="phr" aria-live="polite"></div>
+   <div class="zone" id="zone"><div class="k-p" data-z="p">٣ – ١٠<br>جَمْعٌ مَجْرور <a href="141.html">(١٤١)</a></div><div class="k-a" data-z="a">١١ – ٩٩<br>مُفْرَدٌ مَنْصوب</div><div class="k-g" data-z="g">١٠٠، ١٠٠٠ وَمُضاعَفاتُهُما<br>مُفْرَدٌ مَجْرور</div></div>
+   <div class="why" id="why"></div></div>
+ </div>
+</section>
+
+<section class="slide" data-t="اضبط التمييز" data-ex>
+ <h2 class="u-h2">اضْبِطْ آخِرَ التَّمْييز</h2>
+ <p class="u-lead">اخْتَرِ التَّمْييزَ الصَّحيح، ثُمَّ القاعِدَة.</p>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="التدريب" data-ex>
+ <h2 class="u-h2">التَّدْريب : اكتُبِ الأَرْقامَ بالحُروفِ، ثُمَّ ضَعْها في جُمَلٍ مُفيدَةٍ، وَاضْبِطْ آخِرَ التَّمْييزِ بالشَّكْلِ</h2>
+ <div class="model"><b>المِثال: ١٤ ←</b> رَجَعَ أَرْبَعَةَ عَشَرَ طالِبًا. – رَجَعَتْ أَرْبَعَ عَشْرَةَ طالِبَةً.</div>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة: ماذا يَقولُ العَدّاد؟</h2>
+ <div class="sum3">
+  <div class="k-p"><h3>٣ – ١٠ ← جَمْعٌ مَجْرور</h3><p>ثَلاثَةُ طُلّابٍ</p></div>
+  <div class="k-a"><h3>١١ – ٩٩ ← مُفْرَدٌ مَنْصوب</h3><p>أَحَدَ عَشَرَ كَوْكَبًا<br>عِشْرونَ طالِبًا</p></div>
+  <div class="k-g"><h3>١٠٠، ١٠٠٠ ← مُفْرَدٌ مَجْرور</h3><p>مِئَةُ طالِبٍ<br>أَلْفُ طالِبَةٍ</p></div>
+ </div>
+ <div class="links"><a href="141.html">↩ تَمْييزُ الأَعْدادِ مِنْ ٣ إلى ١٠ (الدَّرْسُ ١٤١)</a></div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* ===== العدّاد ===== */
+/* [المفرد، الجذع، نهاية النصب، نهاية الجرّ، الجمع المجرور، مؤنث؟] */
+const NN=[['طالِب','طالِ','بًا','بٍ','طُلّابٍ',0],['طالِبَة','طالِبَ','ةً','ةٍ','طالِباتٍ',1],['كَوْكَب','كَوْكَ','بًا','بٍ','كَواكِبَ',0],['دينار','دينا','رًا','رٍ','دَنانيرَ',0],
+ ['شَهْر','شَهْ','رًا','رٍ','أَشْهُرٍ',0],['دَقيقَة','دَقيقَ','ةً','ةٍ','دَقائِقَ',1],['بِنْت','بِنْ','تًا','تٍ','بَناتٍ',1],['سَيّارَة','سَيّارَ','ةً','ةٍ','سَيّاراتٍ',1]];
+const U1m=['','واحِدٌ','اثْنانِ','ثَلاثَةٌ','أَرْبَعَةٌ','خَمْسَةٌ','سِتَّةٌ','سَبْعَةٌ','ثَمانِيَةٌ','تِسْعَةٌ'],U1f=['','إِحْدى','اثْنَتانِ','ثَلاثٌ','أَرْبَعٌ','خَمْسٌ','سِتٌّ','سَبْعٌ','ثَمانٍ','تِسْعٌ'];
+const Cm=['','أَحَدَ','اثْنا','ثَلاثَةَ','أَرْبَعَةَ','خَمْسَةَ','سِتَّةَ','سَبْعَةَ','ثَمانِيَةَ','تِسْعَةَ'],Cf=['','إِحْدى','اثْنَتا','ثَلاثَ','أَرْبَعَ','خَمْسَ','سِتَّ','سَبْعَ','ثَمانِيَ','تِسْعَ'];
+const TENS=['','','عِشْرونَ','ثَلاثونَ','أَرْبَعونَ','خَمْسونَ','سِتّونَ','سَبْعونَ','ثَمانونَ','تِسْعونَ'];
+const Sm=['','','','ثَلاثَةُ','أَرْبَعَةُ','خَمْسَةُ','سِتَّةُ','سَبْعَةُ','ثَمانِيَةُ','تِسْعَةُ','عَشَرَةُ'],Sf=['','','','ثَلاثُ','أَرْبَعُ','خَمْسُ','سِتُّ','سَبْعُ','ثَماني','تِسْعُ','عَشْرُ'];
+const H=['','مِئَةُ','مِئَتا','ثَلاثُمِئَةِ','أَرْبَعُمِئَةِ','خَمْسُمِئَةِ','سِتُّمِئَةِ','سَبْعُمِئَةِ','ثَمانِمِئَةِ','تِسْعُمِئَةِ'];
+const TH=['','أَلْفُ','أَلْفا','ثَلاثَةُ آلافِ','أَرْبَعَةُ آلافِ','خَمْسَةُ آلافِ','سِتَّةُ آلافِ','سَبْعَةُ آلافِ','ثَمانِيَةُ آلافِ','تِسْعَةُ آلافِ'];
+const SEQ=[];for(let i=3;i<100;i++)SEQ.push(i);for(let i=1;i<10;i++)SEQ.push(i*100);for(let i=1;i<10;i++)SEQ.push(i*1000);
+function words(n,f){if(n<=10)return (f?Sf:Sm)[n];if(n<20)return `${(f?Cf:Cm)[n-10]} ${f?'عَشْرَةَ':'عَشَرَ'}`;
+ if(n<100){const u=n%10,t=Math.floor(n/10);return u?`${(f?U1f:U1m)[u]} وَ${TENS[t]}`:TENS[t]}
+ if(n<1000)return H[n/100];return TH[n/1000]}
+const zoneOf=n=>n<=10?'p':n<100?'a':'g';
+let ni=0,si=SEQ.indexOf(14);
+const DG='٠١٢٣٤٥٦٧٨٩';
+$('#odo').innerHTML=[0,1,2,3].map(()=>`<div class="wh"><div class="col">${[...DG].map(d=>`<span>${d}</span>`).join('')}</div></div>`).join('');
+$('#nouns').innerHTML=NN.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}">${x[0]}<small>${x[5]?'مؤنث':'مذكر'}</small></button>`).join('');
+$('#jumps').innerHTML=[3,11,12,15,20,47,90,100,300,1000,5000].map(n=>`<button type="button" data-n="${n}">${AR(n).replace(/٬/g,'')}</button>`).join('');
+const WHY={p:'مِنْ ٣ إلى ١٠: التَّمْييزُ جَمْعٌ مَجْرور — تَذَكَّرِ الدَّرْسَ ١٤١.',a:'مِنْ ١١ إلى ٩٩: التَّمْييزُ مُفْرَدٌ مَنْصوب (الفَتْحَة).',g:'المِئَةُ وَالألْفُ وَمُضاعَفاتُهُما: التَّمْييزُ مُفْرَدٌ مَجْرور (الكَسْرَة)، لِأنَّهُ مُضافٌ إلَيْه.'};
+function draw(){const n=SEQ[si],x=NN[ni],z=zoneOf(n);const s=String(n).padStart(4,'0');
+ $$('#odo .wh').forEach((w,k)=>{$('.col',w).style.transform=`translateY(${-(+s[k])*1.3}em)`;w.classList.toggle('off',k<4-String(n).length)});
+ $('#odo').setAttribute('aria-label',AR(n));
+ const tm=z==='p'?`<span class="e">${x[4]}</span>`:`${x[1]}<span class="e">${z==='a'?x[2]:x[3]}</span>`;
+ $('#phr').className='phr k-'+z;$('#phr').innerHTML=`<span class="nm">${words(n,x[5])}</span> ${tm}`;
+ $$('#zone div').forEach(d=>d.classList.toggle('on',d.dataset.z===z));$('#why').className='why k-'+z;$('#why').textContent=WHY[z]}
+$$('.btns button').forEach(b=>b.onclick=()=>{const d=+b.dataset.d,n=SEQ[si];
+ if(Math.abs(d)===1)si=Math.max(0,Math.min(SEQ.length-1,si+d));
+ else if(n<100){const x=Math.max(3,Math.min(100,n+d));si=SEQ.indexOf(x)}
+ else si=Math.max(0,Math.min(SEQ.length-1,si+(d>0?1:-1)));
+ draw()});
+$$('#jumps button').forEach(b=>b.onclick=()=>{si=SEQ.indexOf(+b.dataset.n);draw()});
+$$('#nouns button').forEach(b=>b.onclick=()=>{ni=+b.dataset.i;$$('#nouns button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()});
+draw();
+/* ===== اضبط التمييز ===== */
+const RA='مُفْرَدٌ مَنْصوب (١١ – ٩٩)',RG='مُفْرَدٌ مَجْرور (مِئَة، أَلْف)',RP='جَمْعٌ مَجْرور (٣ – ١٠)';
+const Z=(pre,post,ok,w,r)=>({q:`${pre} <span class="blank">…</span>${post}`,steps:[{ask:'١) التَّمْييز:',choices:[ok,...w],a:0,r:true},{ask:'٢) لِماذا؟',choices:[RA,RG,RP],a:[RA,RG,RP].indexOf(r)}],ok:`✔ ${pre} <span class="u-hl">${ok}</span>${post}`});
+U.drill($('#e1'),[Z('في السَّنَةِ اثْنا عَشَرَ','.','شَهْرًا',['شَهْرٍ','أَشْهُرٍ'],RA),
+ Z('في الطّائِرَةِ سِتَّةٌ وَسِتّونَ','.','راكِبًا',['راكِبٍ','رُكّابٍ'],RA),
+ Z('في المَكْتَبَةِ أَلْفُ','.','كِتابٍ',['كِتابًا','كُتُبٍ'],RG),
+ Z('سَيْطَرَ الجُناةُ عَلى الطّائِرَةِ بَعْدَ خَمْسَ عَشْرَةَ','.','دَقيقَةً',['دَقيقَةٍ','دَقائِقَ'],RA),
+ Z('في الحَيِّ مِئَةُ','.','بَيْتٍ',['بَيْتًا','بُيوتٍ'],RG),
+ Z('في الشَّهْرِ ثَلاثونَ','.','يَوْمًا',['يَوْمٍ','أَيّامٍ'],RA),
+ Z('في الصَّفِّ ثَلاثَةُ','.','طُلّابٍ',['طالِبًا','طالِبٍ'],RP),
+ Z('في القَرْيَةِ ثَلاثُمِئَةِ','.','رَجُلٍ',['رَجُلًا','رِجالٍ'],RG),
+ Z('حَفِظْتُ عِشْرينَ','.','آيَةً',['آيَةٍ','آياتٍ'],RA)],{prog:'#p1',end:'🔢 أحْسَنْت! ضَبَطْتَ التَّمْييزَ في كُلِّ الجُمَل.'});
+/* ===== تدريب الكتاب ===== */
+/* [الرقم، قبل، المعدود (مفرد)، العدد بالحروف، أخطاء العدد، التمييز، أخطاء التمييز، جملة بالجنس الآخر] */
+const BK=[[12,'في السَّنَةِ','شَهْر (مُذَكَّر)','اثْنا عَشَرَ',['اثْنَتا عَشْرَةَ','اثْنا عَشْرَةَ'],'شَهْرًا',['شَهْرٍ','أَشْهُرٍ'],'في الفَصْلِ اثْنَتا عَشْرَةَ طالِبَةً.'],
+ [16,'قَرَأْتُ','قِصَّة (مُؤَنَّث)','سِتَّ عَشْرَةَ',['سِتَّةَ عَشَرَ','سِتَّ عَشَرَ'],'قِصَّةً',['قِصَّةٍ','قِصَصٍ'],'قَرَأْتُ سِتَّةَ عَشَرَ كِتابًا.'],
+ [19,'في الحافِلَةِ','راكِب (مُذَكَّر)','تِسْعَةَ عَشَرَ',['تِسْعَ عَشْرَةَ','تِسْعَةَ عَشْرَةَ'],'راكِبًا',['راكِبٍ','رُكّابٍ'],'في الحافِلَةِ تِسْعَ عَشْرَةَ راكِبَةً.'],
+ [50,'في المَكْتَبَةِ','مَجَلَّة (مُؤَنَّث)','خَمْسونَ',['خَمْسَةَ عَشَرَ','خَمْسُ'],'مَجَلَّةً',['مَجَلَّةٍ','مَجَلّاتٍ'],'في المَكْتَبَةِ خَمْسونَ كِتابًا.'],
+ [100,'في القَرْيَةِ','بَيْت (مُذَكَّر)','مِئَةُ',['عَشَرَةُ','أَلْفُ'],'بَيْتٍ',['بَيْتًا','بُيوتٍ'],'في القَرْيَةِ مِئَةُ شَجَرَةٍ.'],
+ [1000,'في المَدينَةِ','مَدْرَسَة (مُؤَنَّث)','أَلْفُ',['مِئَةُ','عَشْرُ'],'مَدْرَسَةٍ',['مَدْرَسَةً','مَدارِسَ'],'في المَدينَةِ أَلْفُ بَيْتٍ.'],
+ [13,'نَجَحَ','طالِب (مُذَكَّر)','ثَلاثَةَ عَشَرَ',['ثَلاثَ عَشْرَةَ','ثَلاثَ عَشَرَ'],'طالِبًا',['طالِبٍ','طُلّابٍ'],'نَجَحَتْ ثَلاثَ عَشْرَةَ طالِبَةً.'],
+ [20,'في الصَّفِّ','كُرْسِيّ (مُذَكَّر)','عِشْرونَ',['عَشَرَةُ','عِشْرينَ'],'كُرْسِيًّا',['كُرْسِيٍّ','كَراسِيَّ'],'في الصَّفِّ عِشْرونَ طاوِلَةً.'],
+ [90,'في الكِتابِ','صَفْحَة (مُؤَنَّث)','تِسْعونَ',['تِسْعَ عَشْرَةَ','تِسْعينَ'],'صَفْحَةً',['صَفْحَةٍ','صَفَحاتٍ'],'في الكِتابِ تِسْعونَ دَرْسًا.'],
+ [17,'زُرْتُ','دَوْلَة (مُؤَنَّث)','سَبْعَ عَشْرَةَ',['سَبْعَةَ عَشَرَ','سَبْعَ عَشَرَ'],'دَوْلَةً',['دَوْلَةٍ','دُوَلٍ'],'زُرْتُ سَبْعَةَ عَشَرَ بَلَدًا.'],
+ [80,'في الحَديقَةِ','شَجَرَة (مُؤَنَّث)','ثَمانونَ',['ثَمانِيَةَ عَشَرَ','ثَمانينَ'],'شَجَرَةً',['شَجَرَةٍ','أَشْجارٍ'],'في الحَديقَةِ ثَمانونَ طائِرًا.']];
+U.drill($('#e2'),BK.map(([n,pre,noun,w,ww,t,tw,other])=>({q:`<span class="numtag">${AR(n).replace(/٬/g,'')}</span> ${pre} <span class="blank">…</span> <span class="blank">…</span> <div style="font-size:.6em;color:var(--u-mute);margin-top:4px">المَعْدود: ${noun}</div>`,
+ steps:[{ask:'١) اكْتُبِ الرَّقْمَ بِالحُروف:',choices:[w,...ww],a:0,r:true},{ask:'٢) اضْبِطْ آخِرَ التَّمْييز:',choices:[t,...tw],a:0,r:true}],
+ ok:`✔ ${pre} ${w} <span class="u-hl">${t}</span>. – ${other}<br><small>🗣 والآنَ قُلْ جُمْلَةً مِنْ عِنْدِكَ بِالرَّقْمِ ${AR(n).replace(/٬/g,'')}.</small>`})),{prog:'#p2',end:'🔢 أحْسَنْت! كَتَبْتَ الأرْقامَ كُلَّها وَضَبَطْتَ التَّمْييز.'});
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🔢 نِقاطُكَ: ${AR(U.score())} — عَدّادُكَ لا يُخْطِئُ التَّمْييز!`});
+U.init();
+}
+</script></body></html>

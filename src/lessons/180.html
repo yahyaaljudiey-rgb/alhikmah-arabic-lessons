@@ -1,0 +1,213 @@
+<!--META {"unit":14,"num":"١٨٠","title":"الحالُ","title_plain":"الحال","kind":"ملاحظة نحوية","desc":"درس قواعد تفاعلي: الحال اسم نكرة منصوب يبيّن الهيئة ويجيب عن «كيف؟» — مشهد يتغيّر بحسب الحال، مع تدريبات الكتاب الأربعة والآيات — العربية بين يديك ٢، الدرس ١٨٠"} -->
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>{{HEAD}}
+<style>{{CSS}}
+/* IDEA: «كَيْفَ؟» — مسرح صغير: الفعل واحد (جاءَ) وصاحب الحال واحد، والحال وحدها تغيّر الهيئة: يجري مسرعًا، يمشي، يركب، يقفز مسرورًا، يجرّ قدميه متعبًا. الحال جواب «كيف؟». */
+.hal{color:var(--u-alt);font-weight:700}
+.sah{color:var(--u-leaf);font-weight:700;border-bottom:3px solid var(--u-leaf)}
+.stagebox{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf);overflow:hidden}
+.stagebox svg{display:block;width:100%;height:auto}
+@media(min-width:900px){#stage1 svg{height:210px}}
+.sent{font-family:var(--u-r);font-weight:700;font-size:clamp(1.9rem,5vw,3rem);line-height:1.7;text-align:center;margin:4px 0}
+.ask{text-align:center;font-weight:700;font-size:clamp(1.05rem,2.2vw,1.3rem);color:var(--u-main-d)}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.ctrl .lbl{font-weight:700;color:var(--u-mute);align-self:center}
+.pick{font:700 1.15rem var(--u-h);border:2.5px solid var(--u-line);background:#fff;border-radius:var(--leaf-s);padding:8px 14px;cursor:pointer;min-height:48px}
+.pick.r{font-family:var(--u-r);font-size:1.4rem}
+.pick[aria-pressed="true"]{border-color:var(--u-alt);background:var(--u-alt-s);color:var(--u-alt)}
+.pick.who[aria-pressed="true"]{border-color:var(--u-leaf);background:var(--u-leaf-s);color:#245c1d}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;font-weight:700;margin-top:6px}
+.rulebox{background:#fff;border:3px solid var(--u-main);border-radius:var(--leaf);padding:14px 18px;font-size:clamp(1.2rem,2.6vw,1.55rem);line-height:1.9;font-weight:700;text-align:center;color:var(--u-ink)}
+.props{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.props span{background:var(--u-main-s);color:var(--u-main-d);font-weight:700;border-radius:99px;padding:4px 14px}
+.exl{display:flex;flex-direction:column;gap:8px}
+.exl button{font-family:var(--u-r);font-size:clamp(1.4rem,3.2vw,1.9rem);line-height:1.8;text-align:start;background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:4px 14px;cursor:pointer}
+.exl button[aria-pressed="true"]{border-color:var(--u-main);background:var(--u-main-s)}
+.exl .why{display:none;font-family:var(--u-h);font-size:1.05rem;color:var(--u-main-d);font-weight:700}
+.exl button[aria-pressed="true"] .why{display:block}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media(max-width:700px){.vs{grid-template-columns:1fr}}
+.vs>div{background:#fff;border:2px solid var(--u-line);border-radius:var(--leaf-s);padding:8px 12px;text-align:center}
+.vs .s{font-family:var(--u-r);font-size:clamp(1.35rem,3vw,1.8rem);line-height:1.8}
+.vs small{display:block;font-weight:700;color:var(--u-mute)}
+.ayah{font-family:var(--u-r)}
+.ayah small{font-family:var(--u-h);font-size:.5em;color:var(--u-mute)}
+.mini{max-width:520px;margin:10px auto 0}
+.sumh{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.sumh>div{background:#fff;border:2px solid var(--u-line);border-inline-start:6px solid var(--u-alt);border-radius:var(--leaf);padding:12px 16px}
+.sumh b{color:var(--u-alt);font-size:1.2rem}.sumh p{font-family:var(--u-r);font-size:clamp(1.35rem,2.8vw,1.7rem);line-height:1.9}
+</style></head><body>
+{{TOP}}
+<main class="u-main">
+<section class="slide" data-t="البداية">
+ <div class="u-cover"><div>
+  <div class="unit"><span data-art="emblem" style="width:46px;height:46px;display:inline-block"></span>الوحدة الرابعة عشرة · الأمْن</div>
+  <h1>الحالُ</h1>
+  <p class="sub">ملاحظة نحوية · الدرس ١٨٠ · «كَيْفَ؟» — كَلِمَةٌ واحِدَةٌ تُغَيِّرُ المَشْهَد</p>
+  <button type="button" class="u-btn go" data-go="1">ابْدَأ</button></div>
+  <div class="art" data-art="c180"></div></div>
+</section>
+
+<section class="slide" data-t="كيف؟">
+ <h2 class="u-h2">كَيْفَ جاءَ؟</h2>
+ <p class="u-lead">الفِعْلُ واحِدٌ: <b>جاءَ</b>. اخْتَرْ مَنْ جاءَ، ثُمَّ اخْتَرْ <span class="hal">كَيْفَ</span> جاءَ، وَانْظُرْ إلى المَشْهَد.</p>
+ <div class="ctrl" id="whoB"><span class="lbl">مَنْ؟</span></div>
+ <div class="ctrl" id="modeB"><span class="lbl">كَيْفَ؟</span></div>
+ <div class="sent" id="sent1"></div>
+ <div class="stagebox" id="stage1"></div>
+ <div class="ask" id="ask1" style="margin-top:8px"></div>
+ <div class="legend"><span><span class="sah">صاحِبُ الحال</span>: مَعْرِفَة</span><span><span class="hal">الحال</span>: نَكِرَةٌ مَنْصوبَة</span></div>
+</section>
+
+<section class="slide" data-t="القاعدة">
+ <h2 class="u-h2">مُلاحَظَةٌ نَحْوِيَّة: الحال</h2>
+ <div class="rulebox">الحال: اسْمٌ نَكِرَةٌ مَنْصوبٌ يُبَيِّنُ هَيْئَةَ الفاعِلِ، أَوِ المَفْعولِ بِهِ عِنْدَ وُقوعِ الفِعْلِ، وَصاحِبُهُ مَعْرِفَة، وَهُوَ جَوابٌ لِلسُّؤالِ: كَيْفَ حَدَثَ الفِعْلُ؟</div>
+ <div class="props"><span>اسْم</span><span>نَكِرَة</span><span>مَنْصوب</span><span>يُبَيِّنُ الهَيْئَة</span><span>صاحِبُهُ مَعْرِفَة</span><span>جَوابُ «كَيْفَ؟»</span></div>
+</section>
+
+<section class="slide" data-t="ادرس ولاحظ">
+ <h2 class="u-h2">أُدْرُسْ وَلاحِظْ</h2>
+ <p class="u-lead">الحالُ بِالأحْمَر. اضْغَطْ كُلَّ جُمْلَةٍ لِتَرى سُؤالَ «كَيْفَ؟» وَ<span class="sah">صاحِبَ الحال</span>.</p>
+ <div class="exl" id="exl"></div>
+</section>
+
+<section class="slide" data-t="التدريب ١" data-ex>
+ <h2 class="u-h2">التَّدْريب (١): حَوِّلِ الحالَ إلى صِفَةٍ، وَالصِّفَةَ إلى حالٍ</h2>
+ <div class="vs"><div><div class="s">شاهَدْتُ السَّيّارَةَ <span class="hal">مُسْرِعَةً</span>.</div><small>حال: نَكِرَةٌ مَنْصوبَةٌ دائِمًا</small><div class="s">شاهَدْتُ السَّيّارَةَ <b style="color:var(--u-leaf)">المُسْرِعَةَ</b>.</div><small>صِفَة: «الـ» مِثْلَ مَوْصوفِها</small></div>
+  <div><div class="s">أكَلْتُ طَعامًا <b style="color:var(--u-leaf)">حارًّا</b>.</div><small>صِفَة: نَكِرَةٌ مِثْلَ مَوْصوفِها</small><div class="s">أكَلْتُ الطَّعامَ <span class="hal">حارًّا</span>.</div><small>حال: بَعْدَ مَعْرِفَة</small></div></div>
+ <div class="u-prog"><i id="p1"></i></div><div id="e1"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٢" data-ex>
+ <h2 class="u-h2">التَّدْريب (٢): اخْتَرِ الحالَ مِمّا بَيْنَ القَوْسَيْن</h2>
+ <p class="u-lead">المِثال: عادَ الطُّلّابُ <span class="hal">نَشيطينَ</span>. (نَشيطونَ / النَّشيطونَ / نَشيطينَ)</p>
+ <div class="u-prog"><i id="p2"></i></div><div id="e2"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٣" data-ex>
+ <h2 class="u-h2">التَّدْريب (٣): أجِبْ بِجُمَلٍ تَشْتَمِلُ عَلى حال</h2>
+ <p class="u-lead">المِثال: كَيْفَ صَلّى المَريضُ؟ ← صَلّى المَريضُ <span class="hal">جالِسًا</span>. اخْتَرِ الحالَ الصَّحيحَة، ثُمَّ قُلِ الجُمْلَةَ كامِلَةً بِصَوْتٍ مَسْموع.</p>
+ <div class="u-prog"><i id="p3"></i></div><div id="e3"></div>
+</section>
+
+<section class="slide" data-t="التدريب ٤: الآيات" data-ex>
+ <h2 class="u-h2">التَّدْريب (٤): اقْرَأِ الآياتِ، وَحَدِّدِ الحال</h2>
+ <div class="u-prog"><i id="p4"></i></div><div id="e4"></div>
+</section>
+
+<section class="slide" data-t="الخلاصة">
+ <h2 class="u-h2">الخُلاصَة</h2>
+ <div class="sumh">
+  <div><b>ما الحال؟</b><p>اسْمٌ نَكِرَةٌ مَنْصوبٌ يُجيبُ عَنْ «كَيْفَ؟»</p></div>
+  <div><b>صاحِبُ الحال</b><p>مَعْرِفَة: فاعِلٌ (صَلّى <span class="sah">المَريضُ</span> جالِسًا) أوْ مَفْعولٌ بِهِ (شَرِبَ سَعيدٌ <span class="sah">الماءَ</span> بارِدًا)</p></div>
+  <div><b>الحالُ تُطابِقُ صاحِبَها</b><p>مُسْرِعًا · مُسْرِعَةً · مُسْرِعَيْنِ · مُسْرِعينَ · مُسْرِعاتٍ</p></div>
+  <div><b>حالٌ أمْ صِفَة؟</b><p>السَّيّارَةَ <span class="hal">مُسْرِعَةً</span> (حال) · السَّيّارَةَ <b style="color:var(--u-leaf)">المُسْرِعَةَ</b> (صِفَة)</p></div>
+ </div>
+ <div class="u-badge" id="badge"></div>
+</section>
+</main>
+{{NAV}}
+<script>{{JS}}
+{
+const {$,$$,AR}=U;
+/* ---------- المسرح: مشهد يتغيّر بحسب الحال ---------- */
+const COLS=['#55692b','#2a7f8a','#8a5a35'];
+const MODES={fast:{f:['مُسْرِعًا','مُسْرِعَةً','مُسْرِعَيْنِ','مُسْرِعينَ'],d:1700,bob:[170,7],lean:-12,arm:'down'},
+ walk:{f:['ماشِيًا','ماشِيَةً','ماشِيَيْنِ','ماشينَ'],d:5200,bob:[650,3],lean:0,arm:'down'},
+ ride:{f:['راكِبًا','راكِبَةً','راكِبَيْنِ','راكِبينَ'],d:2600,bob:[300,1],lean:-4,arm:'down'},
+ happy:{f:['مَسْرورًا','مَسْرورَةً','مَسْرورَيْنِ','مَسْرورينَ'],d:3800,bob:[420,20],lean:0,arm:'up'},
+ tired:{f:['مُتْعَبًا','مُتْعَبَةً','مُتْعَبَيْنِ','مُتْعَبينَ'],d:8000,bob:[1100,2],lean:12,arm:'down'}};
+const MORDER=['fast','walk','ride','happy','tired'];
+const WHO={m:{v:'جاءَ',s:'أحْمَدُ',n:1,fi:0,t:'أحْمَد'},f:{v:'جاءَتْ',s:'فاطِمَةُ',n:1,fi:1,t:'فاطِمَة'},p:{v:'جاءَ',s:'الطُّلّابُ',n:3,fi:3,t:'الطُّلّاب'}};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bike=x=>`<g transform="translate(${x} 0)" stroke="#3e4e1d" stroke-width="4" fill="none"><circle cx="-24" cy="-16" r="16"/><circle cx="26" cy="-16" r="16"/><path d="M-24 -16 L-2 -16 L14 -40 L26 -16 M-2 -16 L-10 -40 M10 -44 L20 -44"/></g>`;
+function makeScene(host,opt={}){
+ const W=opt.w||1000,H=opt.h||230,G=H-30;
+ host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" role="img" aria-label="مشهد الحال"><rect width="${W}" height="${H}" fill="#eef3e6"/>
+  <circle cx="${W-70}" cy="48" r="24" fill="#e2b13a"/><path d="M0 ${G} H${W} V${H} H0Z" fill="#d9cfae"/><path d="M0 ${G} H${W}" stroke="#bfb28c" stroke-width="3"/>
+  <g transform="translate(70 ${G})"><rect x="-56" y="-110" width="112" height="110" fill="#f3f1e8" stroke="#c9ccbf" stroke-width="2"/><path d="M-66 -110 L0 -146 L66 -110Z" fill="#b0502b"/>
+   <rect x="-14" y="-48" width="28" height="48" fill="#3e4e1d"/><rect x="-42" y="-92" width="22" height="20" fill="#cfe0f0"/><rect x="20" y="-92" width="22" height="20" fill="#cfe0f0"/>
+   <path d="M-20 -128 l20 -8 v-14 l-20 8z" fill="#55692b"/></g>
+  <g class="mv"><g class="bb"><g class="ps"></g></g></g></svg>`;
+ const mv=$('.mv',host),bb=$('.bb',host),ps=$('.ps',host);let a1,a2;
+ function play(who,mode,n){const M=MODES[mode],w=WHO[who]||{n:n||1};const cnt=n||w.n;
+  let body='';const gap=mode==='ride'?72:38;
+  for(let k=0;k<cnt;k++){const x=k*gap,col=COLS[k%3];const o={s:cnt>1?.85:1,arm:M.arm};if(who==='f')o.scarf='#7a4a8c';else o.cap='#fff';
+   const yy=mode==='ride'?-30:0;
+   body+=`<g transform="translate(${x} 0)">${mode==='ride'?bike(0):''}<g transform="translate(0 ${yy}) rotate(${M.lean})">${ART.person(0,0,col,o)}</g></g>`;
+   if(mode==='happy')body+=`<g fill="#e2b13a">${[[-16,-96],[14,-104],[2,-118]].map(([a,b])=>`<path transform="translate(${x+a} ${b})" d="M0 -6 L2 -2 L6 -2 L3 1 L4 6 L0 3 L-4 6 L-3 1 L-6 -2 L-2 -2Z"/>`).join('')}</g>`;
+   if(mode==='tired')body+=`<g fill="#5fb3c9">${[[18,-80],[24,-66]].map(([a,b])=>`<path transform="translate(${x+a} ${b})" d="M0 -6 Q5 2 0 5 Q-5 2 0 -6Z"/>`).join('')}</g>`;}
+  if(mode==='fast')body+=`<g stroke="#b0502b" stroke-width="4" stroke-linecap="round" opacity=".7">${[-70,-50,-30].map((y,i)=>`<path d="M${(cnt-1)*gap+30+i*6} ${y} h${36-i*8}"/>`).join('')}</g>`;
+  ps.innerHTML=body;a1&&a1.cancel();a2&&a2.cancel();
+  const start=W-80-cnt*gap,end=150;mv.setAttribute('transform',`translate(0 ${G})`);
+  const from=`translate(${start}px, ${G}px)`,to=`translate(${end}px, ${G}px)`;
+  if(reduce){mv.style.transform=to;return}
+  a1=mv.animate([{transform:from},{transform:to}],{duration:M.d,fill:'forwards',easing:'linear'});
+  a2=bb.animate([{transform:'translateY(0px)'},{transform:`translateY(${-M.bob[1]}px)`},{transform:'translateY(0px)'}],{duration:M.bob[0],iterations:Math.ceil(M.d/M.bob[0]),easing:'ease-in-out'})}
+ return {play}}
+/* شريحة «كيف؟» */
+const sc1=makeScene($('#stage1'));let who='m',mode='fast';const tried=new Set();
+$('#whoB').insertAdjacentHTML('beforeend',Object.keys(WHO).map(k=>`<button type="button" class="pick who" data-w="${k}" aria-pressed="${k===who}">${WHO[k].t}</button>`).join(''));
+function drawModes(){$$('#modeB .pick').forEach(b=>b.remove());
+ $('#modeB').insertAdjacentHTML('beforeend',MORDER.map(m=>`<button type="button" class="pick r" data-m="${m}" aria-pressed="${m===mode}">${MODES[m].f[WHO[who].fi]}</button>`).join(''));
+ $$('#modeB .pick').forEach(b=>b.onclick=()=>{mode=b.dataset.m;show()})}
+function show(){const w=WHO[who],h=MODES[mode].f[w.fi];
+ $$('#whoB .pick').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.w===who)));drawModes();
+ $('#sent1').innerHTML=`${w.v} <span class="sah">${w.s}</span> <span class="hal">${h}</span>`;
+ $('#ask1').innerHTML=`كَيْفَ ${w.v} ${w.s}؟ ← <span class="hal">${h}</span>`;
+ sc1.play(who,mode);tried.add(who+mode);if(tried.size>=3)U.markDone($('#stage1').closest('.slide'))}
+$$('#whoB .pick').forEach(b=>b.onclick=()=>{who=b.dataset.w;show()});
+U.onGo((i,s)=>{if(s.contains($('#stage1')))show()});
+/* ادرس ولاحظ: [الجملة بـ [صاحب] و{حال}، السؤال، نوع صاحب الحال] */
+const EXL=[['مَعَ الأمْنِ يَعيشُ [الإنْسانُ] {سَعيدًا} في حَياتِهِ، {مُطْمَئِنًّا} عَلى نَفْسِهِ وَمالِهِ.','كَيْفَ يَعيشُ الإنْسانُ مَعَ الأمْنِ؟ ← سَعيدًا مُطْمَئِنًّا','فاعِل'],
+ ['إذا فُقِدَ الأمْنُ عاشَ [الإنْسانُ] {شَقِيًّا} في حَياتِهِ.','كَيْفَ يَعيشُ الإنْسانُ إذا فُقِدَ الأمْنُ؟ ← شَقِيًّا','فاعِل'],
+ ['صَلَّتِ [المَريضَةُ] {جالِسَةً}.','كَيْفَ صَلَّتِ المَريضَةُ؟ ← جالِسَةً','فاعِل'],
+ ['دَخَلَتِ [الشُّعوبُ] في الإسْلامِ {طائِعَةً}.','كَيْفَ دَخَلَتِ الشُّعوبُ في الإسْلامِ؟ ← طائِعَةً','فاعِل'],
+ ['صَلّى [المَريضُ] {جالِسًا}.','كَيْفَ صَلّى المَريضُ؟ ← جالِسًا','فاعِل'],
+ ['أُحِبُّ [الطّالِبَ] {نَشيطًا}.','كَيْفَ أُحِبُّ الطّالِبَ؟ ← نَشيطًا','مَفْعولٌ بِهِ'],
+ ['شَرِبَ سَعيدٌ [الماءَ] {بارِدًا}.','كَيْفَ شَرِبَ سَعيدٌ الماءَ؟ ← بارِدًا','مَفْعولٌ بِهِ']];
+const mark=(s,on)=>s.replace(/\{(.*?)\}/g,'<span class="hal">$1</span>').replace(/\[(.*?)\]/g,on?'<span class="sah">$1</span>':'$1');
+$('#exl').innerHTML=EXL.map(([s,q,t],i)=>`<button type="button" data-i="${i}" aria-pressed="false"><span class="s">${AR(i+1)}- ${mark(s,false)}</span><span class="why">❓ ${q} · صاحِبُ الحال: ${s.match(/\[(.*?)\]/)[1]} (${t}، مَعْرِفَة)</span></button>`).join('');
+const seenE=new Set();
+$$('#exl button').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));const i=+b.dataset.i;
+ $('.s',b).innerHTML=`${AR(i+1)}- ${mark(EXL[i][0],on)}`;seenE.add(i);if(seenE.size>=5)U.markDone(b.closest('.slide'))});
+/* التدريب ١ */
+const T1=[['أُحِبُّ الغُرْفَةَ {النَّظيفَةَ}.','صِفَة','أُحِبُّ الغُرْفَةَ نَظيفَةً.',['أُحِبُّ الغُرْفَةَ نَظيفَةٌ.','أُحِبُّ غُرْفَةً النَّظيفَةَ.']],
+ ['أحْضَرَ الرَّجُلُ ابْنَهُ {مَريضًا}.','حال','أحْضَرَ الرَّجُلُ ابْنَهُ المَريضَ.',['أحْضَرَ الرَّجُلُ ابْنَهُ المَريضُ.','أحْضَرَ الرَّجُلُ ابْنَهُ مَريضٌ.']],
+ ['أُحِبُّ الحَديقَةَ {الجَميلَةَ}.','صِفَة','أُحِبُّ الحَديقَةَ جَميلَةً.',['أُحِبُّ الحَديقَةَ جَميلَةٌ.','أُحِبُّ الحَديقَةَ الجَميلَةِ.']],
+ ['وَصَلَ القِطارُ {السَّريعُ}.','صِفَة','وَصَلَ القِطارُ سَريعًا.',['وَصَلَ القِطارُ سَريعٌ.','وَصَلَ القِطارُ السَّريعَ.']],
+ ['عاشَ المُسْلِمُ {سَعيدًا}.','حال','عاشَ المُسْلِمُ السَّعيدُ.',['عاشَ المُسْلِمُ السَّعيدَ.','عاشَ المُسْلِمُ سَعيدٌ.']],
+ ['تَناوَلْتُ الماءَ {البارِدَ}.','صِفَة','تَناوَلْتُ الماءَ بارِدًا.',['تَناوَلْتُ الماءَ بارِدٌ.','تَناوَلْتُ الماءَ البارِدُ.']],
+ ['ساعِدِ الرَّجُلَ {الضَّعيفَ}.','صِفَة','ساعِدِ الرَّجُلَ ضَعيفًا.',['ساعِدِ الرَّجُلَ ضَعيفٌ.','ساعِدِ الرَّجُلَ الضَّعيفُ.']],
+ ['ساعِدي المَرْأةَ {ضَعيفَةً}.','حال','ساعِدي المَرْأةَ الضَّعيفَةَ.',['ساعِدي المَرْأةَ الضَّعيفَةُ.','ساعِدي المَرْأةَ ضَعيفَةٌ.']]];
+U.drill($('#e1'),T1.map(([s,t,ok,w])=>({q:s.replace(/\{(.*?)\}/,'<u>$1</u>'),
+ steps:[{ask:'١) ما نَوْعُ الكَلِمَةِ المَخْطوطِ تَحْتَها؟',choices:['حال','صِفَة'],a:t==='حال'?0:1,keep:true,hint:'الصِّفَةُ تَتْبَعُ مَوْصوفَها في «الـ» وَالحَرَكَة؛ وَالحالُ نَكِرَةٌ مَنْصوبَةٌ بَعْدَ مَعْرِفَة 👀'},
+  {ask:`٢) حَوِّلْها إلى ${t==='حال'?'صِفَة':'حال'}:`,choices:[ok,...w],a:0,r:true,hint:t==='حال'?'الصِّفَةُ مَعْرِفَةٌ مِثْلَ مَوْصوفِها، وَحَرَكَتُها حَرَكَتُه.':'الحالُ نَكِرَةٌ مَنْصوبَة: بِلا «الـ»، وَآخِرُها فَتْحَتان.'}],
+ ok:`✔ (${t}) ← (${t==='حال'?'صِفَة':'حال'})`})),{prog:'#p1',end:'🕊️ أحْسَنْت! فَرَّقْتَ بَيْنَ الحالِ وَالصِّفَة.'});
+/* التدريب ٢ */
+const T2=[['يَعيشُ الإنْسانُ …',['سَعيدٌ','سَعيدًا','السَّعيدُ'],1],['خَرَجَتِ البِنْتانِ …',['مُسْرِعَتَيْنِ','مُسْرِعَتانِ','المُسْرِعَتانِ'],0],
+ ['دَخَلَتِ الطّالِباتُ الصَّفَّ …',['نَشيطاتٌ','نَشيطاتٍ','النَّشيطاتِ'],1],['رَجَعَ الحُجّاجُ إلى بِلادِهِمْ …',['مَسْرورونَ','مَسْرورينَ','المَسْرورينَ'],1],
+ ['يَعيشُ المُجْرِمُ …',['شَقِيًّا','شَقِيٌّ','الشَّقِيُّ'],0],['شَرِبْتُ الشّايَ …',['حارٌّ','الحارَّ','حارًّا'],2]];
+U.drill($('#e2'),T2.map(([s,c,a])=>({q:s.replace('…','<u>……</u>'),steps:[{choices:c,a,keep:true,r:true,hint:'الحالُ نَكِرَةٌ مَنْصوبَة: بِلا «الـ»، وَعَلامَةُ نَصْبِها بِحَسَبِ نَوْعِها (فَتْحَة، ياء، كَسْرَة) 🌱',
+ then:box=>{$('u',box).innerHTML=`<span class="hal">${c[a]}</span>`}}],ok:'✔ نَكِرَةٌ مَنْصوبَةٌ تُبَيِّنُ الهَيْئَة'})),{prog:'#p2'});
+/* التدريب ٣: مع مشهد صغير */
+const T3=[['كَيْفَ ذَهَبَ الطُّلّابُ إلى المَدْرَسَةِ؟',['مُسْرِعينَ','مُسْرِعونَ','المُسْرِعينَ'],'ذَهَبَ الطُّلّابُ إلى المَدْرَسَةِ <span class="hal">مُسْرِعينَ</span>.','أوْ: مَسْرورينَ، ماشينَ',['p','fast',3]],
+ ['كَيْفَ خَرَجَ الضُّيوفُ مِنْ عِنْدِكَ؟',['مَسْرورينَ','مَسْرورونَ','المَسْرورينَ'],'خَرَجَ الضُّيوفُ مِنْ عِنْدي <span class="hal">مَسْرورينَ</span>.','أوْ: راضينَ، شاكِرينَ',['p','happy',3]],
+ ['كَيْفَ وَجَدْتَ الطَّعامَ؟',['لَذيذًا','لَذيذٌ','اللَّذيذَ'],'وَجَدْتُ الطَّعامَ <span class="hal">لَذيذًا</span>.','أوْ: ساخِنًا، بارِدًا',null],
+ ['كَيْفَ وَصَلَ الأطِبّاءُ؟',['مُسْرِعينَ','مُسْرِعونَ','مُسْرِعَيْنِ'],'وَصَلَ الأطِبّاءُ <span class="hal">مُسْرِعينَ</span>.','أوْ: مُتْعَبينَ، راكِبينَ',['p','fast',3]],
+ ['كَيْفَ رَجَعَ المُسْلِمانِ مِنَ الحَجِّ؟',['سَعيدَيْنِ','سَعيدانِ','سَعيدينَ'],'رَجَعَ المُسْلِمانِ مِنَ الحَجِّ <span class="hal">سَعيدَيْنِ</span>.','أوْ: مَسْرورَيْنِ، راضِيَيْنِ',['m','happy',2]]];
+U.drill($('#e3'),T3.map(([q,c,ok,more,sc])=>({q,steps:[{ask:'اخْتَرْ حالًا صَحيحَة:',choices:c,a:0,r:true,hint:'انْظُرْ إلى صاحِبِ الحال: مُفْرَدٌ أمْ مُثَنًّى أمْ جَمْع؟ وَالحالُ نَكِرَةٌ مَنْصوبَة.'}],
+ ok:`<div class="sent" style="font-size:clamp(1.4rem,3.4vw,2rem)">${ok}</div><div style="color:var(--u-mute)">${more} — قُلْ جُمْلَتَكَ بِحالٍ مِنْ عِنْدِك 🗣️</div>`,
+ after:box=>{if(!sc)return;const d=document.createElement('div');d.className='stagebox mini';$('.u-card',box).insertBefore(d,$('.u-fb',box));makeScene(d,{w:640,h:220}).play(sc[0],sc[1],sc[2])}})),{prog:'#p3',end:'🕊️ أحْسَنْت! أجَبْتَ عَنْ «كَيْفَ؟» بِالحال.'});
+/* التدريب ٤: الآيات */
+const T4=[['﴿أَيُحِبُّ أَحَدُكُمْ أَنْ يَأْكُلَ لَحْمَ أَخِيهِ مَيْتًا﴾','[الحجرات: ١٢]',['مَيْتًا','لَحْمَ','أَخِيهِ'],''],
+ ['﴿وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا﴾','[النصر: ٢]',['أَفْوَاجًا','النَّاسَ','دِينِ'],''],
+ ['﴿قُلْ لَوْ كَانَ فِي الْأَرْضِ مَلَائِكَةٌ يَمْشُونَ مُطْمَئِنِّينَ﴾','[الإسراء: ٩٥]',['مُطْمَئِنِّينَ','مَلَائِكَةٌ','الْأَرْضِ'],''],
+ ['﴿ارْجِعِي إِلَى رَبِّكِ رَاضِيَةً مَرْضِيَّةً﴾','[الفجر: ٢٨]',['رَاضِيَةً','رَبِّكِ','ارْجِعِي'],' — وَ«مَرْضِيَّةً» حالٌ ثانِيَة'],
+ ['﴿رَبِّ اغْفِرْ لِي وَلِوَالِدَيَّ وَلِمَنْ دَخَلَ بَيْتِيَ مُؤْمِنًا﴾','[نوح: ٢٨]',['مُؤْمِنًا','بَيْتِيَ','رَبِّ'],'']];
+U.drill($('#e4'),T4.map(([v,ref,c,x])=>({q:`<div class="ayah">${v} <small>${ref}</small></div>`,steps:[{ask:'أيْنَ الحال؟',choices:c,a:0,r:true,hint:'ابْحَثْ عَنْ نَكِرَةٍ مَنْصوبَةٍ تُجيبُ عَنْ «كَيْفَ؟» 🔎'}],
+ ok:`✔ الحال: <span class="hal">${c[0]}</span>${x}`})),{prog:'#p4',end:'🕊️ أحْسَنْت! وَجَدْتَ الحالَ في الآياتِ الكَريمَة.'});
+U.onGo((i,s)=>{if(s.querySelector('#badge'))$('#badge').textContent=`🕊️ نِقاطُكَ: ${AR(U.score())} — صِرْتَ تُجيبُ عَنْ «كَيْفَ؟» بِالحال.`});
+U.init();
+}
+</script></body></html>
